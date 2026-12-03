@@ -1,0 +1,5 @@
+"""High finite defaults shared by analysis stages."""
+ANALYSIS_SECONDS = 3600
+MAX_SUBDIVISIONS = 10000
+MAX_SAMPLES = 1000000
+MAX_NEWTON_ITERATIONS = 1000

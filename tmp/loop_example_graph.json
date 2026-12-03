@@ -1,0 +1,1102 @@
+{
+  "representation": "static_program",
+  "source": "def f(x):\n    a = x + 2\n    for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1\n    return 1 / a\n",
+  "entry_point": "f",
+  "input_names": [
+    "x"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null
+    },
+    {
+      "id": "s1",
+      "kind": "constant",
+      "label": "2",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        12,
+        2,
+        13,
+        "constant",
+        "2"
+      ],
+      "expression": "2"
+    },
+    {
+      "id": "s2",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        8,
+        2,
+        13,
+        "operation",
+        "+"
+      ],
+      "expression": "x + 2"
+    },
+    {
+      "id": "s3",
+      "kind": "assignment",
+      "label": "a",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        4,
+        2,
+        13,
+        "assignment",
+        "a"
+      ],
+      "expression": "a = x + 2"
+    },
+    {
+      "id": "s4",
+      "kind": "constant",
+      "label": "3",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        19,
+        3,
+        20,
+        "constant",
+        "3"
+      ],
+      "expression": "3"
+    },
+    {
+      "id": "s5",
+      "kind": "control",
+      "label": "loop entry",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        8,
+        37,
+        "control",
+        "loop entry"
+      ],
+      "expression": "for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1",
+      "flow_role": "loop_entry"
+    },
+    {
+      "id": "s6",
+      "kind": "merge",
+      "label": "a (loop)",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        8,
+        37,
+        "merge",
+        "a (loop)"
+      ],
+      "expression": "for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1",
+      "merge_role": "loop_phi"
+    },
+    {
+      "id": "s7",
+      "kind": "iteration",
+      "label": "range index",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        8,
+        37,
+        "iteration",
+        "range index"
+      ],
+      "expression": "for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1"
+    },
+    {
+      "id": "s8",
+      "kind": "assignment",
+      "label": "i",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        8,
+        37,
+        "assignment",
+        "i"
+      ],
+      "expression": "for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1"
+    },
+    {
+      "id": "s9",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        16,
+        4,
+        17,
+        "constant",
+        "1"
+      ],
+      "expression": "1"
+    },
+    {
+      "id": "s10",
+      "kind": "comparison",
+      "label": "==",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        11,
+        4,
+        17,
+        "comparison",
+        "=="
+      ],
+      "expression": "i == 1",
+      "comparison_index": 0
+    },
+    {
+      "id": "s11",
+      "kind": "control",
+      "label": "continue",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        12,
+        5,
+        20,
+        "control",
+        "continue"
+      ],
+      "expression": "continue"
+    },
+    {
+      "id": "s12",
+      "kind": "constant",
+      "label": "5",
+      "value": null,
+      "line": 6,
+      "source_key": [
+        6,
+        15,
+        6,
+        16,
+        "constant",
+        "5"
+      ],
+      "expression": "5"
+    },
+    {
+      "id": "s13",
+      "kind": "comparison",
+      "label": ">",
+      "value": null,
+      "line": 6,
+      "source_key": [
+        6,
+        11,
+        6,
+        16,
+        "comparison",
+        ">"
+      ],
+      "expression": "a > 5",
+      "comparison_index": 0
+    },
+    {
+      "id": "s14",
+      "kind": "control",
+      "label": "break",
+      "value": null,
+      "line": 7,
+      "source_key": [
+        7,
+        12,
+        7,
+        17,
+        "control",
+        "break"
+      ],
+      "expression": "break"
+    },
+    {
+      "id": "s15",
+      "kind": "constant",
+      "label": "0",
+      "value": null,
+      "line": 8,
+      "source_key": [
+        8,
+        25,
+        8,
+        26,
+        "constant",
+        "0"
+      ],
+      "expression": "0"
+    },
+    {
+      "id": "s16",
+      "kind": "comparison",
+      "label": ">",
+      "value": null,
+      "line": 8,
+      "source_key": [
+        8,
+        21,
+        8,
+        26,
+        "comparison",
+        ">"
+      ],
+      "expression": "a > 0",
+      "comparison_index": 0
+    },
+    {
+      "id": "s17",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 8,
+      "source_key": [
+        8,
+        16,
+        8,
+        17,
+        "constant",
+        "1"
+      ],
+      "expression": "1"
+    },
+    {
+      "id": "s18",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 8,
+      "source_key": [
+        8,
+        12,
+        8,
+        17,
+        "operation",
+        "+"
+      ],
+      "expression": "a + 1"
+    },
+    {
+      "id": "s19",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 8,
+      "source_key": [
+        8,
+        36,
+        8,
+        37,
+        "constant",
+        "1"
+      ],
+      "expression": "1"
+    },
+    {
+      "id": "s20",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 8,
+      "source_key": [
+        8,
+        32,
+        8,
+        37,
+        "operation",
+        "-"
+      ],
+      "expression": "a - 1"
+    },
+    {
+      "id": "s21",
+      "kind": "operation",
+      "label": "conditional selection",
+      "value": null,
+      "line": 8,
+      "source_key": [
+        8,
+        12,
+        8,
+        37,
+        "operation",
+        "conditional selection"
+      ],
+      "expression": "a + 1 if a > 0 else a - 1",
+      "operation": "select"
+    },
+    {
+      "id": "s22",
+      "kind": "assignment",
+      "label": "a",
+      "value": null,
+      "line": 8,
+      "source_key": [
+        8,
+        8,
+        8,
+        37,
+        "assignment",
+        "a"
+      ],
+      "expression": "a = a + 1 if a > 0 else a - 1"
+    },
+    {
+      "id": "s23",
+      "kind": "control",
+      "label": "next iteration",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        8,
+        37,
+        "control",
+        "next iteration"
+      ],
+      "expression": "for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1",
+      "flow_role": "loop_latch"
+    },
+    {
+      "id": "s24",
+      "kind": "control",
+      "label": "loop exhausted",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        8,
+        37,
+        "control",
+        "loop exhausted"
+      ],
+      "expression": "for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1",
+      "flow_role": "loop_exhausted"
+    },
+    {
+      "id": "s25",
+      "kind": "control",
+      "label": "normal loop completion",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        8,
+        37,
+        "control",
+        "normal loop completion"
+      ],
+      "expression": "for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1",
+      "flow_role": "loop_normal_exit"
+    },
+    {
+      "id": "s26",
+      "kind": "control",
+      "label": "loop exit",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        8,
+        37,
+        "control",
+        "loop exit"
+      ],
+      "expression": "for i in range(3):\n        if i == 1:\n            continue\n        if a > 5:\n            break\n        a = a + 1 if a > 0 else a - 1",
+      "flow_role": "loop_exit"
+    },
+    {
+      "id": "s27",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 9,
+      "source_key": [
+        9,
+        11,
+        9,
+        12,
+        "constant",
+        "1"
+      ],
+      "expression": "1"
+    },
+    {
+      "id": "s28",
+      "kind": "operation",
+      "label": "/",
+      "value": null,
+      "line": 9,
+      "source_key": [
+        9,
+        11,
+        9,
+        16,
+        "operation",
+        "/"
+      ],
+      "expression": "1 / a"
+    },
+    {
+      "id": "s29",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 9,
+      "source_key": [
+        9,
+        4,
+        9,
+        16,
+        "output",
+        "return"
+      ],
+      "expression": "return 1 / a"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s3",
+      "target": "s6",
+      "kind": "data",
+      "operand": 1,
+      "incoming": "entry",
+      "predecessor": "s5"
+    },
+    {
+      "source": "s4",
+      "target": "s7",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s7",
+      "target": "s8",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s5",
+      "target": "s7",
+      "kind": "control",
+      "operand": null,
+      "branch": "enter",
+      "relation": "flow"
+    },
+    {
+      "source": "s7",
+      "target": "s9",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s8",
+      "target": "s10",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s9",
+      "target": "s10",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s7",
+      "target": "s10",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s11",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s11",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s12",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s12",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s6",
+      "target": "s13",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s12",
+      "target": "s13",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s7",
+      "target": "s13",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s13",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s14",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s14",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s14",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s15",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s15",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s15",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s6",
+      "target": "s16",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s15",
+      "target": "s16",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s7",
+      "target": "s16",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s16",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s16",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s17",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s17",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s17",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s16",
+      "target": "s17",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s6",
+      "target": "s18",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s17",
+      "target": "s18",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s7",
+      "target": "s18",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s18",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s18",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s16",
+      "target": "s18",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s19",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s19",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s19",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s16",
+      "target": "s19",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s6",
+      "target": "s20",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s19",
+      "target": "s20",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s7",
+      "target": "s20",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s20",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s20",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s16",
+      "target": "s20",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s16",
+      "target": "s21",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s18",
+      "target": "s21",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s20",
+      "target": "s21",
+      "kind": "data",
+      "operand": 3
+    },
+    {
+      "source": "s7",
+      "target": "s21",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s21",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s21",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s21",
+      "target": "s22",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s7",
+      "target": "s22",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s22",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s22",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s23",
+      "kind": "control",
+      "operand": null,
+      "branch": "iteration",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s23",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s23",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s22",
+      "target": "s6",
+      "kind": "data",
+      "operand": 2,
+      "incoming": "backedge",
+      "predecessor": "s23"
+    },
+    {
+      "source": "s6",
+      "target": "s6",
+      "kind": "data",
+      "operand": 3,
+      "incoming": "continue",
+      "predecessor": "s11"
+    },
+    {
+      "source": "s23",
+      "target": "s7",
+      "kind": "control",
+      "operand": null,
+      "branch": "next",
+      "relation": "flow"
+    },
+    {
+      "source": "s8",
+      "target": "s23",
+      "kind": "control",
+      "operand": null,
+      "branch": "complete",
+      "relation": "flow"
+    },
+    {
+      "source": "s0",
+      "target": "s23",
+      "kind": "control",
+      "operand": null,
+      "branch": "complete",
+      "relation": "flow"
+    },
+    {
+      "source": "s22",
+      "target": "s23",
+      "kind": "control",
+      "operand": null,
+      "branch": "complete",
+      "relation": "flow"
+    },
+    {
+      "source": "s11",
+      "target": "s7",
+      "kind": "control",
+      "operand": null,
+      "branch": "continue",
+      "relation": "flow"
+    },
+    {
+      "source": "s7",
+      "target": "s24",
+      "kind": "control",
+      "operand": null,
+      "branch": "exhausted",
+      "relation": "flow"
+    },
+    {
+      "source": "s24",
+      "target": "s25",
+      "kind": "control",
+      "operand": null,
+      "branch": "normal",
+      "relation": "dependency"
+    },
+    {
+      "source": "s25",
+      "target": "s26",
+      "kind": "control",
+      "operand": null,
+      "branch": "normal",
+      "relation": "flow"
+    },
+    {
+      "source": "s14",
+      "target": "s26",
+      "kind": "control",
+      "operand": null,
+      "branch": "break",
+      "relation": "flow"
+    },
+    {
+      "source": "s26",
+      "target": "s27",
+      "kind": "control",
+      "operand": null,
+      "branch": "after_loop",
+      "relation": "dependency"
+    },
+    {
+      "source": "s27",
+      "target": "s28",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s6",
+      "target": "s28",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s26",
+      "target": "s28",
+      "kind": "control",
+      "operand": null,
+      "branch": "after_loop",
+      "relation": "dependency"
+    },
+    {
+      "source": "s28",
+      "target": "s29",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s26",
+      "target": "s29",
+      "kind": "control",
+      "operand": null,
+      "branch": "after_loop",
+      "relation": "dependency"
+    }
+  ],
+  "outputs": [
+    "s29"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically."
+}

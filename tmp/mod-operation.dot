@@ -1,0 +1,15 @@
+digraph program {
+graph [rankdir=LR, splines=ortho, ranksep=0.9, nodesep=0.5, pad=0.3, bgcolor="transparent"];
+node [shape=box, style="rounded,filled", fontname="Arial"];
+s2_mod_domain [label="(b) == 0", shape=diamond, fillcolor="#FEF3C7"];
+s2_mod_positive [label="f(x) = (a) - (b) * floor((a) / (b))", shape=box, fillcolor="#EDE9FE"];
+s2_mod_error [label="Undefined: modulo by zero (require b != 0)", shape=box, fillcolor="#FEE2E2"];
+s2_mod_domain -> s2_mod_positive [xlabel="False", color="#C08A2A", style=dashed];
+s2_mod_domain -> s2_mod_error [xlabel="True", color="#C08A2A", style=dashed];
+s2_mod_positive -> s2 [xlabel="", color="#64748B", style=solid];
+s0 [label="a", fillcolor="#DBEAFE", shape=box];
+s1 [label="b", fillcolor="#DBEAFE", shape=box];
+s2 [label="result = f(x)", fillcolor="#DCFCE7", shape=box];
+s0 -> s2_mod_domain [xlabel="", color="#64748B", style=solid, penwidth=1];
+s1 -> s2_mod_domain [xlabel="", color="#64748B", style=solid, penwidth=1];
+}

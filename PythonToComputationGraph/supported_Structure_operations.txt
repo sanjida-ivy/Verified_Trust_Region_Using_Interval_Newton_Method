@@ -1,0 +1,65 @@
+Supported Python subset for nominal computation-graph construction.
+Support is subject to numeric-domain, enclosure-resolution, and resource limits.
+This is not a claim of full Python compatibility or trust-region verification.
+Category	Supported
+Scalar values	Real numeric scalars; boolean literals/results for conditions. General mixed boolean/numeric arithmetic is not fully supported. The UI accepts numeric nominal inputs.
+Assignment	x = expression, x: float = expression, x = y = expression; scalar variable targets only. Annotations are not enforced; bare annotations are unsupported.
+Augmented assignment	+=, -=, *=, /=, //=, %=, **=
+Binary arithmetic	+, -, *, /, //, %, **
+Unary operations	+x, -x, not x
+Comparisons	<, <=, >, >=, ==, !=; chained comparisons
+Boolean operations	and, or, with short-circuit evaluation
+Conditional statements	if, elif, else
+Conditional expressions	a if condition else b
+Loops	while; for variable in range(...); nested loops
+Loop control	break, continue, loop else
+Other statements	assert, pass, standalone supported expressions
+Function parameters	Positional-only, ordinary positional, and keyword-only parameters; every parameter needs a nominal value
+Function result	One scalar expression returned through return; bare return, tuple returns, and missing returns are unsupported
+Script inputs	Selected top-level numeric literal assignments, including signed literals
+Ignored content	Comments, standalone string literals, function definitions not selected for analysis
+
+
+The exact callable names are:
+abs, min, max, pow, relu, ReLU
+sqrt, log, log10, exp
+sin, cos, tan
+asin, acos, atan
+sinh, cosh, tanh
+fabs, floor, ceil
+Interpreted calls accept positional arguments only.
+abs/relu/ReLU take one argument; min/max require at least two scalar arguments (no iterable form).
+pow supports two arguments, not the three-argument modular form.
+Math calls are limited to the implemented scalar forms; they are not general Python callable execution.
+sqrt requires a nonnegative argument; log/log10 require a positive argument.
+Two-argument log requires a positive base whose logarithm excludes zero.
+Noninteger powers require a positive base; division requires a denominator enclosure excluding zero.
+Comparisons and truth tests must be resolvable from nominal enclosures.
+fabs rejects an enclosure containing zero; abs has separate piecewise handling.
+floor/ceil and floor division require an enclosure that resolves one integer result.
+tan requires a cosine enclosure excluding zero. Elementary functions remain subject to numerical budgets.
+Math access supports:
+import math
+import math as alias
+from math import sqrt
+from math import sqrt as alias
+The from math import ... form supports the recognized math call names (sqrt through ceil), not *, constants, relu, or ReLU. Constants are accessible as math.pi, math.e, and math.tau, including through a module alias.
+Automatic function selection uses this order:
+1. A function named main.
+2. The only function in the file.
+3. The unique function not called by another function.
+4. If there are no functions, script mode.
+5. Otherwise, an ambiguity error.
+The limits are:
+- 10,000 statement/expression evaluation steps.
+- 2,000 graph nodes.
+- 30-second default timeout for UI graph construction.
+- Source length at most 1,000,000 characters.
+- Exponent magnitude at most 1,024 for **, **=, and pow.
+- range accepts one to three integral-valued bounds; its step must be nonzero.
+- Values must be resolved by the nominal runtime within its rational-size and numerical limits; complex results are unsupported.
+- Float inputs/literals denote exact binary-rational values. Elementary functions use rigorous enclosures, rather than ordinary binary-float execution.
+- Only nominal branches and iterations execute. Inactive branch syntax and synthetic piecewise alternatives may be retained in graph metadata/structure.
+Top-level function-call analysis can read keyword arguments to infer inputs; this does not enable keyword calls in the interpreter.
+Numeric function defaults can prefill inputs; every selected-function parameter still needs an explicit nominal value in the execution request.
+Everything outside this subset is unsupported, including user-defined helper calls, recursion, function globals, decorators, *args, **kwargs, arrays, collections, indexing, classes, exceptions, and non-math imports.

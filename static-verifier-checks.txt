@@ -1,0 +1,12 @@
+======================================================================
+FAIL: test_explicit_persisted_file_and_repeated_occurrences (Find_Trust_region.test_region_verification.VerificationTests.test_explicit_persisted_file_and_repeated_occurrences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region\Find_Trust_region\test_region_verification.py", line 276, in test_explicit_persisted_file_and_repeated_occurrences
+    self.assertTrue(find(g,path,0,1,{'x':(1,1)})['certified'])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 34 tests in 59.060s
+
+FAILED (failures=1)
