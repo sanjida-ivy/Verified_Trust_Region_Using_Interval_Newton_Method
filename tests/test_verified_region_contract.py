@@ -127,15 +127,11 @@ class VerifiedRegionContractTests(unittest.TestCase):
         common = apply_coupled_boundary_newton(records, graph, {'x': (-2, 3)}, hard_timeout=False)
         self.assertEqual(common['status'], 'NO_ROOT')
 
-    def test_output_zeros_require_explicit_selection(self):
+    def test_smooth_outputs_do_not_define_boundaries(self):
         graph = self.graph('def f(x):\n return x-1', {'x': 0})
         boundaries = apply_coupled_boundary_newton([], graph, {'x': (-2, 2)}, hard_timeout=False)
-        self.assertEqual(boundaries['equation_source'], 'critical_boundaries')
         self.assertFalse(boundaries['equations'])
-        outputs = apply_coupled_boundary_newton([], graph, {'x': (-2, 2)}, hard_timeout=False,
-                                                equation_source='program_outputs')
-        self.assertTrue(outputs['certified_boxes'])
-        self.assertEqual(outputs['equation_source'], 'program_outputs')
+        self.assertEqual(boundaries['status'], 'NO_ROOT')
 
     def test_smoothness_budget_retains_every_unfinished_piece(self):
         graph = self.graph('def f(x):\n return x+1', {'x': 1})

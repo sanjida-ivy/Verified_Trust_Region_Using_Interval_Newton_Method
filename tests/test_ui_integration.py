@@ -38,7 +38,7 @@ class VerificationUITests(unittest.TestCase):
     def test_complete_reciprocal_workflow(self):
         app=self.app()
         result=self.finish(app)
-        self.assertTrue(result['newton_results']['root_vectors'])
+        self.assertTrue(result['newton_results']['R'])
         self.assertTrue(result['safe_region_results']['candidate_boxes'])
         self.assertEqual(result['interval_verification']['boxes'][0]['status'],'CERTIFIED')
 
@@ -76,61 +76,33 @@ class VerificationUITests(unittest.TestCase):
         self.assertTrue(app.button(key='find_differentiable_intervals').disabled)
         self.finish(app)
         headings=[element.value for element in app.subheader]
-        self.assertIn('Critical boundary enclosures',headings)
+        self.assertIn('Simultaneous Interval Newton root search',headings)
         self.assertIn('Candidate input intervals after ε exclusion',headings)
         self.assertIn('6. Independent verification results',headings)
 
-    def test_disjoint_boundaries_and_output_roots_are_both_searched(self):
+    def test_disjoint_boundaries_are_solved_simultaneously(self):
         app = self.app('def f(x=2):\n return 1/x+1/(x-1)')
         result = self.finish(app)
         self.assertNotIn('Root analysis', [element.label for element in app.selectbox])
-        self.assertEqual(len(result['newton_results']['root_vectors']), 2)
-        self.assertEqual(result['output_root_results']['equation_source'], 'program_outputs')
-        self.assertTrue(result['output_root_results']['certified_boxes'])
+        self.assertEqual(result['newton_results']['R'], [])
+        self.assertEqual(result['newton_results']['status'], 'COMPLETE')
+        self.assertNotIn('output_root_results', result)
         self.assertNotIn('common_root_results', result)
         self.assertFalse(result['safe_region_results']['c1_certified'])
-        self.assertTrue(all(row['verified_region'] == 'CERTIFIED'
-                            for row in result['interval_verification']['boxes']))
+        self.assertFalse(any(row['verified_region'] == 'CERTIFIED'
+                             for row in result['interval_verification']['boxes']))
 
-    def test_smooth_output_roots_are_automatically_searched(self):
+    def test_smooth_outputs_have_only_boundary_section(self):
         app = self.app('def f(x=0):\n return x-1')
         app.button(key='apply_interval_newton').click().run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         result = app.session_state['trust_region_result']
-        self.assertEqual(result['newton_results']['root_vectors'], [])
-        outputs = result['output_root_results']
-        self.assertEqual(outputs['equation_source'], 'program_outputs')
-        self.assertTrue(outputs['certified_boxes'])
-        self.assertNotIn('root_task', app.session_state['prepared_request'])
-        self.assertEqual(result['newton_framework']['jacobian_shape'], [1, 1])
-        self.assertEqual(result['newton_framework']['output_method'], 'Matrix Interval Newton')
-        self.assertTrue(any('Generalized vector Interval Newton framework' in item.value
-                            for item in app.markdown))
-
-    def test_inconsistent_output_system_has_no_subsystem_certificate(self):
-        app = self.app('def f(x=0):\n return x, x-1')
-        app.button(key='apply_interval_newton').click().run()
-        self.assertFalse(app.exception)
-        self.assertFalse(app.error)
-        result = app.session_state['trust_region_result']
-        self.assertEqual(result['output_root_results']['status'], 'NO_ROOT')
-        self.assertFalse(result['output_root_results']['certified_boxes'])
-        self.assertEqual(result['newton_framework']['jacobian_shape'], [2, 1])
-
-    def test_branch_domain_and_output_equations_are_all_searched(self):
-        from fractions import Fraction
-        app = self.app('def f(x=3):\n if x>0:\n  return (x-1)/(x-2)\n return x+5')
-        app.number_input(key='newton_subdivisions').set_value(64)
-        app.button(key='apply_interval_newton').click().run()
-        self.assertFalse(app.exception)
-        self.assertFalse(app.error)
-        result = app.session_state['trust_region_result']
-        vectors = result['boundary_coverage_results']['root_vectors']
-        for boundary in (0, 2):
-            self.assertTrue(any(Fraction(row['box']['x'][0]) <= boundary <= Fraction(row['box']['x'][1]) for row in vectors))
-        self.assertTrue(any(Fraction(row['box']['x'][0]) <= 1 <= Fraction(row['box']['x'][1])
-                            for row in result['output_root_results']['certified_boxes']))
+        self.assertNotIn('output_root_results', result)
+        self.assertEqual(result['newton_results']['R'], [])
+        headings = [item.value for item in app.subheader]
+        self.assertIn('Simultaneous Interval Newton root search', headings)
+        self.assertNotIn('Program output root enclosures', headings)
 
     def test_fixed_loop_finishes_all_region_and_verification_steps(self):
         app = self.app('def f(x=1):\n for i in range(2):\n  x+=1\n return x')

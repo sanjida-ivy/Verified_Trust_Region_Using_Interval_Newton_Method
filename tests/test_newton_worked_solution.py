@@ -35,7 +35,7 @@ render_worked_solution(result)
         ):
             with self.subTest(calculation=calculation):
                 app = self.app(calculation + '''
-result = dict(mode='coupled_boundary_roots', equation_source='program_outputs', variables=['x','y'],
+result = dict(mode='coupled_boundary_roots', variables=['x','y'],
               equations=['x*x-2'] if 'y' not in check['box'] else ['x-y'], newton_checks=[check])
 render_worked_solution(result, key='output_test')
 ''')
@@ -54,7 +54,7 @@ render_worked_solution(dict(mode='vector_boundary_roots', variables=['x'], newto
     def test_terminal_matrices_and_stopping_reason(self):
         app = self.app('''
 check = vector_interval_newton([x*x-2], [x], {'x': (1,2)}, max_iterations=1)
-result = dict(mode='coupled_boundary_roots', equation_source='program_outputs', variables=['x'],
+result = dict(mode='coupled_boundary_roots', variables=['x'],
               equations=['x*x-2'], newton_checks=[check], certified_boxes=[check],
               unresolved_boxes=[], excluded_boxes=[], search_complete=True)
 render_worked_solution(result)
@@ -81,10 +81,13 @@ render_worked_solution(dict(mode='vector_boundary_roots', variables=['x'], root_
                            newton_checks=[], incomplete=True))
 ''')
         self.assertFalse(app.exception)
-        self.assertEqual(sum(r'X_{\mathrm{final}}=' in item.value for item in app.latex), 3)
+        self.assertEqual(sum('B_{' in item.value for item in app.latex), 3)
+        self.assertTrue(any(r'X_{\mathrm{final}}=' in item.value for item in app.latex))
+        self.assertTrue(any('coverage incomplete' in item.value for item in app.markdown))
+        self.assertTrue(any('deferred' in item.value for item in app.warning))
         app.number_input[0].set_value(7).run()
         self.assertFalse(app.exception)
-        self.assertEqual(sum(r'X_{\mathrm{final}}=' in item.value for item in app.latex), 2)
+        self.assertEqual(sum('B_{' in item.value for item in app.latex), 2)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,98 @@
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-2, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-2, 3] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+3. Function result matrix g(m):
+[ [1/2, 1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 1/2 - ([1/2, 1/2]) / ([1, 1])
+N_x(X) = [0, 0]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 0] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 0 - ([0, 0]) / ([1, 1])
+N_x(X) = [0, 0]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+======================================================================
+ERROR: test_full_budget_is_forwarded_to_boundary_search (tests.test_generalized_framework.GeneralizedFrameworkTests.test_full_budget_is_forwarded_to_boundary_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_generalized_framework.py", line 39, in test_full_budget_is_forwarded_to_boundary_search
+    with patch('Apply_Interval_Newton_Method.generalized_framework.apply_joint_interval_newton',
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1467, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1437, in get_original
+    raise AttributeError(
+AttributeError: <module 'Apply_Interval_Newton_Method.generalized_framework' from 'D:\\Thesis\\Verified_Trust_Region_Using_Interval_Newton_Method\\Apply_Interval_Newton_Method\\generalized_framework.py'> does not have the attribute 'apply_joint_interval_newton'
+
+======================================================================
+ERROR: test_conditional_sine_final_matrix_returns_two_candidates (tests.test_trust_region_step5.DetermineTrustRegionTests.test_conditional_sine_final_matrix_returns_two_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_trust_region_step5.py", line 92, in test_conditional_sine_final_matrix_returns_two_candidates
+    result = self.form(graph, bounds, roots, epsilon='0.05')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_trust_region_step5.py", line 29, in form
+    return form_candidate_input_intervals(graph, bounds, roots, max_seconds=5,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\Apply_Interval_Newton_Method\bounded_analysis.py", line 105, in call
+    result = function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\Find_Cont_Diff_Interval\box_exclusion.py", line 52, in form_candidate_input_intervals
+    result = interval_boxes_from_roots(combined, input_domains, epsilon,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\Find_Cont_Diff_Interval\box_exclusion.py", line 81, in interval_boxes_from_roots
+    raise ValueError('Enclose every boundary separately before finding interval boxes; common roots do not cover the union of boundaries.')
+ValueError: Enclose every boundary separately before finding interval boxes; common roots do not cover the union of boundaries.
+
+======================================================================
+FAIL: test_conditional_sine_searches_only_switching_boundary (tests.test_generalized_framework.GeneralizedFrameworkTests.test_conditional_sine_searches_only_switching_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_generalized_framework.py", line 35, in test_conditional_sine_searches_only_switching_boundary
+    self.assertEqual(len(equations), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_separate_boundaries_are_not_forced_to_have_a_common_zero (tests.test_generalized_framework.GeneralizedFrameworkTests.test_separate_boundaries_are_not_forced_to_have_a_common_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_generalized_framework.py", line 47, in test_separate_boundaries_are_not_forced_to_have_a_common_zero
+    self.assertEqual({tuple(row['box']['x']) for row in roots}, {('0', '0'), ('1', '1')})
+AssertionError: Items in the second set but not the first:
+('1', '1')
+('0', '0')
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.470s
+
+FAILED (failures=2, errors=2)

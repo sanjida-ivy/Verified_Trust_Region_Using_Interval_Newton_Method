@@ -73,6 +73,40 @@ class DetermineTrustRegionTests(unittest.TestCase):
         self.assertFalse(result['complete'])
         self.assertEqual(result['unresolved_boxes'][0]['box'], roots['initial_box'])
 
+    def test_multiple_boundaries_use_one_final_matrix(self):
+        bounds = {'x': (-2, 4)}
+        graph, roots = self.prepare('def f(x):\n return 1/x+1/(x-1)', {'x': 2}, bounds)
+        result = self.form(graph, bounds, roots, epsilon='0.1')
+        self.assertEqual(result['final_boundary_matrix'], {'x': ['0', '1']})
+        self.assertEqual([row['box']['x'] for row in result['candidate_boxes']],
+                         [['-2', '-1/10'], ['11/10', '4']])
+        self.assertEqual(len(result['excluded_neighborhoods']), 1)
+
+    def test_conditional_sine_slices_do_not_complete_full_domain(self):
+        from Apply_Interval_Newton_Method.generalized_framework import apply_generalized_interval_newton
+        bounds = {'x': (-10, 10), 'p': (-10, 10)}
+        source = 'import math\ndef f(x,p):\n c=math.sin(x)-p\n if c>=0:\n  return c\n return c+1'
+        graph = build_computation_graph(source, {'x': 2, 'p': 0.5}, 'f')
+        search = apply_generalized_interval_newton(identify_critical_operations(graph), graph,
+            bounds, max_seconds=10, max_subdivisions=4, hard_timeout=False)
+        result = self.form(graph, bounds, search['boundary_coverage_results'], epsilon='0.05')
+        self.assertEqual(search['newton_results']['status'], 'INCOMPLETE')
+        self.assertTrue(search['newton_results']['R'])
+        self.assertTrue(search['newton_results']['U'])
+        self.assertFalse(result['candidate_boxes'])
+        self.assertFalse(result['newton_coverage_complete'])
+
+    def test_step5_reuses_stored_final_matrix_without_recomputing_hull(self):
+        bounds = {'x': (-2, 4)}
+        graph, roots = self.prepare('def f(x):\n return 1/x', {'x': 2}, bounds)
+        roots['final_boundary_matrix'] = {'x': ['0', '1']}
+        with patch('Find_Cont_Diff_Interval.box_exclusion.final_boundary_hull',
+                   side_effect=AssertionError('Use the stored Step 4 matrix')):
+            result = self.form(graph, bounds, roots, epsilon='0.1')
+        self.assertEqual(result['final_boundary_matrix'], roots['final_boundary_matrix'])
+        self.assertEqual([row['box']['x'] for row in result['candidate_boxes']],
+                         [['-2', '-1/10'], ['11/10', '4']])
+
     def test_invalid_inputs_and_output_root_coverage_are_rejected(self):
         bounds = {'x': (-2, 4)}
         graph, roots = self.prepare('def f(x):\n return x+1', {'x': 0}, bounds)

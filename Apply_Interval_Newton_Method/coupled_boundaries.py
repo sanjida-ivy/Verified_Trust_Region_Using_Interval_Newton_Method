@@ -14,10 +14,7 @@ RECTANGULAR_SYSTEM_VERSION = 2
 @bounded_analysis('coupled_boundary_roots')
 def apply_coupled_boundary_newton(records, graph, input_domains, *, tolerance=1e-8,
                                   max_iterations=50, max_subdivisions=256,
-                                  max_seconds=60, differentiation_method='Symbolic Differentiation',
-                                  equation_source='critical_boundaries'):
-    if equation_source not in ('critical_boundaries', 'program_outputs'):
-        raise ValueError('Choose critical_boundaries or explicitly choose program_outputs.')
+                                  max_seconds=60, differentiation_method='Symbolic Differentiation'):
     names = list(graph['nominal_inputs'])
     if not names or set(names) != set(input_domains):
         raise ValueError('Supply a domain interval for every input.')
@@ -33,9 +30,8 @@ def apply_coupled_boundary_newton(records, graph, input_domains, *, tolerance=1e
     symbols = {name: sp.Symbol(name, real=True) for name in names}
     # Repeated operations may supply the same equation. Keep each distinct
     # equation once, without discarding independent constraints.
-    equations = (list(dict.fromkeys(sp.simplify(eq) for eq in
+    equations = list(dict.fromkeys(sp.simplify(eq) for eq in
         boundary_equations(records, graph, symbols, internal_arithmetic=True)))
-        if equation_source == 'critical_boundaries' else [])
     result = dict(mode='coupled_boundary_roots', variables=names,
                   equations=list(map(str, equations)), initial_box=initial,
                   certified_boxes=[], excluded_boxes=[], unresolved_boxes=[],
@@ -48,21 +44,8 @@ def apply_coupled_boundary_newton(records, graph, input_domains, *, tolerance=1e
         result[key] = [dict(box=initial, reason=reason)]
         return result
 
-    if equation_source == 'program_outputs':
-        # Output zeros are a separate system, never common critical boundaries.
-        result['equation_source'] = 'program_outputs'
-        result['scope'] = 'Program output-zero equations on the recorded nominal path, separate from critical boundaries.'
-        from CriticalOperationDetection.symbolic_expression import _graph_resolver
-        try:
-            expand = _graph_resolver(graph, symbols)
-            equations = [expand(output) for output in graph['outputs']]
-        except (ValueError, ArithmeticError, TypeError, NotImplementedError, RecursionError) as error:
-            return stop('UNRESOLVED', 'Program output equations could not be enclosed: ' + str(error))
-        result['equations'] = list(map(str, equations))
-    else:
-        result['equation_source'] = 'critical_boundaries'
-        if not equations:
-            return stop('NO_ROOT', 'No critical boundary equations were recorded; output zeros were not searched.')
+    if not equations:
+        return stop('NO_ROOT', 'No critical boundary equations were recorded.')
     result['jacobian_shape'] = [len(equations), len(names)]
     result['system_type'] = ('square' if len(equations) == len(names) else
                              'underdetermined' if len(equations) < len(names) else 'overdetermined')
@@ -79,7 +62,7 @@ def apply_coupled_boundary_newton(records, graph, input_domains, *, tolerance=1e
         pass
     search = apply_vector_interval_newton(
         graph, input_domains, task='Coupled roots',
-        equations=None if equation_source == 'program_outputs' else list(map(str, equations)),
+        equations=list(map(str, equations)),
         tolerance=tolerance, max_iterations=max_iterations,
         max_subdivisions=max_subdivisions, max_seconds=max_seconds,
         differentiation_method=differentiation_method)

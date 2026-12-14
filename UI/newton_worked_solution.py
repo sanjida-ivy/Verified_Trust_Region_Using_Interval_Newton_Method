@@ -62,12 +62,27 @@ def _search_outcome(result, key):
     st.write(f'Retained: {len(retained)} · Unresolved: {len(unresolved)} · Excluded: {len(excluded)}')
     if boundary:
         st.caption('Retained boundary boxes are conservative enclosures, not root-existence certificates.')
+        if 'root_vectors' in result:
+            from Find_Cont_Diff_Interval.box_exclusion import final_boundary_hull
+            hull = (result['final_boundary_matrix'] if 'final_boundary_matrix' in result
+                    else final_boundary_hull(result))
+            st.markdown('**Final boundary matrix — coverage incomplete**' if result.get('incomplete')
+                        else '**Final boundary matrix used by Form Candidate Input Intervals**')
+            st.latex(r'X_{\mathrm{final}}=' + (_box(hull) if hull is not None else r'\varnothing'))
+            if result.get('incomplete'):
+                st.warning('This matrix includes retained and unresolved boundary boxes. It is conservative unresolved coverage, not a completed search. Form Candidate Input Intervals is deferred until coverage is complete.')
+            else:
+                st.caption('This is the interval hull of all retained boundary boxes. Step 5 expands this single matrix by epsilon; it can also exclude points between the original boxes.')
+        st.markdown('**Individual boundary boxes**')
     items = [(item, 'Boundary enclosure' if boundary else 'Verified root enclosure') for item in retained]
     items += [(item, 'Unresolved — root existence is not proved') for item in unresolved]
     def show(rows):
         for i, (item, label) in rows:
             st.markdown(f'**{i}. {label}**')
-            _final_matrix(item, item.get('status', 'UNRESOLVED'))
+            if boundary and item.get('box'):
+                st.latex('B_{' + str(i) + '}=' + _box(item['box']))
+            else:
+                _final_matrix(item, item.get('status', 'UNRESOLVED'))
             if item.get('reason'):
                 st.caption('Stopped because: ' + item['reason'])
     page = 1
@@ -90,11 +105,12 @@ def _search_outcome(result, key):
 
 def render_worked_solution(result, *, records=(), key='boundary_worked'):
     """Render a selected box attempt and iteration, including exclusions."""
-    st.subheader('Program output root enclosures' if result.get('equation_source') == 'program_outputs'
-                 else 'Critical boundary enclosures')
-    st.markdown('### Worked solution — ' + (
-        'program output roots' if result.get('equation_source') == 'program_outputs'
-        else 'critical and branch boundaries'))
+    if result.get('equation_semantics') == 'simultaneous':
+        from UI.simultaneous_results import render_simultaneous_results
+        render_simultaneous_results(result, key=key)
+        return
+    st.subheader('Critical boundary enclosures')
+    st.markdown('### Worked solution - critical and branch boundaries')
     names = result.get('variables', list(result.get('initial_box', {})))
     checks = result.get('newton_checks', [])
     equations = result.get('equations') or list(dict.fromkeys(
@@ -207,6 +223,9 @@ def render_worked_solution(result, *, records=(), key='boundary_worked'):
         st.write('This box was split; continue with its child boxes. It is not a final enclosure.')
         if check.get('box'):
             st.latex(r'X_{\mathrm{after\ contraction}}=' + _box(check['box']))
+    elif result.get('mode') == 'vector_boundary_roots' and check.get('box') and status not in ('NO_ROOT', 'NO_BOUNDARY'):
+        st.latex(r'X_{\mathrm{local}}=' + _box(check['box']))
+        st.caption('This is the result of the selected local attempt. Form Candidate Input Intervals uses the combined final matrix shown above.')
     else:
         _final_matrix(check, status)
     st.write(status)

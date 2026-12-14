@@ -5,13 +5,27 @@ from ExecutionTracing.runtime import Interval, RuntimeLimits, runtime_budget, ch
 from Apply_Interval_Newton_Method.vector_newton import box_intervals, exact_box
 from Apply_Interval_Newton_Method.bounded_analysis import bounded_analysis
 
-EPSILON_BOX_EXCLUSION_VERSION = 6
+EPSILON_BOX_EXCLUSION_VERSION = 8
+
+
+def final_boundary_hull(coverage):
+    """Smallest single interval matrix containing every stored boundary box."""
+    if coverage.get('mode') != 'vector_boundary_roots':
+        raise ValueError('Enclose the union of boundaries before forming its final matrix.')
+    names = coverage['variables']
+    boxes = [box_intervals(row['box']) for row in coverage.get('root_vectors', [])]
+    if not boxes:
+        return None
+    if any(set(box) != set(names) for box in boxes):
+        raise ValueError('A boundary enclosure does not contain every input coordinate.')
+    return exact_box({name: Interval(min(box[name].lo for box in boxes),
+                                     max(box[name].hi for box in boxes)) for name in names})
 
 
 @bounded_analysis('epsilon_candidates')
 def form_candidate_input_intervals(graph, input_domains, boundary_coverage, *, epsilon='0.1',
                                    max_boxes=10000, max_seconds=60):
-    """Step 5: geometric candidates outside epsilon-expanded boundary boxes.
+    """Step 5: geometric candidates outside the expanded final boundary matrix.
 
     All joint boxes are retained. Output zeros are not critical exclusions;
     candidate formation performs no program execution or smoothness proof.
@@ -27,9 +41,19 @@ def form_candidate_input_intervals(graph, input_domains, boundary_coverage, *, e
     coverage = dict(boundary_coverage)
     coverage['incomplete'] = (coverage.get('incomplete', False) or bool(coverage.get('boundary_errors'))
         or any(item.get('status') == 'UNRESOLVED' for item in coverage.get('root_vectors', [])))
-    result = interval_boxes_from_roots(coverage, input_domains, epsilon,
+    hull = (coverage['final_boundary_matrix'] if 'final_boundary_matrix' in coverage
+            else final_boundary_hull(coverage))
+    if hull is not None:
+        hull = exact_box(box_intervals(hull))
+        if set(hull) != set(initial):
+            raise ValueError('The final boundary matrix must contain every input coordinate.')
+    combined = dict(coverage, root_vectors=([dict(box=hull, status='BOUNDARY_ENCLOSURE')]
+                                           if hull is not None else []))
+    result = interval_boxes_from_roots(combined, input_domains, epsilon,
                                       max_boxes=max_boxes, max_seconds=max_seconds)
     result.update(workflow_step=5, task='Form candidate input intervals', region_kind='epsilon_candidates',
+        root_semantics=coverage.get('boundary_semantics', 'union_of_individual_zero_sets'),
+        candidate_source='final_boundary_hull', final_boundary_matrix=hull,
         c1_certified=False, trust_region_status='NOT_VERIFIED', newton_coverage_used=True,
         newton_coverage_complete=not coverage['incomplete'],
         unresolved_boxes=([dict(box=exact_box(initial), status='UNRESOLVED',

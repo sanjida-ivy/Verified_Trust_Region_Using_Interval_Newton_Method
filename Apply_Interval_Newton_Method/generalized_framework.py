@@ -1,60 +1,41 @@
-"""One application action over the existing verified, shape-specific solvers.
-
-Boundary zero sets are a union; output equations are a simultaneous system.
-This orchestration does not upgrade coverage or unresolved boxes to certificates.
-"""
-import math
+"""Button entry point: simultaneous critical/branch root certification."""
 import time
 
-from .joint_newton import apply_joint_interval_newton
-from .coupled_boundaries import apply_coupled_boundary_newton
+from .certified_system import apply_recorded_system
 
-
-def _summary(coverage, outputs):
-    n = len(outputs.get('variables', coverage.get('variables', [])))
-    q = len(outputs.get('equations', []))
-    shape = outputs.get('system_type', 'unclassified')
-    route = {
-        'square': 'Matrix Interval Newton',
-        'underdetermined': 'Selected square-block Interval Newton with interval parameters',
-        'overdetermined': 'Selected square subsystem with full-system compatibility verification',
-    }.get(shape, 'Unresolved equation extraction or classification')
-    operators = sorted({h.get('operator', 'INTERVAL_NEWTON')
-        for check in outputs.get('newton_checks', []) for h in check.get('history', [])})
-    return dict(name='Generalized vector Interval Newton framework',
-        boundary_method='Componentwise Interval Newton; each boundary searched separately',
-        output_method=route, jacobian_shape=[q, n], operators_observed=operators,
-        output_status=outputs.get('status', 'UNRESOLVED'),
-        boundary_complete=not coverage.get('incomplete', True),
-        output_complete=outputs.get('search_complete', False),
-        compatibility_policy=('A subsystem certificate alone is insufficient. A common-root '
-            'certificate requires verified regularity and either an exact common-point zero '
-            'or inclusion plus exact identities for every extra equation.'),
-        unresolved_policy=('Singular, unsupported, or budget-limited boxes remain unresolved; '
-            'a small box or residual is not an existence proof.'))
+SIMULTANEOUS_SYSTEM_VERSION = 1
 
 
 def apply_generalized_interval_newton(records, graph, input_domains, *, tolerance=1e-8,
-        max_iterations=50, max_subdivisions=256, max_seconds=60,
+        max_iterations=50, max_subdivisions=256, max_seconds=60, precision_limit=80,
         differentiation_method='Symbolic Differentiation', hard_timeout=True):
-    """Run both button phases, retaining their independent semantics and budgets.
-
-    Each public phase is supervised by its existing worker and receives half
-    the selected time and its own subdivision cap. Candidate formation and
-    program-region verification remain subsequent actions.
-    """
-    seconds = float(max_seconds)
-    if not math.isfinite(seconds) or seconds <= 0:
-        raise ValueError('Total search time must be finite and positive.')
+    """Solve all extracted equations simultaneously, preserving unresolved coverage."""
     started = time.monotonic()
-    options = dict(tolerance=tolerance, max_iterations=max_iterations,
-        max_subdivisions=max_subdivisions, max_seconds=seconds / 2,
+    search = apply_recorded_system(records, graph, input_domains, tolerance=tolerance,
+        max_iterations=max_iterations, max_subdivisions=max_subdivisions,
+        max_seconds=max_seconds, precision_limit=precision_limit,
         differentiation_method=differentiation_method, hard_timeout=hard_timeout)
-    coverage = apply_joint_interval_newton(records, graph, input_domains,
-        roots_only=True, refine_around_nominal=True, **options)
-    outputs = apply_coupled_boundary_newton(records, graph, input_domains,
-        equation_source='program_outputs', **options)
-    return dict(boundary_coverage_results=coverage, newton_results=coverage,
-        output_root_results=outputs, differentiation_method=differentiation_method,
-        newton_framework=_summary(coverage, outputs),
+    search.setdefault('R', search.get('certified_boxes', []))
+    search.setdefault('U', search.get('unresolved_boxes', []))
+    search.setdefault('status', 'INCOMPLETE')
+    search.setdefault('diagnostics', [])
+    search.update(mode='coupled_boundary_roots', equation_semantics='simultaneous',
+        scope='Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.')
+    names = list(graph['nominal_inputs'])
+    vectors = [dict(box=r['box'], status='BOUNDARY_ENCLOSURE', root_verified=False,
+                    equation='simultaneous F = 0', root_variables=names) for r in search['R']]
+    vectors += [dict(box=u['box'], status='UNRESOLVED', root_verified=False,
+                     equation='simultaneous F = 0', root_variables=names) for u in search['U']]
+    coverage = dict(mode='vector_boundary_roots', variables=names,
+        initial_box=search.get('initial_box', input_domains), root_vectors=vectors,
+        incomplete=search['status'] != 'COMPLETE', equations=search.get('equations', []),
+        boundary_errors=search['diagnostics'], boundary_semantics='simultaneous_common_zeros',
+        newton_checks=search.get('newton_checks', []), subdivisions=search.get('subdivisions', 0),
+        simultaneous_root_results=search)
+    from Find_Cont_Diff_Interval.box_exclusion import final_boundary_hull
+    coverage['final_boundary_matrix'] = final_boundary_hull(coverage)
+    search['final_boundary_matrix'] = coverage['final_boundary_matrix']
+    search['incomplete'] = coverage['incomplete']
+    return dict(boundary_coverage_results=coverage, newton_results=search,
+        differentiation_method=differentiation_method,
         newton_elapsed_seconds=time.monotonic() - started)

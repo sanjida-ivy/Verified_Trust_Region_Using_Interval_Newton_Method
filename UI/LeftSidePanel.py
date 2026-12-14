@@ -112,11 +112,15 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
         st.subheader('4. Apply Interval Newton Method')
         differentiation_method = st.selectbox('Derivative method',
             ['Symbolic Differentiation', 'Forward Mode AD', 'Reverse Mode AD'], key='differentiation_method')
-        st.caption('Search critical and branch boundaries separately, and solve the program output equations using Interval Newton. All input intervals vary together.')
+        st.caption('Solve all extracted critical and branch equations simultaneously as F = 0. All input intervals vary together.')
 
         newton_tolerance = 1e-8
         newton_iterations = 1000
+        newton_precision = 80
         with st.expander('Search settings'):
+            newton_precision = st.number_input('Precision limit (decimal grid places)',
+                min_value=80, max_value=4096, value=80, step=16, key='newton_precision',
+                help='The validated elementary backend uses up to 80 grid places. Exact rational operations stay exact; higher P permits finer outward grids, not adaptive transcendental precision.')
             newton_tolerance = st.number_input('Root-search tolerance', min_value=1e-15, value=1e-8,
                 format='%.12g', key='newton_tolerance',
                 help='Minimum subdivision width. Small width alone does not certify a root.')
@@ -124,29 +128,29 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
                 min_value=1, max_value=10000, value=1000, step=1, key='newton_iterations')
             newton_subdivisions = st.number_input('Maximum box subdivisions',
                 min_value=0, max_value=10000, value=10000, step=64, key='newton_subdivisions',
-                help='Each root-search phase has this subdivision cap. Region certification also uses this cap.')
+                help='The boundary search uses this subdivision cap. Region certification also uses this cap.')
             newton_seconds = st.number_input('Total search time (seconds)',
                 min_value=1, max_value=3600, value=3600, step=10, key='newton_seconds',
-                help='The allowance is split equally between critical/branch boundary coverage and program output roots. '
+                help='The full allowance is used for critical/branch boundary coverage. '
                      'The region button uses this allowance to prove defined outputs, C1 smoothness and the nominal path.')
         newton_requested = st.button(
             'Apply Interval Newton Method', key='apply_interval_newton',
             icon=':material/functions:', width='stretch',
             disabled=not VERIFICATION_AVAILABLE or st.session_state.get('critical_operations') is None,
-            help='Find critical and branch boundary enclosures and program output roots together, using the selected derivative method.')
+            help='Certify common roots of every extracted equation; unresolved possible-root boxes are preserved.')
 
         st.divider()
         st.subheader('5. Form candidate input intervals')
-        st.caption('Leave an epsilon margin around each completed critical/branch boundary enclosure and retain the remaining input boxes. Verify checks the candidates.')
+        st.caption('Use the single final boundary matrix from Step 4. Leave an epsilon margin around it and retain the remaining input boxes for Verify.')
         interval_epsilon = st.number_input('Boundary exclusion ε (input units)',
             min_value=1e-12, value=0.1, format='%.12g', key='interval_epsilon',
-            help='Expand every critical/branch root enclosure by ε on both sides in each input coordinate. Program output zeros are not excluded.')
+            help='Expand the single final boundary matrix by ε on both sides in each input coordinate.')
 
         intervals_requested = st.button(
             'Form Candidate Input Intervals', key='find_differentiable_intervals',
             icon=':material/linear_scale:', width='stretch',
             disabled=not VERIFICATION_AVAILABLE or not (st.session_state.get('trust_region_result') or {}).get('boundary_coverage_results'),
-            help='Use completed Newton boundary coverage to form candidates outside epsilon-expanded enclosures. Candidates require verification.')
+            help='Use the final combined Newton boundary matrix to form candidates outside its epsilon margin. Candidates require verification.')
 
         st.divider()
         st.subheader('6. Independent verification')
@@ -165,6 +169,7 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
                    'differentiation_method':differentiation_method,
                    'newton_tolerance':newton_tolerance, 'newton_iterations':newton_iterations,
                    'newton_subdivisions':newton_subdivisions, 'newton_seconds':newton_seconds}
+        request['newton_precision'] = newton_precision
 
     return request, build_requested, execute_requested, identify_requested, False, newton_requested
 

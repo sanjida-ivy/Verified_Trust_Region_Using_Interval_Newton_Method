@@ -52,6 +52,9 @@ def _unknown(arguments, mode, reason):
                   scope='The full input domain remains unresolved; no root or C1 certificate was established.')
     if mode == 'workflow':
         result['mode'] = 'vector_roots' if arguments.get('task') == 'Coupled roots' else 'vector_boxes'
+    if mode == 'simultaneous_roots':
+        result.update(mode='coupled_boundary_roots', status='INCOMPLETE', R=[],
+                      U=result['unresolved_boxes'], diagnostics=[reason], equation_semantics='simultaneous')
     if mode == 'epsilon_candidates':
         result.update(mode='vector_interval_candidates', region_kind='epsilon_candidates',
             workflow_step=5, task='Form candidate input intervals', candidate_boxes=[],
@@ -93,6 +96,17 @@ def bounded_analysis(mode):
             bound = signature.bind(*args, **kwargs)
             bound.apply_defaults()
             seconds = bound.arguments.get('max_seconds', 60)
+            if mode == 'simultaneous_roots':
+                import math
+                try:
+                    valid_seconds = math.isfinite(float(seconds)) and float(seconds) > 0
+                except (ValueError, TypeError, OverflowError):
+                    valid_seconds = False
+                if not valid_seconds:
+                    return dict(mode='coupled_boundary_roots', status='INVALID_INPUT',
+                        reason='Time budget must be finite and positive.', R=[], U=[],
+                        certified_boxes=[], unresolved_boxes=[], excluded_boxes=[], newton_checks=[],
+                        search_complete=False, subdivisions=0, diagnostics=[])
             limits = RuntimeLimits(seconds=seconds)
             started = time.monotonic()
             if _WORKER or not hard_timeout or _current.get() is not None:

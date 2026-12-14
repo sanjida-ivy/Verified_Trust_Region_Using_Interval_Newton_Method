@@ -6,7 +6,7 @@ import time
 import sympy as sp
 
 from ExecutionTracing.runtime import RuntimeLimits, runtime_budget, checkpoint, BudgetExceeded
-from CriticalOperationDetection.symbolic_expression import _expression, _graph_resolver
+from CriticalOperationDetection.symbolic_expression import _expression
 from .vector_newton import box_intervals, exact_box, vector_interval_newton
 from .verification import verify_execution_box
 from ExecutionTracing.analysis_limits import ANALYSIS_SECONDS, MAX_SAMPLES, MAX_SUBDIVISIONS
@@ -26,8 +26,7 @@ def apply_vector_interval_newton(graph, input_domains, *, task='Differentiable b
 
     Differentiable-box search proves the nominal path jointly; it does not
     solve a collection of boundary surfaces as an isolated root.
-    Coupled-root search uses the supplied equations, or graph
-    outputs when equations is absent. Graph-derived roots require path proof.
+    Coupled-root search requires explicitly supplied equations.
     """
     if task not in ('Differentiable boxes', 'Coupled roots'):
         raise ValueError('Unknown vector task.')
@@ -41,20 +40,16 @@ def apply_vector_interval_newton(graph, input_domains, *, task='Differentiable b
     limits = RuntimeLimits(seconds=max_seconds)
     names = list(graph['nominal_inputs'])
     symbols = {name: sp.Symbol(name, real=True) for name in names}
-    derived = not equations
     expressions = []
     if task == 'Coupled roots':
-        if derived:
-            expand = _graph_resolver(graph, symbols)
-            expressions = [expand(output) for output in graph['outputs']]
-        else:
-            expressions = [_expression(eq, symbols) for eq in equations]
+        if not equations:
+            raise ValueError('Coupled roots requires explicit boundary equations.')
+        expressions = [_expression(eq, symbols) for eq in equations]
         if len(expressions) != len(names):
             from .rectangular_newton import rectangular_interval_newton
             return rectangular_interval_newton(
                 expressions, list(symbols.values()), input_domains, tolerance=tolerance,
                 max_iterations=max_iterations, max_subdivisions=max_subdivisions, max_seconds=max_seconds,
-                box_validator=(lambda box: verify_execution_box(graph, box)) if derived else None,
                 differentiation_method=differentiation_method)
     pending = deque([box_intervals(input_domains)])
     certified, excluded, unresolved, checks = [], [], [], []
@@ -68,9 +63,7 @@ def apply_vector_interval_newton(graph, input_domains, *, task='Differentiable b
     try:
         with runtime_budget(limits):
             while pending:
-                # Fairly explore both sides of switches and poles. Depth
-                # first search can spend its entire budget near one boundary
-                # before reaching a valid output root elsewhere in D.
+                # Fairly explore both sides of switches and poles.
                 active = pending.popleft()
                 checkpoint('vector.box_search')
                 reason = ''
@@ -93,7 +86,6 @@ def apply_vector_interval_newton(graph, input_domains, *, task='Differentiable b
                     result = vector_interval_newton(
                         expressions, list(symbols.values()), active, tolerance, max_iterations,
                         max_seconds=remaining,
-                        box_validator=(lambda box: verify_execution_box(graph, box)) if derived else None,
                         differentiation_method=differentiation_method)
                     checks.append(result)
                     if result['status'] == 'NO_ROOT':
@@ -131,8 +123,7 @@ def apply_vector_interval_newton(graph, input_domains, *, task='Differentiable b
                 scope=('Joint C1 boxes on the recorded nominal path. Other paths remain unresolved.'
                        if task == 'Differentiable boxes' else
                        'Coupled zero equations on joint boxes.' +
-                       (' Graph-derived equations require recorded-path validity.' if derived else
-                        ' Explicit equations are independent of program smoothness.')))
+                       ' Explicit equations are independent of program smoothness.'))
 
 
 def verify_vector_boxes(graph, result, *, max_seconds=ANALYSIS_SECONDS,

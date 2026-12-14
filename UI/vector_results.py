@@ -6,7 +6,7 @@ from ExecutionTracing.runtime import Interval
 from Apply_Interval_Newton_Method.interval_newton import interval_text
 
 EPSILON_EXCLUSION_VIEW = True
-BOUNDARY_ROOT_VIEW_VERSION = 16
+BOUNDARY_ROOT_VIEW_VERSION = 17
 
 
 def render_path_region(result):
@@ -127,11 +127,15 @@ def interval_vector_latex(items, names):
 
 
 def render_vector_results(result):
+    if result.get('equation_semantics') == 'simultaneous':
+        from UI.simultaneous_results import render_simultaneous_results
+        render_simultaneous_results(result, key='simultaneous_details')
+        return
     if result.get('region_kind')=='nominal_path':
         render_path_region(result)
         return
     if result['mode'] == 'coupled_boundary_roots':
-        st.subheader('Program output root enclosures' if result.get('equation_source') == 'program_outputs' else 'Verified root enclosures')
+        st.subheader('Verified root enclosures')
         st.caption('Initial input domain D from the UI (before contraction or subdivision):')
         for vector in interval_vector_latex([{'box': result['initial_box']}], result['variables']):
             st.latex(vector.replace('X =', 'D =', 1))
@@ -147,9 +151,6 @@ def render_vector_results(result):
         elif result.get('system_type') == 'overdetermined':
             st.caption('All equations are retained. A square subsystem contracts the search; '
                        'a common root requires an exact compatibility certificate.')
-        if result.get('equation_source') == 'program_outputs':
-            st.caption('Program output equations are solved in addition to critical and branch boundaries. Output zeros are not automatically unsafe or excluded from the verified region.')
-            st.caption('Output equations follow the recorded nominal path; other execution paths are outside this trace search.')
         if result['equations']:
             st.latex(r'F(X) = \begin{bmatrix}' + r' \\ '.join(
                 sp.latex(sp.sympify(eq)) for eq in result['equations']) + r'\end{bmatrix} = 0')
@@ -179,6 +180,16 @@ def render_vector_results(result):
                 st.latex(vector)
         return
     if result['mode'] == 'vector_interval_candidates':
+        if result.get('root_semantics') == 'simultaneous_common_zeros':
+            st.caption('These candidates exclude simultaneous common roots only. Other individual critical boundaries can remain; only Verify determines definedness, smoothness and nominal-path agreement.')
+        if result.get('candidate_source') == 'final_boundary_hull':
+            st.caption('Candidates are formed from the single final boundary matrix in Step 4.')
+            hull = result.get('final_boundary_matrix')
+            if hull is not None:
+                for vector in interval_vector_latex([{'box': hull}], result['variables']):
+                    st.latex(vector.replace('X =', r'X_{\mathrm{final}} =', 1))
+            if hull is not None and not result.get('nominal_point_in_candidates') and result.get('complete'):
+                st.info('The nominal input is inside the expanded final boundary matrix and is absent from the candidates. Verify checks the remaining boxes.')
         st.subheader('Continuously differentiable region' if result.get('c1_certified')
                      else 'Candidate input intervals after ε exclusion')
         st.caption('A union of joint boxes within the initial domain. ' +
@@ -194,8 +205,13 @@ def render_vector_results(result):
                            'Candidate formation is incomplete. Increase the time allowance and retry Step 5; no candidates were retained.')
             else:
                 st.warning('Some boxes could not be proved continuously differentiable and are retained as unresolved.')
-        for vector in interval_vector_latex(result['candidate_boxes'], result['variables']):
-            st.latex(vector)
+        if result.get('candidate_source') == 'final_boundary_hull':
+            for i, item in enumerate(result['candidate_boxes'], 1):
+                for vector in interval_vector_latex([item], result['variables']):
+                    st.latex(vector.replace('X =', 'C_{' + str(i) + '} =', 1))
+        else:
+            for vector in interval_vector_latex(result['candidate_boxes'], result['variables']):
+                st.latex(vector)
         _box_table(result['candidate_boxes'], result['variables'], alt='Candidate input interval boxes')
         if result.get('unresolved_boxes'):
             with st.expander('Unresolved region boxes'):

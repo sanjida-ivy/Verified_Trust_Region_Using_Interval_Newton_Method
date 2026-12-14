@@ -117,8 +117,8 @@ class RectangularButtonTests(unittest.TestCase):
     def test_curved_boundary_and_disjoint_boundaries_leave_nominal_c1_region(self):
         from streamlit.testing.v1 import AppTest
         examples = [
-            ('def f(x=2):\n return 1/x+1/(x-1)', 'NO_ROOT'),
-            ('import math\ndef f(x=2,p=0.5):\n c=math.sin(x)-p\n if c>=0:\n  return c\n return -c', 'VERIFIED_PATCH'),
+            ('def f(x=2):\n return 1/x+1/(x-1)', 'COMPLETE'),
+            ('import math\ndef f(x=2,p=0.5):\n c=math.sin(x)-p\n if c>=0:\n  return c\n return -c', 'INCOMPLETE'),
         ]
         for source, status in examples:
             with self.subTest(source=source), redirect_stdout(io.StringIO()):
@@ -134,7 +134,8 @@ class RectangularButtonTests(unittest.TestCase):
                     app.button(key=key).click().run()
                     self.assertFalse(app.exception)
                     self.assertFalse(app.error)
-                self.assertTrue(app.session_state['trust_region_result']['newton_results']['root_vectors'])
+                self.assertEqual(app.session_state['trust_region_result']['newton_results']['status'], status)
+                self.assertEqual(app.session_state['trust_region_result']['newton_results']['equation_semantics'], 'simultaneous')
                 self.assertNotIn('common_root_results', app.session_state['trust_region_result'])
                 app.button(key='find_differentiable_intervals').click().run()
                 self.assertFalse(app.exception)
@@ -171,8 +172,7 @@ class RectangularButtonTests(unittest.TestCase):
                     self.assertFalse(app.exception)
                     self.assertFalse(app.error)
                 state = app.session_state['trust_region_result']
-                self.assertEqual(state['output_root_results']['system_type'], expected)
-                self.assertTrue(state['output_root_results']['certified_boxes'])
+                self.assertNotIn('output_root_results', state)
                 self.assertIn('boundary_coverage_results', state)
                 self.assertFalse(app.button(key='find_differentiable_intervals').disabled)
                 with patch('Apply_Interval_Newton_Method.joint_newton._root_vectors',
@@ -186,7 +186,7 @@ class RectangularButtonTests(unittest.TestCase):
                 self.assertFalse(app.exception)
                 self.assertFalse(app.error)
                 headings = [item.value for item in app.subheader]
-                self.assertIn('Program output root enclosures', headings)
+                self.assertNotIn('Program output root enclosures', headings)
                 self.assertNotIn('Boundary enclosures', headings)
                 self.assertIn('Candidate input intervals after ε exclusion', headings)
                 self.assertIn('6. Independent verification results', headings)

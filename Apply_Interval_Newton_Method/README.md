@@ -2,34 +2,19 @@
 
 ## Application workflow
 
-The button calls `apply_generalized_interval_newton`, the common entry point
-for the generalized vector framework. Its result includes `newton_framework`,
-which records the output Jacobian shape, selected route, operators actually
-used, and certification limits. The UI displays this summary above the worked
-calculations. This entry point orchestrates the shape-specific solvers below;
-it does not apply a square inverse to a rectangular Jacobian.
+The button now uses the simultaneous certified search described in
+[SIMULTANEOUS_SEARCH.md](SIMULTANEOUS_SEARCH.md). All extracted critical and
+branch equations form F=0 and must hold at the same input. It returns certified
+records R, unresolved boxes U and COMPLETE/INCOMPLETE (or INVALID_INPUT).
+It no longer runs separate boundary-union searches or program-output searches.
 
-**Apply Interval Newton Method** searches every distinct recorded critical
-boundary separately. The displayed boxes cover the union of possible boundary
-sets; they are labeled as conservative coverage, not existence certificates.
-For `1/x + 1/(x-1)`, this displays both `x=0` and `x=1`, even though the
-simultaneous equations have no common zero.
+The final matrix is the interval hull of R and U. Step 5 reuses this stored
+matrix only after a complete search. Common zeros are not a union of unsafe
+boundaries. Verify independently checks every candidate against the program.
 
-The same button also solves the program output-zero equations automatically,
-including when critical operations or branches are present. Vector outputs
-form a simultaneous output system; independent critical and branch boundaries
-are searched separately. The UI shows boundary coverage and program output
-root enclosures in distinct sections. There is no root-analysis selector and
-no common-boundary-root action. Output zeros are not automatically unsafe and
-are not excluded from the verified region merely because they are zeros.
-
-The lower-level `apply_coupled_boundary_newton` API remains available for
-compatibility; the application calls it only with `equation_source='program_outputs'`.
-
-Step 5 forms joint candidates outside epsilon-expanded critical/branch root
-enclosures from the completed search. No coordinate is fixed nominally.
-Step 6 checks defined outputs, C1 smoothness and the recorded nominal path.
-Output zeros alone are not exclusions.
+The remaining sections describe the lower-level numerical APIs. Their square,
+rectangular patch and boundary-union routines remain available explicitly;
+they do not define the new button's slice certification or completion rules.
 
 ## Algorithm in brief
 
@@ -71,10 +56,9 @@ For `sin(x)-p=0`, `x in [-10,10]`, `p in [-2,2]`, select `p` as dependent:
 parameterized by the full `x` interval. The result encloses the curve
 `p=sin(x)`; not every point of the rectangle is a zero.
 
-The app divides the selected time equally between critical/branch boundary
-coverage and program output root solving. Each phase has the selected subdivision cap. Incomplete root coverage is reported, but the full-domain
-path-region search independently proves every retained box and does not
-require that root coverage be complete.
+The boundary search receives the full selected time and subdivision budget.
+Incomplete coverage is reported; the full-domain path-region search independently
+proves every retained box.
 Boundary coverage subdivides regular surface boxes that still cover a nominal
 point proved off the boundary. This makes the complement useful for curved
 surfaces without dropping any possible roots. Refinement remains budgeted.
@@ -172,8 +156,9 @@ The printed/stored bounds are rigorous rational enclosures, not these rounded
 illustrative decimals. Theorem 9.6's unconditional convergence is not claimed.
 
 **Form Candidate Input Intervals** uses completed individual boundary coverage
-and the selected positive epsilon margin. It subtracts the union of expanded
-boundary boxes from the initial domain and retains every remaining joint box.
+and the selected positive epsilon margin. It takes the single final interval
+hull, expands it by epsilon, and subtracts it from the initial domain.
+The UI retains every remaining joint box.
 It does not run root searches again or certify the candidates. Incomplete
 boundary coverage remains unresolved and produces no candidates.
 **Verify** proves definedness, C1 smoothness and nominal-path agreement for
@@ -185,7 +170,7 @@ See `Find_Cont_Diff_Interval/README.md` for the epsilon exclusion algorithm.
 `vector_interval_newton(equations, variables, bounds)` implements one square
 system's repeated matrix updates. `apply_vector_interval_newton(...,
 task='Coupled roots', equations=...)` adds subdivision and shared budgets.
-`apply_coupled_boundary_newton` selects the app's simultaneous equations.
+`apply_coupled_boundary_newton` solves explicitly recorded simultaneous boundary equations.
 `apply_joint_interval_newton(..., roots_only=True)` remains available for
 separate boundary-surface coverage used by differentiability analysis.
 `rectangular_interval_newton(equations, variables, bounds)` in

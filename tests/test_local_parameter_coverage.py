@@ -155,7 +155,4 @@ class LocalCoverageUITests(unittest.TestCase):
             self.assertTrue(coverage['incomplete'])
             self.assertTrue(coverage['boundary_errors'])
             self.assertTrue(app.warning)
-            outputs = app.session_state['trust_region_result']['output_root_results']
-            self.assertEqual(outputs['status'], 'UNRESOLVED')
-            self.assertTrue(outputs['unresolved_boxes'])
-            self.assertFalse(outputs['certified_boxes'])
+            self.assertNotIn('output_root_results', app.session_state['trust_region_result'])

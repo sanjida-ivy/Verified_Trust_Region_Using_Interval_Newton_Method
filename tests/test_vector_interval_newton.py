@@ -88,10 +88,8 @@ class VectorIntervalNewtonTests(unittest.TestCase):
         self.assertTrue(result['search_complete'])
         self.assertEqual(len(result['certified_boxes']), 1)
         self.assertEqual(verify_vector_boxes(graph, result)['boxes'][0]['status'], 'CERTIFIED')
-        roots = apply_vector_interval_newton(graph, bounds, task='Coupled roots')
-        self.assertEqual(roots['system_type'], 'overdetermined')
-        self.assertFalse(roots['certified_boxes'])
-        self.assertTrue(roots['search_complete'])
+        with self.assertRaisesRegex(ValueError, 'explicit boundary equations'):
+            apply_vector_interval_newton(graph, bounds, task='Coupled roots', hard_timeout=False)
 
     def test_box_subdivision_retains_unresolved_boundary(self):
         graph = build_computation_graph('def f(x,y):\n return abs(x)+y', {'x': 1, 'y': 1}, 'f')
@@ -102,7 +100,7 @@ class VectorIntervalNewtonTests(unittest.TestCase):
 
     def test_graph_derived_root_system_and_explicit_system(self):
         graph = build_computation_graph('def f(x,y):\n return x+y-3, x-y+1', {'x': 1, 'y': 2}, 'f')
-        for equations in [None, ['x+y-3', 'x-y+1']]:
+        for equations in [['x+y-3', 'x-y+1']]:
             result = apply_vector_interval_newton(graph, {'x': (0, 2), 'y': (1, 3)},
                                                   task='Coupled roots', equations=equations)
             self.assertTrue(result['search_complete'])
@@ -129,10 +127,9 @@ class VectorIntervalNewtonTests(unittest.TestCase):
     def test_graph_derived_root_does_not_ignore_branch_switch(self):
         source = 'def f(x,y):\n if x > 0:\n  return x-1, y\n return x+1, y'
         graph = build_computation_graph(source, {'x': 1, 'y': 0}, 'f')
-        result = apply_vector_interval_newton(graph, {'x': (-2, 2), 'y': (-1, 1)},
-                                              task='Coupled roots', max_subdivisions=0)
-        self.assertEqual(result['certified_boxes'], [])
-        self.assertFalse(result['search_complete'])
+        with self.assertRaisesRegex(ValueError, 'explicit boundary equations'):
+            apply_vector_interval_newton(graph, {'x': (-2, 2), 'y': (-1, 1)},
+                task='Coupled roots', hard_timeout=False)
 
     def test_sidebar_has_one_joint_workflow_with_derivative_selector(self):
         from unittest.mock import MagicMock, patch
@@ -176,7 +173,8 @@ class VectorIntervalNewtonTests(unittest.TestCase):
         try:
             app=case.app()
             result=case.finish(app)
-            self.assertEqual(result['newton_results']['mode'],'vector_boundary_roots')
+            self.assertEqual(result['newton_results']['mode'],'coupled_boundary_roots')
+            self.assertEqual(result['newton_results']['status'],'COMPLETE')
             self.assertEqual(result['safe_region_results']['mode'],'vector_interval_candidates')
             self.assertEqual(result['interval_verification']['mode'],'vector_box_verification')
         finally:

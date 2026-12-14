@@ -1,0 +1,416 @@
+{
+  "01_componentwise_interval_newton.tex.json": {
+    "hull": {
+      "x": [
+        "-10",
+        "10"
+      ],
+      "p": [
+        "-1",
+        "1"
+      ]
+    },
+    "boundaries": 5,
+    "candidates": 2,
+    "verified": 1,
+    "nominal_contained": false
+  },
+  "02_matrix_interval_newton.tex.json": {
+    "hull": {
+      "x1": [
+        "1743141260647227645139169499770747620010150042395997458565583/1000000000000000000000000000000000000000000000000000000000000",
+        "2"
+      ],
+      "x2": [
+        "1",
+        "7/5"
+      ]
+    },
+    "boundaries": 3,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": false
+  },
+  "03_selected_square_block_interval_newton.tex.json": {
+    "hull": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "p": [
+        "1",
+        "4"
+      ]
+    },
+    "boundaries": 1,
+    "candidates": 2,
+    "verified": 2,
+    "nominal_contained": true
+  },
+  "04_preconditioned_krawczyk_fallback.tex.json": {
+    "hull": {
+      "x": [
+        "1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000",
+        "35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "boundaries": 1,
+    "candidates": 2,
+    "verified": 2,
+    "nominal_contained": true
+  },
+  "05_loop_verified_trust_region.tex.json": {
+    "hull": {
+      "x": [
+        "1",
+        "2"
+      ]
+    },
+    "boundaries": 2,
+    "candidates": 2,
+    "verified": 0,
+    "nominal_contained": false
+  },
+  "derivative_methods/01_forward.json": {
+    "hull": {
+      "x": [
+        "-10",
+        "10"
+      ],
+      "p": [
+        "-1",
+        "1"
+      ]
+    },
+    "boundaries": 5,
+    "candidates": 2,
+    "verified": 1,
+    "nominal_contained": false
+  },
+  "derivative_methods/01_reverse.json": {
+    "hull": {
+      "x": [
+        "-10",
+        "10"
+      ],
+      "p": [
+        "-1",
+        "1"
+      ]
+    },
+    "boundaries": 5,
+    "candidates": 2,
+    "verified": 1,
+    "nominal_contained": false
+  },
+  "derivative_methods/01_symbolic.json": {
+    "hull": {
+      "x": [
+        "-10",
+        "10"
+      ],
+      "p": [
+        "-1",
+        "1"
+      ]
+    },
+    "boundaries": 5,
+    "candidates": 2,
+    "verified": 1,
+    "nominal_contained": false
+  },
+  "derivative_methods/02_forward.json": {
+    "hull": {
+      "x1": [
+        "1743141260647227645139169499770747620010150042395997458565583/1000000000000000000000000000000000000000000000000000000000000",
+        "2"
+      ],
+      "x2": [
+        "1",
+        "7/5"
+      ]
+    },
+    "boundaries": 3,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": false
+  },
+  "derivative_methods/02_reverse.json": {
+    "hull": {
+      "x1": [
+        "1743141260647227645139169499770747620010150042395997458565583/1000000000000000000000000000000000000000000000000000000000000",
+        "2"
+      ],
+      "x2": [
+        "1",
+        "7/5"
+      ]
+    },
+    "boundaries": 3,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": false
+  },
+  "derivative_methods/02_symbolic.json": {
+    "hull": {
+      "x1": [
+        "1743141260647227645139169499770747620010150042395997458565583/1000000000000000000000000000000000000000000000000000000000000",
+        "2"
+      ],
+      "x2": [
+        "1",
+        "7/5"
+      ]
+    },
+    "boundaries": 3,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": false
+  },
+  "derivative_methods/03_forward.json": {
+    "hull": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "p": [
+        "1",
+        "4"
+      ]
+    },
+    "boundaries": 1,
+    "candidates": 2,
+    "verified": 2,
+    "nominal_contained": true
+  },
+  "derivative_methods/03_reverse.json": {
+    "hull": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "p": [
+        "1",
+        "4"
+      ]
+    },
+    "boundaries": 1,
+    "candidates": 2,
+    "verified": 2,
+    "nominal_contained": true
+  },
+  "derivative_methods/03_symbolic.json": {
+    "hull": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "p": [
+        "1",
+        "4"
+      ]
+    },
+    "boundaries": 1,
+    "candidates": 2,
+    "verified": 2,
+    "nominal_contained": true
+  },
+  "derivative_methods/04_forward.json": {
+    "hull": {
+      "x": [
+        "1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000",
+        "35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "boundaries": 1,
+    "candidates": 2,
+    "verified": 2,
+    "nominal_contained": true
+  },
+  "derivative_methods/04_reverse.json": {
+    "hull": {
+      "x": [
+        "1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000",
+        "35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "boundaries": 1,
+    "candidates": 2,
+    "verified": 2,
+    "nominal_contained": true
+  },
+  "derivative_methods/04_symbolic.json": {
+    "hull": {
+      "x": [
+        "1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000",
+        "35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "boundaries": 1,
+    "candidates": 2,
+    "verified": 2,
+    "nominal_contained": true
+  },
+  "derivative_methods/05_forward.json": {
+    "hull": {
+      "x": [
+        "1",
+        "2"
+      ]
+    },
+    "boundaries": 2,
+    "candidates": 2,
+    "verified": 0,
+    "nominal_contained": false
+  },
+  "derivative_methods/05_reverse.json": {
+    "hull": {
+      "x": [
+        "1",
+        "2"
+      ]
+    },
+    "boundaries": 2,
+    "candidates": 2,
+    "verified": 0,
+    "nominal_contained": false
+  },
+  "derivative_methods/05_symbolic.json": {
+    "hull": {
+      "x": [
+        "1",
+        "2"
+      ]
+    },
+    "boundaries": 2,
+    "candidates": 2,
+    "verified": 0,
+    "nominal_contained": false
+  },
+  "derivative_methods/06_forward.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/06_reverse.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/06_symbolic.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/07_forward.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/07_reverse.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/07_symbolic.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/08_forward.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/08_reverse.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/08_symbolic.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/08b_forward.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/08b_reverse.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/08b_symbolic.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/09_forward.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/09_reverse.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/09_symbolic.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/10_forward.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/10_reverse.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  },
+  "derivative_methods/10_symbolic.json": {
+    "hull": null,
+    "boundaries": 0,
+    "candidates": 1,
+    "verified": 1,
+    "nominal_contained": true
+  }
+}

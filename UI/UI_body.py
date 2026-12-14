@@ -91,17 +91,11 @@ matrix_backend = importlib.import_module('Apply_Interval_Newton_Method.vector_ne
 if getattr(matrix_backend, 'MATRIX_INVERSE_NEWTON_VERSION', 0) < 2:
     importlib.reload(matrix_backend)
     importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.vector_workflow'))
-    importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.coupled_boundaries'))
-coupled_backend = importlib.import_module('Apply_Interval_Newton_Method.coupled_boundaries')
-if getattr(coupled_backend, 'RECTANGULAR_SYSTEM_VERSION', 0) < 2:
-    importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.vector_workflow'))
-    importlib.reload(coupled_backend)
-apply_coupled_boundary_newton = coupled_backend.apply_coupled_boundary_newton
-if st.session_state.get('matrix_newton_workflow_version') != 6:
+if st.session_state.get('matrix_newton_workflow_version') != 8:
     st.session_state['trust_region_result'] = None
     st.session_state['critical_operations'] = None
     st.session_state['operation_regions'] = None
-    st.session_state['matrix_newton_workflow_version'] = 6
+    st.session_state['matrix_newton_workflow_version'] = 8
 box_verifier_backend = importlib.import_module('Apply_Interval_Newton_Method.vector_workflow')
 if not getattr(box_verifier_backend, 'JOINT_EXCLUSION_GRAPH', False):
     importlib.reload(box_verifier_backend)
@@ -124,11 +118,11 @@ deadline_backend = importlib.import_module('Apply_Interval_Newton_Method.bounded
 if getattr(deadline_backend, 'EPSILON_CANDIDATE_SCHEMA', 0) < 1:
     importlib.reload(deadline_backend)
 box_exclusion_backend = importlib.import_module('Find_Cont_Diff_Interval.box_exclusion')
-if getattr(box_exclusion_backend, 'EPSILON_BOX_EXCLUSION_VERSION', 0) < 6:
+if getattr(box_exclusion_backend, 'EPSILON_BOX_EXCLUSION_VERSION', 0) < 8:
     importlib.reload(box_exclusion_backend)
 interval_boxes_from_roots = box_exclusion_backend.interval_boxes_from_roots
 box_result_view = importlib.import_module('UI.vector_results')
-if getattr(box_result_view, 'BOUNDARY_ROOT_VIEW_VERSION', 0) < 16:
+if getattr(box_result_view, 'BOUNDARY_ROOT_VIEW_VERSION', 0) < 17:
     importlib.reload(box_result_view)
 render_vector_results = box_result_view.render_vector_results
 verified_box_view = importlib.import_module('UI.verified_boxes')
@@ -205,7 +199,7 @@ if st.session_state.graph_build_digest == digest:
     st.session_state.prepared_request = request
 # Verification settings invalidate results without rebuilding either graph.
 verification_request = {key: value for key, value in request.items() if key not in ('intervals_requested', 'verify_requested', 'interval_epsilon')}
-verification_digest = hashlib.sha256(json.dumps({'request': verification_request, 'search_geometry': 'epsilon_candidates_v9'}, sort_keys=True).encode()).hexdigest()
+verification_digest = hashlib.sha256(json.dumps({'request': verification_request, 'search_geometry': 'simultaneous_certified_system_v12'}, sort_keys=True).encode()).hexdigest()
 if st.session_state.get('verification_digest') != verification_digest:
     st.session_state.trust_region_result = None
     st.session_state.operation_regions = None
@@ -316,8 +310,7 @@ if newton_requested or request.get('intervals_requested', False):
                 st.session_state.trust_region_result.pop('interval_verification', None)
                 st.session_state.trust_region_result.pop('boundary_coverage_results', None)
                 st.session_state.trust_region_result.pop('common_root_results', None)
-                st.session_state.trust_region_result.pop('output_root_results', None)
-                with st.spinner('Enclosing critical/branch boundaries and program output roots using Interval Newton…'):
+                with st.spinner('Certifying simultaneous critical/branch roots using Interval Newton…'):
                     from Apply_Interval_Newton_Method.generalized_framework import apply_generalized_interval_newton
                     framework_result = apply_generalized_interval_newton(
                         st.session_state.critical_operations, st.session_state.nominal_graph,
@@ -325,7 +318,8 @@ if newton_requested or request.get('intervals_requested', False):
                         tolerance=request['newton_tolerance'], max_iterations=request['newton_iterations'],
                         max_subdivisions=request.get('newton_subdivisions', 256),
                         max_seconds=request.get('newton_seconds', 60),
-                        differentiation_method=request['differentiation_method'])
+                        differentiation_method=request['differentiation_method'],
+                        precision_limit=request.get('newton_precision', 80))
                     st.session_state.trust_region_result.update(framework_result)
             st.session_state.operation_regions = {
                 'operation_regions': st.session_state.trust_region_result.get('operation_regions', [])}
@@ -435,27 +429,11 @@ if (prepared is not None and st.session_state.graph_build_digest == digest
                         st.info(group['reason'])
             if 'newton_results' in verification:
                 with st.expander('4. Newton search results', expanded='safe_region_results' not in verification):
-                    framework = verification.get('newton_framework')
-                    if framework:
-                        st.markdown('**Generalized vector Interval Newton framework**')
-                        st.write('Boundary search: ' + framework['boundary_method'])
-                        st.write('Output search: ' + framework['output_method'])
-                        st.caption('Output Jacobian shape (equations × inputs): '
-                                   + str(framework['jacobian_shape']))
-                        if framework['operators_observed']:
-                            st.caption('Operators recorded: ' + ', '.join(framework['operators_observed']))
-                        with st.expander('Method selection and proof conditions'):
-                            st.caption(framework['compatibility_policy'])
-                            st.caption(framework['unresolved_policy'])
                     from UI.newton_worked_solution import render_worked_solution
                     render_worked_solution(verification['newton_results'],
                         records=st.session_state.critical_operations, key='boundary_worked')
                     if st.checkbox('Load detailed boundary results', key='load_newton_boundary_details'):
                         render_vector_results(verification['newton_results'])
-                    if verification.get('output_root_results') is not None:
-                        render_worked_solution(verification['output_root_results'], key='output_worked')
-                        if st.checkbox('Load detailed output-root results', key='load_newton_output_details'):
-                            render_vector_results(verification['output_root_results'])
             if 'safe_region_results' in verification:
                 st.subheader('5. Candidate input intervals')
                 render_vector_results(verification['safe_region_results'])
