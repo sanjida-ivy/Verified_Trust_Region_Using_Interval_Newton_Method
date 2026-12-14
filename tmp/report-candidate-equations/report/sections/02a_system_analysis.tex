@@ -1,0 +1,160 @@
+\documentclass[../report.tex]{subfiles}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{System Analysis}
+\label{sec:system_analysis}
+
+A numerical simulation is usually evaluated at a particular set of input
+values. In practice, however, measurements, initial conditions, and model
+parameters may vary. A successful calculation at one input therefore leaves
+an important question unanswered: how much can the inputs change while the
+calculation continues to satisfy its stated requirements?
+The \emph{Safe Input Region} system developed in this thesis addresses this
+question for supported numerical Python programs. It seeks a region around
+the reference inputs in which the represented computation remains within
+specified mathematical domains, preserves the recorded execution path, and,
+when requested, produces outputs within acceptable limits.
+
+This section explains what the system needs, what its results mean, and which
+conditions make those results credible. The numerical procedure is presented
+in Section~\ref{sec:Contribution}; the subsequent validation sections examine
+its behaviour on individual operations and simulation examples.
+
+\subsection{What the System Analyses and Returns}
+
+The starting point is a numerical Python program and the function to be
+analysed. The user supplies reference input values, called \emph{nominal
+inputs}, and identifies which numerical inputs may vary. Parameters that
+define the structure of the calculation, such as fixed container sizes,
+remain unchanged. The user may also specify acceptable ranges for outputs
+or intermediate quantities, together with limits on the radius search.
+These choices define the analysis instance: the result applies to that
+program, those inputs, and those requirements.
+
+For example, a simulation containing division must keep its denominator
+away from zero. A simulation containing a logarithm must keep its argument
+inside the supported positive domain. An output requirement may additionally
+specify that a calculated quantity must remain within a chosen interval.
+These restrictions have different purposes. The first two concern whether
+the mathematical operations remain admissible; the last expresses the
+user's application-specific acceptance criterion.
+
+The system first follows a bounded execution of the function at the nominal
+inputs and records the numerical operations that are performed. It organises
+these operations into a \emph{computation graph}: each node represents an
+executed operation, and each connection shows which earlier values that
+operation depends on. Repeated operations in a loop appear as separate
+occurrences. Conditions that determine branches and supported loop behaviour
+must also be retained, because they determine which calculation the graph
+represents. Section~\ref{sec:input_python_requirements} describes the Python
+constructs accepted by this process.
+
+The principal result is a verified radius $\rho_{\mathrm{safe}}$. Each
+uncertain scalar input $x_i$ may vary independently within
+$[m_i-\rho_{\mathrm{safe}},m_i+\rho_{\mathrm{safe}}]$, where $m_i$ is its
+nominal value. Together, these intervals form the input box
+$X(\rho_{\mathrm{safe}})$. The result also reports whether verification
+succeeded and which requirements limited the region. A positive radius
+describes a verified neighbourhood; a verified radius of zero establishes
+only the nominal point. If verification fails, no certificate is obtained
+for the proposed box.
+
+\subsection{How the System Establishes a Verified Region}
+
+The central requirement is that the stated conditions hold throughout the
+input box. Checking a finite collection of inputs can reveal errors, but
+cannot establish this property between the sampled points. The system
+therefore uses \emph{interval enclosures}: bounds intended to contain every
+value that a represented quantity can take over the input box. If these
+bounds lie entirely within the corresponding acceptable ranges, the
+containment check supports the required statement for the complete box
+\cite{moore2009,neumaier1990}.
+
+Table~\ref{tab:system_analysis_requirements} summarises the responsibilities
+of the system and the evidence needed to assess each one.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Responsibilities of Safe Input Region and the evidence used to assess them.}
+\label{tab:system_analysis_requirements}
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}XX@{}}
+\toprule
+Responsibility & Required behaviour & Supporting evidence \\
+\midrule
+Represent the calculation & Record supported operations and their dependencies at the nominal inputs. & An executable graph and a comparison of its nominal outputs with the recorded source outputs. \\
+Identify the requirements & Retain output limits, operation-domain restrictions, recorded branch conditions, and user-selected intermediate limits. & A record of each constraint, its acceptable range, and its origin. \\
+Search for a region & Find a candidate common radius within the configured search limits. & Search settings, candidate history, and the reason for stopping. \\
+Verify the candidate & Evaluate the original candidate box again and check every required interval bound. & Final containment results for the requested outputs and tracked constraints. \\
+Explain the outcome & Distinguish a positive verified region, a verified nominal point, and an unsuccessful verification. & Verification status, accepted radius, final input box, and diagnostic information. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The search and acceptance stages serve different purposes. Backward interval
+narrowing uses the required ranges to restrict candidate values. Boundary
+search then helps identify a radius at which a requirement may become
+limiting. Both stages guide the calculation, but the proposed radius still
+requires an independent interval evaluation of the original input box.
+Restricting the final computed bounds to the desired output range would
+conceal possible violations and would not establish containment.
+
+The same principle applies to control flow. If the nominal execution takes
+one side of a conditional statement, the analysis must establish that the
+recorded condition stays on that side throughout the accepted box. The
+result then concerns that execution path; it does not establish the behaviour
+of unexecuted alternatives. Likewise, when no output limits are supplied,
+the region is defined by the tracked operation, branch, and user constraints.
+An application-specific output accuracy requirement is part of the result
+only when it has been explicitly specified.
+
+\subsection{Reliability, Interpretation, and Practical Limits}
+
+The reliability of a result depends on both the representation of the
+program and the numerical bounds used to analyse it. Agreement between the
+graph and the source outputs at the nominal inputs is a useful consistency
+check. It does not prove equivalence for every possible Python execution.
+The verification statement applies to the supported real-valued computation
+represented by the graph, under the stated interval-enclosure assumptions.
+Unsupported source constructs may produce a graph for visual inspection,
+but do not support a certificate.
+
+Numerical rounding must also be handled conservatively so that possible
+values are not lost from an interval bound. For a strict certificate, the
+containment test uses zero containment tolerance: even a small extension
+beyond an acceptable range prevents acceptance. A check that permits such
+an extension is an approximate audit. Search tolerances and iteration limits
+can determine when the algorithm stops refining a candidate, but cannot
+weaken the final containment requirement.
+
+Interval algorithmic differentiation (AD) provides bounds on how constrained
+quantities change with the inputs. Forward and reverse AD offer different
+ways to compute this information. Their computational cost may differ,
+but both must support the same final verification criterion. Whether
+Interval Newton refinement can be used depends on the available derivative
+bounds and the assumptions required by that refinement
+\cite{griewank2008,neumaier1990}.
+
+An unsuccessful verification needs careful interpretation. The source may
+contain an unsupported construct, the nominal inputs may already violate a
+requirement, or the search may reach its resource limit. Interval bounds
+may also become wider than the actual range of the represented quantity,
+particularly when repeated uses of the same variable are treated
+independently. Such overestimation can prevent containment from being
+established even when the true values would satisfy the requirement.
+Consequently, failure to certify a box does not by itself demonstrate an
+actual violating input.
+
+Two further choices affect how results should be compared. First, the system
+uses one common radius in the inputs' numerical units, so changing those
+units changes the meaning of the radius. Second, the analysis covers a
+bounded recorded execution and its preserved structure. The returned radius
+is therefore a conservatively verified result for the selected configuration;
+it is not automatically the largest feasible radius.
+
+To make the result reproducible, the source program, nominal and fixed inputs,
+acceptable ranges, numerical settings, and final interval bounds must be
+retained together. Appendix~\ref{ch:supporting_materials} describes this
+evidence chain. The graph views in
+Appendix~\ref{app:supplementary_figures} help readers inspect the represented
+dependencies and relate the numerical result to the underlying calculation.
+\end{document}

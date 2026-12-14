@@ -1,0 +1,69 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chabert and Jaulin(2009)]{chabert2009}
+Gilles Chabert and Luc Jaulin.
+\newblock Contractor programming.
+\newblock \emph{Artificial Intelligence}, 173\penalty0 (11):\penalty0
+  1079--1100, 2009.
+\newblock \doi{10.1016/j.artint.2009.03.002}.
+
+\bibitem[de~Figueiredo and Stolfi(2004)]{deFigueiredoStolfi2004}
+Luiz~Henrique de~Figueiredo and Jorge Stolfi.
+\newblock Affine arithmetic: Concepts and applications.
+\newblock \emph{Numerical Algorithms}, 37\penalty0 (1--4):\penalty0 147--158,
+  2004.
+\newblock \doi{10.1023/B:NUMA.0000049462.70970.b6}.
+\newblock URL \url{https://doi.org/10.1023/B:NUMA.0000049462.70970.b6}.
+
+\bibitem[Jaulin et~al.(2001)Jaulin, Kieffer, Didrit, and Walter]{jaulin2001}
+Luc Jaulin, Michel Kieffer, Olivier Didrit, and {\'E}ric Walter.
+\newblock \emph{Applied Interval Analysis: With Examples in Parameter and State
+  Estimation, Robust Control and Robotics}.
+\newblock Springer, London, UK, 2001.
+\newblock ISBN 978-1-85233-219-8.
+\newblock \doi{10.1007/978-1-4471-0249-6}.
+\newblock URL \url{https://doi.org/10.1007/978-1-4471-0249-6}.
+
+\bibitem[Makino and Berz(2003)]{makino2003}
+Kyoko Makino and Martin Berz.
+\newblock Taylor models and other validated functional inclusion methods.
+\newblock \emph{International Journal of Pure and Applied Mathematics},
+  4\penalty0 (4):\penalty0 379--456, 2003.
+\newblock URL
+  \url{https://www.bmtdynamics.org/pub/papers/TMIJPAM03/TMIJPAM03.pdf}.
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2009.
+\newblock ISBN 978-0-89871-669-6.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\bibitem[Neumaier(1990)]{neumaier1990}
+Arnold Neumaier.
+\newblock \emph{Interval Methods for Systems of Equations}.
+\newblock Cambridge University Press, Cambridge, 1990.
+\newblock ISBN 978-0-521-33196-8.
+
+\bibitem[Neumaier(1993)]{neumaier1993}
+Arnold Neumaier.
+\newblock The wrapping effect, ellipsoid arithmetic, stability and confidence
+  regions.
+\newblock In \emph{Validation Numerics: Theory and Applications}, volume~9 of
+  \emph{Computing Supplementum}, pages 175--190. Springer, Vienna, 1993.
+
+\bibitem[Stolfi and de~Figueiredo(2003)]{stolfi2003}
+Jorge Stolfi and Luiz~Henrique de~Figueiredo.
+\newblock An introduction to affine arithmetic.
+\newblock \emph{TEMA -- Tend{\^e}ncias em Matem{\'a}tica Aplicada e
+  Computacional}, 4\penalty0 (3):\penalty0 297--312, 2003.
+\newblock \doi{10.5540/tema.2003.04.03.0297}.
+\newblock URL \url{https://doi.org/10.5540/tema.2003.04.03.0297}.
+
+\end{thebibliography}

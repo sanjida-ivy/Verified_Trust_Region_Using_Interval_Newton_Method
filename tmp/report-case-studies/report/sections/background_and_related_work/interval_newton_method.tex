@@ -1,0 +1,20 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Interval Newton Method}
+\label{sec:interval_newton}
+
+The Interval Newton method extends Newton-type root finding from point iterates
+to interval enclosures and is a standard tool in validated numerical
+computation for the localization and verification of solutions of nonlinear
+equations~\cite{moore2009,neumaier1990,kearfott1996}.
+Unlike the classical Newton method, which produces a sequence of approximate
+points, Interval Newton operates on a complete interval and can provide
+set-based exclusion, contraction, and, under suitable conditions, existence and
+uniqueness statements for roots~\cite{moore2009,neumaier1990}.
+
+\subfile{interval_newton_method/interval_newton_operator.tex}%
+\subfile{interval_newton_method/existence_uniqueness_and_exclusion_tests.tex}%
+\subfile{interval_newton_method/contraction_and_iteration_strategies.tex}%
+\end{document}

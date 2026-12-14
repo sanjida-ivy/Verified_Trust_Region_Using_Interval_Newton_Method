@@ -1,0 +1,470 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Critical-Operation and Boundary Validation}
+% ------------------------------------------------------------
+
+Detailed analytical validation is concentrated on operations whose correctness
+depends on domain restrictions, singularities, or switching boundaries. To keep
+the presentation compact, representative calculations are shown side by side.
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Division.}
+
+{\footnotesize
+\[
+f(x_0,x_1)=\frac{x_0}{x_1},
+\quad
+m=(2,4),
+\quad
+Y=[0.4,0.6].
+\]
+\[
+F(X(\rho))
+=
+\left[
+\frac{2-\rho}{4+\rho},
+\frac{2+\rho}{4-\rho}
+\right],
+\qquad \rho<4.
+\]
+}
+
+The limiting upper boundary is
+
+{\footnotesize
+\[
+\frac{2+\rho}{4-\rho}=0.6
+\quad\Longrightarrow\quad
+\boxed{\rho_{\mathrm{ana,safe}}=0.25}.
+\]
+}
+
+Hence
+
+{\footnotesize
+\[
+\boxed{
+x_0\in[1.75,2.25],\quad
+x_1\in[3.75,4.25]
+}.
+\]
+}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Reciprocal.}
+
+{\footnotesize
+\[
+f(x)=\frac{1}{x},
+\quad
+m=2,
+\quad
+Y=[0.45,0.55].
+\]
+\[
+F(X(\rho))
+=
+\left[
+\frac{1}{2+\rho},
+\frac{1}{2-\rho}
+\right].
+\]
+}
+
+The limiting condition is
+
+{\footnotesize
+\[
+\frac{1}{2-\rho}=0.55.
+\]
+}
+
+Therefore
+
+{\footnotesize
+\[
+\boxed{
+\rho_{\mathrm{ana,safe}}
+=
+\frac{2}{11}
+\approx0.181818
+}.
+\]
+\[
+x\in
+[1.818182,\;2.181818].
+\]
+}
+
+\end{minipage}
+
+\vspace{0.6em}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Reciprocal product.}
+
+{\footnotesize
+\[
+f(x_0,x_1)=\frac{1}{x_0x_1},
+\quad
+m=(2,4),
+\]
+\[
+Y=[0.0625,0.1875].
+\]
+}
+
+The limiting upper boundary satisfies
+
+{\footnotesize
+\[
+\frac{1}{(2-\rho)(4-\rho)}
+=
+0.1875.
+\]
+}
+
+Thus
+
+{\footnotesize
+\[
+3\rho^2-18\rho+8=0,
+\]
+}
+
+giving the admissible root
+
+{\footnotesize
+\[
+\boxed{
+\rho_{\mathrm{ana,safe}}
+=
+3-\frac{\sqrt{57}}{3}
+\approx0.483389
+}.
+\]
+}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Logarithm.}
+
+{\footnotesize
+\[
+f(x)=\log(x),
+\quad
+m=1,
+\quad
+Y=[-0.1,0.1].
+\]
+}
+
+For $\rho<1$,
+
+{\footnotesize
+\[
+F(X(\rho))
+=
+[\log(1-\rho),\log(1+\rho)].
+\]
+}
+
+The lower target boundary gives
+
+{\footnotesize
+\[
+\log(1-\rho)=-0.1,
+\]
+}
+
+hence
+
+{\footnotesize
+\[
+\boxed{
+\rho_{\mathrm{ana,safe}}
+=
+1-e^{-0.1}
+\approx0.095163
+}.
+\]
+\[
+x\in[0.904837,\;1.095163].
+\]
+}
+
+\end{minipage}
+
+\vspace{0.6em}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Rational power.}
+
+For the representative negative rational power
+
+{\footnotesize
+\[
+f(x)=x^{-1/2},
+\qquad m=1,
+\]
+\[
+X(\rho)=[1-\rho,1+\rho],
+\]
+}
+
+the base must remain strictly positive because the negative exponent also
+introduces a reciprocal. Thus
+
+{\footnotesize
+\[
+1-\rho>0
+\quad\Longrightarrow\quad
+\boxed{\rho_D=1}.
+\]
+}
+
+The value $\rho_D$ is a supremum; the closed box at $\rho=1$ contains the
+singular point $x=0$ and is not certifiable.
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Square root.}
+
+For
+
+{\footnotesize
+\[
+f(x)=\sqrt{x},
+\qquad m=1,
+\]
+\[
+F(X(\rho))=
+[\sqrt{1-\rho},\sqrt{1+\rho}],
+\]
+}
+
+domain safety requires
+
+{\footnotesize
+\[
+1-\rho\geq0.
+\]
+}
+
+Hence the domain boundary is
+
+{\footnotesize
+\[
+\boxed{\rho_D=1},
+\qquad X(1)=[0,2].
+\]
+}
+
+Unlike the preceding negative power, the square root itself is defined at
+the endpoint $x=0$.
+
+\end{minipage}
+
+\vspace{0.6em}
+
+\noindent
+\paragraph{Absolute value.}
+
+For the implemented case
+
+{\footnotesize
+\[
+f(x)=|x|,\qquad m=-5,\qquad Y=[2.5,7.5],
+\]
+}
+
+and $0\leq\rho<5$,
+
+{\footnotesize
+\[
+F(X(\rho))=[5-\rho,5+\rho].
+\]
+}
+
+Output containment gives $\rho\leq2.5$, while the nonsmooth surface $x=0$
+is reached only at $\rho_B=5$. Therefore
+
+{\footnotesize
+\[
+\boxed{\rho_{\mathrm{ana,safe}}=2.5}.
+\]
+}
+
+With the configured search bound $R_0=[0,0.5]$, the system can report only
+$\rho_{\mathrm{safe}}=0.5$.
+
+\vspace{0.6em}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Branch boundary.}
+
+For
+
+{\footnotesize
+\[
+h(x,T)=x-T,
+\qquad
+y=
+\begin{cases}
+x, & x>T,\\
+T, & x\le T,
+\end{cases}
+\]
+}
+
+with $(x,T)=(2,1)$,
+
+{\footnotesize
+\[
+H(X(\rho))
+=
+[1-2\rho,\;1+2\rho].
+\]
+}
+
+The nominal branch is preserved when
+
+{\footnotesize
+\[
+1-2\rho>0.
+\]
+}
+
+Hence the switching surface occurs at
+
+{\footnotesize
+\[
+\boxed{\rho_B=0.5}.
+\]
+}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{ReLU.}
+
+For
+
+{\footnotesize
+\[
+f(x)=\max(0,x),
+\qquad
+m=0.4,
+\]
+}
+
+the nominal active branch requires
+
+{\footnotesize
+\[
+0.4-\rho>0.
+\]
+}
+
+Therefore the switching-boundary
+supremum is
+
+{\footnotesize
+\[
+\boxed{\rho_B=0.4}.
+\]
+}
+
+For every $\rho<0.4$, the interval
+remains entirely in the active
+ReLU region $x>0$.
+
+\end{minipage}
+
+\vspace{0.6em}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Minimum.}
+
+For $(x_0,x_1)=(2,3)$,
+
+{\footnotesize
+\[
+f(x_0,x_1)=\min(x_0,x_1).
+\]
+}
+
+Preserving $x_0$ as the active argument
+requires
+
+{\footnotesize
+\[
+2+\rho<3-\rho,
+\]
+\[
+2\rho<1.
+\]
+}
+
+Thus
+
+{\footnotesize
+\[
+\boxed{\rho_B=0.5}.
+\]
+}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\paragraph{Maximum.}
+
+For $(x_0,x_1)=(2,3)$,
+
+{\footnotesize
+\[
+f(x_0,x_1)=\max(x_0,x_1).
+\]
+}
+
+Preserving $x_1$ as the active argument
+requires
+
+{\footnotesize
+\[
+2+\rho<3-\rho,
+\]
+}
+
+which similarly gives
+
+{\footnotesize
+\[
+\boxed{\rho_B=0.5}.
+\]
+}
+
+\end{minipage}
+
+\vspace{0.5em}
+
+\noindent
+These representative cases cover every operation marked critical in
+Table~\ref{tab:math_unit_validation}. Together, they validate singularity
+avoidance, domain restrictions, target-boundary localisation, and
+branch/switching-surface localisation rather than only nominal arithmetic
+evaluation.
+
+% ============================================================
+\end{document}

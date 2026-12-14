@@ -131,7 +131,7 @@ class IntervalNewtonTests(unittest.TestCase):
         intervals=result['verified_intervals']['x']['intervals']
         self.assertTrue(intervals)
         self.assertTrue(all(item['lower']>0 for item in intervals))
-        self.assertTrue(result['unresolved']['x'])
+        self.assertTrue(result['excluded_domains']['x'])
 
     def test_new_branch_boundaries_are_checked(self):
         source='def f(x):\n if x>0:\n  return x\n return 1/(x+1)'
@@ -140,10 +140,10 @@ class IntervalNewtonTests(unittest.TestCase):
             self.assertFalse(item['lower']<=-1<=item['upper'])
         self.assertTrue(result['unresolved']['x'])
 
-    def test_loop_program_is_not_certified(self):
+    def test_fixed_loop_program_is_certified(self):
         result=self.pipeline('def f(x):\n for i in range(2):\n  x=x+1\n return x',{'x':1},{'x':(-2,2)},max_subdivisions=2)
-        self.assertFalse(result['verified_intervals']['x']['intervals'])
-        self.assertEqual(result['status'],'UNRESOLVED')
+        self.assertTrue(result['verified_intervals']['x']['intervals'])
+        self.assertEqual(result['status'],'VERIFIED')
 
     def test_constant_zero_boundary_cannot_make_a_region(self):
         result=self.pipeline('def f(x):\n return abs(0)+x',{'x':1},{'x':(-2,2)},max_subdivisions=2)
@@ -168,114 +168,34 @@ class IntervalNewtonTests(unittest.TestCase):
         for name in ('x','p'):
             self.assertTrue(result['verified_intervals'][name]['intervals'])
             self.assertTrue(any(item['contains_nominal'] for item in result['verified_intervals'][name]['intervals']))
-    def test_sidebar_enables_all_derivative_methods(self):
+    def test_sidebar_exposes_current_symbolic_solver_settings(self):
         from UI import LeftSidePanel
-        for method, disabled in (('Symbolic Differentiation', False), ('Forward Mode AD', False), ('Reverse Mode AD', False)):
-            ui = MagicMock()
-            ui.number_input.side_effect = lambda label, **options: options['value']
-            ui.text_input.side_effect = lambda label, **options: options['value']
-            ui.selectbox.return_value = method
-            ui.button.side_effect = lambda label, **options: options['key'] == 'apply_interval_newton' and not options.get('disabled', False)
-            with patch.object(LeftSidePanel, 'st', ui):
-                result = LeftSidePanel.render_left_side_panel('def f(x=1):\n return abs(x)', 'example.py')
-            self.assertEqual(len(result), 6)
-            self.assertEqual(result[-1], not disabled)
-            self.assertEqual(result[0]['newton_tolerance'], 1e-8)
-            self.assertEqual(result[0]['newton_iterations'], 50)
-            call = next(call for call in ui.button.call_args_list if call.kwargs['key'] == 'apply_interval_newton')
-            self.assertEqual(call.kwargs['disabled'], disabled)
-            keys = [call.kwargs['key'] for call in ui.button.call_args_list]
-            self.assertEqual(keys[keys.index('find_differentiable_intervals') + 1], 'verify_intervals')
-            self.assertFalse(result[0]['verify_requested'])
+        ui=MagicMock()
+        ui.number_input.side_effect=lambda label,**options: options['value']
+        ui.text_input.side_effect=lambda label,**options: options['value']
+        ui.session_state={'critical_operations':[]}
+        ui.selectbox.return_value='Symbolic Differentiation'
+        ui.button.side_effect=lambda label,**options: options['key']=='apply_interval_newton' and not options.get('disabled',False)
+        with patch.object(LeftSidePanel,'st',ui):
+            result=LeftSidePanel.render_left_side_panel('def f(x=1):\n return abs(x)','example.py')
+        self.assertTrue(result[-1])
+        self.assertEqual(result[0]['differentiation_method'],'Symbolic Differentiation')
+        self.assertEqual(result[0]['newton_tolerance'],1e-8)
+        self.assertEqual(result[0]['newton_iterations'],1000)
+        keys=[call.kwargs['key'] for call in ui.button.call_args_list]
+        self.assertEqual(keys[keys.index('find_differentiable_intervals')+1],'verify_intervals')
 
     def test_button_runs_newton_and_displays_results(self):
-        import hashlib
-        import json
-        import runpy
-        from pathlib import Path
-        from UI import LeftSidePanel, boundary_plot, newton_results, graph_viewer, loop_graph
-        from UI import workflow
-        from Apply_Interval_Newton_Method.verification import find_differentiable_intervals
-        import PythonToComputationGraph as provider
-        source = 'def f(x):\n c=x-2\n return abs(c)'
-        graph = build_computation_graph(source, {'x': 3}, 'f')
-        records = identify_critical_operations(graph)
-        request = {'source': source, 'entry_point': 'f', 'm': {'x': 3},
-                   'input_domains': {'x': (0, 4)}, 'interval_epsilon': 1e-6,
-                   'differentiation_method': 'Symbolic Differentiation',
-                   'newton_tolerance': 1e-8, 'newton_iterations': 50, 'newton_subdivisions': 256}
-        digest = hashlib.sha256(json.dumps({'source': source, 'entry_point': 'f',
-                    'input_names': ['x'], 'graph_schema': 'static-loop-flow-v4'}, sort_keys=True).encode()).hexdigest()
-        class State(dict):
-            def __getattr__(self, name): return self[name]
-            def __setattr__(self, name, value): self[name] = value
-        state = State(prepared_request=request, prepared_digest=digest, graph_build_digest=digest,
-                      computation_graph=graph, nominal_graph=graph, critical_operations=records,
-                      nominal_digest=hashlib.sha256(json.dumps({'x': 3}, sort_keys=True).encode()).hexdigest())
-        prepared = workflow.prepare_trust_region(records, nominal_graph=graph,
-                    input_domains=request['input_domains'], differentiation_method='Symbolic Differentiation')
-        prepared['candidate_intervals'] = find_differentiable_intervals(
-            prepared['boundary_plot'], request['input_domains'], request['interval_epsilon'])
-        state.trust_region_result = None
-        state.verification_digest = hashlib.sha256(json.dumps(
-            {'request': request, 'search_geometry': 'independent_left_right_v1'}, sort_keys=True).encode()).hexdigest()
-        ui = MagicMock()
-        ui.session_state = state
-        ui.text_area.return_value = source
-        ui.tabs.return_value = (MagicMock(), MagicMock())
-        from contextlib import ExitStack
-        import streamlit
-        with ExitStack() as stack:
-            prepare_again = stack.enter_context(patch.object(workflow, 'prepare_trust_region',
-                side_effect=AssertionError('Prepared intervals must be reused')))
-            stack.enter_context(patch.dict('sys.modules', {'streamlit': ui}))
-            stack.enter_context(patch('UI.verification_view.st', ui))
-            stack.enter_context(patch.object(LeftSidePanel, 'render_file_upload', return_value='example.py'))
-            stack.enter_context(patch.object(LeftSidePanel, 'render_left_side_panel', return_value=(request,False,False,False,False,True)))
-            stack.enter_context(patch.object(boundary_plot, 'render_boundary_plots'))
-            rendered = stack.enter_context(patch.object(newton_results, 'render_newton_results'))
-            stack.enter_context(patch.object(graph_viewer, 'render_graph'))
-            stack.enter_context(patch.object(loop_graph, 'find_loops', return_value=[]))
-            stack.enter_context(patch.object(provider, 'computation_graph_to_dot', return_value='digraph {}'))
-            runpy.run_path(str(Path(LeftSidePanel.__file__).with_name('UI_body.py')))
-            request['intervals_requested'] = True
-            LeftSidePanel.render_left_side_panel.return_value = (request,False,False,False,False,False)
-            verifier = stack.enter_context(patch('Apply_Interval_Newton_Method.verification.verify_intervals',
-                side_effect=AssertionError('The interval button must only convert stored roots')))
-            solver = stack.enter_context(patch.object(provider, 'build_computation_graph',
-                side_effect=AssertionError('The interval button must reuse the prepared graph')))
-            newton = stack.enter_context(patch('Apply_Interval_Newton_Method.apply_interval_newton',
-                side_effect=AssertionError('The interval button must not run Newton again')))
-            runpy.run_path(str(Path(LeftSidePanel.__file__).with_name('UI_body.py')))
-            verifier.assert_not_called()
-            solver.assert_not_called()
-            newton.assert_not_called()
-            request['intervals_requested'] = False
-            self.assertEqual(len(state.trust_region_result['safe_region_results']['verified_intervals']['x']['intervals']), 2)
-            request['verify_requested'] = True
-            runpy.run_path(str(Path(LeftSidePanel.__file__).with_name('UI_body.py')))
-            checked = state.trust_region_result['interval_verification']['inputs']['x']['intervals']
-            self.assertEqual(len(checked), 2)
-            self.assertTrue(all(row['status'] == 'CERTIFIED' for row in checked))
-            self.assertTrue(any(row['contains_nominal'] for row in checked))
-            verifier.assert_not_called()
-            newton.assert_not_called()
-            request['verify_requested'] = False
-            runpy.run_path(str(Path(LeftSidePanel.__file__).with_name('UI_body.py')))
-            self.assertIs(state.trust_region_result['interval_verification']['inputs']['x']['intervals'], checked)
-            request['interval_epsilon'] = 1e-5
-            runpy.run_path(str(Path(LeftSidePanel.__file__).with_name('UI_body.py')))
-            self.assertNotIn('interval_verification', state.trust_region_result)
-        self.assertFalse(ui.error.called, ui.error.call_args_list)
-        output=state.trust_region_result['newton_results']
-        self.assertEqual(output['mode'], 'boundary_roots')
-        check = output['newton_checks'][0]
-        self.assertEqual(check['initial_exact_bounds'], ['0', '4'])
-        self.assertEqual(check['exact_bounds'], ['2', '2'])
-        self.assertTrue(check['root_verified'])
-        self.assertNotIn('safe_region_results', state.trust_region_result)
-        self.assertTrue(rendered.called)
-        prepare_again.assert_not_called()
+        from tests.test_ui_integration import VerificationUITests
+        case=VerificationUITests()
+        case.setUp()
+        try:
+            app=case.app('def f(x=3):\n return abs(x-2)')
+            result=case.finish(app)
+            self.assertTrue(result['newton_results']['root_vectors'])
+            self.assertTrue(result['safe_region_results']['candidate_boxes'])
+        finally:
+            case.doCleanups()
 
 
     def test_unseen_nonstrict_branch_endpoint_is_not_certified(self):

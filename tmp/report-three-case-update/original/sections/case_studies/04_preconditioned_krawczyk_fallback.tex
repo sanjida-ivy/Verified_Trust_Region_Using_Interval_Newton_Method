@@ -1,0 +1,234 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Preconditioned Krawczyk Fallback: Contraction Before Certification}
+\label{sec:case_krawczyk_fallback}
+
+\noindent\textbf{1. Source, root equation, and initial tests.}\par\smallskip
+\begin{lstlisting}[language=Python]
+def f(x):
+    return x*x - 2
+\end{lstlisting}
+Choose $x^\circ=3/2$ and $D=[0,2]$. The graph expands to
+$a=x\cdot x$, $f=a-2$, so the single output-root equation is
+\[
+ \boxed{F(x)=x^2-2=0.}
+\]
+There are no critical or branch boundaries; $F$ is smooth everywhere.
+Since $q=n=1$, the square solver initially tries interval Newton.
+On $X^{(0)}=[0,2]$,
+\[
+ [F](X^{(0)})=[0,4]-2=[-2,2],\qquad J_0=2X^{(0)}=[0,4].
+\]
+Value exclusion fails, and $0\in J_0$ prevents construction of the interval
+reciprocal $1/J_0$. This is the actual condition that triggers the fallback;
+no inverse failure is forced artificially.
+
+\paragraph{2. Iteration $k=0$: calculate the Krawczyk operator.}
+The midpoint and residual are
+\[
+ c_0=1,\qquad r_0=F(1)=-1.
+\]
+The midpoint of the interval Jacobian is $2$, which is invertible, giving
+the exact point preconditioner
+\[
+ C_0=\operatorname{mid}(J_0)^{-1}=\frac12.
+\]
+The remainder and its norm bound are
+\[
+ E_0=1-C_0J_0=1-\tfrac12[0,4]=[-1,1],\qquad
+ \eta_0=\max\{|-1|,|1|\}=1.
+\]
+Substitute every term into the Krawczyk image:
+\begin{align*}
+ K_0&=c_0-C_0r_0+E_0(X^{(0)}-c_0)\\
+ &=1-\tfrac12(-1)+[-1,1]([0,2]-1)\\
+ &=\tfrac32+[-1,1][-1,1]
+   =\tfrac32+[-1,1]=[1/2,5/2],\\
+ X^{(1)}&=[0,2]\cap[1/2,5/2]=[1/2,2].
+\end{align*}
+The interval contracts, but
+\[
+ K_0\nsubseteq X^{(0)},\qquad\eta_0=1\not<1.
+\]
+Neither Krawczyk certificate condition succeeds. The midpoint
+preconditioner is not an interval inverse enclosure, and this contraction
+is not an existence proof. Continue with the contracted box.
+
+\paragraph{3. Iteration $k=1$: retry interval Newton.}
+The application retries inverse enclosure at every iteration rather than
+remaining permanently in fallback mode. On $X^{(1)}=[1/2,2]$,
+\[
+ c_1=5/4,\qquad r_1=(5/4)^2-2=-7/16,
+\]
+\[
+ J_1=[1,4],\qquad0\notin J_1,\qquad V_1=1/J_1=[1/4,1].
+\]
+Thus interval Newton is available:
+\begin{align*}
+ V_1r_1&=[1/4,1](-7/16)=[-7/16,-7/64],\\
+ N_1&=5/4-[-7/16,-7/64]=[87/64,27/16],\\
+ X^{(2)}&=[1/2,2]\cap[87/64,27/16]=[87/64,27/16].
+\end{align*}
+Now $N_1\subseteq X^{(1)}$ and $J_1$ is regular, proving a unique root
+in $X^{(1)}$. Every zero in the original $D$ was retained by the Krawczyk
+contraction, so this is also the only root in $D$. The certificate is
+\texttt{NEWTON\_INCLUSION}, not \texttt{KRAWCZYK\_INCLUSION}.
+
+\paragraph{4. Iteration $k=2$: refine the certified root.}
+Recompute
+\[
+ c_2=\frac{87/64+27/16}{2}=\frac{195}{128},\qquad
+ r_2=\left(\frac{195}{128}\right)^2-2=\frac{5257}{16384},
+\]
+\[
+ J_2=[87/32,27/8],\qquad V_2=[8/27,32/87].
+\]
+The correction and image are
+\begin{align*}
+ V_2r_2&=\frac{5257}{16384}[8/27,32/87],\\
+ N_2&=\left[
+ \frac{195}{128}-\frac{5257}{16384}\frac{32}{87},
+ \frac{195}{128}-\frac{5257}{16384}\frac8{27}\right]\\
+ &=\left[\frac{62603}{44544},\frac{78983}{55296}\right],
+ \qquad X^{(3)}=X^{(2)}\cap N_2=N_2.
+\end{align*}
+
+\paragraph{5. Iteration $k=3$: substitute the new midpoint and derivative.}
+Write $a_3=62603/44544$, $b_3=78983/55296$ for the ideal rational
+endpoints before grid rounding. Then
+\[
+ c_3=(a_3+b_3)/2\approx1.416893346404055,\qquad
+ r_3=c_3^2-2\approx0.007586755084081163,
+\]
+\[
+ J_3=[2a_3,2b_3],\qquad
+ V_3=[1/(2b_3),1/(2a_3)].
+\]
+Since $r_3>0$, the lower endpoint uses the larger reciprocal:
+\[
+ N_3=\left[c_3-\frac{r_3}{2a_3},\ c_3-\frac{r_3}{2b_3}\right].
+\]
+For example, the numerical substitutions are
+\begin{align*}
+ \underline N_3&\approx1.416893346404055-
+ \frac{0.007586755084081163}{2(1.405419360632184)},\\
+ \overline N_3&\approx1.416893346404055-
+ \frac{0.007586755084081163}{2(1.428367332175926)}.
+\end{align*}
+Intersecting gives the stored $X^{(4)}$, displayed outwards as
+\[
+ X^{(4)}\subseteq[1.414194239185,1.414237602706].
+\]
+
+\paragraph{6. Iteration $k=4$: final refinement.}
+Use the full stored endpoints $a_4,b_4$ of $X^{(4)}$, rather than the
+rounded display above:
+\[
+ c_4=(a_4+b_4)/2\approx1.414215920945127,\qquad
+ r_4=c_4^2-2\approx6.671054674370253\,10^{-6},
+\]
+\[
+ J_4=[2a_4,2b_4],\qquad V_4=[1/(2b_4),1/(2a_4)],
+\]
+\[
+ N_4=\left[c_4-\frac{r_4}{2a_4},\ c_4-\frac{r_4}{2b_4}\right],
+ \qquad X^{(5)}=X^{(4)}\cap N_4.
+\]
+Numerically, this substitutes
+\begin{align*}
+ \underline N_4&\approx1.414215920945127-
+ \frac{6.671054674370253\,10^{-6}}{2(1.414194239185029)},\\
+ \overline N_4&\approx1.414215920945127-
+ \frac{6.671054674370253\,10^{-6}}{2(1.414237602705225)}.
+\end{align*}
+The final stored enclosure is displayed outwards as
+\[
+ \boxed{X^{(5)}\subseteq[1.414213562338,1.414213562412].}
+\]
+\begin{table}[H]
+ \centering\small
+ \caption{Every local iteration and its selected operator.}
+ \label{tab:case-krawczyk-operators}
+ \begin{tabular}{@{}clll@{}}
+ \toprule
+ $k$ & Operator & $c_k$ & $F(c_k)$ \\
+ \midrule
+ $0$ & Krawczyk & $1$ & $-1$ \\
+ $1$ & Interval Newton & $5/4$ & $-7/16$ \\
+ $2$ & Interval Newton & $195/128$ & $5257/16384$ \\
+ $3$ & Interval Newton & $\approx1.416893346404055$ & $\approx0.007586755084081163$ \\
+ $4$ & Interval Newton & $\approx1.414215920945127$ & $\approx6.671054674370253\,10^{-6}$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+\begin{table}[H]
+ \centering\small
+ \caption{Complete image and intersection history for the fallback case.}
+ \label{tab:case-krawczyk-enclosures}
+ \begin{tabular}{@{}cll@{}}
+ \toprule
+ $k$ & Image $K_k$ or $N_k$ & $X^{(k+1)}$ \\
+ \midrule
+ $0$ & $[1/2,5/2]$ & $[1/2,2]$ \\
+ $1$ & $[87/64,27/16]$ & $[87/64,27/16]$ \\
+ $2$ & $[62603/44544,78983/55296]$ & $[62603/44544,78983/55296]$ \\
+ $3$ & $[1.414194239185,1.414237602706]$ & $[1.414194239185,1.414237602706]$ \\
+ $4$ & $[1.414213562338,1.414213562412]$ & $[1.414213562338,1.414213562412]$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{7. Final decision and the role of the fallback.}
+The stored width is approximately $7.232\,10^{-11}<10^{-8}$; the earlier
+Newton inclusion certificate is retained. The root search therefore stops
+after five iterations, with no subdivision or unresolved box:
+\[
+ \boxed{x^*=\sqrt2\in X^{(5)},\qquad\texttt{VERIFIED\_ROOT}.}
+\]
+The fallback made progress when direct interval inversion was unavailable.
+It did not certify the initial box: certification occurred only after the
+smaller box passed the regular interval Newton inclusion test. This example
+therefore shows the implemented fallback and its return to the primary method,
+including the unsuccessful certificate test rather than omitting it.
+
+\paragraph{8. Form candidates and verify the trust region.}
+Neither the failure of the initial inverse enclosure nor the zero of
+$F$ is a critical program boundary. The selected code only multiplies and
+subtracts; the separate critical/branch search therefore completes with
+an empty boundary list. Candidate formation gives
+\[
+ \mathcal B_{\rm critical}=\varnothing,\qquad
+ C=D\setminus\varnothing=[0,2].
+\]
+The margin $\varepsilon=1/20$ has no exclusion to expand. In particular,
+$x=0$ remains in $C$: $F'(0)=0$ prevents a reciprocal Newton step on a
+box containing it, but it does not make the program undefined or nonsmooth.
+The root enclosure around $\sqrt2$ also remains inside the candidate.
+
+Independently replay the original program on all of $C$:
+\[
+ a=x\cdot x\in[0,4],\qquad F=a-2\in[-2,2].
+\]
+The output is defined throughout. Moreover $F'(x)=2x$ is continuous,
+including at $x=0$, and there is no branch or loop guard. Thus
+\[
+ \boxed{\text{defined outputs: YES},\quad\text{C1: YES},
+ \quad\text{nominal path: YES}.}
+\]
+With no additional admissible-output constraint, the final verified region is
+\[
+ \boxed{\mathcal V=[0,2],\qquad\texttt{CERTIFIED}.}
+\]
+It contains the nominal input $x^\circ=3/2$ and the certified root.
+The largest equal-radius interval around that nominal input and inside
+the returned region has
+\[
+ \rho_{\mathcal V}=\min\{3/2-0,2-3/2\}=1/2,
+ \qquad X(\rho_{\mathcal V})=[1,2]\subseteq\mathcal V.
+\]
+The whole interval $[0,2]$ is verified even though the initial root solver
+needed a fallback there. An inverse-enclosure failure is a limitation of
+that local root calculation, not a program-safety failure.
+\end{document}

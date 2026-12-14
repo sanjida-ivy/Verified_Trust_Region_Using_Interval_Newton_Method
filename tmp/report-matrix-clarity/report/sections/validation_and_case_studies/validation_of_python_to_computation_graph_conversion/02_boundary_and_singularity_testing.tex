@@ -1,0 +1,75 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Boundary and Singularity Testing}
+\label{sec:boundary_singularity_testing}
+
+Boundary and singularity testing verifies whether the converted
+computation graph reproduces the Python program immediately below, exactly at,
+and immediately above every detected transition boundary, domain limit, and
+mathematical singularity.
+This follows boundary-value test-design principles
+\cite{ISO29119_4_2021} and the concept of translation validation, in which a
+transformed representation is checked against its source program
+\cite{Pnueli1998TranslationValidation}.
+
+The test automatically considers branch predicates and non-smooth transitions
+(e.g., comparisons, \texttt{abs}, ReLU, minimum, and maximum), domain boundaries
+(e.g., logarithm and square root), and singularities (e.g., division, modulo,
+and reciprocal). For every detected critical point \(b\), the source program and
+a freshly generated computation graph are evaluated at
+\[
+x=b-\varepsilon,\qquad x=b,\qquad x=b+\varepsilon .
+\]
+A fresh graph is generated for each sample because neighboring inputs may
+activate different branches or loop paths. If floating-point rounding makes a
+neighbor equal to \(b\), the next representable value is obtained using
+\texttt{nextafter} \cite{PythonMathNextafter}.
+
+\begin{algorithm}[tb]
+\caption{Boundary and singularity validation}
+\label{alg:boundary_singularity}
+\begin{algorithmic}[1]
+\Require Python program \(P\), nominal input \(\mathbf{m}\), probe set
+\(\mathcal{B}\), perturbation \(\varepsilon\)
+\ForAll{\((x_j,b,C)\in\mathcal{B}\)}
+    \ForAll{\(\delta\in\{-\varepsilon,0,+\varepsilon\}\)}
+        \State Set \(x_j\gets b+\delta\)
+        \State Execute \(P\) and record output, exception, and execution path
+        \State Trace a fresh graph \(G_{\delta}\) and execute it
+        \State Compare outputs, exception status, and branch/loop path
+        \State Classify the sample as verified, expected rejection, or failed
+    \EndFor
+\EndFor
+\State \Return overall result and detailed JSON report
+\end{algorithmic}
+\end{algorithm}
+
+A valid sample passes only when source and graph outputs, exceptions, and
+execution paths agree. A source-invalid sample rejected during conversion is
+reported as an \emph{expected rejection}; it is considered safe but not evidence
+of graph-execution equivalence. Rejection of a valid sample, unexpected
+acceptance of an invalid sample, or any output/path mismatch produces a failure.
+
+\begin{table}[tb]
+\centering
+\caption{Boundary and singularity testing results}
+\label{tab:boundary_singularity_results}
+\small
+\begin{tabular}{p{0.67\linewidth}c}
+\toprule
+\textbf{Validated property} & \textbf{Result} \\
+\midrule
+Automatic detection and classification of critical points & PASS \\
+Three-point evaluation around each detected point & PASS \\
+Numerical output and exception consistency & PASS \\
+Branch and loop-path preservation & PASS \\
+Expected domain and singularity rejection classification & PASS \\
+Detection of incorrect outputs, paths, and exception types & PASS \\
+\midrule
+\textbf{Overall boundary and singularity validation} & \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

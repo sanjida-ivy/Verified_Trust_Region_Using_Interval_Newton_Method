@@ -1,0 +1,53 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Interval Forward Propagation in Simulation Code}
+\label{sec:interval_forward_propagation}
+
+Consider a numerical simulation represented by
+\begin{equation}
+    y=f(x),
+    \qquad
+    f:\mathbb{R}^{n}\rightarrow\mathbb{R}^{p}.
+    \label{eq:simulation_mapping}
+\end{equation}
+Given an interval input box \(X\), interval evaluation replaces the scalar
+operations of the simulation by corresponding interval operations and computes
+an enclosure \(F(X)\) satisfying
+\begin{equation}
+    \{f(x):x\in X\}
+    \subseteq
+    F(X),
+    \label{eq:forward_interval_enclosure}
+\end{equation}
+provided that the employed interval extensions preserve inclusion
+\cite{moore2009}.
+
+For a computation expressed as a sequence of intermediate operations,
+\begin{equation}
+    v_i =
+    \phi_i(v_{j_1},\ldots,v_{j_k}),
+\end{equation}
+the corresponding interval computation propagates
+\begin{equation}
+    V_i =
+    \Phi_i(V_{j_1},\ldots,V_{j_k}),
+    \label{eq:interval_node_propagation}
+\end{equation}
+where \(\Phi_i\) is an inclusion-preserving interval extension of the operation
+\(\phi_i\)~\cite{moore2009}.
+This forward data-flow interpretation is also used in numerical program
+analysis, where interval or related abstract domains are propagated through
+program expressions to obtain sound bounds on intermediate and final
+quantities~\cite{goubault2006,darulova2018}.
+
+Validated simulation methods demonstrate the same principle for more elaborate
+numerical computations.
+For example, validated methods for ordinary differential equations propagate
+rigorous enclosures through successive integration steps in order to enclose
+the true solution trajectory~\cite{nedialkov1999}.
+Hence, interval forward propagation provides a set-based evaluation of the
+simulation over all represented input values rather than evaluating only
+selected sample points~\cite{moore2009,nedialkov1999}.
+\end{document}

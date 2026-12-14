@@ -1,0 +1,19 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Critical-Operation and Domain-Safety Testing}
+\label{sec:critical_operation_safety}
+
+Critical-operation and domain-safety testing verifies that every certified input box remains inside the mathematical domains of sensitive operations; it is required because a finite or clipped interval output does not necessarily prove that an operation is defined over the entire box \cite{ieee1788,moore2009,benet2024}.
+
+For seeded nominal inputs, the test retraces the executed computation graph and independently detects division, reciprocal, logarithm, square root, non-integer powers, and negative integer powers. At each detected node, its \emph{operand interval} must satisfy
+\[
+\begin{aligned}
+0\notin D &\quad \text{for division, reciprocal, and negative integer powers},\\
+\inf(X)>0 &\quad \text{for logarithm and negative non-integer powers},\\
+\inf(X)\geq 0 &\quad \text{for square root and positive non-integer powers}.
+\end{aligned}
+\]
+Candidate equal-radius boxes are sampled, while bisection and adjacent floating-point probes locate safe-to-unsafe boundary transitions. The independent oracle is then compared with the production constraint generator and final verifier. Certification of any domain-unsafe box, or omission of a required critical-operation constraint, produces \textsc{Fail}; inadequate boundary coverage produces \textsc{Inconclusive}; otherwise, the campaign reports \textsc{Pass}. This provides empirical evidence that sampled trust-region certificates enforce whole-box domain safety, although it does not constitute a proof of complete path coverage.
+\end{document}

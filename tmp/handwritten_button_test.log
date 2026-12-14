@@ -1,0 +1,16 @@
+2026-12-09 16:10:10.867 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-09 16:10:10.867 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-09 16:10:10.867 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-09 16:10:11.551 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-09 16:10:11.551 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-09 16:10:11.551 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+def f(x1=1.8,x2=1.2):
+ return x1*x1+x2*x2-5, x1*x2-2
+Initial box: {'x1': ['8/5', '2'], 'x2': ['1', '7/5']} complete: True
+First steps: []
+Final boundary boxes: []
+def f(x1=1.8,x2=1.2):
+ return abs(x1*x1+x2*x2-5)+abs(x1*x2-2)
+Initial box: {'x1': ['8/5', '2'], 'x2': ['1', '7/5']} complete: True
+First steps: [{'equation': 'x1**2 + x2**2 - 5', 'box': {'x1': ['8/5', '2'], 'x2': ['1', '7/5']}, 'newton_box': {'x1': ['139/80', '163/80'], 'x2': ['49/50', '18823/12800']}, 'intersection': {'x1': ['139/80', '2'], 'x2': ['1', '7/5']}, 'midpoint': {'x1': '9/5', 'x2': '6/5'}, 'gradient': [['16/5', '4'], ['2', '14/5']]}, {'equation': 'x1*x2 - 2', 'box': {'x1': ['8/5', '2'], 'x2': ['1', '7/5']}, 'newton_box': {'x1': ['32/25', '2'], 'x2': ['19/20', '5/4']}, 'intersection': {'x1': ['8/5', '2'], 'x2': ['1', '5/4']}, 'midpoint': {'x1': '9/5', 'x2': '6/5'}, 'gradient': [['1', '7/5'], ['8/5', '2']]}]
+Final boundary boxes: [{'x1': [1.7386560424545208, 2.0], 'x2': [1.0, 1.4]}, {'x1': [1.6, 2.0], 'x2': [1.0, 1.25]}]

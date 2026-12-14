@@ -1,0 +1,85 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Branch and Execution-Path Testing}
+\label{sec:branch_execution_path_testing}
+
+This test verifies that, for the same input, the Python program and its
+converted computation graph execute the same ordered control-flow path, rather
+than merely producing the same final output.
+It follows structure-based testing principles
+\cite{ISO29119_4_2021} and translation validation, where each generated
+representation is checked against its corresponding source execution
+\cite{Pnueli1998TranslationValidation}.
+
+For every input \(\mathbf{x}\), an independently instrumented Python execution
+provides the reference path, while a fresh computation graph is generated and
+evaluated for the same input. The principal acceptance condition is
+\begin{equation}
+\begin{aligned}
+\mathcal{P}_{\mathrm{Python}}(\mathbf{x})
+    &=\mathcal{P}_{\mathrm{Graph}}(\mathbf{x}),\\
+\mathcal{C}_{\mathrm{Python}}(\mathbf{x})
+    &=\mathcal{C}_{\mathrm{Graph}}(\mathbf{x}),\\
+\mathcal{L}_{\mathrm{Python}}(\mathbf{x})
+    &=\mathcal{L}_{\mathrm{Graph}}(\mathbf{x}),\\
+f_{\mathrm{Python}}(\mathbf{x})
+    &\approx f_{\mathrm{Graph}}(\mathbf{x}),
+\end{aligned}
+\label{eq:path_equivalence}
+\end{equation}
+where \(\mathcal{P}\) denotes the ordered branch path, \(\mathcal{C}\) the
+ordered comparison outcomes, and \(\mathcal{L}\) the observed loop-iteration
+information.
+
+\begin{table}[tb]
+\centering
+\caption{Evidence evaluated during branch and execution-path testing}
+\label{tab:branch_path_evidence}
+\small
+\begin{tabularx}{\linewidth}{p{0.31\linewidth} X}
+\toprule
+\textbf{Tested property} & \textbf{Acceptance requirement} \\
+\midrule
+Branch decisions
+& Ordered outcomes of \texttt{if}, \texttt{elif}, \texttt{else},
+  conditional expressions, and \texttt{while} guards must agree. \\
+
+Comparison execution
+& Executed and short-circuited comparisons must occur in the same order with
+  identical Boolean outcomes. \\
+
+Loop behaviour
+& Zero, one, and multiple iterations, repeated decisions, \texttt{break},
+  \texttt{continue}, and \texttt{for...else} behaviour must be preserved. \\
+
+Executed statements
+& Assignments, expressions, returns, and consecutive statement transitions
+  must appear in the same order. \\
+
+Graph-path membership
+& No inactive-branch node may be evaluated, and every executable graph node
+  must contain valid source-location metadata. \\
+
+Numerical result
+& Flattened source and graph outputs must agree within the specified absolute
+  and relative tolerances. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Test inputs are supplied explicitly or generated through a bounded search over
+literal thresholds, equality points, neighbouring values, and user-defined
+domains. Unreached true or false outcomes are reported as coverage gaps rather
+than being declared infeasible. The report therefore distinguishes branch
+outcome coverage, condition outcome coverage, and the number of
+\emph{observed} paths. It does not claim exhaustive feasible-path or basis-path
+coverage \cite{McCabe1976Complexity}.
+
+A case passes only when all components of
+\eqref{eq:path_equivalence} agree. Equal numerical outputs cannot override an
+incorrect branch, comparison, loop, or statement path. The complete test group
+is reported as \texttt{PASS} only when all cases pass and the requested branch,
+condition, and minimum observed-path requirements are satisfied.
+\end{document}

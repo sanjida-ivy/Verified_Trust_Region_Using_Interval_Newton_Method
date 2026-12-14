@@ -1,0 +1,13 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Mathematical Unit Validation}
+% ============================================================
+
+Mathematical unit validation establishes that the framework can represent and analyse the elementary operations from which larger numerical programs are constructed. The objective of this section is not to reproduce every hand calculation. Instead, it identifies the supported mathematical operations and presents explicit analytical calculations only for operations in which domain restrictions, singularities, switching boundaries, or nonlinear interval behaviour are important.
+
+% ------------------------------------------------------------
+\subfile{mathematical_unit_validation/mathematical_operation_coverage.tex}%
+\subfile{mathematical_unit_validation/critical_operation_and_boundary_validation.tex}%
+\end{document}

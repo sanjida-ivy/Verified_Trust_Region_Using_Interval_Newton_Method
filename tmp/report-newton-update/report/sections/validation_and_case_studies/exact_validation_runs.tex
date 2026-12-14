@@ -1,0 +1,36 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Exact End-to-End Validation Runs}
+\label{sec:exact_validation_runs}
+
+The final validation runner found 13 available case studies, and every
+configured final verification passed. Five runs were boundary-limited and
+eight verified the configured search upper bound. The cases ranged from
+two--five-node elementary graphs to the 219-node feedback-loop graph with 49
+tracked constraints. Appendix~\ref{app:exact-run-records} contains the
+full-precision radii, per-run constraint counts, limiting records, Interval
+Newton iteration counts, subdivision depths, and final statuses transcribed
+from \path{results/validation/validation_exact_runs.json}.
+
+Four result classes are kept separate. A \emph{boundary-limited} result reaches
+a tracked candidate boundary inside the configured interval. A \emph{search
+upper bound} result verifies the requested upper limit but says nothing about
+larger radii. \emph{Nominal infeasibility} means that the centre point already
+violates a requirement. \textsc{Unknown} means that the implementation did not
+obtain a certificate. Only a successful fresh whole-box evaluation establishes
+a verified positive safe radius. The final artifact contains boundary-limited
+and search-bound cases; it contains no nominally infeasible or
+\textsc{Unknown} cases.
+
+For the feedback loop, $\rho_{\mathrm{safe}}=
+0.0009534205386483477$ and final verification passed. The first limiting
+recorded candidate is \texttt{abs\_6 lower}. The structural parameter
+\texttt{max\_steps} is fixed and excluded from the equal-radius uncertainty
+box. Each exact-run record also includes 1000 diagnostic samples with no
+observed violation; these samples support regression testing but are not the
+verification argument.
+
+\end{document}
+

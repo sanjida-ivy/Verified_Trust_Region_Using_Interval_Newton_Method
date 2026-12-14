@@ -2,6 +2,21 @@
 import sympy as sp
 
 METHODS = ('Forward Mode AD', 'Reverse Mode AD', 'Symbolic Differentiation')
+JACOBIAN_BACKEND_VERSION = 1
+
+
+def interval_jacobian(equations, variables, box, method='Symbolic Differentiation'):
+    """Use the selected backend with every input interval retained jointly."""
+    if method not in METHODS:
+        raise ValueError(f'Unsupported derivative method: {method}')
+    if method == 'Symbolic Differentiation':
+        from .interval_newton import evaluate
+        return [[evaluate(sp.diff(eq,v),box,None) for v in variables] for eq in equations]
+    if method == 'Forward Mode AD':
+        from .forward_ad import derivative_interval
+    else:
+        from .reverse_ad import derivative_interval
+    return [[derivative_interval(eq,v,box) for v in variables] for eq in equations]
 
 
 def prepare_derivative(expression, variable, method):

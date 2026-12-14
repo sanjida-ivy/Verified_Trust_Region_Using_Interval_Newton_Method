@@ -1,0 +1,5024 @@
+{
+  "filename": "03_selected_square_block_interval_newton.tex",
+  "source": "def f(x, p):\n    a = 1 / (x*x - p)\n    return a",
+  "entry": "f",
+  "nominal": {
+    "x": 1.5,
+    "p": 0.5
+  },
+  "domains": {
+    "x": [
+      "1",
+      "2"
+    ],
+    "p": [
+      "0",
+      "5"
+    ]
+  },
+  "settings": {
+    "tolerance": "1e-8",
+    "max_iterations": 50,
+    "max_subdivisions": 64,
+    "total_newton_seconds": 60,
+    "epsilon": "0.05"
+  },
+  "records": [
+    {
+      "occurrence_id": "event-5",
+      "node_id": "n5",
+      "operation": "/",
+      "operation_type": "Domain",
+      "operation_expression": "1 / (x * x - p)",
+      "b_i": "x * x - p",
+      "V_i": "0 not in (x * x - p)(X)",
+      "C_i": [
+        "1 / (x * x - p)",
+        "Domain",
+        "x * x - p",
+        "0 not in (x * x - p)(X)"
+      ],
+      "line": 2,
+      "operand_node_ids": [
+        "n2",
+        "n4"
+      ],
+      "boundaries": [
+        {
+          "expression": "n4",
+          "operand_node_ids": [
+            "n4"
+          ],
+          "relation": "= 0",
+          "note": "",
+          "boundary_function": "-p + x**2",
+          "boundary_equation": "-p + x**2 = 0",
+          "variables": [
+            "p",
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "-p + x**2",
+          "arithmetic_boundary_equation": "-p + x**2 = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The denominator is nonzero.",
+      "boundary_functions": [
+        "-p + x**2"
+      ],
+      "boundary_equations": [
+        "-p + x**2 = 0"
+      ],
+      "variables": [
+        "p",
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    }
+  ],
+  "result": {
+    "boundary_coverage_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x",
+        "p"
+      ],
+      "dimension": 2,
+      "initial_box": {
+        "x": [
+          "1",
+          "2"
+        ],
+        "p": [
+          "0",
+          "5"
+        ]
+      },
+      "root_vectors": [
+        {
+          "equation": "-p + x**2",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "1",
+              "4"
+            ]
+          },
+          "vector": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "1",
+              "4"
+            ]
+          ],
+          "root_variables": [
+            "x",
+            "p"
+          ],
+          "free_variables": [],
+          "status": "BOUNDARY_ENCLOSURE",
+          "reason": "Boundary enclosure retained; all inputs vary jointly.",
+          "root_verified": false
+        }
+      ],
+      "newton_checks": [
+        {
+          "equation": "-p + x**2",
+          "initial_box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "0",
+              "5"
+            ]
+          },
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "1",
+              "4"
+            ]
+          },
+          "status": "BOUNDARY_ENCLOSURE",
+          "reason": "Boundary enclosure retained; all inputs vary jointly.",
+          "gradient": [
+            [
+              "2",
+              "4"
+            ],
+            [
+              "-1",
+              "-1"
+            ]
+          ],
+          "value": [
+            "-4",
+            "4"
+          ],
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "0",
+                  "5"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "3/8",
+                  "23/8"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "f_midpoint": [
+                [
+                  "-1/4",
+                  "-1/4"
+                ]
+              ],
+              "coordinate_steps": [
+                {
+                  "variable": "x",
+                  "residual": [
+                    "-11/4",
+                    "9/4"
+                  ],
+                  "derivative": [
+                    "2",
+                    "4"
+                  ],
+                  "image": [
+                    "3/8",
+                    "23/8"
+                  ],
+                  "input_interval": [
+                    "1",
+                    "2"
+                  ]
+                },
+                {
+                  "variable": "p",
+                  "residual": [
+                    "-3/2",
+                    "3/2"
+                  ],
+                  "derivative": [
+                    "-1",
+                    "-1"
+                  ],
+                  "image": [
+                    "1",
+                    "4"
+                  ],
+                  "input_interval": [
+                    "0",
+                    "5"
+                  ]
+                }
+              ],
+              "intersection": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "midpoint": {
+                "x": "3/2",
+                "p": "5/2"
+              },
+              "gradient": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            },
+            {
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "7/8",
+                  "19/8"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "f_midpoint": [
+                [
+                  "-1/4",
+                  "-1/4"
+                ]
+              ],
+              "coordinate_steps": [
+                {
+                  "variable": "x",
+                  "residual": [
+                    "-7/4",
+                    "5/4"
+                  ],
+                  "derivative": [
+                    "2",
+                    "4"
+                  ],
+                  "image": [
+                    "7/8",
+                    "19/8"
+                  ],
+                  "input_interval": [
+                    "1",
+                    "2"
+                  ]
+                },
+                {
+                  "variable": "p",
+                  "residual": [
+                    "-3/2",
+                    "3/2"
+                  ],
+                  "derivative": [
+                    "-1",
+                    "-1"
+                  ],
+                  "image": [
+                    "1",
+                    "4"
+                  ],
+                  "input_interval": [
+                    "1",
+                    "4"
+                  ]
+                }
+              ],
+              "intersection": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "midpoint": {
+                "x": "3/2",
+                "p": "5/2"
+              },
+              "gradient": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            }
+          ],
+          "root_verified": false,
+          "search_equation": "-p + x**2",
+          "denominator_condition": null,
+          "check_id": 0,
+          "disposition": "BOUNDARY"
+        }
+      ],
+      "equations": [
+        "-p + x**2"
+      ],
+      "boundary_semantics": "union_of_individual_zero_sets",
+      "boundary_errors": [],
+      "boundary_searches": [
+        {
+          "equation": "-p + x**2",
+          "roots": [
+            {
+              "equation": "-p + x**2",
+              "initial_box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "0",
+                  "5"
+                ]
+              },
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "status": "BOUNDARY_ENCLOSURE",
+              "reason": "Boundary enclosure retained; all inputs vary jointly.",
+              "gradient": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ],
+              "value": [
+                "-4",
+                "4"
+              ],
+              "history": [
+                {
+                  "box": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "0",
+                      "5"
+                    ]
+                  },
+                  "newton_box": {
+                    "x": [
+                      "3/8",
+                      "23/8"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "f_midpoint": [
+                    [
+                      "-1/4",
+                      "-1/4"
+                    ]
+                  ],
+                  "coordinate_steps": [
+                    {
+                      "variable": "x",
+                      "residual": [
+                        "-11/4",
+                        "9/4"
+                      ],
+                      "derivative": [
+                        "2",
+                        "4"
+                      ],
+                      "image": [
+                        "3/8",
+                        "23/8"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "variable": "p",
+                      "residual": [
+                        "-3/2",
+                        "3/2"
+                      ],
+                      "derivative": [
+                        "-1",
+                        "-1"
+                      ],
+                      "image": [
+                        "1",
+                        "4"
+                      ],
+                      "input_interval": [
+                        "0",
+                        "5"
+                      ]
+                    }
+                  ],
+                  "intersection": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "midpoint": {
+                    "x": "3/2",
+                    "p": "5/2"
+                  },
+                  "gradient": [
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                },
+                {
+                  "box": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "newton_box": {
+                    "x": [
+                      "7/8",
+                      "19/8"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "f_midpoint": [
+                    [
+                      "-1/4",
+                      "-1/4"
+                    ]
+                  ],
+                  "coordinate_steps": [
+                    {
+                      "variable": "x",
+                      "residual": [
+                        "-7/4",
+                        "5/4"
+                      ],
+                      "derivative": [
+                        "2",
+                        "4"
+                      ],
+                      "image": [
+                        "7/8",
+                        "19/8"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "variable": "p",
+                      "residual": [
+                        "-3/2",
+                        "3/2"
+                      ],
+                      "derivative": [
+                        "-1",
+                        "-1"
+                      ],
+                      "image": [
+                        "1",
+                        "4"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "4"
+                      ]
+                    }
+                  ],
+                  "intersection": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "midpoint": {
+                    "x": "3/2",
+                    "p": "5/2"
+                  },
+                  "gradient": [
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                }
+              ],
+              "root_verified": false,
+              "search_equation": "-p + x**2",
+              "denominator_condition": null,
+              "check_id": 0,
+              "disposition": "BOUNDARY"
+            }
+          ],
+          "unresolved_boxes": [],
+          "newton_checks": [
+            {
+              "equation": "-p + x**2",
+              "initial_box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "0",
+                  "5"
+                ]
+              },
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "status": "BOUNDARY_ENCLOSURE",
+              "reason": "Boundary enclosure retained; all inputs vary jointly.",
+              "gradient": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ],
+              "value": [
+                "-4",
+                "4"
+              ],
+              "history": [
+                {
+                  "box": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "0",
+                      "5"
+                    ]
+                  },
+                  "newton_box": {
+                    "x": [
+                      "3/8",
+                      "23/8"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "f_midpoint": [
+                    [
+                      "-1/4",
+                      "-1/4"
+                    ]
+                  ],
+                  "coordinate_steps": [
+                    {
+                      "variable": "x",
+                      "residual": [
+                        "-11/4",
+                        "9/4"
+                      ],
+                      "derivative": [
+                        "2",
+                        "4"
+                      ],
+                      "image": [
+                        "3/8",
+                        "23/8"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "variable": "p",
+                      "residual": [
+                        "-3/2",
+                        "3/2"
+                      ],
+                      "derivative": [
+                        "-1",
+                        "-1"
+                      ],
+                      "image": [
+                        "1",
+                        "4"
+                      ],
+                      "input_interval": [
+                        "0",
+                        "5"
+                      ]
+                    }
+                  ],
+                  "intersection": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "midpoint": {
+                    "x": "3/2",
+                    "p": "5/2"
+                  },
+                  "gradient": [
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                },
+                {
+                  "box": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "newton_box": {
+                    "x": [
+                      "7/8",
+                      "19/8"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "f_midpoint": [
+                    [
+                      "-1/4",
+                      "-1/4"
+                    ]
+                  ],
+                  "coordinate_steps": [
+                    {
+                      "variable": "x",
+                      "residual": [
+                        "-7/4",
+                        "5/4"
+                      ],
+                      "derivative": [
+                        "2",
+                        "4"
+                      ],
+                      "image": [
+                        "7/8",
+                        "19/8"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "variable": "p",
+                      "residual": [
+                        "-3/2",
+                        "3/2"
+                      ],
+                      "derivative": [
+                        "-1",
+                        "-1"
+                      ],
+                      "image": [
+                        "1",
+                        "4"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "4"
+                      ]
+                    }
+                  ],
+                  "intersection": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "midpoint": {
+                    "x": "3/2",
+                    "p": "5/2"
+                  },
+                  "gradient": [
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                }
+              ],
+              "root_verified": false,
+              "search_equation": "-p + x**2",
+              "denominator_condition": null,
+              "check_id": 0,
+              "disposition": "BOUNDARY"
+            }
+          ],
+          "excluded_boxes": [],
+          "subdivisions": 0,
+          "search_complete": true
+        }
+      ],
+      "subdivisions": 0,
+      "incomplete": false,
+      "elapsed_seconds": 0.4220000000204891,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Symbolic Differentiation"
+    },
+    "newton_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x",
+        "p"
+      ],
+      "dimension": 2,
+      "initial_box": {
+        "x": [
+          "1",
+          "2"
+        ],
+        "p": [
+          "0",
+          "5"
+        ]
+      },
+      "root_vectors": [
+        {
+          "equation": "-p + x**2",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "1",
+              "4"
+            ]
+          },
+          "vector": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "1",
+              "4"
+            ]
+          ],
+          "root_variables": [
+            "x",
+            "p"
+          ],
+          "free_variables": [],
+          "status": "BOUNDARY_ENCLOSURE",
+          "reason": "Boundary enclosure retained; all inputs vary jointly.",
+          "root_verified": false
+        }
+      ],
+      "newton_checks": [
+        {
+          "equation": "-p + x**2",
+          "initial_box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "0",
+              "5"
+            ]
+          },
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "1",
+              "4"
+            ]
+          },
+          "status": "BOUNDARY_ENCLOSURE",
+          "reason": "Boundary enclosure retained; all inputs vary jointly.",
+          "gradient": [
+            [
+              "2",
+              "4"
+            ],
+            [
+              "-1",
+              "-1"
+            ]
+          ],
+          "value": [
+            "-4",
+            "4"
+          ],
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "0",
+                  "5"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "3/8",
+                  "23/8"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "f_midpoint": [
+                [
+                  "-1/4",
+                  "-1/4"
+                ]
+              ],
+              "coordinate_steps": [
+                {
+                  "variable": "x",
+                  "residual": [
+                    "-11/4",
+                    "9/4"
+                  ],
+                  "derivative": [
+                    "2",
+                    "4"
+                  ],
+                  "image": [
+                    "3/8",
+                    "23/8"
+                  ],
+                  "input_interval": [
+                    "1",
+                    "2"
+                  ]
+                },
+                {
+                  "variable": "p",
+                  "residual": [
+                    "-3/2",
+                    "3/2"
+                  ],
+                  "derivative": [
+                    "-1",
+                    "-1"
+                  ],
+                  "image": [
+                    "1",
+                    "4"
+                  ],
+                  "input_interval": [
+                    "0",
+                    "5"
+                  ]
+                }
+              ],
+              "intersection": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "midpoint": {
+                "x": "3/2",
+                "p": "5/2"
+              },
+              "gradient": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            },
+            {
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "7/8",
+                  "19/8"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "f_midpoint": [
+                [
+                  "-1/4",
+                  "-1/4"
+                ]
+              ],
+              "coordinate_steps": [
+                {
+                  "variable": "x",
+                  "residual": [
+                    "-7/4",
+                    "5/4"
+                  ],
+                  "derivative": [
+                    "2",
+                    "4"
+                  ],
+                  "image": [
+                    "7/8",
+                    "19/8"
+                  ],
+                  "input_interval": [
+                    "1",
+                    "2"
+                  ]
+                },
+                {
+                  "variable": "p",
+                  "residual": [
+                    "-3/2",
+                    "3/2"
+                  ],
+                  "derivative": [
+                    "-1",
+                    "-1"
+                  ],
+                  "image": [
+                    "1",
+                    "4"
+                  ],
+                  "input_interval": [
+                    "1",
+                    "4"
+                  ]
+                }
+              ],
+              "intersection": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "midpoint": {
+                "x": "3/2",
+                "p": "5/2"
+              },
+              "gradient": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            }
+          ],
+          "root_verified": false,
+          "search_equation": "-p + x**2",
+          "denominator_condition": null,
+          "check_id": 0,
+          "disposition": "BOUNDARY"
+        }
+      ],
+      "equations": [
+        "-p + x**2"
+      ],
+      "boundary_semantics": "union_of_individual_zero_sets",
+      "boundary_errors": [],
+      "boundary_searches": [
+        {
+          "equation": "-p + x**2",
+          "roots": [
+            {
+              "equation": "-p + x**2",
+              "initial_box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "0",
+                  "5"
+                ]
+              },
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "status": "BOUNDARY_ENCLOSURE",
+              "reason": "Boundary enclosure retained; all inputs vary jointly.",
+              "gradient": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ],
+              "value": [
+                "-4",
+                "4"
+              ],
+              "history": [
+                {
+                  "box": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "0",
+                      "5"
+                    ]
+                  },
+                  "newton_box": {
+                    "x": [
+                      "3/8",
+                      "23/8"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "f_midpoint": [
+                    [
+                      "-1/4",
+                      "-1/4"
+                    ]
+                  ],
+                  "coordinate_steps": [
+                    {
+                      "variable": "x",
+                      "residual": [
+                        "-11/4",
+                        "9/4"
+                      ],
+                      "derivative": [
+                        "2",
+                        "4"
+                      ],
+                      "image": [
+                        "3/8",
+                        "23/8"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "variable": "p",
+                      "residual": [
+                        "-3/2",
+                        "3/2"
+                      ],
+                      "derivative": [
+                        "-1",
+                        "-1"
+                      ],
+                      "image": [
+                        "1",
+                        "4"
+                      ],
+                      "input_interval": [
+                        "0",
+                        "5"
+                      ]
+                    }
+                  ],
+                  "intersection": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "midpoint": {
+                    "x": "3/2",
+                    "p": "5/2"
+                  },
+                  "gradient": [
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                },
+                {
+                  "box": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "newton_box": {
+                    "x": [
+                      "7/8",
+                      "19/8"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "f_midpoint": [
+                    [
+                      "-1/4",
+                      "-1/4"
+                    ]
+                  ],
+                  "coordinate_steps": [
+                    {
+                      "variable": "x",
+                      "residual": [
+                        "-7/4",
+                        "5/4"
+                      ],
+                      "derivative": [
+                        "2",
+                        "4"
+                      ],
+                      "image": [
+                        "7/8",
+                        "19/8"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "variable": "p",
+                      "residual": [
+                        "-3/2",
+                        "3/2"
+                      ],
+                      "derivative": [
+                        "-1",
+                        "-1"
+                      ],
+                      "image": [
+                        "1",
+                        "4"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "4"
+                      ]
+                    }
+                  ],
+                  "intersection": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "midpoint": {
+                    "x": "3/2",
+                    "p": "5/2"
+                  },
+                  "gradient": [
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                }
+              ],
+              "root_verified": false,
+              "search_equation": "-p + x**2",
+              "denominator_condition": null,
+              "check_id": 0,
+              "disposition": "BOUNDARY"
+            }
+          ],
+          "unresolved_boxes": [],
+          "newton_checks": [
+            {
+              "equation": "-p + x**2",
+              "initial_box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "0",
+                  "5"
+                ]
+              },
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ],
+                "p": [
+                  "1",
+                  "4"
+                ]
+              },
+              "status": "BOUNDARY_ENCLOSURE",
+              "reason": "Boundary enclosure retained; all inputs vary jointly.",
+              "gradient": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "-1",
+                  "-1"
+                ]
+              ],
+              "value": [
+                "-4",
+                "4"
+              ],
+              "history": [
+                {
+                  "box": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "0",
+                      "5"
+                    ]
+                  },
+                  "newton_box": {
+                    "x": [
+                      "3/8",
+                      "23/8"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "f_midpoint": [
+                    [
+                      "-1/4",
+                      "-1/4"
+                    ]
+                  ],
+                  "coordinate_steps": [
+                    {
+                      "variable": "x",
+                      "residual": [
+                        "-11/4",
+                        "9/4"
+                      ],
+                      "derivative": [
+                        "2",
+                        "4"
+                      ],
+                      "image": [
+                        "3/8",
+                        "23/8"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "variable": "p",
+                      "residual": [
+                        "-3/2",
+                        "3/2"
+                      ],
+                      "derivative": [
+                        "-1",
+                        "-1"
+                      ],
+                      "image": [
+                        "1",
+                        "4"
+                      ],
+                      "input_interval": [
+                        "0",
+                        "5"
+                      ]
+                    }
+                  ],
+                  "intersection": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "midpoint": {
+                    "x": "3/2",
+                    "p": "5/2"
+                  },
+                  "gradient": [
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                },
+                {
+                  "box": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "newton_box": {
+                    "x": [
+                      "7/8",
+                      "19/8"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "f_midpoint": [
+                    [
+                      "-1/4",
+                      "-1/4"
+                    ]
+                  ],
+                  "coordinate_steps": [
+                    {
+                      "variable": "x",
+                      "residual": [
+                        "-7/4",
+                        "5/4"
+                      ],
+                      "derivative": [
+                        "2",
+                        "4"
+                      ],
+                      "image": [
+                        "7/8",
+                        "19/8"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "variable": "p",
+                      "residual": [
+                        "-3/2",
+                        "3/2"
+                      ],
+                      "derivative": [
+                        "-1",
+                        "-1"
+                      ],
+                      "image": [
+                        "1",
+                        "4"
+                      ],
+                      "input_interval": [
+                        "1",
+                        "4"
+                      ]
+                    }
+                  ],
+                  "intersection": {
+                    "x": [
+                      "1",
+                      "2"
+                    ],
+                    "p": [
+                      "1",
+                      "4"
+                    ]
+                  },
+                  "midpoint": {
+                    "x": "3/2",
+                    "p": "5/2"
+                  },
+                  "gradient": [
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                }
+              ],
+              "root_verified": false,
+              "search_equation": "-p + x**2",
+              "denominator_condition": null,
+              "check_id": 0,
+              "disposition": "BOUNDARY"
+            }
+          ],
+          "excluded_boxes": [],
+          "subdivisions": 0,
+          "search_complete": true
+        }
+      ],
+      "subdivisions": 0,
+      "incomplete": false,
+      "elapsed_seconds": 0.4220000000204891,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Symbolic Differentiation"
+    },
+    "output_root_results": {
+      "mode": "coupled_boundary_roots",
+      "variables": [
+        "x",
+        "p"
+      ],
+      "equations": [
+        "1/(-p + x**2)"
+      ],
+      "initial_box": {
+        "x": [
+          "1",
+          "2"
+        ],
+        "p": [
+          "0",
+          "5"
+        ]
+      },
+      "certified_boxes": [],
+      "excluded_boxes": [
+        {
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "0",
+              "5/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "35/8",
+              "5"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "5/8",
+              "5/4"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "5/4",
+              "15/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "5/2",
+              "25/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "25/8",
+              "15/4"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "15/4",
+              "35/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "5/8",
+              "15/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "15/8",
+              "35/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "65/16",
+              "35/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "15/16",
+              "5/4"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "15/8",
+              "35/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "35/16",
+              "5/2"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "35/16",
+              "5/2"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "5/2",
+              "45/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "25/8",
+              "55/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "55/16",
+              "15/4"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "15/4",
+              "65/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "5/4",
+              "45/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "55/32",
+              "15/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "75/32",
+              "5/2"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "45/16",
+              "95/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "15/16",
+              "35/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "35/32",
+              "5/4"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "55/32",
+              "15/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "65/32",
+              "35/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "75/32",
+              "5/2"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "85/32",
+              "45/16"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "45/16",
+              "95/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "15/8",
+              "2"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        },
+        {
+          "box": {
+            "x": [
+              "15/8",
+              "2"
+            ],
+            "p": [
+              "25/8",
+              "105/32"
+            ]
+          },
+          "reason": "An equation excludes a common root."
+        }
+      ],
+      "unresolved_boxes": [
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "105/32",
+              "55/16"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "55/16",
+              "115/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "115/32",
+              "15/4"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "15/4",
+              "125/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "125/32",
+              "65/16"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "15/16",
+              "35/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "35/32",
+              "5/4"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "5/4",
+              "45/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "5/4",
+              "45/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "55/32",
+              "15/8"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "15/8",
+              "65/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "15/8",
+              "65/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "65/32",
+              "35/16"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "75/32",
+              "5/2"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "5/2",
+              "85/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "5/2",
+              "85/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "85/32",
+              "45/16"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "45/16",
+              "95/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "15/8"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        },
+        {
+          "box": {
+            "x": [
+              "7/4",
+              "15/8"
+            ],
+            "p": [
+              "25/8",
+              "105/32"
+            ]
+          },
+          "reason": "Division denominator contains zero.",
+          "root_verified": false
+        }
+      ],
+      "newton_checks": [
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "0",
+              "5"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "0",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "5/2",
+              "5"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "0",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "5/4",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "5/2",
+              "15/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "15/4",
+              "5"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "0",
+              "5/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "5/8",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "5/4",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "15/8",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "5/2",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "25/8",
+              "15/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "15/4",
+              "35/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ],
+            "p": [
+              "35/8",
+              "5"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "5/8",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "5/8",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "5/4",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "5/4",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "15/8",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "15/8",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "5/2",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "5/2",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "25/8",
+              "15/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "25/8",
+              "15/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "15/4",
+              "35/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "15/4",
+              "35/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "5/8",
+              "15/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "15/16",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "5/4",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "25/16",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "15/8",
+              "35/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "3/2"
+            ],
+            "p": [
+              "35/16",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "15/8",
+              "35/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "35/16",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "5/2",
+              "45/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "45/16",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "25/8",
+              "55/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "55/16",
+              "15/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "15/4",
+              "65/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "2"
+            ],
+            "p": [
+              "65/16",
+              "35/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "15/16",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "15/16",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "5/4",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "5/4",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "25/16",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "25/16",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "15/8",
+              "35/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "15/8",
+              "35/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "35/16",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "35/16",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "35/16",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "35/16",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "5/2",
+              "45/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "5/2",
+              "45/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "45/16",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "45/16",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "25/8",
+              "55/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "25/8",
+              "55/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "55/16",
+              "15/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "55/16",
+              "15/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "15/4",
+              "65/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "15/4",
+              "65/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "15/16",
+              "35/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "35/32",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "5/4",
+              "45/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "5/4",
+              "45/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "5/4"
+            ],
+            "p": [
+              "55/32",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "55/32",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "15/8",
+              "65/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "65/32",
+              "35/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "5/4",
+              "3/2"
+            ],
+            "p": [
+              "75/32",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "75/32",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "5/2",
+              "85/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "85/32",
+              "45/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "45/16",
+              "95/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "7/4"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "45/16",
+              "95/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "25/8",
+              "105/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "105/32",
+              "55/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "55/16",
+              "115/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "115/32",
+              "15/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "15/4",
+              "125/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "2"
+            ],
+            "p": [
+              "125/32",
+              "65/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "15/16",
+              "35/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "15/16",
+              "35/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "35/32",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "35/32",
+              "5/4"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "5/4",
+              "45/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "5/4",
+              "45/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "45/32",
+              "25/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "1",
+              "9/8"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "9/8",
+              "5/4"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "25/16",
+              "55/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "55/32",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "55/32",
+              "15/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "15/8",
+              "65/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "15/8",
+              "65/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "65/32",
+              "35/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "65/32",
+              "35/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "5/4",
+              "11/8"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "11/8",
+              "3/2"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "35/16",
+              "75/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "75/32",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "75/32",
+              "5/2"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "5/2",
+              "85/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "5/2",
+              "85/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "85/32",
+              "45/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "85/32",
+              "45/16"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "45/16",
+              "95/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "45/16",
+              "95/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "3/2",
+              "13/8"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "13/8",
+              "7/4"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "15/8"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "15/8",
+              "2"
+            ],
+            "p": [
+              "95/32",
+              "25/8"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "UNRESOLVED",
+          "reason": "Division denominator contains zero.",
+          "box": {
+            "x": [
+              "7/4",
+              "15/8"
+            ],
+            "p": [
+              "25/8",
+              "105/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        },
+        {
+          "status": "NO_ROOT",
+          "reason": "An equation excludes a common root.",
+          "box": {
+            "x": [
+              "15/8",
+              "2"
+            ],
+            "p": [
+              "25/8",
+              "105/32"
+            ]
+          },
+          "history": [],
+          "root_verified": false,
+          "unique": false
+        }
+      ],
+      "search_complete": false,
+      "subdivisions": 64,
+      "scope": "Program output-zero equations on the recorded nominal path, separate from critical boundaries.",
+      "equation_source": "program_outputs",
+      "jacobian_shape": [
+        1,
+        2
+      ],
+      "system_type": "underdetermined",
+      "elapsed_seconds": 0.42199999999138527,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Symbolic Differentiation",
+      "status": "UNRESOLVED",
+      "reason": "Some joint boxes remain unresolved; no root is certified there."
+    },
+    "differentiation_method": "Symbolic Differentiation",
+    "newton_framework": {
+      "name": "Generalized vector Interval Newton framework",
+      "boundary_method": "Componentwise Interval Newton; each boundary searched separately",
+      "output_method": "Selected square-block Interval Newton with interval parameters",
+      "jacobian_shape": [
+        1,
+        2
+      ],
+      "operators_observed": [],
+      "output_status": "UNRESOLVED",
+      "boundary_complete": true,
+      "output_complete": false,
+      "compatibility_policy": "A subsystem certificate alone is insufficient. A common-root certificate requires verified regularity and either an exact common-point zero or inclusion plus exact identities for every extra equation.",
+      "unresolved_policy": "Singular, unsupported, or budget-limited boxes remain unresolved; a small box or residual is not an existence proof."
+    },
+    "newton_elapsed_seconds": 0.8440000000118744
+  },
+  "candidates": {
+    "mode": "vector_interval_candidates",
+    "variables": [
+      "x",
+      "p"
+    ],
+    "dimension": 2,
+    "initial_box": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "p": [
+        "0",
+        "5"
+      ]
+    },
+    "epsilon": "1/20",
+    "excluded_neighborhoods": [
+      {
+        "x": [
+          "19/20",
+          "41/20"
+        ],
+        "p": [
+          "19/20",
+          "81/20"
+        ]
+      }
+    ],
+    "candidate_boxes": [
+      {
+        "box": {
+          "x": [
+            "1",
+            "2"
+          ],
+          "p": [
+            "0",
+            "19/20"
+          ]
+        },
+        "status": "CANDIDATE"
+      },
+      {
+        "box": {
+          "x": [
+            "1",
+            "2"
+          ],
+          "p": [
+            "81/20",
+            "5"
+          ]
+        },
+        "status": "CANDIDATE"
+      }
+    ],
+    "complete": true,
+    "selection": "all_boxes",
+    "reason": "",
+    "scope": "Joint boxes after epsilon boundary exclusion. Smoothness is checked by Verify.",
+    "workflow_step": 5,
+    "task": "Form candidate input intervals",
+    "region_kind": "epsilon_candidates",
+    "c1_certified": false,
+    "trust_region_status": "NOT_VERIFIED",
+    "newton_coverage_used": true,
+    "newton_coverage_complete": true,
+    "unresolved_boxes": [],
+    "nominal_point_in_candidates": true,
+    "elapsed_seconds": 0.39100000000325963,
+    "time_limit_seconds": 60
+  },
+  "verification": {
+    "mode": "vector_box_verification",
+    "variables": [
+      "x",
+      "p"
+    ],
+    "boxes": [
+      {
+        "interval": "{'x': ['1', '2'], 'p': ['0', '19/20']}",
+        "contains_nominal": true,
+        "status": "CERTIFIED",
+        "nominal_path": "YES",
+        "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+        "counterexample": null,
+        "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+        "nominal_path_counterexample": null,
+        "samples_checked": 5,
+        "certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ],
+              "p": [
+                "0",
+                "19/20"
+              ]
+            },
+            "output_bounds": {
+              "n7": [
+                "1/4",
+                "20"
+              ]
+            },
+            "same_nominal_path": true
+          }
+        ],
+        "unresolved_pieces": [],
+        "path_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ],
+              "p": [
+                "0",
+                "19/20"
+              ]
+            }
+          }
+        ],
+        "path_unresolved_pieces": [],
+        "smoothness": "YES",
+        "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+        "smoothness_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ],
+              "p": [
+                "0",
+                "19/20"
+              ]
+            }
+          }
+        ],
+        "smoothness_unresolved_pieces": [],
+        "verified_region": "CERTIFIED",
+        "box": {
+          "x": [
+            "1",
+            "2"
+          ],
+          "p": [
+            "0",
+            "19/20"
+          ]
+        },
+        "exact_bounds": {
+          "x": [
+            "1",
+            "2"
+          ],
+          "p": [
+            "0",
+            "19/20"
+          ]
+        },
+        "defined_outputs": "YES"
+      },
+      {
+        "interval": "{'x': ['1', '2'], 'p': ['81/20', '5']}",
+        "contains_nominal": false,
+        "status": "CERTIFIED",
+        "nominal_path": "YES",
+        "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+        "counterexample": null,
+        "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+        "nominal_path_counterexample": null,
+        "samples_checked": 5,
+        "certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ],
+              "p": [
+                "81/20",
+                "5"
+              ]
+            },
+            "output_bounds": {
+              "n7": [
+                "-20",
+                "-1/4"
+              ]
+            },
+            "same_nominal_path": true
+          }
+        ],
+        "unresolved_pieces": [],
+        "path_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ],
+              "p": [
+                "81/20",
+                "5"
+              ]
+            }
+          }
+        ],
+        "path_unresolved_pieces": [],
+        "smoothness": "YES",
+        "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+        "smoothness_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ],
+              "p": [
+                "81/20",
+                "5"
+              ]
+            }
+          }
+        ],
+        "smoothness_unresolved_pieces": [],
+        "verified_region": "CERTIFIED",
+        "box": {
+          "x": [
+            "1",
+            "2"
+          ],
+          "p": [
+            "81/20",
+            "5"
+          ]
+        },
+        "exact_bounds": {
+          "x": [
+            "1",
+            "2"
+          ],
+          "p": [
+            "81/20",
+            "5"
+          ]
+        },
+        "defined_outputs": "YES"
+      }
+    ],
+    "scope": "All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked separately. A verified region requires all three. Certificates concern real arithmetic, not Python floating-point behavior.",
+    "verification_version": 2,
+    "totals": {
+      "CERTIFIED": 2,
+      "UNSAFE": 0,
+      "UNKNOWN": 0
+    },
+    "verified_region_totals": {
+      "CERTIFIED": 2,
+      "UNSAFE": 0,
+      "UNKNOWN": 0
+    },
+    "excluded_neighborhoods": [
+      {
+        "x": [
+          "19/20",
+          "41/20"
+        ],
+        "p": [
+          "19/20",
+          "81/20"
+        ]
+      }
+    ],
+    "epsilon": "1/20"
+  },
+  "elapsed": 1.235000000015134
+}

@@ -1,0 +1,68 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Case Studies}
+\label{sec:validation}
+\label{sec:newton_case_studies}
+
+The following five cases reproduce the method selection described in
+Section~\ref{subsubsec:boundary_interval_newton}. Each starts with Python
+source and an input domain, derives the equations and derivative enclosures,
+performs every contraction up to the stated stopping condition, and identifies
+the precise final conclusion. Each then forms candidate input boxes and
+independently verifies the trust region. The first case uses the supplied
+\texttt{conditional\_sine} program and its branch boundary;
+the next three concern simultaneous program-output zeros. The fifth case
+adds a finite while-loop simulation, including its recorded iterations,
+guard boundaries, and final verified trust region. Thus a boundary
+enclosure, a unique output root, and a parameterized root patch are not
+interchangeable results.
+
+All cases use symbolic differentiation, $\tau=10^{-8}$, at most $50$ local
+iterations, and limits of $32$ subdivisions and $30$ seconds per search.
+The selected domain contains the stated nominal input. The worked boundary
+contractions and certified output-root searches require no subdivision.
+The separate automatic output-zero searches for conditional sine and the
+while-loop example reach their $32$-subdivision limits; their unresolved
+results are reported in the respective cases.
+Polynomial output
+expressions are defined and continuously differentiable everywhere, and
+there are no branch or loop guards to verify in those three output-root cases.
+Candidate formation uses $\varepsilon=0.05$. Independent verification
+uses $30$ seconds per candidate, at most $10000$ diagnostic samples and
+$64$ box subdivisions; the interval proof, not sampling, grants certification.
+None of these verification budgets is exhausted.
+
+No additional admissible-output range is imposed in these examples.
+Here a verified trust region $\mathcal V$ consists of inputs for which
+outputs are defined, the represented program is C1, and its execution agrees
+with the nominal path. A zero of a smooth output alone is not excluded.
+For comparison, each case also gives an equal-radius box
+\[
+ X(\rho)=\prod_j[x_j^\circ-\rho,x_j^\circ+\rho]\subseteq\mathcal V.
+\]
+The reported inscribed radius is measured within the returned certified
+box; it is not a claim of a globally maximal program domain.
+
+Fractions in the derivations expose the exact rational Newton images before
+the implementation's outward rounding to its $60$-digit decimal grid.
+Short fractions denote the ideal rational images. Decimal root-enclosure
+displays are rounded outwards from the actual stored histories, whereas
+displayed verified input subboxes are rounded inwards. Midpoints and
+residuals marked $\approx$ are rounded for readability.
+Rounded table entries are never substituted into the next iteration.
+The local operator, final status, iteration count, candidate boxes, and
+definedness/C1/path verification results were checked against the implemented
+graph-to-equation, candidate-formation, and independent verification workflows.
+The root-excluding candidates selected in Sections~\ref{sec:case_matrix_newton}
+and~\ref{sec:case_krawczyk_fallback} are explicit conservative selections
+passed directly to \emph{Verify}. The other cases use the system's returned
+boundary-based candidates.
+
+\subfile{case_studies/01_componentwise_interval_newton.tex}
+\subfile{case_studies/02_matrix_interval_newton.tex}
+\subfile{case_studies/03_selected_square_block_interval_newton.tex}
+\subfile{case_studies/04_preconditioned_krawczyk_fallback.tex}
+\subfile{case_studies/05_loop_verified_trust_region.tex}
+\end{document}

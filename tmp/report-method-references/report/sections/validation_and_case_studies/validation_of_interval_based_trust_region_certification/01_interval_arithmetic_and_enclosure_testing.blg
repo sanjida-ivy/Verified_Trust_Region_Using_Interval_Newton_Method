@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: 01_interval_arithmetic_and_enclosure_testing.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 20 items.
+Database file #1: ../../../references.bib
+You've used 3 entries,
+            2773 wiz_defined-function locations,
+            616 strings with 5494 characters,
+and the built_in function-call counts, 1360 in all, are:
+= -- 121
+> -- 70
+< -- 1
++ -- 24
+- -- 21
+* -- 115
+:= -- 222
+add.period$ -- 13
+call.type$ -- 3
+change.case$ -- 15
+chr.to.int$ -- 3
+cite$ -- 6
+duplicate$ -- 62
+empty$ -- 112
+format.name$ -- 24
+if$ -- 276
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 4
+newline$ -- 27
+num.names$ -- 12
+pop$ -- 27
+preamble$ -- 1
+purify$ -- 13
+quote$ -- 0
+skip$ -- 43
+stack$ -- 0
+substring$ -- 46
+swap$ -- 3
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 28
+warning$ -- 0
+while$ -- 12
+width$ -- 0
+write$ -- 54

@@ -1,0 +1,128 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Intermediate-Node Comparison}
+\label{sec:intermediate_node_comparison}
+
+Intermediate-node comparison verifies that every executed numerical expression in the original Python program has a unique, value-equivalent correspondence in the generated computation graph, thereby detecting conversion errors that may be hidden by a correct final output.
+
+\paragraph{Methodological basis.}
+The test adopts the principle of \emph{translation validation}, in which the result of an individual program transformation is checked against its source representation instead of attempting to prove the complete translator correct \cite{Pnueli1998TranslationValidation}. Necula demonstrated that comparing program representations before and after transformation can both verify semantic preservation and help isolate transformation errors \cite{Necula2000TranslationValidation}. Furthermore, validation across loops requires explicit treatment of repeated computations and execution order because the same source expression may be evaluated multiple times \cite{Tristan2009VerifiedValidation}. Based on these principles, the present test compares intermediate values and their structural correspondences rather than relying only on the final program output.
+
+\paragraph{Validation procedure.}
+For each test program and nominal input, the following procedure is applied:
+
+\begin{enumerate}
+\item The original, unmodified Python program is executed to obtain the reference output.
+
+
+\item A separately instrumented CPython execution records every executed numerical expression together with its abstract-syntax-tree source location, value, and dynamic occurrence number.
+
+\item The final outputs of the unmodified and instrumented executions are compared. The test is rejected if these outputs differ because this may indicate instrumentation interference or nondeterministic execution.
+
+\item The same program and input are converted into a computation graph. All generated graph nodes are then replayed, including intermediate operations that do not contribute to the final output.
+
+\item Native Python events are matched to graph results using the source location and dynamic occurrence number. This distinguishes repeated evaluations of the same expression inside branches and loops.
+
+\item For every matched event, the validator checks the result shape, node-reference validity, node existence, reference uniqueness, and availability of a numerical graph value.
+
+\item The native Python value and the replayed graph value are compared numerically. The earliest structural or numerical mismatch is reported as the \texttt{first\_divergence}.
+
+
+\end{enumerate}
+
+For a native Python value \(v_{\mathrm{py}}\) and its corresponding replayed graph value \(v_{\mathrm{g}}\), numerical agreement is defined as
+\begin{equation}
+\left|v_{\mathrm{py}}-v_{\mathrm{g}}\right|
+\leq
+\max\left(
+\varepsilon_{\mathrm{abs}},
+\varepsilon_{\mathrm{rel}}
+\max\left(
+|v_{\mathrm{py}}|,
+|v_{\mathrm{g}}|
+\right)
+\right),
+\label{eq:intermediate_node_isclose}
+\end{equation}
+following the definition of Python's \texttt{math.isclose} function \cite{PythonMathIsClose}. The default tolerances are
+\(\varepsilon_{\mathrm{abs}}=10^{-10}\) and
+\(\varepsilon_{\mathrm{rel}}=10^{-9}\). Both tolerances must be finite and non-negative, while the relative tolerance must satisfy
+\(0\leq\varepsilon_{\mathrm{rel}}<1\). A positive absolute tolerance is required for meaningful comparisons near zero \cite{PythonMathIsClose}.
+
+\paragraph{Pass criteria.}
+Event-level and value-level correspondence coverage are calculated as
+\begin{equation}
+C_{\mathrm{event}}
+=
+\frac{N_{\mathrm{matched\ events}}}
+{N_{\mathrm{numerical\ source\ events}}},
+\qquad
+C_{\mathrm{value}}
+=
+\frac{N_{\mathrm{matched\ values}}}
+{N_{\mathrm{numerical\ source\ values}}}.
+\label{eq:intermediate_coverage}
+\end{equation}
+
+A test case passes only if
+\begin{equation}
+C_{\mathrm{event}}=1,
+\qquad
+C_{\mathrm{value}}=1,
+\qquad
+N_{\mathrm{structural\ failures}}=0,
+\qquad
+N_{\mathrm{numerical\ failures}}=0.
+\end{equation}
+Consequently, missing, invalid, duplicate, or unreplayed node references and result-shape mismatches are explicit validation failures and cannot be silently skipped.
+
+\begin{table}[tbp]
+\centering
+\caption{Intermediate-node comparison coverage and results.}
+\label{tab:intermediate_node_results}
+\begin{tabular}{p{0.25\linewidth}p{0.55\linewidth}c}
+\toprule
+\textbf{Test case} & \textbf{Validated property} & \textbf{Result} \\
+\midrule
+Arithmetic operations
+& Intermediate and final numerical values agree with native Python execution.
+& PASS \\
+
+Branches and loops
+& Executed paths, repeated source expressions, and dynamic occurrence order are preserved.
+& PASS \\
+
+Unused operation
+& An executed operation is compared even when its value does not affect the final output.
+& PASS \\
+
+Cancellation-hidden error
+& An incorrect intermediate multiplication is detected although later subtraction produces the correct final output.
+& PASS \\
+
+Missing reference
+& A source event without a corresponding graph node is rejected and reported as the first divergence.
+& PASS \\
+
+Duplicate reference
+& Reuse of the same graph reference for different source events is detected.
+& PASS \\
+
+Shape mismatch
+& A disagreement between the numbers of Python and graph result leaves is detected.
+& PASS \\
+
+Tolerance validation
+& Negative, non-finite, or invalid relative and absolute tolerances are rejected.
+& PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+All valid regression cases achieved complete structural correspondence and numerically equivalent intermediate values. Conversely, all injected structural and numerical faults were rejected and localized at their earliest observable divergence. In particular, the cancellation test demonstrated the limitation of output-only validation: two erroneous intermediate multiplication results cancelled during the final subtraction and produced the expected final output, while intermediate-node comparison still identified the first faulty multiplication. The intermediate-node comparison was therefore recorded as \textbf{PASS} in the computation-graph conversion validation.
+
+The primary validation path uses intermediate values captured from a separately instrumented native CPython execution. A secondary trace--replay consistency test compares graph replay results with nominal values stored by the tracing process. Because those nominal values and the graph originate from the same tracing execution, this secondary test is not considered an independent source-level oracle.
+\end{document}

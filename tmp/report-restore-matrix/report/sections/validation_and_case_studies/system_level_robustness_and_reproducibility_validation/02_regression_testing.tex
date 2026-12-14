@@ -1,0 +1,34 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+
+\subsubsection{Regression Testing}
+
+Regression testing re-executes previously validated cases after software modifications to detect unintended changes in established behaviour and to preserve confidence in the verification pipeline \cite{Rothermel1996,Yoo2012}. It is particularly important when modifications to one component may unintentionally affect behaviour elsewhere in the system \cite{Rothermel1996}.
+
+In the present framework, validated simulation cases and their expected
+certification results are retained as a reference baseline. After changes to
+tracing, computation-graph conversion, constraint generation, interval
+evaluation, or Interval Newton certification, the complete pipeline is rerun
+and compared with this baseline. The comparison includes the computation
+graph, execution path, nominal outputs, generated constraints, certified
+radius $\rho_{\mathrm{safe}}$, limiting constraint, and final certification
+result. Any unexplained difference is treated as a regression; intentional
+behavioural changes require an explicit and documented baseline update.
+
+The final regression command was
+\begin{verbatim}
+python -m pytest -q
+\end{verbatim}
+and completed with \texttt{467 passed, 663 subtests passed, 0 failed}. The
+corrections covered source-layout imports in tests, current case-study metadata
+and configuration, discovery of power constraints, conservative overflow
+handling, and preservation of floating-point residual uncertainty during
+affine propagation. This clean run is implementation evidence for the tested
+configurations; it does not prove universal correctness for every Python
+program, platform, or numerical input.
+
+
+% ------------------------------------------------------------
+\end{document}

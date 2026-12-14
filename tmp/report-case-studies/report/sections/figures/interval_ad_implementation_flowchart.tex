@@ -1,0 +1,100 @@
+\documentclass[../../report.tex]{subfiles}
+\begin{document}
+\begin{figure}[p]
+\centering
+\begingroup
+\definecolor{adblue}{RGB}{0,84,159}
+\definecolor{adgreen}{RGB}{26,115,76}
+\begin{tikzpicture}[
+ yscale=1.2,
+ stage/.style={draw=adblue,rounded corners=2pt,fill=adblue!4,
+  text width=12.0cm,align=center,font=\linespread{1}\fontsize{8}{10}\selectfont,inner sep=5pt},
+ half/.style={stage,text width=5.55cm},
+ alternative/.style={half,draw=adgreen,fill=adgreen!5},
+ flow/.style={-{Stealth[length=2mm]},thick,draw=adblue},
+ tag/.style={font=\fontsize{8}{9}\selectfont,fill=white,inner sep=2pt}]
+\node[stage,fill=adblue!12] (graph) at (0,0)
+ {\textbf{Validated computation graph $\Gamma_{P,m}$, scalar constraints, input box}\\
+ $c=v$ or $c=a-b$; retain operation domains and recorded branch gaps};
+\node[stage] (select) at (0,-1.3)
+ {\textbf{Select Forward, Reverse, or Auto; consult the gradient cache}\\
+ On a miss, use one of the following paths for the requested scalar function};
+\node[half] (fseed) at (-3.25,-2.95)
+ {\textbf{Forward: initialise input tangents}\\
+ Participating inputs; batches up to 16.\\
+ Seed direction $i$: $\dot{\mathcal I}_{x_j,i}=[\delta_{ji},\delta_{ji}]$.\\
+ Literal tangents are zero.};
+\node[half] (rvalue) at (3.25,-2.95)
+ {\textbf{Reverse: replay interval values}\\
+ Evaluate missing ancestors dependency first.\\
+ Retain values and append nodes to the tape.\\
+ Reuse the tape for the same graph and box.};
+\node[half] (fprop) at (-3.25,-5.05)
+ {\textbf{Evaluate values and propagate tangents}\\
+ Dependency-first recursion; memoise results.\\
+ Apply explicit operation rules.\\
+ Decided \texttt{if}: selected branch only.\\
+ Ambiguous \texttt{if}: hull branch tangents.};
+\node[half] (rseed) at (3.25,-5.05)
+ {\textbf{Initialise a fresh adjoint map}\\
+ $c=v$: seed $v$ with $+1$.\\
+ $c=a-b$: seed $a$ with $+1$, $b$ with $-1$.\\
+ Absent adjoints are zero; literals are not seeded.};
+\node[half] (fread) at (-3.25,-7.15)
+ {\textbf{Extract and combine gradient components}\\
+ $c=v$: $D_i=\dot{\mathcal I}_{v,i}$.\\
+ $c=a-b$: $D_i=\dot{\mathcal I}_{a,i}-\dot{\mathcal I}_{b,i}$.\\
+ Combine seed batches; other inputs remain zero.};
+\node[half] (rprop) at (3.25,-7.15)
+ {\textbf{Traverse the tape in reverse order}\\
+ $\bar{\mathcal I}_{a_r}\mathrel{+}=A_{v,r}\bar{\mathcal I}_v$.\\
+ Add all shared-reference contributions.\\
+ Skip absent/zero adjoints and zero partials.\\
+ Read $D_i=\bar{\mathcal I}_{x_i}$ at inputs.};
+\node[stage] (gradient) at (0,-9.25)
+ {\textbf{Constraint input-derivative intervals $D_i(X)$}\\
+ Cache by graph, exact box, and scalar function; reuse for both target sides.\\
+ Slope hulls at ambiguous/nonsmooth nodes do not establish a classical derivative.};
+\node[stage,fill=adblue!8,text width=10.5cm] (gate) at (0,-10.8)
+ {\textbf{Do all constraints pass the affine-structure and finite-gradient gate?}\\
+ Assessed on the search-upper-bound box; validity determines the solver route};
+\node[half] (newton) at (-3.25,-13.0)
+ {\textbf{Interval Newton radius-cell refinement}\\
+ Requery AD on $X(\sup R)$ for each radius cell.\\
+ $D_\rho(R)=\sum_i |D_i(X(\sup R))|$.\\
+ If $0\notin D_\rho$: form $N(R)$ and $R\cap N(R)$.\\
+ Otherwise skip division and subdivide.};
+\node[alternative] (bisect) at (3.25,-13.0)
+ {\textbf{Whole-box verified bisection}\\
+ Re-evaluate targets and constraints on trial boxes.\\
+ Retain passing radii.\\
+ The bracket is a containment-check transition,\\
+ not a proven nonlinear root enclosure.};
+\node[stage,fill=adblue!12] (verify) at (0,-15.3)
+ {\textbf{Fresh final whole-box containment check}\\
+ Check all original targets, domain restrictions, and branch requirements.\\
+ Report $\rho_{\mathrm{safe}}$ only with the resulting verification status.};
+\draw[flow] (graph.south)--(select.north);
+\draw[flow] ([xshift=-3.25cm]select.south)--(fseed.north);
+\draw[flow] ([xshift=3.25cm]select.south)--(rvalue.north);
+\foreach \a/\b in {fseed/fprop,fprop/fread,rvalue/rseed,rseed/rprop}
+ \draw[flow] (\a.south)--(\b.north);
+\draw[flow] (fread.south)--([xshift=-3.25cm]gradient.north);
+\draw[flow] (rprop.south)--([xshift=3.25cm]gradient.north);
+\draw[flow] (gradient.south)--(gate.north);
+\draw[flow] ([xshift=-3.25cm]gate.south)--node[tag,midway]{Yes}(newton.north);
+\draw[flow] ([xshift=3.25cm]gate.south)--node[tag,midway]{No}(bisect.north);
+\draw[flow] (newton.east)--node[tag,above]{Unresolved}(bisect.west);
+\draw[flow] (newton.south)--([xshift=-3.25cm]verify.north);
+\draw[flow] (bisect.south)--([xshift=3.25cm]verify.north);
+\end{tikzpicture}
+\endgroup
+\caption[Implemented Forward and Reverse Interval AD paths to radius verification.]{
+Implemented Forward and Reverse Interval AD paths from the computation graph
+to constraint-gradient intervals and radius verification. The backend paths
+are alternatives. Initial gradient evaluation assesses eligibility; Newton
+probes request updated box-dependent gradients from the same derivative
+service. Branch and domain constraints are checked separately from AD.}
+\label{fig:implemented_interval_ad_paths}
+\end{figure}
+\end{document}

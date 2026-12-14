@@ -23,8 +23,8 @@ class IntervalVerificationRoutingTests(unittest.TestCase):
         self.assertEqual(result['status'], 'VERIFIED')
         self.assertEqual(len(result['verified_intervals']['x']['intervals']), 2)
 
-    def test_interval_package_only_exports_root_conversion(self):
+    def test_interval_package_exports_root_conversion_and_path_paving(self):
         import Find_Cont_Diff_Interval as intervals
-        self.assertEqual(intervals.__all__, ['candidates_from_newton'])
+        self.assertEqual(intervals.__all__, ['candidates_from_newton', 'find_nominal_path_region'])
         self.assertIs(intervals.candidates_from_newton, candidates_from_newton)
         self.assertFalse(hasattr(intervals, 'verify_intervals'))

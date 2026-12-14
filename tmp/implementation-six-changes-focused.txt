@@ -1,0 +1,58 @@
+test_abs_requires_zero_exclusion (tests.test_region_verification.RegionVerificationTests.test_abs_requires_zero_exclusion) ... ok
+test_affine_complete_box (tests.test_region_verification.RegionVerificationTests.test_affine_complete_box) ... ok
+test_comparison_endpoint_is_not_a_c1_certificate (tests.test_region_verification.RegionVerificationTests.test_comparison_endpoint_is_not_a_c1_certificate) ... ok
+test_coupled_cartesian_product_is_checked_jointly (tests.test_region_verification.RegionVerificationTests.test_coupled_cartesian_product_is_checked_jointly) ... ok
+test_integer_quotient_endpoints_are_rejected (tests.test_region_verification.RegionVerificationTests.test_integer_quotient_endpoints_are_rejected) ... ok
+test_inverse_trig_requires_open_domain (tests.test_region_verification.RegionVerificationTests.test_inverse_trig_requires_open_domain) ... ok
+test_log_and_division_require_valid_domain (tests.test_region_verification.RegionVerificationTests.test_log_and_division_require_valid_domain) ... ok
+test_loops_fail_closed_for_c1 (tests.test_region_verification.RegionVerificationTests.test_loops_fail_closed_for_c1) ... FAIL
+test_nonlinear_hole_is_not_missed (tests.test_region_verification.RegionVerificationTests.test_nonlinear_hole_is_not_missed) ... ok
+test_scalar_truth_at_zero_is_not_c1 (tests.test_region_verification.RegionVerificationTests.test_scalar_truth_at_zero_is_not_c1) ... ok
+test_sqrt_requires_positive_argument_for_c1 (tests.test_region_verification.RegionVerificationTests.test_sqrt_requires_positive_argument_for_c1) ... ok
+test_unused_executed_operation_is_checked (tests.test_region_verification.RegionVerificationTests.test_unused_executed_operation_is_checked) ... ok
+test_boundary_complement_is_c1_checked (tests.test_rectangular_newton.RectangularNewtonTests.test_boundary_complement_is_c1_checked) ... ok
+test_exact_common_root_without_global_dependency (tests.test_rectangular_newton.RectangularNewtonTests.test_exact_common_root_without_global_dependency) ... ok
+test_missing_domain_boundary_is_not_a_c1_certificate (tests.test_rectangular_newton.RectangularNewtonTests.test_missing_domain_boundary_is_not_a_c1_certificate) ... ok
+test_no_root_at_least_squares_stationary_point (tests.test_rectangular_newton.RectangularNewtonTests.test_no_root_at_least_squares_stationary_point) ... ok
+test_overdetermined_analytic_identity (tests.test_rectangular_newton.RectangularNewtonTests.test_overdetermined_analytic_identity) ... ok
+test_polynomial_identity_without_exact_midpoint (tests.test_rectangular_newton.RectangularNewtonTests.test_polynomial_identity_without_exact_midpoint) ... ok
+test_sine_curve_is_certified_with_x_as_parameter (tests.test_rectangular_newton.RectangularNewtonTests.test_sine_curve_is_certified_with_x_as_parameter) ... ok
+test_singular_patch_remains_unresolved (tests.test_rectangular_newton.RectangularNewtonTests.test_singular_patch_remains_unresolved) ... ok
+test_small_incompatible_residual_never_certifies (tests.test_rectangular_newton.RectangularNewtonTests.test_small_incompatible_residual_never_certifies) ... ok
+test_timeout_preserves_initial_box (tests.test_rectangular_newton.RectangularNewtonTests.test_timeout_preserves_initial_box) ... ok
+test_two_equations_three_variables (tests.test_rectangular_newton.RectangularNewtonTests.test_two_equations_three_variables) ... ok
+test_conditional_sine_both_sides_are_safe_on_other_paths (tests.test_joint_verification.JointVerificationTests.test_conditional_sine_both_sides_are_safe_on_other_paths) ... ok
+test_finite_loop_verification_is_preserved (tests.test_joint_verification.JointVerificationTests.test_finite_loop_verification_is_preserved) ... ok
+test_fixed_while_trace_is_verified_jointly (tests.test_joint_verification.JointVerificationTests.test_fixed_while_trace_is_verified_jointly) ... ok
+test_internal_selector_change_is_separate_from_safety (tests.test_joint_verification.JointVerificationTests.test_internal_selector_change_is_separate_from_safety) ... ok
+test_joint_corner_counterexample_is_unsafe (tests.test_joint_verification.JointVerificationTests.test_joint_corner_counterexample_is_unsafe) ... ok
+test_one_dimensional_results_match_original_verifier (tests.test_joint_verification.JointVerificationTests.test_one_dimensional_results_match_original_verifier) ... ok
+test_passing_vector_samples_cannot_certify_hidden_pole (tests.test_joint_verification.JointVerificationTests.test_passing_vector_samples_cannot_certify_hidden_pole) ... ok
+test_safe_alternate_branch_is_verified_with_nominal_path_no (tests.test_joint_verification.JointVerificationTests.test_safe_alternate_branch_is_verified_with_nominal_path_no) ... ok
+test_safety_does_not_assert_smoothness_at_sqrt_endpoint (tests.test_joint_verification.JointVerificationTests.test_safety_does_not_assert_smoothness_at_sqrt_endpoint) ... ok
+test_sample_limit_fails_closed_and_keeps_unfinished_box (tests.test_joint_verification.JointVerificationTests.test_sample_limit_fails_closed_and_keeps_unfinished_box) ... ok
+test_subdivision_resolves_interval_overestimation (tests.test_joint_verification.JointVerificationTests.test_subdivision_resolves_interval_overestimation) ... ok
+test_verify_never_repeats_boundary_root_search (tests.test_joint_verification.JointVerificationTests.test_verify_never_repeats_boundary_root_search) ... ok
+test_conditional_sine_nominal_two_iterations (tests.test_loop_verification.LoopVerificationTests.test_conditional_sine_nominal_two_iterations) ... ok
+test_fixed_range_break (tests.test_loop_verification.LoopVerificationTests.test_fixed_range_break) ... ok
+test_loop_domain_violation_is_unsafe (tests.test_loop_verification.LoopVerificationTests.test_loop_domain_violation_is_unsafe) ... ok
+test_nested_range_continue_break_and_else (tests.test_loop_verification.LoopVerificationTests.test_nested_range_continue_break_and_else) ... ok
+test_nonterminating_region_stays_unknown (tests.test_loop_verification.LoopVerificationTests.test_nonterminating_region_stays_unknown) ... ok
+test_trace_is_indexed_once_instead_of_once_per_node (tests.test_loop_verification.LoopVerificationTests.test_trace_is_indexed_once_instead_of_once_per_node) ... ok
+test_unstable_iteration_count_fails_closed (tests.test_loop_verification.LoopVerificationTests.test_unstable_iteration_count_fails_closed) ... ok
+test_variable_empty_range_cannot_hide_unsafe_body (tests.test_loop_verification.LoopVerificationTests.test_variable_empty_range_cannot_hide_unsafe_body) ... ok
+test_while_exhaustion_and_zero_iterations (tests.test_loop_verification.LoopVerificationTests.test_while_exhaustion_and_zero_iterations) ... ok
+
+======================================================================
+FAIL: test_loops_fail_closed_for_c1 (tests.test_region_verification.RegionVerificationTests.test_loops_fail_closed_for_c1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_region_verification.py", line 66, in test_loops_fail_closed_for_c1
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 44 tests in 1.874s
+
+FAILED (failures=1)

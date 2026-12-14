@@ -1,0 +1,216 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Matrix Interval Newton: A Unique Root of Two Output Equations}
+\label{sec:case_matrix_newton}
+
+\noindent\textbf{1. Source, graph expansion, and method selection.}\par\smallskip
+\begin{lstlisting}[language=Python]
+def f(x, y):
+    return x*x - 2, y - x
+\end{lstlisting}
+Choose $(x^\circ,y^\circ)=(3/2,3/2)$ and $D=[1,2]^2$.
+Graph expansion gives $a=x\cdot x$, $u=a-2$, $v=y-x$, with output vector
+\[
+ \boxed{F(x,y)=\begin{pmatrix}x^2-2\\y-x\end{pmatrix}=0.}
+\]
+At the nominal input, $F=(1/4,0)^T$. There are no critical-operation or
+branch boundaries. Since there are two equations and two inputs, the
+output-root search selects square matrix interval Newton.
+
+\paragraph{2. Initial function and Jacobian enclosures.}
+On $X^{(0)}=[1,2]^2$,
+\[
+ [F](X^{(0)})=
+ \begin{pmatrix}[1,4]-2\\{}[1,2]-[1,2]\end{pmatrix}
+ =\begin{pmatrix}[-1,2]\\{}[-1,1]\end{pmatrix}.
+\]
+Both components contain zero. Differentiate and evaluate:
+\[
+ F'(x,y)=\begin{pmatrix}2x&0\\-1&1\end{pmatrix},\qquad
+ J_0=\begin{pmatrix}[2,4]&[0,0]\\{}[-1,-1]&[1,1]\end{pmatrix}.
+\]
+The interval determinant is $\Delta_0=[2,4]$, excluding zero.
+The implemented adjugate calculation encloses all inverses by
+\[
+ V_0=\frac{1}{[2,4]}
+ \begin{pmatrix}[1,1]&[0,0]\\{}[1,1]&[2,4]\end{pmatrix}
+ =\begin{pmatrix}[1/4,1/2]&[0,0]\\{}[1/4,1/2]&[1/2,2]\end{pmatrix}.
+\]
+The lower-right interval is intentionally not replaced by $1$: the
+implemented interval quotient loses the dependency between numerator and
+denominator, while still enclosing every inverse.
+
+\paragraph{3. Iteration $k=0$: a complete matrix update.}
+\[
+ c_0=\begin{pmatrix}3/2\\3/2\end{pmatrix},\qquad
+ r_0=F(c_0)=\begin{pmatrix}1/4\\0\end{pmatrix}.
+\]
+Calculate the entire correction vector before intersecting either coordinate:
+\[
+ V_0r_0=
+ \begin{pmatrix}[1/4,1/2](1/4)+[0,0](0)\\
+ [1/4,1/2](1/4)+[1/2,2](0)\end{pmatrix}
+ =\begin{pmatrix}[1/16,1/8]\\{}[1/16,1/8]\end{pmatrix}.
+\]
+Hence
+\[
+ N_0=c_0-V_0r_0=[11/8,23/16]^2,\qquad
+ \boxed{X^{(1)}=X^{(0)}\cap N_0=[11/8,23/16]^2.}
+\]
+Since $N_0\subseteq X^{(0)}$ and every matrix in $J_0$ is nonsingular,
+the first iteration already proves a unique common root in $X^{(0)}$.
+The following iterations refine this certified enclosure.
+
+\paragraph{4. Iteration $k=1$: recompute every quantity.}
+The midpoint, residual, determinant, and inverse enclosure are
+\begin{align*}
+ c_1&=(45/32,45/32)^T,&
+ r_1&=(-23/1024,0)^T,\\
+ J_1&=\begin{pmatrix}[11/4,23/8]&0\\-1&1\end{pmatrix},&
+ \Delta_1&=[11/4,23/8],\\
+ V_1&=\begin{pmatrix}[8/23,4/11]&0\\{}[8/23,4/11]&[22/23,23/22]\end{pmatrix}.&&
+\end{align*}
+Entries displayed as $0$, $1$, or $-1$ are point intervals. Then
+\[
+ V_1r_1=
+ \begin{pmatrix}[-23/2816,-1/128]\\{}[-23/2816,-1/128]\end{pmatrix},
+\]
+\[
+ N_1=\left[\frac{45}{32}+\frac1{128},
+                 \frac{45}{32}+\frac{23}{2816}\right]^2
+ =\left[\frac{181}{128},\frac{3983}{2816}\right]^2.
+\]
+Intersecting gives $X^{(2)}=X^{(1)}\cap N_1=N_1$, up to outward grid rounding.
+
+\paragraph{5. Iteration $k=2$: final refinement.}
+For the ideal rational endpoints $a=181/128$, $b=3983/2816$,
+\[
+ c_2=\left(\frac{a+b}{2},\frac{a+b}{2}\right)^T
+     =(7965/5632,7965/5632)^T,
+\]
+\[
+ r_2=(2377/31719424,0)^T,\qquad
+ J_2=\begin{pmatrix}[181/64,3983/1408]&0\\-1&1\end{pmatrix},
+\]
+\[
+ V_2=\begin{pmatrix}
+ [1408/3983,64/181]&0\\
+ [1408/3983,64/181]&[3982/3983,3983/3982]
+ \end{pmatrix}.
+\]
+Both correction components equal
+\[
+ [1408/3983,64/181]\,\frac{2377}{31719424}.
+\]
+Thus, before grid rounding,
+\[
+ N_2=\left[
+ \frac{7965}{5632}-\frac{2377}{31719424}\frac{64}{181},
+ \frac{7965}{5632}-\frac{2377}{31719424}\frac{1408}{3983}
+ \right]^2
+ =\left[\frac{126864143}{89706496},\frac{126896003}{89729024}\right]^2.
+\]
+Write the final root enclosure as an interval column vector, with one row
+for each input. An outward display of the stored intersection is
+\[
+ \boxed{
+ \begin{pmatrix}x^*\\y^*\end{pmatrix}\in X^{(3)}\subseteq R=
+ \begin{pmatrix}
+ [1.41421355929,1.41421356595]\\{}[1.41421355929,1.41421356595]
+ \end{pmatrix}.}
+\]
+The first interval encloses $x^*$ and the second encloses $y^*$.
+They happen to be equal in this example because the second output equation
+requires $y=x$. The interval column vector denotes their Cartesian product;
+it is not a matrix of independent point roots.
+\begin{table}[H]
+ \centering\small
+ \caption{Root enclosures for each coordinate after every matrix Newton update.}
+ \label{tab:case-matrix-history}
+ \begin{tabular}{@{}cll@{}}
+ \toprule
+ Update $k$ & Retained $x$ interval & Retained $y$ interval \\
+ \midrule
+ $0$ & $[11/8,23/16]$ & $[11/8,23/16]$ \\
+ $1$ & $[181/128,3983/2816]$ & $[181/128,3983/2816]$ \\
+ $2$ & $[1.41421355929,1.41421356595]$ &
+ $[1.41421355929,1.41421356595]$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{6. What the root matrix proves.}
+The maximum stored coordinate width is approximately
+$6.653\,10^{-9}<\tau$. The inclusion certificate from iteration $0$
+remains valid; no subdivision was needed. Analytically,
+$x^2=2$ and $y=x$, and the positive domain selects
+\[
+ \begin{pmatrix}x^*\\y^*\end{pmatrix}
+ =\begin{pmatrix}\sqrt2\\\sqrt2\end{pmatrix}\in R,
+ \qquad\texttt{VERIFIED\_ROOT}.
+\]
+The stored certificate is \texttt{NEWTON\_INCLUSION}. It proves one
+common root in the original search box $D$, retained by all subsequent
+intersections. This answers \emph{where the outputs are simultaneously zero}.
+The verified input region answers a different question: \emph{where every
+input gives defined, C1, nominal-path execution}.
+
+\paragraph{7. Distinguish margin expansion from verification.}
+For comparison, expanding the root enclosure by $\varepsilon=0.05$ means
+subtracting $0.05$ from each lower endpoint and adding it to each upper
+endpoint. With $a=1.41421355929$ and $b=1.41421356595$,
+\[
+ \boxed{E=\begin{pmatrix}[a-0.05,b+0.05]\\{}[a-0.05,b+0.05]\end{pmatrix}
+ =\begin{pmatrix}
+ [1.36421355929,1.46421356595]\\{}[1.36421355929,1.46421356595]
+ \end{pmatrix}.}
+\]
+This is an \emph{expanded root box}, not an automatic trust-region
+certificate. The application expands \emph{critical or switching boundary}
+enclosures to construct exclusions. The ordinary output roots in this
+example create no such exclusion. Also, $(1.5,1.5)\notin E$: the expanded
+box is not centred on, and does not contain, the nominal input.
+
+\paragraph{8. Calculate the actual verified input-region matrix.}
+There are no critical or branch boundaries, so candidate formation retains
+the entire original domain:
+\[
+ \mathcal B_{\rm critical}=\varnothing,
+ \qquad C=D=\begin{pmatrix}[1,2]\\{}[1,2]\end{pmatrix}.
+\]
+Independently verify the whole candidate $C$, rather than just the root box:
+\[
+ x\cdot x\in[1,4],\qquad
+ F(C)\subseteq\begin{pmatrix}[-1,2]\\{}[-1,1]\end{pmatrix}.
+\]
+Both outputs are defined everywhere on $C$. Their Jacobian
+\[
+ F'(x,y)=\begin{pmatrix}2x&0\\-1&1\end{pmatrix}
+\]
+is continuous, and there is no branch or loop whose path could change.
+No additional admissible-output range is imposed. The independent checks are
+\[
+ \text{defined outputs: YES},\qquad\text{C1: YES},
+ \qquad\text{nominal path: YES}.
+\]
+The final verified input region is the single interval column vector
+\[
+ \boxed{
+ \begin{pmatrix}x\\y\end{pmatrix}\in\mathcal V
+ =\begin{pmatrix}[1,2]\\{}[1,2]\end{pmatrix},
+ \qquad\texttt{CERTIFIED}.}
+\]
+Every combination $x\in[1,2]$, $y\in[1,2]$ satisfies these properties.
+Both the nominal input and the root are included. The centred inscribed radius is $0.5$:
+\[
+ X(0.5)=\begin{pmatrix}[1.5-0.5,1.5+0.5]\\{}[1.5-0.5,1.5+0.5]\end{pmatrix}
+ =\mathcal V.
+\]
+Thus $R$ encloses the root, $E$ expands that enclosure, and
+$\mathcal V$ is the verified input region. Here $E\subset\mathcal V$, so
+the expanded box also inherits the proved properties after verification;
+it is neither the complete returned region nor a neighbourhood of the
+nominal input.
+\end{document}

@@ -1,0 +1,114 @@
+{
+  "mode": "vector_box_verification",
+  "variables": [
+    "x1",
+    "x2"
+  ],
+  "boxes": [
+    {
+      "interval": "{'x1': ['8/5', '1949999999999/1000000000000'], 'x2': ['1050000000001/1000000000000', '7/5']}",
+      "contains_nominal": true,
+      "status": "CERTIFIED",
+      "nominal_path": "YES",
+      "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+      "counterexample": null,
+      "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+      "nominal_path_counterexample": null,
+      "samples_checked": 5,
+      "certified_pieces": [
+        {
+          "exact_bounds": {
+            "x1": [
+              "8/5",
+              "1949999999999/1000000000000"
+            ],
+            "x2": [
+              "1050000000001/1000000000000",
+              "7/5"
+            ]
+          },
+          "output_bounds": {
+            "n10": [
+              "-1337499999997899999999999/1000000000000000000000000",
+              "762499999996100000000001/1000000000000000000000000"
+            ],
+            "n11": [
+              "-199999999999/625000000000",
+              "3649999999993/5000000000000"
+            ]
+          },
+          "same_nominal_path": true
+        }
+      ],
+      "unresolved_pieces": [],
+      "path_certified_pieces": [
+        {
+          "exact_bounds": {
+            "x1": [
+              "8/5",
+              "1949999999999/1000000000000"
+            ],
+            "x2": [
+              "1050000000001/1000000000000",
+              "7/5"
+            ]
+          }
+        }
+      ],
+      "path_unresolved_pieces": [],
+      "smoothness": "YES",
+      "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+      "smoothness_certified_pieces": [
+        {
+          "exact_bounds": {
+            "x1": [
+              "8/5",
+              "1949999999999/1000000000000"
+            ],
+            "x2": [
+              "1050000000001/1000000000000",
+              "7/5"
+            ]
+          }
+        }
+      ],
+      "smoothness_unresolved_pieces": [],
+      "verified_region": "CERTIFIED",
+      "box": {
+        "x1": [
+          "8/5",
+          "1949999999999/1000000000000"
+        ],
+        "x2": [
+          "1050000000001/1000000000000",
+          "7/5"
+        ]
+      },
+      "exact_bounds": {
+        "x1": [
+          "8/5",
+          "1949999999999/1000000000000"
+        ],
+        "x2": [
+          "1050000000001/1000000000000",
+          "7/5"
+        ]
+      },
+      "defined_outputs": "YES"
+    }
+  ],
+  "scope": "All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked separately. A verified region requires all three. Certificates concern real arithmetic, not Python floating-point behavior.",
+  "verification_version": 2,
+  "totals": {
+    "CERTIFIED": 1,
+    "UNSAFE": 0,
+    "UNKNOWN": 0
+  },
+  "verified_region_totals": {
+    "CERTIFIED": 1,
+    "UNSAFE": 0,
+    "UNKNOWN": 0
+  },
+  "excluded_neighborhoods": [],
+  "epsilon": null
+}

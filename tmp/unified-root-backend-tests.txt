@@ -1,0 +1,218 @@
+2026-12-12 17:24:42.960 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 17:24:42.960 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = -p + sin(x)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-3, 3] ]
+[ [-3, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-3, 3] ]
+[ [-3, 3] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-989992496600445457271572794731261302393679262900521400356363/1000000000000000000000000000000000000000000000000000000000000, 1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_p(X) = 0 - ([-1, 1]) / ([-1, -1])
+N_p(X) = [-1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-3, 3] ]
+[ [-1, 1] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-3, 3] ]
+[ [-1, 1] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x, p
+1. Initial interval vector X_0:
+[ [-3, 3] ]
+[ [-3, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-3, 3] ]
+[ [-3, 3] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix F(m):
+[ [0, 0] ]
+[ [0, 0] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1, 1]  [1, 1] ]
+[ [2, 2]  [2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x, p
+1. Initial interval vector X_0:
+[ [0, 3]  ]
+[ [-3, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 3]  ]
+[ [-3, 3] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 0   ]
+3. Function result matrix F(m):
+[ [3/2, 3/2] ]
+[ [3, 3]     ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1, 1]  [1, 1] ]
+[ [2, 2]  [2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x, p
+1. Initial interval vector X_0:
+[ [-3, 0] ]
+[ [-3, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-3, 0] ]
+[ [-3, 3] ]
+2. Midpoint vector m = mid(X):
+[ -3/2 ]
+[ 0    ]
+3. Function result matrix F(m):
+[ [-3/2, -3/2] ]
+[ [-3, -3]     ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1, 1]  [1, 1] ]
+[ [2, 2]  [2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x, p
+1. Initial interval vector X_0:
+[ [0, 3] ]
+[ [0, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 3] ]
+[ [0, 3] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 3/2 ]
+3. Function result matrix F(m):
+[ [3, 3] ]
+[ [6, 6] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1, 1]  [1, 1] ]
+[ [2, 2]  [2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x, p
+1. Initial interval vector X_0:
+[ [0, 3]  ]
+[ [-3, 0] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 3]  ]
+[ [-3, 0] ]
+2. Midpoint vector m = mid(X):
+[ 3/2  ]
+[ -3/2 ]
+3. Function result matrix F(m):
+[ [0, 0] ]
+[ [0, 0] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1, 1]  [1, 1] ]
+[ [2, 2]  [2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x, p
+1. Initial interval vector X_0:
+[ [-3, 3] ]
+[ [-3, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-3, 3] ]
+[ [-3, 3] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix F(m):
+[ [-3, -3] ]
+[ [1, 1]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1, 1]  [1, 1]   ]
+[ [1, 1]  [-1, -1] ]
+5. Matrix inverse enclosure V(X):
+[ [1/2, 1/2]  [1/2, 1/2]   ]
+[ [1/2, 1/2]  [-1/2, -1/2] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [1, 1]  [1, 1]   ]
+[ [1, 1]  [-1, -1] ]
+-F(m) =
+[ [3, 3]   ]
+[ [-1, -1] ]
+m =
+[ 0 ]
+[ 0 ]
+With values: N(X) = ['0', '0'] - [['[1/2, 1/2]', '[1/2, 1/2]'], ['[1/2, 1/2]', '[-1/2, -1/2]']] * ['[-3, -3]', '[1, 1]']
+Matrix product V(X) F(m):
+[ [-1, -1] ]
+[ [-2, -2] ]
+Enclosed correction s:
+[ [1, 1] ]
+[ [2, 2] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [1, 1] ]
+[ [2, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 1] ]
+[ [2, 2] ]
+Root existence proved: NEWTON_INCLUSION; uniqueness follows from verified Jacobian regularity.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = -p + sin(x)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-10, 10] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-10, 10] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1, 1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_p(X) = 0 - ([-1, 1]) / ([-1, -1])
+N_p(X) = [-1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-1, 1]   ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-1, 1]   ]
+----------------------------------------------------------------------
+Ran 32 tests in 7.788s
+
+OK

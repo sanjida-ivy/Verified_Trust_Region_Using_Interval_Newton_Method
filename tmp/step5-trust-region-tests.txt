@@ -1,0 +1,11 @@
+test_guided_paving_still_covers_the_entire_domain (tests.test_trust_region_step5.DetermineTrustRegionTests.test_guided_paving_still_covers_the_entire_domain) ... ok
+test_incomplete_or_broad_newton_enclosure_never_erases_safe_inputs (tests.test_trust_region_step5.DetermineTrustRegionTests.test_incomplete_or_broad_newton_enclosure_never_erases_safe_inputs) ... ok
+test_newton_bounds_guide_step5_without_repeating_roots_or_step6 (tests.test_trust_region_step5.DetermineTrustRegionTests.test_newton_bounds_guide_step5_without_repeating_roots_or_step6) ... ok
+test_nominal_nonsmooth_point_is_not_claimed_inside_a_trust_region (tests.test_trust_region_step5.DetermineTrustRegionTests.test_nominal_nonsmooth_point_is_not_claimed_inside_a_trust_region) ... ok
+test_output_zero_is_retained_in_smooth_trust_region (tests.test_trust_region_step5.DetermineTrustRegionTests.test_output_zero_is_retained_in_smooth_trust_region) ... ok
+test_step5_rejects_output_roots_or_changed_domain_as_boundary_coverage (tests.test_trust_region_step5.DetermineTrustRegionTests.test_step5_rejects_output_roots_or_changed_domain_as_boundary_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK

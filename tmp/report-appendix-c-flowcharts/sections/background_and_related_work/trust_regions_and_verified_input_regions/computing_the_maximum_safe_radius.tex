@@ -1,0 +1,87 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Computing the Maximum Safe Radius}
+\label{sec:maximum_safe_radius}
+
+A convenient one-parameter family of neighborhoods around the nominal input is
+the equal-radius box
+\begin{equation}
+    X(\rho)
+    =
+    \prod_{i=1}^{n}
+    [m_i-\rho,m_i+\rho],
+    \qquad
+    \rho\geq0 ,
+    \label{eq:equal_radius_box}
+\end{equation}
+which is equivalently the closed
+\(\ell_{\infty}\)-ball
+\begin{equation}
+    X(\rho)
+    =
+    \{x\in\mathbb{R}^{n}:
+    \|x-m\|_{\infty}\leq\rho\}.
+    \label{eq:linfty_radius_box}
+\end{equation}
+Axis-aligned interval boxes and set-membership descriptions of bounded
+uncertainty are standard representations in interval analysis
+\cite{moore2009,jaulin2001}.
+
+Define the verification predicate
+\begin{equation}
+    V(\rho)
+    =
+    \bigl[F(X(\rho))\subseteq Y_{\mathrm{adm}}\bigr]
+    \land
+    \bigwedge_{j=1}^{q}
+    \bigl[C_j(X(\rho))\subseteq S_j\bigr].
+    \label{eq:verification_predicate}
+\end{equation}
+The conceptual largest admissible common radius can then be expressed as
+\begin{equation}
+    \rho^{*}
+    =
+    \sup
+    \left\{
+        \rho\geq0:
+        V(\rho)
+    \right\}.
+    \label{eq:max_safe_radius}
+\end{equation}
+This formulation is analogous to set-inversion problems in which one seeks all
+parameter values satisfying prescribed output constraints
+\cite{jaulin1993,jaulin2001}.
+
+A practical verified algorithm need not establish that the returned radius is
+globally maximal.
+Instead, it may return a conservative value
+\begin{equation}
+    \rho_{\mathrm{safe}}
+    \leq
+    \rho^{*},
+    \label{eq:conservative_radius}
+\end{equation}
+for which the required containment conditions have actually been certified
+\cite{moore2009,rump2010}.
+The distinction between a mathematically maximal feasible radius and a
+conservatively verified radius is therefore important when interpreting the
+reported result.
+
+In the methodology developed later in this work, limiting constraints are
+reformulated as scalar boundary equations in the radius parameter
+\(\rho\), after which Interval Newton analysis is used to localize candidate
+boundaries.
+The final acceptance of a radius is based on verified interval containment
+rather than on the boundary-localization step alone.
+
+For the strict predicate in Equation~\eqref{eq:verification_predicate}, set
+containment must be tested without a numerical tolerance: an enclosure that extends
+outside an admissible set by any amount does not satisfy the certificate.
+Tolerances may be used for stopping criteria, approximate comparisons, or
+diagnostic output, but they are not part of the mathematical statement
+$F(X)\subseteq Y_{\mathrm{adm}}$. Consequently, a software run that retains a
+positive containment tolerance must be described as an approximate audit
+rather than as a strict certificate.
+\end{document}

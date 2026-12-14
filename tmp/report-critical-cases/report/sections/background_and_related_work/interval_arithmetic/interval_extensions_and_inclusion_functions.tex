@@ -1,0 +1,19 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Interval Extensions and Inclusion Functions}
+Let \(f:\mathbb{R}^n\to\mathbb{R}\) be a some real function defined on a domain \(D\subseteq\mathbb{R}^n\).  An \emph{interval extension} (or \emph{inclusion function}) \([f]\) maps interval boxes \(X=[X_1,\dots,X_n]\) to an interval \([f](X)\subseteq\mathbb{R}\) such that 
+\[
+\{f(x): x\in X\}\;\subseteq\;[f](X).
+\]
+In other words, \([f]\) must contain the range of \(f\) over \(X\).  This is often reffered to as the \emph{inclusion property} is a defining requirement (and is clearly satisfied if \([f]\) is \emph{inclusion isotonic}, i.e.\ \(X\subseteq Y \implies [f](X)\subseteq [f](Y)\)).  The Fundamental Theorem of Interval Arithmetic states that if \(f\) is constructed from arithmetic operations and standard functions (e.g.\ \(\exp,\sin\)), for which we know an interval extension that possesses the inclusion property, then the standard interval evaluation of \(f\) (replacing each operation by its interval counterpart) will produce an enclosure of \(f(X)\).  Equivalently, the so-called \emph{natural interval extension} of \(f\) (obtained by substituting intervals for each variable in the algebraic expression of \(f\)) is guaranteed to satisfy \(f(X)\subseteq [f](X)\).  
+
+For example, if \(f(x,y)=x^2+y\) and \(X=[0,1]\), \(Y=[2,3]\), the natural interval extension gives \([f](X,Y) = [0,1]^2 + [2,3] = [0,1]+[2,3]=[2,4]\), which indeed contains \(\{x^2+y: x\in[0,1],y\in[2,3]\}\).  More generally, if \(F\) is any such inclusion function for \(f\), then by definition \(f(X)\subseteq F(X)\).  This set-based interpretation means that interval arithmetic effectively propagates sets through the computation: given an input box \(X\), one can compute an output interval \(F(X)\) with the guarantee 
+\[
+\{\,f(x):x\in X\}
+\;\subseteq\;
+F(X),
+\]
+thereby enclosing all possible outputs for inputs in \(X\).
+\end{document}

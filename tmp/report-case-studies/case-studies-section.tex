@@ -1,0 +1,38 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Case Studies}
+\label{sec:validation}
+\label{sec:newton_case_studies}
+
+The following four cases reproduce the method selection described in
+Section~\ref{subsubsec:boundary_interval_newton}. Each starts with Python
+source and an input domain, derives the equations and derivative enclosures,
+performs every contraction up to the stated stopping condition, and identifies
+the precise final conclusion. The first case concerns a critical boundary;
+the other three concern simultaneous program-output zeros. Thus a boundary
+enclosure, a unique output root, and a parameterized root patch are not
+interchangeable results.
+
+All cases use symbolic differentiation, $\tau=10^{-8}$, at most $50$ local
+iterations, and limits of $32$ subdivisions and $30$ seconds per search.
+The selected domain contains the stated nominal input. These small examples
+terminate without subdivision or exhausted budgets. Polynomial output
+expressions are defined and continuously differentiable everywhere, and
+there are no branch or loop guards to verify in the output-root cases.
+
+Fractions in the derivations expose the exact rational Newton images before
+the implementation's outward rounding to its $60$-digit decimal grid.
+Short fractions denote the ideal rational images; decimal interval displays
+are rounded outwards from the actual stored histories. Midpoints and
+residuals marked $\approx$ are rounded for readability.
+Rounded table entries are never substituted into the next iteration.
+The local operator, final status, iteration count, and zero-subdivision result
+were checked against the implemented graph-to-equation workflow for each case.
+
+\subfile{case_studies/01_componentwise_interval_newton.tex}
+\subfile{case_studies/02_matrix_interval_newton.tex}
+\subfile{case_studies/03_selected_square_block_interval_newton.tex}
+\subfile{case_studies/04_preconditioned_krawczyk_fallback.tex}
+\end{document}

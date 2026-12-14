@@ -1,0 +1,114 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Componentwise Interval Newton: Enclosing a Critical Boundary}
+\label{sec:case_componentwise_newton}
+
+\noindent\textbf{1. Source, nominal execution, and boundary extraction.}\par\smallskip
+\begin{lstlisting}[language=Python]
+def f(x, y):
+    return 1 / (x + y - 3)
+\end{lstlisting}
+Choose $(x^\circ,y^\circ)=(4,4)$ and
+$D=[0,4]\times[0,4]$. The executed graph is
+\[
+ a=x+y,\qquad b=a-3,\qquad f=1/b.
+\]
+At the nominal input, $a=8$, $b=5$, and $f=1/5$.
+The division record requires its denominator to be nonzero, so its boundary is
+\[
+ \boxed{g(x,y)=b=x+y-3=0.}
+\]
+This is one scalar boundary in two input variables. The application therefore
+uses the componentwise boundary contractor, retaining both input intervals.
+
+\paragraph{2. Initial value and derivative tests.}
+Set $X^{(0)}=[0,4]\times[0,4]$. Then
+\[
+ [g](X^{(0)})=[0,4]+[0,4]-3=[-3,5],\qquad0\in[-3,5].
+\]
+Value exclusion is inconclusive. The boundary function itself is a smooth
+polynomial, even though the program is undefined on its zero set. Its gradient is
+\[
+ \frac{\partial g}{\partial x}=1,\qquad
+ \frac{\partial g}{\partial y}=1,\qquad
+ G=([1,1],[1,1]).
+\]
+Both derivative intervals exclude zero, permitting both coordinate updates.
+
+\paragraph{3. First sweep: update $x$, then $y$.}
+Freeze the midpoint and gradient for this sweep:
+\[
+ c=(2,2),\qquad g(c)=2+2-3=1.
+\]
+For $x$, the mean-value and partial-midpoint residuals agree:
+\begin{align*}
+ R_x^{\rm mv}&=1+[1,1]([0,4]-2)=[-1,3],\\
+ R_x^{\rm dir}&=g(2,[0,4])=2+[0,4]-3=[-1,3],\\
+ R_x&=R_x^{\rm mv}\cap R_x^{\rm dir}=[-1,3],\\
+ N_x&=2-\frac{[-1,3]}{[1,1]}=[-1,3],\\
+ X_x&=[0,4]\cap[-1,3]=[0,3].
+\end{align*}
+Use this contracted $X_x$ in the subsequent $y$ residual, retaining $c=(2,2)$:
+\begin{align*}
+ R_y^{\rm mv}&=1+[1,1]([0,3]-2)=[-1,2],\\
+ R_y^{\rm dir}&=g([0,3],2)=[0,3]+2-3=[-1,2],\\
+ R_y&=[-1,2],\qquad
+ N_y=2-\frac{[-1,2]}{[1,1]}=[0,3],\\
+ X_y&=[0,4]\cap[0,3]=[0,3].
+\end{align*}
+Thus $\boxed{X^{(1)}=[0,3]\times[0,3]}$.
+
+\paragraph{4. Second sweep: test for further contraction.}
+Recompute
+\[
+ c=(3/2,3/2),\qquad g(c)=0,\qquad G=([1,1],[1,1]).
+\]
+For each coordinate,
+\begin{align*}
+ R_x&=\bigl(0+[1,1]([0,3]-3/2)\bigr)
+       \cap g(3/2,[0,3])=[-3/2,3/2],\\
+ N_x&=3/2-[-3/2,3/2]=[0,3],\\
+ R_y&=\bigl(0+[1,1]([0,3]-3/2)\bigr)
+       \cap g([0,3],3/2)=[-3/2,3/2],\\
+ N_y&=3/2-[-3/2,3/2]=[0,3].
+\end{align*}
+The intersection is unchanged, so the local sweeps stop.
+\begin{table}[H]
+ \centering\small
+ \caption{Complete componentwise boundary history.}
+ \label{tab:case-componentwise-history}
+ \begin{tabular}{@{}cllll@{}}
+ \toprule
+ Sweep & $c$ & $g(c)$ & $(N_x,N_y)$ & Retained box \\
+ \midrule
+ $0$ & $(2,2)$ & $1$ & $([-1,3],[0,3])$ & $[0,3]^2$ \\
+ $1$ & $(3/2,3/2)$ & $0$ & $([0,3],[0,3])$ & $[0,3]^2$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{5. Final search decision and meaning of the enclosure.}
+The gradient is regular in a coordinate direction, so the search retains
+$B=[0,3]^2$ as conservative coverage. The nominal input $(4,4)\notin B$;
+therefore nominal-point refinement is unnecessary. The only queue entry is
+classified, leaving no unfinished box and no subdivisions:
+\[
+ \boxed{\mathcal B_g=\{[0,3]^2\},\quad\mathcal U_g=\varnothing,
+ \quad\texttt{BOUNDARY\_ENCLOSURE}.}
+\]
+The exact boundary segment is
+\[
+ Z_g=\{(t,3-t):0\le t\le3\}\subset[0,3]^2.
+\]
+For example, $(0,0)\in B$ but $g(0,0)=-3$; the rectangle is an enclosure
+of the segment, not a rectangle of roots. The boundary routine returns
+\texttt{root\_verified=false}; it has not issued an isolated-root certificate.
+Every point of $Z_g$ is a pole of the selected program. The separate output
+equation $1/(x+y-3)=0$ has no defined mathematical solution, since it would
+require $1=0$. This algebraic observation must not be confused with a
+finite-budget output-search status: boxes meeting a pole can remain unresolved
+in that separate search. No verified input region is claimed by this
+boundary calculation.
+\end{document}

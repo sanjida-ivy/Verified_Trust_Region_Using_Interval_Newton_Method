@@ -1,0 +1,112 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Differential Testing}
+\label{sec:differential_testing}
+
+Differential testing verifies whether the Python-to-computation-graph conversion preserves numerical behaviour by executing the original Python function and the generated graph on identical inputs and detecting any disagreement; this is necessary because a structurally valid graph may still implement incorrect computational semantics. The approach follows differential testing, in which comparable implementations serve as mutual test oracles \cite{McKeeman1998Differential}, and is related to translation validation, where the correctness of an individual source-to-target transformation is checked after translation \cite{Pnueli1998TranslationValidation}.
+
+For each test input, the source function is executed directly as the reference implementation. The same input is then supplied to the runtime tracer, a new computation graph is constructed for the executed path, and the graph is evaluated independently. Reconstructing the graph for every input is important because branches and loop iteration counts can alter the generated graph. Test inputs comprise nominal values, seeded random samples within program-specific valid domains, and exact or adjacent floating-point probes around declared boundaries. Restricting generated inputs to valid domains prevents undefined operations from corrupting the comparison oracle, consistent with established randomized compiler-testing practice \cite{Yang2011Csmith}. Adjacent representable values are generated according to IEEE~754 floating-point ordering \cite{ieee754}.
+
+Let \(y_i^{\mathrm{P}}\) and \(y_i^{\mathrm{G}}\) denote the \(i\)-th flattened numerical outputs of the Python execution and graph execution, respectively. The outputs agree when
+
+\begin{equation}
+\left|y_i^{\mathrm{P}}-y_i^{\mathrm{G}}\right|
+\leq
+\tau_{\mathrm{abs}}
++
+\tau_{\mathrm{rel}}\left|y_i^{\mathrm{P}}\right|,
+\qquad i=1,\ldots,m,
+\label{eq:differential_tolerance}
+\end{equation}
+
+where \(\tau_{\mathrm{abs}}\) and \(\tau_{\mathrm{rel}}\) are the absolute and relative tolerances. Combining absolute and relative tolerances prevents an exclusively relative comparison from becoming unreliable near zero while retaining scale sensitivity for larger values \cite{higham2002}.
+
+\begin{algorithm}[tbp]
+\caption{Python--graph differential testing}
+\label{alg:differential_testing}
+\begin{algorithmic}[1]
+\Require Python program \(P\), test inputs \(\mathcal{X}\), tolerances
+         \(\tau_{\mathrm{abs}},\tau_{\mathrm{rel}}\), timeout \(t_{\max}\)
+\ForAll{\(x \in \mathcal{X}\)}
+    \State Execute \(P(x)\) independently and obtain \(y^{\mathrm{P}}\)
+    \State Trace \(P\) using \(x\) and construct computation graph \(G_x\)
+    \State Execute \(G_x(x)\) independently and obtain \(y^{\mathrm{G}}\)
+    \State Normalize scalar, array, mapping, and nested outputs
+    \If{an execution times out, raises an exception, or returns non-finite values}
+        \State Mark the case as \textsc{Fail}
+    \ElsIf{the numbers of normalized outputs differ}
+        \State Mark the case as \textsc{Fail}
+    \ElsIf{Equation~\eqref{eq:differential_tolerance} fails for any output}
+        \State Mark the case as \textsc{Fail}
+    \Else
+        \State Repeat the executions and verify deterministic behaviour
+        \State Mark the case as \textsc{Pass} if all repetitions agree
+    \EndIf
+    \State Store a reproducible diagnostic record for every failed case
+\EndFor
+\State The complete test passes only if every case passes
+\end{algorithmic}
+\end{algorithm}
+
+Table~\ref{tab:differential_criteria} summarizes the implemented validation criteria.
+
+\begin{table}[tbp]
+\centering
+\caption{Differential-testing validation criteria}
+\label{tab:differential_criteria}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Criterion} & \textbf{Validation performed} & \textbf{Failure condition} \\
+\midrule
+Input domain
+&
+Nominal, randomized, and boundary-adjacent inputs are generated within the declared valid domain.
+&
+An explicit case violates the domain, or sufficient valid unique inputs cannot be generated.
+\\
+
+Output structure
+&
+Scalar, vector, matrix, mapping, and nested numerical outputs are normalized to an ordered numerical sequence.
+&
+The Python and graph executions produce different numbers of normalized outputs.
+\\
+
+Numerical agreement
+&
+Each corresponding output is checked using Equation~\eqref{eq:differential_tolerance}.
+&
+At least one output exceeds the permitted absolute--relative tolerance.
+\\
+
+Exceptional behaviour
+&
+Exceptions, non-finite values, and execution timeouts are recorded separately.
+&
+Either execution fails; matching exceptions are diagnostic evidence but do not establish numerical equivalence.
+\\
+
+Determinism
+&
+Both executions are repeated using the same input.
+&
+A repeated execution produces a different output or exception.
+\\
+
+Reproducibility
+&
+The input, seed, source hash, outputs, errors, and execution diagnostics are stored in strict JSON.
+&
+A failed case cannot be reconstructed from its diagnostic record.
+\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Branch decisions and converter events are retained as diagnostic information but are not treated as the differential oracle because Python line traces and computation-graph events use different representations. Detailed control-flow equivalence is therefore evaluated separately under branch and execution-path testing. The overall validation evidence is discussed in Section~\ref{sec:validation_summary}.
+
+A passing result demonstrates agreement between the source program and the generated graph over all tested executions. It does not constitute a proof of equivalence over the complete input domain, since randomized differential testing provides empirical defect-detection evidence rather than exhaustive semantic verification \cite{McKeeman1998Differential,Yang2011Csmith}.
+\end{document}

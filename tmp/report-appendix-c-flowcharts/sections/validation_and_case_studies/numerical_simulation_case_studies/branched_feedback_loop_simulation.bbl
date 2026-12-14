@@ -1,0 +1,46 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alefeld(1984)]{alefeld1984}
+G.~Alefeld.
+\newblock On the convergence of some interval-arithmetic modifications of
+  newton's method.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 21\penalty0 (2):\penalty0
+  363--372, 1984.
+\newblock \doi{10.1137/0721027}.
+
+\bibitem[Brucker et~al.(2024)Brucker, Cameron-Burke, and Stell]{brucker2024}
+Achim~D. Brucker, Teddy Cameron-Burke, and Amy Stell.
+\newblock Formally verified interval arithmetic and its application to program
+  verification.
+\newblock In \emph{2024 IEEE/ACM 12th International Conference on Formal
+  Methods in Software Engineering (FormaliSE)}, pages 111--121, 2024.
+\newblock \doi{10.1145/3644033.3644370}.
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2009.
+\newblock ISBN 978-0-89871-669-6.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\bibitem[Neher et~al.(2007)Neher, Jackson, and Nedialkov]{neher2007}
+M.~Neher, K.~R. Jackson, and N.~S. Nedialkov.
+\newblock On taylor model based integration of odes.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 45\penalty0 (1):\penalty0
+  236--262, 2007.
+\newblock \doi{10.1137/050638448}.
+
+\bibitem[Rump(2010)]{rump2010}
+Siegfried~M. Rump.
+\newblock Verification methods: Rigorous results using floating-point
+  arithmetic.
+\newblock \emph{Acta Numerica}, 19:\penalty0 287--449, 2010.
+\newblock \doi{10.1017/S096249291000005X}.
+
+\end{thebibliography}

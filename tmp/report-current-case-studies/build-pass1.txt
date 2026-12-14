@@ -1,0 +1,937 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(report.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/base\book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/base\bk11.clo))
+(config/preamble.tex (stcestyle.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/emptypage\emptypage.sty
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/thmtools\thmtools.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/thmtools\thm-patch.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/thmtools\parseargs.sty)
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/thmtools\thm-kv.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/thmtools\thm-autoref.st
+y (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/thmtools\aliasctr.sty
+))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/thmtools\thm-listof.sty
+)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/thmtools\thm-restate.st
+y)) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty)))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+)))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty)))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty)))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel
+-english.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\english.l
+df))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator.s
+ty) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlayer-sc
+rpage.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlayer.st
+y
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrkbase.st
+y
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrbase.sty
+
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile.st
+y
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile-ho
+ok.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlogo.sty
+)))))))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg))) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/subfig\subfig.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty)))
+
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\adjustbox.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex)
+))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\adjcalc.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\trimclip.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/collectbox\collectbox.s
+ty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/adjustbox\tc-pdftex.def
+))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/ifoddpage\ifoddpage.sty
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/varwidth\varwidth.sty
+)
+==> First Aid for varwidth.sty applied!
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/ulem\ulem.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def)))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex)))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+ (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/tools\bm.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mathtools.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mhsetup.sty))
+ (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/braket\braket.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/xfrac\xfrac.sty))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
+)) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/xurl\xurl.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.meta.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.geometric.code.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.geometric.code.tex))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.st
+y (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseudoc
+ode.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorithmi
+cx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty
+) (C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/subfiles\subfiles.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/import\import.sty)))
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def) (report.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg)) (report.out) (report.out)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg)
+(frontmatter/00_titlepage.tex [1{C:/Users/sanji/AppData/Local/MiKTeX/fonts/map/
+pdftex/pdftex.map} <./frontmatter/../logos/rwth_i12_softw-werkz_en_cmyk.pdf>])
+[2] (report.toc
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg)
+[3]) (frontmatter/01_acknowledgement.tex) (frontmatter/02_abstract.tex [4])
+[5] [6] (report.lof) [7] [8] (report.lot) [9] [10] (report.loe)
+(frontmatter/03_symbols_and_indices.tex [11] [12]
+ignored error: Infinite glue shrinkage found in box being split [13])
+(frontmatter/04_abbreviations_and_definitions.tex [14]
+Underfull \hbox (badness 2285) in paragraph at lines 39--39
+[]|\T1/cmr/m/n/10.95 Dependency over-es-ti-ma-
+ignored error: Infinite glue shrinkage found in box being split [15]) [16]
+(sections/report_body.tex
+Chapter 1.
+(sections/01_introduction.tex
+(sections/motivation_and_introduction/motivation.tex [1])
+(sections/motivation_and_introduction/problem_formulation_and_thesis_objective.
+tex [2] [3]) (sections/motivation_and_introduction/approach_of_this_thesis.tex
+[4] [5])) (sections/02_background_and_related_work.tex
+(sections/background_and_related_work/verified_numerical_computation.tex
+[6]) (sections/background_and_related_work/interval_arithmetic.tex [7]
+(sections/background_and_related_work/interval_arithmetic/basic_interval_operat
+ions_and_rounding.tex)
+(sections/background_and_related_work/interval_arithmetic/interval_extensions_a
+nd_inclusion_functions.tex [8])
+(sections/background_and_related_work/interval_arithmetic/dependency_problem_an
+d_overestimation.tex)
+(sections/background_and_related_work/interval_arithmetic/affine_arithmetic_and
+_other_mitigations.tex [9]))
+(sections/background_and_related_work/verified_solution_of_nonlinear_equations.
+tex
+(sections/background_and_related_work/verified_solution_of_nonlinear_equations/
+classical_newton_method.tex)
+(sections/background_and_related_work/verified_solution_of_nonlinear_equations/
+interval_existence_tests.tex [10]))
+(sections/background_and_related_work/interval_newton_method.tex
+(sections/background_and_related_work/interval_newton_method/interval_newton_op
+erator.tex)
+(sections/background_and_related_work/interval_newton_method/existence_uniquene
+ss_and_exclusion_tests.tex [11])
+(sections/background_and_related_work/interval_newton_method/contraction_and_it
+eration_strategies.tex))
+(sections/background_and_related_work/bounded_uncertainty_in_numerical_simulati
+ons.tex
+(sections/background_and_related_work/bounded_uncertainty_in_numerical_simulati
+ons/modeling_input_uncertainty_as_intervals.tex [12])
+(sections/background_and_related_work/bounded_uncertainty_in_numerical_simulati
+ons/interval_forward_propagation_in_simulation_code.tex)
+(sections/background_and_related_work/bounded_uncertainty_in_numerical_simulati
+ons/verified_output_enclosures_under_constraints.tex [13]))
+(sections/background_and_related_work/trust_regions_and_verified_input_regions.
+tex
+(sections/background_and_related_work/trust_regions_and_verified_input_regions/
+classical_trust_region_concept_in_optimization.tex)
+(sections/background_and_related_work/trust_regions_and_verified_input_regions/
+definition_of_a_verified_trust_region.tex [14])
+(sections/background_and_related_work/trust_regions_and_verified_input_regions/
+computing_the_maximum_safe_radius.tex [15]))
+(sections/background_and_related_work/computation_graphs_for_numerical_programs
+.tex [16]) (sections/background_and_related_work/interval_forward_mode_ad.tex
+[17] [18])
+(sections/background_and_related_work/branched_and_piecewise_computations.tex
+[19]
+(sections/background_and_related_work/branched_and_piecewise_computations/branc
+h_conditions_and_partitioning.tex)
+(sections/background_and_related_work/branched_and_piecewise_computations/criti
+cal_mathematical_operations.tex)
+(sections/background_and_related_work/branched_and_piecewise_computations/input
+_domain_and_safety_constraints.tex [20]))
+(sections/background_and_related_work/applications_of_interval_methods_in_scien
+tific_engineering_and_data_driven_computation.tex [21])
+(sections/background_and_related_work/limitations_of_existing_approaches_and_re
+search_gap.tex [22] [23])) (sections/03_Contribution_revised.tex
+(C:\Users\sanji\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty)
+[24] [25 <./sections/../figures/python_static_computation_graph.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 202--209
+
+[26 <./sections/../figures/python_branch_computation_graph.png> <./sections/../
+figures/python_loop_computation_graph.png>]
+ignored error: Infinite glue shrinkage found in box being split [27] [28 <./sec
+tions/../figures/python_abs_computation_graph.png>] [29 <./sections/../figures/
+python_abs_internal_graph.png> <./sections/../figures/python_abs_sqrt_computati
+on_graph.png> <./sections/../figures/python_abs_sqrt_internal_graph.png>]
+ignored error: Infinite glue shrinkage found in box being split [30 <./sections
+/../figures/python_abs_sqrt_nominal_path.png>] [31 <./sections/../figures/pytho
+n_abs_sqrt_critical_operations.png>] [32] [33] [34]
+Underfull \hbox (badness 1377) in paragraph at lines 794--794
+[]|\T1/cmr/m/n/10 Empty value/Newton/Krawczyk
+[35] [36]) (sections/03a_input_python_requirements.tex [37]
+ignored error: Infinite glue shrinkage found in box being split [38] [39])
+(sections/04_validation_and_case_studies.tex
+(sections/case_studies/01_componentwise_interval_newton.tex [40] [41] [42]
+[43]) (sections/case_studies/02_matrix_interval_newton.tex [44]
+Overfull \hbox (3.03983pt too wide) detected at line 48
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [] \OMS/cmsy/m/n/10.95 \ \OT1/cmr/
+m/n/10.95 [\OML/cmm/m/it/10.95 g[]\OT1/cmr/m/n/10.95 ](\OML/cmm/m/it/10.95 X[];
+ [] ; \OMS/cmsy/m/n/10.95 f\OML/cmm/m/it/10.95 c[]\OMS/cmsy/m/n/10.95 g\OML/cmm
+/m/it/10.95 ; [] ; X[]\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 ;  N[] \OT1/cmr/m
+/n/10.95 = \OML/cmm/m/it/10.95 c[] \OMS/cmsy/m/n/10.95 ^^@ \OML/cmm/m/it/10.95 
+R[]=G[];  X[] \OT1/cmr/m/n/10.95 = \OML/cmm/m/it/10.95 X[] \OMS/cmsy/m/n/10.95 
+\ \OML/cmm/m/it/10.95 N[]:
+[45] [46]
+Overfull \hbox (181.80247pt too wide) detected at line 116
+\OML/cmm/m/it/10.95 c[] \OT1/cmr/m/n/10.95 = [] \OML/cmm/m/it/10.95 ;  \OT1/cmr
+/m/n/10.95 [\OML/cmm/m/it/10.95 g\OT1/cmr/m/n/10.95 ](\OML/cmm/m/it/10.95 c[]\O
+T1/cmr/m/n/10.95 ) = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/
+10.95 :\OT1/cmr/m/n/10.95 295612749055\OML/cmm/m/it/10.95 ; \OMS/cmsy/m/n/10.95
+ ^^@\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 295612749054]\O
+ML/cmm/m/it/10.95 ;  G \OT1/cmr/m/n/10.95 = [] \OML/cmm/m/it/10.95 :
+
+Overfull \hbox (249.46886pt too wide) detected at line 117
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m
+/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 505612749055\OML/cmm/m/it/10.
+95 ; \OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m
+/n/10.95 065612749054]\OML/cmm/m/it/10.95 ;  N[] \OT1/cmr/m/n/10.95 = 1\OML/cmm
+/m/it/10.95 :\OT1/cmr/m/n/10.95 869328021227 \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cm
+r/m/n/10.95 = [1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 88573120849\OML/cmm/m/i
+t/10.95 ; \OT1/cmr/m/n/10.95 2\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 014731349
+059]\OML/cmm/m/it/10.95 :
+
+Overfull \hbox (18.91023pt too wide) detected at line 118
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m
+/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 234017809324\OML/cmm/m/it/10.
+95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 21]\OML/cmm/m/
+it/10.95 ;  N[] \OT1/cmr/m/n/10.95 = 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1
+ \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cmr/m/n/10.95 = [0\OML/cmm/m/it/10.95 :\OT1/cm
+r/m/n/10.95 995\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 1\OML/cmm/m/it/10.95 :\
+OT1/cmr/m/n/10.95 217008904662]\OML/cmm/m/it/10.95 :
+[47]
+Overfull \hbox (173.28577pt too wide) detected at line 165
+\OML/cmm/m/it/10.95 c[] \OT1/cmr/m/n/10.95 = [] \OML/cmm/m/it/10.95 ;  \OT1/cmr
+/m/n/10.95 [\OML/cmm/m/it/10.95 g\OT1/cmr/m/n/10.95 ](\OML/cmm/m/it/10.95 c[]\O
+T1/cmr/m/n/10.95 ) = [0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 184387250945\OML
+/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1
+84387250946]\OML/cmm/m/it/10.95 ;  G \OT1/cmr/m/n/10.95 = [] \OML/cmm/m/it/10.9
+5 :
+
+Overfull \hbox (237.91048pt too wide) detected at line 166
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m
+/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 065612749055\OML/cmm/m/it/10.
+95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 454387250946]\
+OML/cmm/m/it/10.95 ;  N[] \OT1/cmr/m/n/10.95 = 1\OML/cmm/m/it/10.95 :\OT1/cmr/m
+/n/10.95 869328021227 \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cmr/m/n/10.95 = [1\OML/cm
+m/m/it/10.95 :\OT1/cmr/m/n/10.95 738656042454\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n
+/10.95 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 888196833532]\OML/cmm/m/it/10.9
+5 :
+
+Overfull \hbox (155.78539pt too wide) detected at line 167
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m
+/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 287075166037\OML/cmm/m/it/10.
+95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 25528728216]\O
+ML/cmm/m/it/10.95 ;  N[] \OT1/cmr/m/n/10.95 = 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/
+n/10.95 3 \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cmr/m/n/10.95 = [1\OML/cmm/m/it/10.95
+ :\OT1/cmr/m/n/10.95 1936302991\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 1\OML/c
+mm/m/it/10.95 :\OT1/cmr/m/n/10.95 419614652516]\OML/cmm/m/it/10.95 :
+ignored error: Infinite glue shrinkage found in box being split [48]
+Overfull \hbox (259.0609pt too wide) detected at line 218
+\OML/cmm/m/it/10.95 c[] \OT1/cmr/m/n/10.95 = [] \OML/cmm/m/it/10.95 ;  \OT1/cmr
+/m/n/10.95 [\OML/cmm/m/it/10.95 g\OT1/cmr/m/n/10.95 ](\OML/cmm/m/it/10.95 c[]\O
+T1/cmr/m/n/10.95 ) = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/
+10.95 :\OT1/cmr/m/n/10.95 142868449596\OML/cmm/m/it/10.95 ; \OMS/cmsy/m/n/10.95
+ ^^@\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 142868449595]\O
+ML/cmm/m/it/10.95 ;  G \OT1/cmr/m/n/10.95 = [] \OML/cmm/m/it/10.95 :
+
+Overfull \hbox (254.94386pt too wide) detected at line 219
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m
+/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 265368449596\OML/cmm/m/it/10.
+95 ; \OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m
+/n/10.95 015368449595]\OML/cmm/m/it/10.95 ;  N[] \OT1/cmr/m/n/10.95 = 1\OML/cmm
+/m/it/10.95 :\OT1/cmr/m/n/10.95 815111993901 \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cm
+r/m/n/10.95 = [1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 819181603944\OML/cmm/m/
+it/10.95 ; \OT1/cmr/m/n/10.95 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 89127855
+9086]\OML/cmm/m/it/10.95 :
+
+Overfull \hbox (161.26039pt too wide) detected at line 220
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m
+/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 128078291869\OML/cmm/m/it/10.
+95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 12778728216]\O
+ML/cmm/m/it/10.95 ;  N[] \OT1/cmr/m/n/10.95 = 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/
+n/10.95 25 \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cmr/m/n/10.95 = [1\OML/cmm/m/it/10.9
+5 :\OT1/cmr/m/n/10.95 1967552991\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 1\OML/
+cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 303365954946]\OML/cmm/m/it/10.95 :
+
+Overfull \hbox (242.02751pt too wide) detected at line 236
+\OML/cmm/m/it/10.95 c[] \OT1/cmr/m/n/10.95 = [] \OML/cmm/m/it/10.95 ;  \OT1/cmr
+/m/n/10.95 [\OML/cmm/m/it/10.95 g\OT1/cmr/m/n/10.95 ](\OML/cmm/m/it/10.95 c[]\O
+T1/cmr/m/n/10.95 ) = [0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 117131550404\OML
+/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1
+17131550405]\OML/cmm/m/it/10.95 ;  G \OT1/cmr/m/n/10.95 = [] \OML/cmm/m/it/10.9
+5 :
+
+Overfull \hbox (232.43547pt too wide) detected at line 237
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m
+/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 015368449596\OML/cmm/m/it/10.
+95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 254631550405]\
+OML/cmm/m/it/10.95 ;  N[] \OT1/cmr/m/n/10.95 = 1\OML/cmm/m/it/10.95 :\OT1/cmr/m
+/n/10.95 815111993901 \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cmr/m/n/10.95 = [1\OML/cm
+m/m/it/10.95 :\OT1/cmr/m/n/10.95 74202715427\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/
+10.95 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 819523076002]\OML/cmm/m/it/10.95
+ :
+
+Overfull \hbox (172.2104pt too wide) detected at line 238
+\OML/cmm/m/it/10.95 R[] \OT1/cmr/m/n/10.95 = [\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m
+/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 142841393784\OML/cmm/m/it/10.
+95 ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 133164224102]\
+OML/cmm/m/it/10.95 ;  N[] \OT1/cmr/m/n/10.95 = 1\OML/cmm/m/it/10.95 :\OT1/cmr/m
+/n/10.95 35 \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cmr/m/n/10.95 = [1\OML/cmm/m/it/10.
+95 :\OT1/cmr/m/n/10.95 29878299073\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 1\OM
+L/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 40493899761]\OML/cmm/m/it/10.95 :
+ignored error: Infinite glue shrinkage found in box being split [49] [50]
+Overfull \hbox (10.01227pt too wide) in paragraph at lines 322--330
+ [] 
+) (sections/case_studies/03_selected_square_block_interval_newton.tex [51]
+[52]) (sections/case_studies/04_preconditioned_krawczyk_fallback.tex
+Overfull \hbox (34.48718pt too wide) in paragraph at lines 92--5
+\T1/cmr/m/n/10.95 The com-po-nent $\OML/cmm/m/it/10.95 C[]$ \T1/cmr/m/n/10.95 c
+on-tains the nom-i-nal in-put. Its cen-tred in-scribed ra-dius is $[]\OT1/cmr/m
+/n/10.95 (0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5\OML/cmm/m/it/10.95 ; \OT1/
+cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5\OML/cmm/m/it/10.95 ; \
+OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5\OML/cmm/m/it/10.95
+ ; \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 45) =
+[53] [54]) (sections/case_studies/05_loop_verified_trust_region.tex [55]
+[56] [57] [58])) (sections/05_conclusion_and_outlook.tex [59] [60]))
+(appendices/01_supporting_materials.tex [61] [62]
+Appendix A.
+
+Underfull \hbox (badness 1087) in paragraph at lines 81--81
+[]|\T1/cmr/m/n/10 Establishes that the cer-ti-fi-able run-time
+
+Underfull \hbox (badness 10000) in paragraph at lines 81--81
+[]|\T1/cmr/m/n/10 Makes out-put, do-main, non-s-mooth,
+[63] [64] [65] (appendices/evidence/configurations.tex) [66]
+(appendices/evidence/analytical_errors.tex [67]) [68]
+Underfull \hbox (badness 10000) in paragraph at lines 489--489
+\T1/cmr/m/n/10 ex-ceeds tar-get
+
+Underfull \hbox (badness 1629) in paragraph at lines 489--489
+[]|\T1/cmr/m/n/10 unsupported op-er-a-
+[69] [70] (appendices/evidence/current_replays.tex [71])
+Underfull \hbox (badness 3039) in paragraph at lines 592--592
+[]|\T1/cmr/m/n/10 Denominator $\OML/cmm/m/it/10 x[] \OMS/cmsy/m/n/10 ^^U \OT1/c
+mr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 06$\T1/cmr/m/n/10 ; nom-i-nal valu
+e
+
+Underfull \hbox (badness 2608) in paragraph at lines 592--592
+[]|\T1/cmr/m/n/10 output sup-port
+
+Underfull \hbox (badness 10000) in paragraph at lines 592--592
+[]|\T1/cmr/m/n/10 Final tar-get $\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 :\OT1/cmr/m
+/n/10 5\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 85
+]$\T1/cmr/m/n/10 ; no in-vented
+[72] (appendices/evidence/ad_measurements.tex)
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+[]|$\OT1/cmr/m/n/10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 79\OML/cmm/m/it/10 ; \O
+T1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 05\OML/cmm/m/it/10 ; \OT1/cmr/
+m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 08\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 
+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 015)$\T1/cmr/m/n/10 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+\T1/cmr/m/n/10 fixed 1000 steps; tar-
+
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+\T1/cmr/m/n/10 get $\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 10]$\T
+1/cmr/m/n/10 ; bound $\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 01$\T1
+/cmr/m/n/10 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+[]|$\OT1/cmr/m/n/10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 65\OML/cmm/m/it/10 ; \O
+T1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 55\OML/cmm/m/it/10 ; \OT1/cmr/
+m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 70\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 
+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 40)$\T1/cmr/m/n/10 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+\T1/cmr/m/n/10 nom-i-nal out-put
+
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 582399230518967$\T1/cmr/m/n/
+10 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+\OML/cmm/m/it/10 ^^Z \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 00827
+598571777$\T1/cmr/m/n/10 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+[]|$\OT1/cmr/m/n/10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 8\OML/cmm/m/it/10 ; \OT
+1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 4\OML/cmm/m/it/10 ; \OT1/cmr/m/
+n/10 1\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 298\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1
+5\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 01)$\T1/
+cmr/m/n/10 ;
+
+Underfull \hbox (badness 10000) in paragraph at lines 687--687
+\T1/cmr/m/n/10 fixed 100 steps; volt-age
+
+Underfull \hbox (badness 2111) in paragraph at lines 687--687
+\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT1/cm
+r/m/n/10 907349 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 10[]]$\T1/cmr/m/n/10 ; \T1
+/cmtt/m/n/10 abs_1
+[73] [74]) (appendices/02_software_documentation.tex [75] [76]
+Appendix B.
+[77] [78] [79 <./appendices/../figures/software/01-start-page.png.png>]
+[80 <./appendices/../figures/software/02-upload-python-file.png> <./appendices/
+../figures/software/03-runtime-settings.png>] [81 <./appendices/../figures/soft
+ware/04-computation-graph.png> <./appendices/../figures/software/05-analysis-re
+sult.png>] [82] [83] [84]) (appendices/03_supplementary_figures.tex [85]
+[86]
+Appendix C.
+[87 <./appendices/../figures/software/reciprocal_branch_runtime_trace_graph.png
+>] [88 <./appendices/../figures/software/feedback_graph_overview.png>])
+(appendices/04_interval_ad_flowcharts.tex
+Appendix D.
+[89] [90] [91] [92]) (report.bbl [93] [94] [95] [96] [97] [98]) [99]
+(report.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `report.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+pdfTeX warning (dest): name{table.caption.409} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.405} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.367} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.365} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.363} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.358} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.356} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.340} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.337} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.331} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.329} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.326} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.324} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.322} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.271} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.268} has been referenced but does not
+ exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.440} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.438} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.435} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.433} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.400} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.398} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.396} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.394} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{figure.caption.392} has been referenced but does no
+t exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.439} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.437} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix.436} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.434} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.432} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix.431} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.430} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.423} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.410} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.408} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.407} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.406} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.403} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.390} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.379} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.374} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.373} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix.372} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.371} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.368} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.366} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.364} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.362} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.359} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.355} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.348} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.346} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.342} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.339} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.335} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{appendix.334} has been referenced but does not exis
+t, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.333} has been referenced but does not exist
+, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.311} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.299} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.290} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.272} has been referenced but does not ex
+ist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.247} has been referenced but does not ex
+ist, replaced by a fixed one
+
+ <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt08
+00.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
+tcrm0800.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/d
+pi600\ecrm0900.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappe
+n/ec/dpi600\ecbx0900.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/j
+knappen/ec/dpi600\ectt1000.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/lj
+four/jknappen/ec/dpi600\ectt0900.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts
+/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\sanji\AppData\Local\MiKTeX
+\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0600.pk> <C:\Users\sanji\AppData\Local\
+MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk> <C:\Users\sanji\AppData\
+Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\sanji\Ap
+pData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\sa
+nji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1095.pk> <C:\Us
+ers\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk> 
+<C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx207
+4.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\e
+csl1095.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
+i600\ecbx2488.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen
+/ec/dpi600\ecbx1095.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljfour/jk
+nappen/ec/dpi600\ecrm1095.pk> <C:\Users\sanji\AppData\Local\MiKTeX\fonts/pk/ljf
+our/jknappen/ec/dpi600\ecbx1440.pk><C:/Users/sanji/AppData/Local/Programs/MiKTe
+X/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/sanji/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/sanji/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><C:/Users/san
+ji/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/
+Users/sanji/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.
+pfb><C:/Users/sanji/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
+m/cmmi6.pfb><C:/Users/sanji/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
+sfonts/cm/cmmi7.pfb><C:/Users/sanji/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmmi8.pfb><C:/Users/sanji/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/sanji/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/sanji/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/sanji/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/sanji/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/sanj
+i/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Use
+rs/sanji/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb>
+<C:/Users/sanji/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
+sy10.pfb><C:/Users/sanji/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
+nts/cm/cmsy6.pfb><C:/Users/sanji/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/amsfonts/cm/cmsy7.pfb><C:/Users/sanji/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/amsfonts/cm/cmsy8.pfb><C:/Users/sanji/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/sanji/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on report.pdf (115 pages, 2659149 bytes).
+Transcript written on report.log.

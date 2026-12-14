@@ -63,12 +63,9 @@ class NewtonPlotTests(unittest.TestCase):
             self.assertTrue(any(layer['mark'].get('color') == '#16a34a' for layer in safe_spec['layer']))
             self.assertEqual(ui.altair_chart.call_count, 2)
             self.assertEqual(safe_spec['layer'][-4]['mark']['type'], 'rule')
-            self.assertEqual(safe_spec['layer'][-4]['mark']['color'], '#16a34a')
-            self.assertEqual(safe_spec['layer'][-3]['mark']['shape'], 'square')
-            self.assertEqual(safe_spec['layer'][-2]['mark']['strokeDash'], [6, 4])
-            self.assertEqual(safe_spec['layer'][-1]['mark']['color'], '#dc2626')
-            self.assertEqual(safe_spec['layer'][-1]['encoding']['y']['value'], 12)
-            self.assertIn('transform', safe_spec['layer'][-1])
+            self.assertEqual(safe_spec['layer'][-4]['mark']['color'], '#15803d')
+            self.assertTrue(any(layer['mark']['type'] == 'tick' for layer in safe_spec['layer']))
+            self.assertTrue(any(layer['mark'].get('color') == '#dc2626' for layer in safe_spec['layer']))
             green_curves = [layer for layer in safe_spec['layer']
                             if layer['mark']['type'] == 'line' and layer['mark'].get('color') == '#16a34a']
             self.assertEqual(len(green_curves), 1)

@@ -1,0 +1,23 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Randomised Interval Containment Testing}
+\label{sec:randomised_interval_containment}
+
+Randomised interval containment testing empirically checks whether pointwise outputs of the original Python simulation are contained in the interval output of the computation graph, and it is implemented to detect under-enclosure errors that may be missed by deterministic test cases \cite{moore2009,benet2024,Claessen2000QuickCheck}. For each generated input box $X$, the graph is evaluated once using interval arithmetic to obtain $F(X)$. The original Python function $f$ is then evaluated at a finite set of test points $\mathcal{P}(X)\subseteq X$. The required condition is
+\begin{equation}
+    \forall x\in\mathcal{P}(X), \qquad f(x)\in F(X).
+    \label{eq:randomised_containment}
+\end{equation}
+
+The test set $\mathcal{P}(X)$ combines exact corners, face-centre points, the midpoint, boundary-biased samples, and uniformly distributed random samples. Exact boundary points target endpoint-related errors, while random samples provide broader coverage of the box interior. Corner enumeration is capped for high-dimensional boxes, but both endpoints of every non-degenerate input dimension remain covered by the face-centre tests. All samples are generated from a fixed seed to ensure reproducibility.
+
+Each output component is compared without numerical tolerance. A containment violation, non-finite output, execution error, or output-structure mismatch causes the test to fail. The input box, random seed, source hash, sample type, and first counterexample are recorded for deterministic replay.
+
+This approach follows property-based random testing \cite{Claessen2000QuickCheck} and recommendations to combine randomly selected values with explicit corner cases when validating interval implementations \cite{benet2024}. Nevertheless, passing a finite sample set provides evidence of consistency rather than a mathematical proof of
+\(
+f(X)\subseteq F(X)
+\).
+The formal enclosure claim therefore depends on the separate analytical enclosure, domain-safety, and outward-rounding tests \cite{moore2009,benet2024}.
+\end{document}

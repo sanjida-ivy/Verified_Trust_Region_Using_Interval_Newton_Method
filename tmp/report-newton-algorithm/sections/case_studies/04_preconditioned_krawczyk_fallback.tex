@@ -1,0 +1,124 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Componentwise Interval Newton: Reciprocal Boundary and Subdivision}
+\label{sec:case_krawczyk_fallback}
+
+\noindent\textbf{Method used.} The generalized framework searches every
+critical or branch equation separately with componentwise interval Newton,
+then subdivides inconclusive boxes. The retained boxes enclose a union of
+boundary zero sets, not simultaneous zeros of all boundaries.
+\begin{lstlisting}[language=Python]
+def f(x):
+    a = 1 / (x*x - 2)
+    return a
+\end{lstlisting}
+\paragraph{1. Extract and evaluate the boundary.}
+\[
+D=[0,2],\quad x^\circ=1.5,\quad g(x)=x^2-2=0,\quad
+f(x^\circ)=4,\quad\varepsilon=0.05.
+\]
+Initially $[g](D)=[-2,2]$, $c_0=1$, $g(c_0)=-1$ and
+$[g'](D)=[0,4]$. Since the derivative contains zero, do not divide.
+The first sweep leaves $D$ unchanged. Subdivide at $1$:
+\[
+D_L=[0,1],\qquad D_R=[1,2].
+\]
+On $D_L$, $[g]=[-2,-1]$ excludes zero, so discard that child.
+On $D_R$, the derivative excludes zero and Newton can contract.
+The boundary routine follows this subdivision route; it does not invoke
+the separate square solver's Krawczyk fallback.
+
+\paragraph{2. Substitute the first two Newton steps on the right child.}
+\begin{align*}
+X_0&=[1,2],& c_0&=3/2,&g(c_0)&=1/4,&[g'](X_0)&=[2,4],\\
+N_0&=3/2-(1/4)/[2,4]=[11/8,23/16],&&&&\\
+X_1&=[1,2]\cap N_0=[1.375,1.4375].&&&&
+\end{align*}
+Next,
+\[
+c_1=45/32,\qquad g(c_1)=-23/1024,\qquad[g'](X_1)=[11/4,23/8],
+\]
+\[
+N_1=45/32-(-23/1024)/[11/4,23/8]
+=[181/128,3983/2816],\qquad X_2=X_1\cap N_1.
+\]
+Continue the same update. Every sweep, including the initial stalled box,
+is recorded below; the excluded left child has no Newton sweep.
+\paragraph{3.1. Local box calculation}
+\[g=x^{2} - 2,\qquad X_0=\begin{pmatrix}[0,2]\end{pmatrix}.\]
+\[c_0\approx\begin{pmatrix}1\end{pmatrix},\qquad [g](c_0)\subseteq[-1,-1].\]
+\[G\subseteq\begin{pmatrix}[0,4]\end{pmatrix}.\]
+\[0\in G_{x}\quad\Longrightarrow\quad\text{retain this coordinate}.\]
+All recorded sweeps follow below. Midpoints and residuals are approximate;
+interval endpoints are rounded outwards to twelve decimal places. Repeated
+displayed bounds can hide changes in the full stored endpoints.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rp{0.20\linewidth}p{0.17\linewidth}p{0.50\linewidth}@{}}
+\toprule
+$k$ & $c_k$ & $g(c_k)$ & $X_{k+1}=X_k\cap N_k$ \\
+\midrule\endhead
+0 & $\begin{pmatrix}1\end{pmatrix}$ & $-1.0$ & $\begin{pmatrix}[0,2]\end{pmatrix}$ \\
+\bottomrule\end{longtable}}
+Stopping reason: Boundary enclosure retained; all inputs vary jointly.
+The derivative test is inconclusive; bisect the widest relevant coordinate and retry on both children.
+\paragraph{3.2. Local box calculation}
+\[g=x^{2} - 2,\qquad X_0=\begin{pmatrix}[0,1]\end{pmatrix}.\]
+Value exclusion stops this box before any Newton sweep. The boundary value enclosure excludes zero.
+\paragraph{3.3. Local box calculation}
+\[g=x^{2} - 2,\qquad X_0=\begin{pmatrix}[1,2]\end{pmatrix}.\]
+\[c_0\approx\begin{pmatrix}1.5\end{pmatrix},\qquad [g](c_0)\subseteq[0.25,0.25].\]
+\[G\subseteq\begin{pmatrix}[2,4]\end{pmatrix}.\]
+\[R_{x}\subseteq[0.25,0.25],\qquad G_{x}\subseteq[2,4].\]
+\[N_{x}=c_{0,x}-\frac{R_{x}}{G_{x}}\subseteq[1.375,1.4375].\]
+All recorded sweeps follow below. Midpoints and residuals are approximate;
+interval endpoints are rounded outwards to twelve decimal places. Repeated
+displayed bounds can hide changes in the full stored endpoints.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rp{0.20\linewidth}p{0.17\linewidth}p{0.50\linewidth}@{}}
+\toprule
+$k$ & $c_k$ & $g(c_k)$ & $X_{k+1}=X_k\cap N_k$ \\
+\midrule\endhead
+0 & $\begin{pmatrix}1.5\end{pmatrix}$ & $0.25$ & $\begin{pmatrix}[1.375,1.4375]\end{pmatrix}$ \\
+1 & $\begin{pmatrix}1.40625\end{pmatrix}$ & $-0.02246094$ & $\begin{pmatrix}[1.4140625,1.414417613637]\end{pmatrix}$ \\
+2 & $\begin{pmatrix}1.414240056818\end{pmatrix}$ & $7.493831 \cdot 10^{-5}$ & $\begin{pmatrix}[1.414213559294,1.414213565948]\end{pmatrix}$ \\
+3 & $\begin{pmatrix}1.414213562621\end{pmatrix}$ & $7.007613 \cdot 10^{-10}$ & $\begin{pmatrix}[1.414213562373,1.414213562374]\end{pmatrix}$ \\
+4 & $\begin{pmatrix}1.414213562373\end{pmatrix}$ & $6.138329 \cdot 10^{-20}$ & $\begin{pmatrix}[1.414213562373,1.414213562374]\end{pmatrix}$ \\
+5 & $\begin{pmatrix}1.414213562373\end{pmatrix}$ & $4.709885 \cdot 10^{-40}$ & $\begin{pmatrix}[1.414213562373,1.414213562374]\end{pmatrix}$ \\
+6 & $\begin{pmatrix}1.414213562373\end{pmatrix}$ & $-6.731394 \cdot 10^{-61}$ & $\begin{pmatrix}[1.414213562373,1.414213562374]\end{pmatrix}$ \\
+\bottomrule\end{longtable}}
+Stopping reason: Boundary enclosure retained; all inputs vary jointly.
+\paragraph{4. Record the final enclosure.}
+{\small\begin{align*}\ell&=1.414213562373095048801688724209698078569671875376948073176679,\\u&=1.41421356237309504880168872420969807856967187537694807317668.\end{align*}}
+\[\boxed{B=\begin{pmatrix}[\ell,u]\end{pmatrix},\qquad\mathcal U=\varnothing.}\]
+The boundary phase returned 1 distinct enclosure(s), 1 subdivision(s), and no unresolved boundary boxes. Its labels are conservative boundary coverage, with \texttt{root\_verified=false}; no isolated-root certificate is claimed.
+
+The separate program-output search returned \texttt{UNRESOLVED}: 28 subdivisions, 57 local checks, 28 excluded boxes, and 1 unresolved boxes. It returned 0 certified output roots. These output-search results do not replace the completed boundary coverage.
+\paragraph{5. Form candidates and verify the trust regions.}
+The expanded boundary interval is $E=[\ell-0.05,u+0.05]$. Subtract it
+from $D$, retaining the closed margin faces:
+\[
+C_1=\begin{pmatrix}[0,\ell-0.05]\end{pmatrix},\qquad
+C_2=\begin{pmatrix}[u+0.05,2]\end{pmatrix}.
+\]
+The exact denominator intervals are
+\begin{align*}
+[g](C_1)&=[-2,(\ell-0.05)^2-2]<0,\\
+[g](C_2)&=[(u+0.05)^2-2,2]>0.
+\end{align*}
+Thus division is defined on both candidates and
+$f'=-2x/(x^2-2)^2$ is continuous there. Both have the nominal straight-line
+path. Independent verification returned YES for all three obligations:
+\[
+\boxed{\mathcal V=C_1\cup C_2,\qquad\texttt{CERTIFIED}.}
+\]
+The following inward-rounded matrices are readable certified subboxes,
+not replacements for the exact candidates above:
+\[
+\widehat C_1=\begin{pmatrix}[0,1.364213562373]\end{pmatrix},\qquad
+\widehat C_2=\begin{pmatrix}[1.464213562374,2]\end{pmatrix}.
+\]
+The second component contains $1.5$, with centred inscribed radius
+$\min(1.5-u-0.05,0.5)=1.45-u\approx0.035786437626905$.
+\end{document}

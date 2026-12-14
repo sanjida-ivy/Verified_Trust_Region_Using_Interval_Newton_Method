@@ -1,0 +1,2035 @@
+{
+  "representation": "static_program",
+  "source": "def loop_simulation(x):\n    y = x\n    while y < 3:\n        y = y + 1\n    return 1 / (y - 4)\n\nx = 1.5\nresult = loop_simulation(x)",
+  "entry_point": "loop_simulation",
+  "input_names": [
+    "x"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "assignment",
+      "label": "y",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        4,
+        2,
+        9,
+        "assignment",
+        "y"
+      ],
+      "expression": "y = x",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "control",
+      "label": "loop entry",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        4,
+        17,
+        "control",
+        "loop entry"
+      ],
+      "expression": "while y < 3:\n        y = y + 1",
+      "flow_role": "loop_entry",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s3",
+      "kind": "merge",
+      "label": "y (loop)",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        4,
+        17,
+        "merge",
+        "y (loop)"
+      ],
+      "expression": "while y < 3:\n        y = y + 1",
+      "merge_role": "loop_phi",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "constant",
+      "label": "3",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        14,
+        3,
+        15,
+        "constant",
+        "3"
+      ],
+      "expression": "3",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s5",
+      "kind": "comparison",
+      "label": "<",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        10,
+        3,
+        15,
+        "comparison",
+        "<"
+      ],
+      "expression": "y < 3",
+      "comparison_index": 0,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        16,
+        4,
+        17,
+        "constant",
+        "1"
+      ],
+      "expression": "1",
+      "data_input_dependencies": [],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        12,
+        4,
+        17,
+        "operation",
+        "+"
+      ],
+      "expression": "y + 1",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "assignment",
+      "label": "y",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        8,
+        4,
+        17,
+        "assignment",
+        "y"
+      ],
+      "expression": "y = y + 1",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s9",
+      "kind": "control",
+      "label": "next iteration",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        4,
+        17,
+        "control",
+        "next iteration"
+      ],
+      "expression": "while y < 3:\n        y = y + 1",
+      "flow_role": "loop_latch",
+      "data_input_dependencies": [],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "control",
+      "label": "loop exhausted",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        4,
+        17,
+        "control",
+        "loop exhausted"
+      ],
+      "expression": "while y < 3:\n        y = y + 1",
+      "flow_role": "loop_exhausted",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s11",
+      "kind": "control",
+      "label": "normal loop completion",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        4,
+        17,
+        "control",
+        "normal loop completion"
+      ],
+      "expression": "while y < 3:\n        y = y + 1",
+      "flow_role": "loop_normal_exit",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s12",
+      "kind": "control",
+      "label": "loop exit",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        4,
+        17,
+        "control",
+        "loop exit"
+      ],
+      "expression": "while y < 3:\n        y = y + 1",
+      "flow_role": "loop_exit",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s13",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        11,
+        5,
+        12,
+        "constant",
+        "1"
+      ],
+      "expression": "1",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s14",
+      "kind": "constant",
+      "label": "4",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        20,
+        5,
+        21,
+        "constant",
+        "4"
+      ],
+      "expression": "4",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s15",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        16,
+        5,
+        21,
+        "operation",
+        "-"
+      ],
+      "expression": "y - 4",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s16",
+      "kind": "operation",
+      "label": "/",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        11,
+        5,
+        22,
+        "operation",
+        "/"
+      ],
+      "expression": "1 / (y - 4)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s17",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        4,
+        5,
+        22,
+        "output",
+        "return"
+      ],
+      "expression": "return 1 / (y - 4)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s1",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1,
+      "incoming": "entry",
+      "predecessor": "s2"
+    },
+    {
+      "source": "s3",
+      "target": "s5",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s5",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s5",
+      "kind": "control",
+      "operand": null,
+      "branch": "enter",
+      "relation": "flow"
+    },
+    {
+      "source": "s5",
+      "target": "s6",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s3",
+      "target": "s7",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s6",
+      "target": "s7",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s5",
+      "target": "s7",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s8",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s5",
+      "target": "s8",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s5",
+      "target": "s9",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s8",
+      "target": "s3",
+      "kind": "data",
+      "operand": 2,
+      "incoming": "backedge",
+      "predecessor": "s9"
+    },
+    {
+      "source": "s9",
+      "target": "s5",
+      "kind": "control",
+      "operand": null,
+      "branch": "next",
+      "relation": "flow"
+    },
+    {
+      "source": "s0",
+      "target": "s9",
+      "kind": "control",
+      "operand": null,
+      "branch": "complete",
+      "relation": "flow"
+    },
+    {
+      "source": "s8",
+      "target": "s9",
+      "kind": "control",
+      "operand": null,
+      "branch": "complete",
+      "relation": "flow"
+    },
+    {
+      "source": "s5",
+      "target": "s10",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "flow"
+    },
+    {
+      "source": "s10",
+      "target": "s11",
+      "kind": "control",
+      "operand": null,
+      "branch": "normal",
+      "relation": "dependency"
+    },
+    {
+      "source": "s11",
+      "target": "s12",
+      "kind": "control",
+      "operand": null,
+      "branch": "normal",
+      "relation": "flow"
+    },
+    {
+      "source": "s12",
+      "target": "s13",
+      "kind": "control",
+      "operand": null,
+      "branch": "after_loop",
+      "relation": "dependency"
+    },
+    {
+      "source": "s12",
+      "target": "s14",
+      "kind": "control",
+      "operand": null,
+      "branch": "after_loop",
+      "relation": "dependency"
+    },
+    {
+      "source": "s3",
+      "target": "s15",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s14",
+      "target": "s15",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s12",
+      "target": "s15",
+      "kind": "control",
+      "operand": null,
+      "branch": "after_loop",
+      "relation": "dependency"
+    },
+    {
+      "source": "s13",
+      "target": "s16",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s15",
+      "target": "s16",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s12",
+      "target": "s16",
+      "kind": "control",
+      "operand": null,
+      "branch": "after_loop",
+      "relation": "dependency"
+    },
+    {
+      "source": "s16",
+      "target": "s17",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s12",
+      "target": "s17",
+      "kind": "control",
+      "operand": null,
+      "branch": "after_loop",
+      "relation": "dependency"
+    }
+  ],
+  "outputs": [
+    "s17"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s17"
+      ],
+      "shape": [
+        1,
+        1
+      ],
+      "is_square": true,
+      "components": [
+        {
+          "index": 0,
+          "output": "s17",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {}
+}
+Graph construction completed. Graph has 19 nodes and 24 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def loop_simulation(x):\n'
+           '    y = x\n'
+           '    while y < 3:\n'
+           '        y = y + 1\n'
+           '    return 1 / (y - 4)\n'
+           '\n'
+           'x = 1.5\n'
+           'result = loop_simulation(x)',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 1.5,
+            'nominal_bounds': ['3/2', '3/2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'assignment',
+            'label': 'y',
+            'value': 1.5,
+            'nominal_bounds': ['3/2', '3/2'],
+            'line': 2,
+            'expression': 'y = x',
+            'source_key': [2, 4, 2, 9, 'assignment', 'y'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n2',
+            'kind': 'constant',
+            'label': '3',
+            'value': 3,
+            'nominal_bounds': ['3', '3'],
+            'line': 3,
+            'expression': '3',
+            'source_key': [3, 14, 3, 15, 'constant', '3'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n3',
+            'kind': 'comparison',
+            'label': '<',
+            'value': True,
+            'nominal_bounds': ['1', '1'],
+            'line': 3,
+            'expression': 'y < 3',
+            'source_key': [3, 10, 3, 15, 'comparison', '<'],
+            'comparison_index': 0,
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n4',
+            'kind': 'constant',
+            'label': '1',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 4,
+            'expression': '1',
+            'source_key': [4, 16, 4, 17, 'constant', '1'],
+            'data_input_dependencies': [],
+            'input_dependencies': ['x']},
+           {'id': 'n5',
+            'kind': 'operation',
+            'label': '+',
+            'value': 2.5,
+            'nominal_bounds': ['5/2', '5/2'],
+            'line': 4,
+            'expression': 'y + 1',
+            'source_key': [4, 12, 4, 17, 'operation', '+'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n6',
+            'kind': 'assignment',
+            'label': 'y',
+            'value': 2.5,
+            'nominal_bounds': ['5/2', '5/2'],
+            'line': 4,
+            'expression': 'y = y + 1',
+            'source_key': [4, 8, 4, 17, 'assignment', 'y'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n7',
+            'kind': 'constant',
+            'label': '3',
+            'value': 3,
+            'nominal_bounds': ['3', '3'],
+            'line': 3,
+            'expression': '3',
+            'source_key': [3, 14, 3, 15, 'constant', '3'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n8',
+            'kind': 'comparison',
+            'label': '<',
+            'value': True,
+            'nominal_bounds': ['1', '1'],
+            'line': 3,
+            'expression': 'y < 3',
+            'source_key': [3, 10, 3, 15, 'comparison', '<'],
+            'comparison_index': 0,
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n9',
+            'kind': 'constant',
+            'label': '1',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 4,
+            'expression': '1',
+            'source_key': [4, 16, 4, 17, 'constant', '1'],
+            'data_input_dependencies': [],
+            'input_dependencies': ['x']},
+           {'id': 'n10',
+            'kind': 'operation',
+            'label': '+',
+            'value': 3.5,
+            'nominal_bounds': ['7/2', '7/2'],
+            'line': 4,
+            'expression': 'y + 1',
+            'source_key': [4, 12, 4, 17, 'operation', '+'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n11',
+            'kind': 'assignment',
+            'label': 'y',
+            'value': 3.5,
+            'nominal_bounds': ['7/2', '7/2'],
+            'line': 4,
+            'expression': 'y = y + 1',
+            'source_key': [4, 8, 4, 17, 'assignment', 'y'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n12',
+            'kind': 'constant',
+            'label': '3',
+            'value': 3,
+            'nominal_bounds': ['3', '3'],
+            'line': 3,
+            'expression': '3',
+            'source_key': [3, 14, 3, 15, 'constant', '3'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n13',
+            'kind': 'comparison',
+            'label': '<',
+            'value': False,
+            'nominal_bounds': ['0', '0'],
+            'line': 3,
+            'expression': 'y < 3',
+            'source_key': [3, 10, 3, 15, 'comparison', '<'],
+            'comparison_index': 0,
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n14',
+            'kind': 'constant',
+            'label': '1',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 5,
+            'expression': '1',
+            'source_key': [5, 11, 5, 12, 'constant', '1'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n15',
+            'kind': 'constant',
+            'label': '4',
+            'value': 4,
+            'nominal_bounds': ['4', '4'],
+            'line': 5,
+            'expression': '4',
+            'source_key': [5, 20, 5, 21, 'constant', '4'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n16',
+            'kind': 'operation',
+            'label': '-',
+            'value': -0.5,
+            'nominal_bounds': ['-1/2', '-1/2'],
+            'line': 5,
+            'expression': 'y - 4',
+            'source_key': [5, 16, 5, 21, 'operation', '-'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n17',
+            'kind': 'operation',
+            'label': '/',
+            'value': -2,
+            'nominal_bounds': ['-2', '-2'],
+            'line': 5,
+            'expression': '1 / (y - 4)',
+            'source_key': [5, 11, 5, 22, 'operation', '/'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n18',
+            'kind': 'output',
+            'label': 'return',
+            'value': -2,
+            'nominal_bounds': ['-2', '-2'],
+            'line': 5,
+            'expression': 'return 1 / (y - 4)',
+            'source_key': [5, 4, 5, 22, 'output', 'return'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']}],
+ 'edges': [{'source': 'n0', 'target': 'n1', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n3', 'kind': 'data', 'operand': 1},
+           {'source': 'n2', 'target': 'n3', 'kind': 'data', 'operand': 2},
+           {'source': 'n3', 'target': 'n4', 'kind': 'control', 'operand': None},
+           {'source': 'n1', 'target': 'n5', 'kind': 'data', 'operand': 1},
+           {'source': 'n4', 'target': 'n5', 'kind': 'data', 'operand': 2},
+           {'source': 'n3', 'target': 'n5', 'kind': 'control', 'operand': None},
+           {'source': 'n5', 'target': 'n6', 'kind': 'data', 'operand': 1},
+           {'source': 'n3', 'target': 'n6', 'kind': 'control', 'operand': None},
+           {'source': 'n6', 'target': 'n8', 'kind': 'data', 'operand': 1},
+           {'source': 'n7', 'target': 'n8', 'kind': 'data', 'operand': 2},
+           {'source': 'n8', 'target': 'n9', 'kind': 'control', 'operand': None},
+           {'source': 'n6', 'target': 'n10', 'kind': 'data', 'operand': 1},
+           {'source': 'n9', 'target': 'n10', 'kind': 'data', 'operand': 2},
+           {'source': 'n8',
+            'target': 'n10',
+            'kind': 'control',
+            'operand': None},
+           {'source': 'n10', 'target': 'n11', 'kind': 'data', 'operand': 1},
+           {'source': 'n8',
+            'target': 'n11',
+            'kind': 'control',
+            'operand': None},
+           {'source': 'n11', 'target': 'n13', 'kind': 'data', 'operand': 1},
+           {'source': 'n12', 'target': 'n13', 'kind': 'data', 'operand': 2},
+           {'source': 'n11', 'target': 'n16', 'kind': 'data', 'operand': 1},
+           {'source': 'n15', 'target': 'n16', 'kind': 'data', 'operand': 2},
+           {'source': 'n14', 'target': 'n17', 'kind': 'data', 'operand': 1},
+           {'source': 'n16', 'target': 'n17', 'kind': 'data', 'operand': 2},
+           {'source': 'n17', 'target': 'n18', 'kind': 'data', 'operand': 1}],
+ 'outputs': ['n18'],
+ 'execution_path': [{'line': 3,
+                     'kind': 'while',
+                     'taken': True,
+                     'condition': 'n3'},
+                    {'line': 3, 'kind': 'iteration', 'iteration': 1},
+                    {'line': 3,
+                     'kind': 'while',
+                     'taken': True,
+                     'condition': 'n8'},
+                    {'line': 3, 'kind': 'iteration', 'iteration': 2},
+                    {'line': 3,
+                     'kind': 'while',
+                     'taken': False,
+                     'condition': 'n13'}],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 1.5,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['3/2', '3/2'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'assignment',
+                      'node_id': 'n1',
+                      'label': 'y',
+                      'value': 1.5,
+                      'line': 2,
+                      'expression': 'y = x',
+                      'nominal_bounds': ['3/2', '3/2'],
+                      'operands': ['n0']},
+                     {'sequence': 2, 'event': 'loop_enter', 'line': 3},
+                     {'sequence': 3,
+                      'event': 'constant',
+                      'node_id': 'n2',
+                      'label': '3',
+                      'value': 3,
+                      'line': 3,
+                      'expression': '3',
+                      'nominal_bounds': ['3', '3'],
+                      'operands': []},
+                     {'sequence': 4,
+                      'event': 'comparison',
+                      'node_id': 'n3',
+                      'label': '<',
+                      'value': True,
+                      'line': 3,
+                      'expression': 'y < 3',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n1', 'n2']},
+                     {'sequence': 5,
+                      'event': 'branch',
+                      'condition_id': 'n3',
+                      'taken': True,
+                      'line': 3,
+                      'branch_type': 'while'},
+                     {'sequence': 6,
+                      'event': 'iteration',
+                      'line': 3,
+                      'iteration': 1,
+                      'loop_type': 'while'},
+                     {'sequence': 7,
+                      'event': 'constant',
+                      'node_id': 'n4',
+                      'label': '1',
+                      'value': 1,
+                      'line': 4,
+                      'expression': '1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': []},
+                     {'sequence': 8,
+                      'event': 'operation',
+                      'node_id': 'n5',
+                      'label': '+',
+                      'value': 2.5,
+                      'line': 4,
+                      'expression': 'y + 1',
+                      'nominal_bounds': ['5/2', '5/2'],
+                      'operands': ['n1', 'n4']},
+                     {'sequence': 9,
+                      'event': 'assignment',
+                      'node_id': 'n6',
+                      'label': 'y',
+                      'value': 2.5,
+                      'line': 4,
+                      'expression': 'y = y + 1',
+                      'nominal_bounds': ['5/2', '5/2'],
+                      'operands': ['n5']},
+                     {'sequence': 10,
+                      'event': 'iteration_end',
+                      'line': 3,
+                      'iteration': 1},
+                     {'sequence': 11,
+                      'event': 'constant',
+                      'node_id': 'n7',
+                      'label': '3',
+                      'value': 3,
+                      'line': 3,
+                      'expression': '3',
+                      'nominal_bounds': ['3', '3'],
+                      'operands': []},
+                     {'sequence': 12,
+                      'event': 'comparison',
+                      'node_id': 'n8',
+                      'label': '<',
+                      'value': True,
+                      'line': 3,
+                      'expression': 'y < 3',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n6', 'n7']},
+                     {'sequence': 13,
+                      'event': 'branch',
+                      'condition_id': 'n8',
+                      'taken': True,
+                      'line': 3,
+                      'branch_type': 'while'},
+                     {'sequence': 14,
+                      'event': 'iteration',
+                      'line': 3,
+                      'iteration': 2,
+                      'loop_type': 'while'},
+                     {'sequence': 15,
+                      'event': 'constant',
+                      'node_id': 'n9',
+                      'label': '1',
+                      'value': 1,
+                      'line': 4,
+                      'expression': '1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': []},
+                     {'sequence': 16,
+                      'event': 'operation',
+                      'node_id': 'n10',
+                      'label': '+',
+                      'value': 3.5,
+                      'line': 4,
+                      'expression': 'y + 1',
+                      'nominal_bounds': ['7/2', '7/2'],
+                      'operands': ['n6', 'n9']},
+                     {'sequence': 17,
+                      'event': 'assignment',
+                      'node_id': 'n11',
+                      'label': 'y',
+                      'value': 3.5,
+                      'line': 4,
+                      'expression': 'y = y + 1',
+                      'nominal_bounds': ['7/2', '7/2'],
+                      'operands': ['n10']},
+                     {'sequence': 18,
+                      'event': 'iteration_end',
+                      'line': 3,
+                      'iteration': 2},
+                     {'sequence': 19,
+                      'event': 'constant',
+                      'node_id': 'n12',
+                      'label': '3',
+                      'value': 3,
+                      'line': 3,
+                      'expression': '3',
+                      'nominal_bounds': ['3', '3'],
+                      'operands': []},
+                     {'sequence': 20,
+                      'event': 'comparison',
+                      'node_id': 'n13',
+                      'label': '<',
+                      'value': False,
+                      'line': 3,
+                      'expression': 'y < 3',
+                      'nominal_bounds': ['0', '0'],
+                      'operands': ['n11', 'n12']},
+                     {'sequence': 21,
+                      'event': 'branch',
+                      'condition_id': 'n13',
+                      'taken': False,
+                      'line': 3,
+                      'branch_type': 'while'},
+                     {'sequence': 22, 'event': 'loop_exhausted', 'line': 3},
+                     {'sequence': 23, 'event': 'loop_exit', 'line': 3},
+                     {'sequence': 24,
+                      'event': 'constant',
+                      'node_id': 'n14',
+                      'label': '1',
+                      'value': 1,
+                      'line': 5,
+                      'expression': '1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': []},
+                     {'sequence': 25,
+                      'event': 'constant',
+                      'node_id': 'n15',
+                      'label': '4',
+                      'value': 4,
+                      'line': 5,
+                      'expression': '4',
+                      'nominal_bounds': ['4', '4'],
+                      'operands': []},
+                     {'sequence': 26,
+                      'event': 'operation',
+                      'node_id': 'n16',
+                      'label': '-',
+                      'value': -0.5,
+                      'line': 5,
+                      'expression': 'y - 4',
+                      'nominal_bounds': ['-1/2', '-1/2'],
+                      'operands': ['n11', 'n15']},
+                     {'sequence': 27,
+                      'event': 'operation',
+                      'node_id': 'n17',
+                      'label': '/',
+                      'value': -2,
+                      'line': 5,
+                      'expression': '1 / (y - 4)',
+                      'nominal_bounds': ['-2', '-2'],
+                      'operands': ['n14', 'n16']},
+                     {'sequence': 28,
+                      'event': 'output',
+                      'node_id': 'n18',
+                      'label': 'return',
+                      'value': -2,
+                      'line': 5,
+                      'expression': 'return 1 / (y - 4)',
+                      'nominal_bounds': ['-2', '-2'],
+                      'operands': ['n17']}],
+ 'execution_steps': 29,
+ 'nominal_inputs': {'x': 1.5},
+ 'entry_point': 'loop_simulation',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x'],
+                       'outputs': ['n18'],
+                       'shape': [1, 1],
+                       'is_square': True,
+                       'components': [{'index': 0,
+                                       'output': 'n18',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {}}
+Identify Critical Operations — 4 records:
+[{'occurrence_id': 'event-4',
+  'node_id': 'n3',
+  'operation': '<',
+  'operation_type': 'Branch',
+  'operation_expression': 'y < 3',
+  'b_i': 'y - 3',
+  'V_i': 'sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))',
+  'C_i': ('y < 3',
+          'Branch',
+          'y - 3',
+          'sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))'),
+  'line': 3,
+  'operand_node_ids': ['n1', 'n2'],
+  'boundaries': [{'expression': 'n1 - n2',
+                  'operand_node_ids': ['n1', 'n2'],
+                  'relation': '= 0',
+                  'note': 'Candidate selector/comparison surface.',
+                  'boundary_function': 'x - 3',
+                  'boundary_equation': 'x - 3 = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x - 3',
+                  'arithmetic_boundary_equation': 'x - 3 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The truth/comparison test is away from its '
+                          'switching surface.',
+  'boundary_functions': ['x - 3'],
+  'boundary_equations': ['x - 3 = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'},
+ {'occurrence_id': 'event-12',
+  'node_id': 'n8',
+  'operation': '<',
+  'operation_type': 'Branch',
+  'operation_expression': 'y < 3',
+  'b_i': 'y - 3',
+  'V_i': 'sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))',
+  'C_i': ('y < 3',
+          'Branch',
+          'y - 3',
+          'sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))'),
+  'line': 3,
+  'operand_node_ids': ['n6', 'n7'],
+  'boundaries': [{'expression': 'n6 - n7',
+                  'operand_node_ids': ['n6', 'n7'],
+                  'relation': '= 0',
+                  'note': 'Candidate selector/comparison surface.',
+                  'boundary_function': 'x - 2',
+                  'boundary_equation': 'x - 2 = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x - 2',
+                  'arithmetic_boundary_equation': 'x - 2 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The truth/comparison test is away from its '
+                          'switching surface.',
+  'boundary_functions': ['x - 2'],
+  'boundary_equations': ['x - 2 = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'},
+ {'occurrence_id': 'event-20',
+  'node_id': 'n13',
+  'operation': '<',
+  'operation_type': 'Branch',
+  'operation_expression': 'y < 3',
+  'b_i': 'y - 3',
+  'V_i': 'sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))',
+  'C_i': ('y < 3',
+          'Branch',
+          'y - 3',
+          'sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))'),
+  'line': 3,
+  'operand_node_ids': ['n11', 'n12'],
+  'boundaries': [{'expression': 'n11 - n12',
+                  'operand_node_ids': ['n11', 'n12'],
+                  'relation': '= 0',
+                  'note': 'Candidate selector/comparison surface.',
+                  'boundary_function': 'x - 1',
+                  'boundary_equation': 'x - 1 = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x - 1',
+                  'arithmetic_boundary_equation': 'x - 1 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The truth/comparison test is away from its '
+                          'switching surface.',
+  'boundary_functions': ['x - 1'],
+  'boundary_equations': ['x - 1 = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'},
+ {'occurrence_id': 'event-27',
+  'node_id': 'n17',
+  'operation': '/',
+  'operation_type': 'Domain',
+  'operation_expression': '1 / (y - 4)',
+  'b_i': 'y - 4',
+  'V_i': '0 not in (y - 4)(X)',
+  'C_i': ('1 / (y - 4)', 'Domain', 'y - 4', '0 not in (y - 4)(X)'),
+  'line': 5,
+  'operand_node_ids': ['n14', 'n16'],
+  'boundaries': [{'expression': 'n16',
+                  'operand_node_ids': ['n16'],
+                  'relation': '= 0',
+                  'note': '',
+                  'boundary_function': 'x - 2',
+                  'boundary_equation': 'x - 2 = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x - 2',
+                  'arithmetic_boundary_equation': 'x - 2 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The denominator is nonzero.',
+  'boundary_functions': ['x - 2'],
+  'boundary_equations': ['x - 2 = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (4 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x - 3 ]
+[ x - 2 ]
+[ x - 1 ]
+[ x - 2 ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x - 3
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1/2, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [-3/2, -3/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1/2, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [-1/2, -1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([-1/2, -1/2]) / ([1, 1])
+N_x(X) = [2, 2]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [2, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [2, 2] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [2, 2] ]
+2. Midpoint vector m = mid(X):
+[ 2 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2 - ([0, 0]) / ([1, 1])
+N_x(X) = [2, 2]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [2, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [2, 2] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x - 1
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1/2, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [1/2, 1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([1/2, 1/2]) / ([1, 1])
+N_x(X) = [1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1, 1] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 1] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 1 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 1 - ([0, 0]) / ([1, 1])
+N_x(X) = [1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1, 1] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 1] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1/2, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [-1/2, -1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([-1/2, -1/2]) / ([1, 1])
+N_x(X) = [2, 2]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [2, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [2, 2] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [2, 2] ]
+2. Midpoint vector m = mid(X):
+[ 2 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2 - ([0, 0]) / ([1, 1])
+N_x(X) = [2, 2]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [2, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [2, 2] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1/2, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 5/2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [3/2, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 5/2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1/2, 3/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 3/2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [2, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [2, 5/2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [3/2, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 3/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 3/2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1/2, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 1] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [9/4, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/4, 5/2] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [2, 9/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [2, 9/4] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [7/4, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [7/4, 2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [3/2, 7/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 7/4] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [5/4, 3/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/4, 3/2] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 5/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 5/4] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [3/4, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/4, 1] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1/2, 3/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 3/4] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [19/8, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [19/8, 5/2] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [9/4, 19/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/4, 19/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [17/8, 9/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [17/8, 9/4] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [2, 17/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [2, 17/8] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [15/8, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [15/8, 2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [7/4, 15/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [7/4, 15/8] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [9/8, 5/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/8, 5/4] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 9/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 9/8] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [7/8, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [7/8, 1] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [3/4, 7/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/4, 7/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [5/8, 3/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/8, 3/4] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1/2, 5/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 5/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [39/16, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [39/16, 5/2] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [19/8, 39/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [19/8, 39/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [37/16, 19/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [37/16, 19/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [9/4, 37/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/4, 37/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [35/16, 9/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [35/16, 9/4] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [17/8, 35/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [17/8, 35/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [33/16, 17/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [33/16, 17/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [2, 33/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [2, 33/16] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [31/16, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [31/16, 2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [15/8, 31/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [15/8, 31/16] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [17/16, 9/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [17/16, 9/8] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 17/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 17/16] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [15/16, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [15/16, 1] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [7/8, 15/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [7/8, 15/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [13/16, 7/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [13/16, 7/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [3/4, 13/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/4, 13/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11/16, 3/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/16, 3/4] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [5/8, 11/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/8, 11/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [9/16, 5/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/16, 5/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1/2, 9/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1/2, 9/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [79/32, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [79/32, 5/2] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [39/16, 79/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [39/16, 79/32] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [77/32, 39/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [77/32, 39/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [19/8, 77/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [19/8, 77/32] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [75/32, 19/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [75/32, 19/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [37/16, 75/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [37/16, 75/32] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [73/32, 37/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [73/32, 37/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [9/4, 73/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/4, 73/32] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [71/32, 9/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [71/32, 9/4] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [35/16, 71/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [35/16, 71/32] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [69/32, 35/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [69/32, 35/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [17/8, 69/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [17/8, 69/32] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [67/32, 17/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [67/32, 17/8] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [33/16, 67/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [33/16, 67/32] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [65/32, 33/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [65/32, 33/16] ]
+Interval Newton stopped: Execution path is not stable throughout the interval.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [2, 65/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [2, 65/32] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [63/32, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [63/32, 2] ]
+Interval Newton stopped: A comparison switching boundary is not excluded.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [31/16, 63/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [31/16, 63/32] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.

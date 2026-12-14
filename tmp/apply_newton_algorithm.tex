@@ -1,0 +1,69 @@
+Algorithm~\ref{alg:apply-interval-newton} summarises the implemented button
+action. The local operators and their proof conditions are detailed in the
+steps below~\cite{moore2009,neumaier1990,kubica2011}.
+
+\begin{algorithm}[p]
+\caption{Apply Interval Newton Method}
+\label{alg:apply-interval-newton}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Recorded graph $G$, critical/branch records, domain $D$, derivative method $d$
+\Require Tolerance $\tau$, local iteration limit $L$, subdivision cap $S$, total time $T$
+\Ensure Boundary enclosures $\mathcal B$, verified output roots/patches $\mathcal R$, unresolved sets $\mathcal U_b,\mathcal U_f$
+\State $\mathcal B,\mathcal R,\mathcal U_b,\mathcal U_f\gets\varnothing$
+\For{phase $\in\{\text{boundaries},\text{output roots}\}$}
+  \State Start a supervised phase with time allowance $T/2$; $s\gets0$
+  \If{phase is boundaries}
+    \State Extract one task $H=g_i=0$ for each recorded boundary
+  \Else
+    \State Extract one simultaneous task $H=F=(f_1,\ldots,f_q)^T=0$
+  \EndIf
+  \State Retain $D$ as unresolved for failed or interrupted extraction
+  \For{each task $H$}
+    \State $Q\gets[D]$ \Comment{Independent queue for this task}
+    \While{$Q\ne\varnothing$ and the phase time remains}
+      \State Take the next box $X$ from $Q$
+      \If{a required equation's interval value excludes zero}
+        \State Record exclusion of $X$ for this task; \textbf{continue}
+      \EndIf
+      \State Use backend $d$ for local derivatives on the joint box $X$
+      \If{phase is boundaries}
+        \State Apply up to $L$ componentwise Newton sweeps to $g_i$ on $X$
+      \Else
+        \State Check the represented domain, smoothness and nominal execution path
+        \State Apply matrix Newton if $q=n$; select a square block/subsystem otherwise
+        \State Retain interval parameters if $q<n$; verify all equations if $q>n$
+        \State If verified inversion fails, try the preconditioned Krawczyk operator
+      \EndIf
+      \State Let $Y$ be the contracted box; retain the local history and proof status
+      \If{exclusion was proved}
+        \State Record no root of this task in $X$
+      \ElsIf{phase is output roots and a full task certificate was proved}
+        \State Store $Y$ and its certificate in $\mathcal R$
+      \ElsIf{phase is boundaries and regular coverage is accepted}
+        \State Store $Y$ in $\mathcal B$ with its boundary equation
+      \ElsIf{no split coordinate exists, or $s=S$, or the eligible width is $\le\tau$}
+        \State Store $Y$ as unresolved in the corresponding $\mathcal U$
+      \Else
+        \State Bisect the widest eligible coordinate; queue both children; $s\gets s+1$
+      \EndIf
+    \EndWhile
+    \State Retain every unfinished active or queued box as unresolved
+  \EndFor
+  \State Retain $D$ for tasks not reached before the deadline
+  \State On worker failure, discard unreturned progress and retain $D$ as unresolved
+\EndFor
+\State Display final matrices, iteration tables, certificates and stopping reasons
+\State \Return $\mathcal B,\mathcal R,\mathcal U_b,\mathcal U_f$
+\end{algorithmic}
+\end{algorithm}
+
+Boundary tasks are combined by union. Accepted boundary coverage follows
+the domain, regularity and nominal-point refinement tests in Steps~1 and~3; it is not an
+existence certificate. A local failure goes to subdivision or unresolved
+status, not to exclusion. Eligible split coordinates are those occurring
+in a boundary equation, or all inputs for an output task. Local square
+iterations stop at certified target width, stagnation or $L$; a valid
+certificate survives a wider final box. Candidate formation and trust-region
+verification are subsequent actions, outside this algorithm.
+

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verified-trust-region"
+version = "0.1.0"
+description = "Nominal computation graphs, execution traces, and critical-operation detection"
+requires-python = ">=3.11"
+dependencies = ["sympy>=1.13,<2"]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.66,<2", "graphviz>=0.19", "altair>=5,<7"]
+
+[project.scripts]
+verified-trust-region = "verified_trust_region.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["verified_trust_region*", "PythonToComputationGraph*", "ExecutionTracing*", "CriticalOperationDetection*", "Find_Non_Differentiable_Points*", "Find_Cont_Diff_Interval*", "Apply_Interval_Newton_Method*", "Verify*", "UI*"]

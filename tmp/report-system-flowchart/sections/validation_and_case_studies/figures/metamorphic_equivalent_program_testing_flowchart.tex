@@ -1,0 +1,51 @@
+% Rendering of the supplied metamorphic and equivalent-program testing workflow.
+\clearpage
+\begin{figure}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+p/.style={draw,rounded corners=1.5pt,fill=black!3,text width=5.4cm,align=center,inner sep=5pt,minimum height=.7cm,font=\small},
+s/.style={p,text width=2.8cm},
+d/.style={draw,diamond,aspect=2.6,fill=black!7,text width=4.3cm,align=center,inner sep=2pt,font=\small},
+f/.style={-{Stealth[length=1.7mm]},line width=.45pt},
+l/.style={fill=white,inner sep=2pt,font=\scriptsize}]
+\node[p] (A) at (0,0) {Original Python simulation};
+\node[p] (B) at (0,-1.15) {Create equivalent Python variants};
+\node[s] (B1) at (-5.1,-2.6) {Temporary variables};
+\node[s] (B2) at (-1.7,-2.6) {Reorder commutative operations};
+\node[s] (B3) at (1.7,-2.6) {Algebraic rewrites};
+\node[s] (B4) at (5.1,-2.6) {Change unexecuted code};
+\node[p] (C) at (0,-4.1) {Select test input};
+\node[p] (D) at (0,-5.4) {Execute original and variants independently in Python};
+\node[d] (E) at (0,-7.1) {Python outputs approximately equal?};
+\node[s] (F) at (5.3,-7.1) {FAIL: variant is not equivalent for this input};
+\node[p] (G) at (0,-9) {Convert each Python source independently into a graph};
+\node[p] (H) at (0,-10.5) {Execute every graph using the same test input};
+\node[d] (I) at (0,-12.65) {Each graph matches its Python output AND all graphs agree?};
+\node[s] (J) at (5.3,-12.65) {FAIL: possible converter or graph execution defect};
+\node[d] (K) at (0,-15.1) {More test inputs?};
+\node[p] (L) at (0,-16.9) {PASS: equivalence holds for all tested inputs};
+\node[s] (M) at (5.3,-9.8) {FAIL: report input, variant, and error};
+\draw[f] (A) -- (B);
+\foreach \v in {B1,B2,B3,B4} {
+  \draw[f] (B.south) -- (0,-1.75) -| (\v.north);
+  \draw[f] (\v.south) -- (\v.south |- 0,-3.45) -| (C.north);
+}
+\draw[f] (C) -- (D);
+\draw[f] (D) -- (E);
+\draw[f] (E) -- node[l] {No} (F);
+\draw[f] (E) -- node[l] {Yes} (G);
+\draw[f] (G) -- (H);
+\draw[f] (H) -- (I);
+\draw[f] (I) -- node[l] {No} (J);
+\draw[f] (I) -- node[l] {Yes} (K);
+\draw[f] (K.west) -- node[l] {Yes} (-7,-15.1) |- (C.west);
+\draw[f] (K) -- node[l] {No} (L);
+\draw[f,dashed] (G.east) -- node[l,above] {Conversion error} (M.north);
+\draw[f,dashed] (H.east) -- node[l,below] {Execution error} (M.south);
+\end{tikzpicture}%
+}
+\caption{Metamorphic and equivalent-program testing workflow.}
+\label{fig:metamorphic-equivalent-program-testing-workflow}
+\end{figure}
+\clearpage

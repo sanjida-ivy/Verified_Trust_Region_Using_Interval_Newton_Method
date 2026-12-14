@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: bounded_uncertainty_in_numerical_simulations.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 17 items.
+Database file #1: ../../references.bib
+You've used 7 entries,
+            2773 wiz_defined-function locations,
+            650 strings with 6419 characters,
+and the built_in function-call counts, 3761 in all, are:
+= -- 353
+> -- 208
+< -- 7
++ -- 70
+- -- 63
+* -- 320
+:= -- 576
+add.period$ -- 33
+call.type$ -- 7
+change.case$ -- 40
+chr.to.int$ -- 7
+cite$ -- 14
+duplicate$ -- 168
+empty$ -- 293
+format.name$ -- 74
+if$ -- 796
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 9
+newline$ -- 53
+num.names$ -- 28
+pop$ -- 75
+preamble$ -- 1
+purify$ -- 35
+quote$ -- 0
+skip$ -- 129
+stack$ -- 0
+substring$ -- 145
+swap$ -- 29
+text.length$ -- 4
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 67
+warning$ -- 0
+while$ -- 33
+width$ -- 0
+write$ -- 122

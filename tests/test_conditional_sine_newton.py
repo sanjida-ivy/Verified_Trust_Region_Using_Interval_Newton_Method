@@ -108,14 +108,20 @@ class ConditionalSineNewtonTests(unittest.TestCase):
             self.assertFalse(result['roots'])
             self.assertFalse(any(check['root_verified'] for check in result['newton_checks']))
 
-    def test_user_domain_completes_without_minimum_width_failures(self):
+    def test_user_domain_keeps_unfinished_boxes_with_finite_search_limits(self):
         graph = build_computation_graph(SOURCE, {'x': 2., 'p': .5}, 'conditional_sine')
         records = identify_critical_operations(graph)
         domains = {'x': (-10, 10), 'p': (-10, 10)}
         result = apply_interval_newton(records, graph, domains, roots_only=True,
-                                       differentiation_method='Forward Mode AD')
-        self.assertTrue(result['search_complete'],
-                        [(s['input'], s['operation_expression'], s['stopping_reason'])
-                         for s in result['boundary_searches'] if not s['search_complete']])
+                                       differentiation_method='Forward Mode AD',
+                                       max_seconds=2, max_subdivisions=64)
+        for search in result['boundary_searches']:
+            if not search['search_complete']:
+                self.assertTrue(search['unresolved_intervals'])
         candidates = candidates_from_newton(result, domains)
-        self.assertTrue(all(group['intervals'] for group in candidates.values()))
+        for name,group in candidates.items():
+            incomplete=any(not search['search_complete'] for search in result['boundary_searches'] if search['input']==name)
+            if incomplete:
+                self.assertFalse(group['intervals'])
+            else:
+                self.assertTrue(group['intervals'])

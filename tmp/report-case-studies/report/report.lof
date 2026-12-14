@@ -1,0 +1,24 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Static computation graph of $f(x)=1/(x+2)$}}{25}{figure.caption.146}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Static computation graph with a branch}}{26}{figure.caption.178}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces Computation graph with a loop and break}}{26}{figure.caption.187}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces Computation graph with absolute value}}{28}{figure.caption.193}%
+\contentsline {figure}{\numberline {1.5}{\ignorespaces Internal absolute-value graph}}{29}{figure.caption.194}%
+\contentsline {figure}{\numberline {1.6}{\ignorespaces Computation graph with absolute value and square root}}{29}{figure.caption.201}%
+\contentsline {figure}{\numberline {1.7}{\ignorespaces Internal absolute-value and square-root graph}}{29}{figure.caption.202}%
+\contentsline {figure}{\numberline {1.8}{\ignorespaces Nominal execution path for $x=2$ in the internal absolute-value and square-root graph. Green nodes and arrows identify the evaluated operations and selected dependencies.}}{30}{figure.caption.204}%
+\contentsline {figure}{\numberline {1.9}{\ignorespaces Potential critical operations highlighted in orange for $x=2$.}}{31}{figure.caption.206}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {B.1}{\ignorespaces Start page of the Streamlit application.}}{69}{figure.caption.360}%
+\contentsline {figure}{\numberline {B.2}{\ignorespaces Selecting or uploading a Python source file.}}{70}{figure.caption.362}%
+\contentsline {figure}{\numberline {B.3}{\ignorespaces Runtime configuration, nominal inputs, output targets, and analysis settings.}}{70}{figure.caption.364}%
+\contentsline {figure}{\numberline {B.4}{\ignorespaces Generated computation graph for the selected bounded execution.}}{71}{figure.caption.366}%
+\contentsline {figure}{\numberline {B.5}{\ignorespaces Safe-region analysis result, including certified radius and verification status.}}{71}{figure.caption.368}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {C.1}{\ignorespaces Supplementary runtime-graph export for the reciprocal branch example.}}{77}{figure.caption.401}%
+\contentsline {figure}{\numberline {C.2}{\ignorespaces Supplementary overview of the feedback-loop computation graph.}}{78}{figure.caption.403}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Forward interval AD on a gradient-cache miss. The conditional box is an alternative node rule, not an additional operation after every ordinary node. Nonparticipating input derivatives remain zero.}}{80}{figure.caption.406}%
+\contentsline {figure}{\numberline {D.2}{\ignorespaces Reverse interval AD on a gradient-cache miss: interval replay followed by scalar-constraint adjoint accumulation. Scalar entries in the conditional partials denote point intervals.}}{82}{figure.caption.408}%

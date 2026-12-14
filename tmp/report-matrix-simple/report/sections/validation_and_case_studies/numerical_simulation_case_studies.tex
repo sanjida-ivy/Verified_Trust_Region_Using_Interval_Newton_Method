@@ -1,0 +1,53 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Numerical Simulation Case Studies}
+% ============================================================
+
+The following case studies show how the complete workflow behaves on programs
+that are larger than the individual validation examples. Each starts with an
+ordinary Python model and follows it through tracing, graph construction,
+critical-operation analysis, interval propagation, boundary localisation, and
+the final whole-box decision.
+
+\paragraph{Common graph-to-certificate procedure.}
+For each model, a compact directed acyclic graph (DAG) shows either one
+iteration, one recurrent step, or one complete feed-forward pass. A multi-step execution is obtained by
+copying this cell once per nominally executed iteration and connecting the
+state outputs of cell $k$ to the state inputs of cell $k+1$; no cyclic node is
+introduced.  For a trial equal-radius box $X(\rho)$, outward-rounded interval
+evaluation of the unrolled DAG generates four constraint families:
+\begin{equation}
+ \mathcal C(\rho)=
+ \mathcal C_{\mathrm{out}}(\rho)\land
+ \mathcal C_{\mathrm{dom}}(\rho)\land
+ \mathcal C_{\mathrm{ns}}(\rho)\land
+ \mathcal C_{\mathrm{path}}(\rho),
+ \label{eq:case_study_constraint_families}
+\end{equation}
+covering output containment, mathematical domains, nonsmooth surfaces, and
+the recorded branch and stopping path.  Each critical node contributes its
+own scalar boundary record; examples are a zero denominator, a nonpositive
+logarithm or square-root argument, an absolute-value kink, or a comparison
+surface.  Interval Newton and subdivision localise candidate boundary radii.
+The implementation then accepts a radius only after a fresh interval-forward
+evaluation proves \emph{all} constraints over the complete closed box:
+\begin{equation}
+ \rho_{\mathrm{safe}}
+ =\sup\{\rho\ \text{accepted by complete whole-box verification of }
+ \mathcal C(\rho)\}.
+ \label{eq:case_study_safe_radius_procedure}
+\end{equation}
+Consequently, the first localised candidate is not automatically a
+certificate.  This distinction is material in the SPM case, where a boundary
+is found but no positive radius passes final verification.
+
+% ------------------------------------------------------------
+\subfile{numerical_simulation_case_studies/reciprocal_branch_simulation.tex}%
+\subfile{numerical_simulation_case_studies/branch_boundary_loop_simulation.tex}%
+\subfile{numerical_simulation_case_studies/branched_feedback_loop_simulation.tex}%
+\subfile{numerical_simulation_case_studies/basic_rnn_simulation.tex}%
+\subfile{numerical_simulation_case_studies/mlp_simulation.tex}%
+\subfile{numerical_simulation_case_studies/spm_simulation.tex}%
+\end{document}

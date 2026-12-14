@@ -1,0 +1,35 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Comparison of forward and reverse interval AD. The accumulation principles follow \cite {griewank2008,naumann2011}; interval enclosure properties follow \cite {moore2009,neumaier1990}, with interval adjoints studied in \cite {Deussen2019Discrete}.}}{19}{table.caption.119}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Supported Mathematical Functions}}{27}{table.caption.188}%
+\contentsline {table}{\numberline {1.3}{\ignorespaces Internal mathematical representations of selected supported functions.}}{27}{table.1.3}%
+\contentsline {table}{\numberline {1.4}{\ignorespaces Complete registry of potential critical operations and symbolic rules.}}{30}{table.1.4}%
+\contentsline {table}{\numberline {1.5}{\ignorespaces Local operators in the generalized framework: individual boundaries and the separate simultaneous-root search.}}{33}{table.caption.211}%
+\contentsline {table}{\numberline {1.6}{\ignorespaces Exact supported Python structures and operations in the current graph converter.}}{38}{table.1.6}%
+\contentsline {table}{\numberline {1.7}{\ignorespaces Complete list of supported callable names.}}{39}{table.caption.242}%
+\contentsline {table}{\numberline {1.8}{\ignorespaces Results of the current application replay.}}{40}{table.caption.247}%
+\contentsline {table}{\numberline {1.9}{\ignorespaces Every boundary Newton sweep returned by the system.}}{43}{table.caption.269}%
+\contentsline {table}{\numberline {1.10}{\ignorespaces Actual independent verification results for the two candidates.}}{44}{table.caption.272}%
+\contentsline {table}{\numberline {1.18}{\ignorespaces Every nominal guard evaluation and state update.}}{59}{table.caption.323}%
+\contentsline {table}{\numberline {1.19}{\ignorespaces Critical equations expanded to the original input.}}{60}{table.caption.325}%
+\contentsline {table}{\numberline {1.20}{\ignorespaces Complete Newton history for the non-excluded loop boundaries.}}{61}{table.caption.327}%
+\contentsline {table}{\numberline {1.21}{\ignorespaces Interval replay proving exactly two loop iterations on $C_M$.}}{61}{table.caption.330}%
+\contentsline {table}{\numberline {1.22}{\ignorespaces Independent verification of all loop candidates.}}{62}{table.caption.332}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Minimum evidence required to audit a reported safe radius.}}{66}{table.caption.338}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Constraint categories and their whole-box acceptance conditions.}}{67}{table.caption.341}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Exact-run configurations transcribed from the stored JSON.}}{68}{table.A.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Full-precision radius fields from the 13 exact validation runs.}}{69}{table.A.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Audit metadata for the exact validation runs.}}{69}{table.A.5}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces Search-capped analytical references and absolute differences from stored radii.}}{70}{table.A.6}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Interpretation of unsuccessful or limited analysis outcomes.}}{72}{table.caption.357}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Selected unsuccessful records from the stored failure campaign.}}{72}{table.caption.359}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Current-checkout replay of the saved graphs; all use verified bisection.}}{74}{table.A.9}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Node-level extract from the retained division runtime graph.}}{74}{table.caption.364}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Recorded AD comparison: median milliseconds and peak traced Python KiB.}}{75}{table.caption.366}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Simulation evidence inventory; missing configurations remain explicit.}}{76}{table.caption.368}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Representative validation cases for the software prototype.}}{85}{table.caption.406}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Main source files of the software prototype.}}{86}{table.caption.410}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

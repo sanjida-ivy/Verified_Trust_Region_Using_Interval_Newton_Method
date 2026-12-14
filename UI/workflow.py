@@ -32,6 +32,23 @@ def find_critical_operations(graph, execution_trace):
     records = identify_critical_operations(graph, execution_trace)
     print(f'Identify Critical Operations — {len(records)} records:', flush=True)
     print(pformat(list(records), sort_dicts=False), flush=True)
+    # Keep one row per recorded boundary, including repeated boundaries.
+    boundaries = [boundary for record in records for boundary in record['boundaries']]
+    rows = [boundary.get('arithmetic_boundary_function')
+            or boundary.get('boundary_function') or '<unresolved>'
+            for boundary in boundaries]
+    print(f'Boundary function column vector g(x) ({len(rows)} x 1):', flush=True)
+    print('Each row g_i(x) = 0 defines a separate boundary; exclude their union.', flush=True)
+    if rows:
+        width = max(map(len, rows))
+        for row in rows:
+            print(f'[ {row.ljust(width)} ]', flush=True)
+    else:
+        print('[] (no boundary equations)', flush=True)
+    for index, boundary in enumerate(boundaries, 1):
+        if boundary.get('resolution_status') in ('UNRESOLVED', 'PARAMETERIZED'):
+            print(f"Row {index}: {boundary['resolution_status']} — "
+                  f"{boundary.get('resolution_reason', '')}", flush=True)
     return records
 
 

@@ -1,0 +1,115 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Selected Square-Block Interval Newton: Reciprocal Boundary}
+\label{sec:case_selected_block_newton}
+
+\noindent\textbf{Methods used.} The application first encloses the critical
+denominator boundary componentwise. The auxiliary rectangular-solver call
+then selects the regular dependent-variable block and verifies a root patch
+for the denominator equation, not an admissible root of the reciprocal output.
+
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python]
+def f(x, p):
+    a = 1 / (x*x - p)
+    return a
+\end{lstlisting}
+\end{minipage}
+The listing was replayed through the application's public boundary-search,
+candidate-formation, and independent verification functions, using symbolic
+differentiation, $50$ local sweeps, $64$ boundary subdivisions, $30$ seconds
+per search, and margin $\varepsilon=0.05$. Boundary equations are searched
+separately. The displayed decimal root bounds are rounded outwards; verified
+input subboxes are rounded inwards. Full-precision stored bounds are used
+for all calculations.
+
+\paragraph{1. Initialize and extract the critical equation.}
+\[
+ D=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix},\qquad
+ (x^\circ,p^\circ)=(1.5,0.5),\qquad g(x,p)=x^2-p=0.
+\]
+The new nominal input avoids the pole and lies outside the excluded
+boundary band. At that input $g=1.75$ and $f=4/7$. Division is the
+critical operation; $g=0$ is its denominator boundary.
+
+\paragraph{2. Compute the componentwise boundary enclosure.}
+\[
+ m=\begin{pmatrix}1.5\\2.5\end{pmatrix},\quad
+ g(m)=-0.25,\quad J_g(D)=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix}.
+\]
+For $x$,
+\[
+ R_x=-0.25+[-1,-1]([-2.5,2.5])=[-2.75,2.25],
+ \quad N_x=1.5-R_x/[2,4]=[0.375,2.875],
+\]
+so $X_x^+=[1,2]$. For $p$, sharpen the mean-value residual by direct
+partial-midpoint evaluation:
+\[
+ R_p=[-2.25,1.75]\cap([1,4]-2.5)=[-1.5,1.5],
+\]
+\[
+ N_p=2.5-[-1.5,1.5]/[-1,-1]=[1,4],\qquad X_p^+=[1,4].
+\]
+The second sweep leaves the same box. The application returns
+\[
+ B=\begin{pmatrix}[1,2]\\{}[1,4]\end{pmatrix},\qquad
+ \texttt{BOUNDARY\_ENCLOSURE},\quad\texttt{root\_verified=false}.
+\]
+
+\paragraph{3. Auxiliary selected square-block certificate.}
+To illustrate the selected-block method, separately pass the smooth
+denominator equation $g=0$ to the rectangular solver. This auxiliary
+calculation is not an output-root certificate for $f=1/g$. The midpoint
+Jacobian is $(3,-1)$; the zero-width $p$ column is selected as the regular
+dependent-variable block. Keep $x\in[1,2]$ as an interval parameter:
+\[
+ Y=[1,4],\quad J_Y=[-1,-1],\quad V_Y=[-1,-1],\quad m_Y=2.5,
+\]
+\[
+ r=[1,2]^2-2.5=[-1.5,1.5],\quad
+ N_Y=2.5-[-1,-1]r=[1,4]\subseteq Y.
+\]
+This certifies one $p=x^2$ for every $x\in[1,2]$, returning
+\texttt{VERIFIED\_PATCH} for the denominator equation. Those points are
+poles of the simulation, not admissible inputs. The application boundary
+phase uses componentwise coverage, whereas this selected-block certificate
+is a separate lower-level calculation.
+\paragraph{Verified Trust Region.}
+For each returned boundary box $B_j$, expand every coordinate by
+$\varepsilon=0.05$, clip to $D$, and subtract the joint box by slab
+decomposition:
+\[
+ E_j=D\cap\prod_i[\underline b_{ji}-0.05,\overline b_{ji}+0.05],
+ \qquad\mathcal C=\operatorname{BoxSubtract}(D,\{E_j\}).
+\]
+\[B_{1}=\begin{pmatrix}[1,2]\\{}[1,4]\end{pmatrix}.\]
+The returned candidate boxes are shown below as inward-rounded subboxes.
+\[C_{1}\supseteq\widehat C_{1}=\begin{pmatrix}[1,2]\\{}[0,0.95]\end{pmatrix}.\]
+\[C_{2}\supseteq\widehat C_{2}=\begin{pmatrix}[1,2]\\{}[4.05,5]\end{pmatrix}.\]
+Independent verification confirmed defined outputs, C1 operations,
+and the nominal straight-line execution path on every exact candidate box.
+In particular, each denominator interval excludes zero. There are no
+additional admissible-output constraints. Consequently,
+\[
+ \boxed{\mathcal V=\bigcup_j C_j,\qquad\texttt{CERTIFIED}.}
+\]
+The displayed inward-rounded boxes also inherit that certificate. Excluded
+boundary neighbourhoods are not certified by this calculation.
+
+The two exact candidates are
+\[
+ C_-=\begin{pmatrix}[1,2]\\{}[0,0.95]\end{pmatrix},\qquad
+ C_+=\begin{pmatrix}[1,2]\\{}[4.05,5]\end{pmatrix}.
+\]
+Their denominator and output enclosures are
+\[
+ g(C_-)=[0.05,4],\quad f(C_-)=[0.25,20],\qquad
+ g(C_+)=[-4,-0.05],\quad f(C_+)=[-20,-0.25].
+\]
+The reciprocal derivatives $-2x/g^2$ and $1/g^2$ are continuous on both
+boxes because their denominators stay nonzero. The nominal component is
+$C_-$, containing $(1.5,0.5)$; its centred inscribed radius is
+$\min(0.5,0.5,0.5,0.45)=0.45$.
+\end{document}

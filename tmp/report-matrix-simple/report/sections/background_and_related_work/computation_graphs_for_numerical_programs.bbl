@@ -1,0 +1,77 @@
+\begin{thebibliography}{9}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Darulova et~al.(2018)Darulova, Izycheva, Nasir, Ritter, Becker, and
+  Bastian]{darulova2018}
+Eva Darulova, Anastasiia Izycheva, Fariha Nasir, Fabian Ritter, Heiko Becker,
+  and Robert Bastian.
+\newblock Daisy -- framework for analysis and optimization of numerical
+  programs.
+\newblock In \emph{Tools and Algorithms for the Construction and Analysis of
+  Systems}, volume 10805 of \emph{Lecture Notes in Computer Science}, pages
+  270--287. Springer, 2018.
+\newblock \doi{10.1007/978-3-319-89960-2_15}.
+
+\bibitem[Deussen and Naumann(2023)]{deussen2023}
+Jens Deussen and Uwe Naumann.
+\newblock Subdomain separability in global optimization.
+\newblock \emph{Journal of Global Optimization}, 86:\penalty0 573--588, 2023.
+\newblock \doi{10.1007/s10898-022-01265-6}.
+
+\bibitem[Goubault and Putot(2006)]{goubault2006}
+Eric Goubault and Sylvie Putot.
+\newblock Static analysis of numerical algorithms.
+\newblock In \emph{Static Analysis}, volume 4134 of \emph{Lecture Notes in
+  Computer Science}, pages 18--34. Springer, 2006.
+\newblock \doi{10.1007/11823230_3}.
+
+\bibitem[Goubault and Putot(2011)]{goubault2011}
+Eric Goubault and Sylvie Putot.
+\newblock Static analysis of finite precision computations.
+\newblock In \emph{Verification, Model Checking, and Abstract Interpretation},
+  volume 6538 of \emph{Lecture Notes in Computer Science}, pages 232--247.
+  Springer, 2011.
+\newblock \doi{10.1007/978-3-642-18275-4_17}.
+
+\bibitem[Goubault and Putot(2013)]{goubault2013}
+Eric Goubault and Sylvie Putot.
+\newblock Robustness analysis of finite precision implementations.
+\newblock \emph{arXiv preprint arXiv:1309.3910}, 2013.
+
+\bibitem[Griewank and Walther(2008)]{griewank2008}
+Andreas Griewank and Andrea Walther.
+\newblock \emph{Evaluating Derivatives: Principles and Techniques of
+  Algorithmic Differentiation}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA, 2
+  edition, 2008.
+\newblock ISBN 978-0-89871-659-7.
+\newblock \doi{10.1137/1.9780898717761}.
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2009.
+\newblock ISBN 978-0-89871-669-6.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\bibitem[Naumann(2011)]{naumann2011}
+Uwe Naumann.
+\newblock \emph{The Art of Differentiating Computer Programs: An Introduction
+  to Algorithmic Differentiation}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2011.
+\newblock ISBN 978-1-61197-206-1.
+\newblock \doi{10.1137/1.9781611972078}.
+
+\bibitem[Naumann(2021)]{naumann2021}
+Uwe Naumann.
+\newblock Differentiable scripting.
+\newblock \emph{arXiv preprint arXiv:2112.03036}, 2021.
+\newblock \doi{10.48550/arXiv.2112.03036}.
+
+\end{thebibliography}

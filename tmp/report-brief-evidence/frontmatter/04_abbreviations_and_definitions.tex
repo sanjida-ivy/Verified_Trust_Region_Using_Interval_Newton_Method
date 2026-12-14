@@ -1,0 +1,42 @@
+\documentclass[../report.tex]{subfiles}
+\begin{document}
+\chapter*{List of Abbreviations and Definitions}
+\addcontentsline{toc}{chapter}{List of Abbreviations and Definitions}
+\markboth{List of Abbreviations and Definitions}{List of Abbreviations and Definitions}
+
+\section*{Abbreviations}
+\begin{longtable}{@{}p{.18\textwidth}p{.76\textwidth}@{}}
+\toprule Abbreviation & Expansion and use \\
+\midrule\endhead
+AD & Algorithmic differentiation; also called automatic differentiation. Here, interval AD propagates derivative enclosures. \\
+API & Application programming interface. \\
+AST & Abstract syntax tree; used by the controlled Python interpreter and source-graph construction. \\
+DAG & Directed acyclic graph; the scalar dependency structure after bounded loop unrolling. \\
+GUI & Graphical user interface. \\
+I/O & Input/output, such as file access; external I/O is outside the certifiable numerical subset. \\
+JSON & JavaScript Object Notation; a structured format for stored graph and result artefacts. \\
+MLP & Multilayer perceptron; a feed-forward neural-network case study. \\
+RNN & Recurrent neural network; a bounded recurrent-computation case study. \\
+SPM & Single-particle model; the battery-simulation case study. \\
+\bottomrule
+\end{longtable}
+
+\section*{Working Definitions}
+\begin{longtable}{@{}p{.27\textwidth}p{.67\textwidth}@{}}
+\toprule Term & Definition in this thesis \\
+\midrule\endhead
+Verified trust region & An input box whose interval enclosures satisfy all represented requirements. The thesis uses an equal-radius box. \\
+Nominal execution & The bounded run at the specified reference inputs from which the runtime graph is constructed. \\
+Operation occurrence & One executed scalar operation; repetitions on the same source line produce distinct graph nodes. \\
+Interval enclosure & A set-valued bound containing all represented values over an input interval or box. \\
+Contractor & A narrowing operation that removes values inconsistent with a constraint while retaining its feasible values. \\
+Critical operation & An operation requiring explicit domain, singularity, or smoothness restrictions, such as division or logarithm. \\
+Branch preservation & Verification that the recorded branch condition remains on its required side throughout the input box. \\
+Candidate radius & A radius proposed by search, pending final verification. \\
+Strict certificate & A successful whole-box containment record with zero containment tolerance, under the stated graph and interval assumptions. \\
+Approximate audit & A containment assessment using positive tolerance; it has a weaker interpretation than a strict certificate. \\
+Non-certification & Failure to establish the required enclosure claim; it does not necessarily establish a concrete violation. \\
+Dependency overestimation & Excess interval width caused by treating repeated or correlated quantities independently. \\
+\bottomrule
+\end{longtable}
+\end{document}

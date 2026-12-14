@@ -1,0 +1,64 @@
+test_incomplete_candidates_are_not_reported_as_empty_domain (tests.test_conditional_sine_newton.ConditionalSineNewtonTests.test_incomplete_candidates_are_not_reported_as_empty_domain) ... ok
+test_input_truth_test_is_still_detected (tests.test_conditional_sine_newton.ConditionalSineNewtonTests.test_input_truth_test_is_still_detected) ... ok
+test_min_max_derivatives_require_strict_selection (tests.test_conditional_sine_newton.ConditionalSineNewtonTests.test_min_max_derivatives_require_strict_selection) ... ok
+test_nested_min_root_and_selection_crossing (tests.test_conditional_sine_newton.ConditionalSineNewtonTests.test_nested_min_root_and_selection_crossing) ... ok
+test_nominal_loop_boundaries_and_newton_candidates (tests.test_conditional_sine_newton.ConditionalSineNewtonTests.test_nominal_loop_boundaries_and_newton_candidates) ... ok
+test_numerator_root_at_a_pole_is_not_certified (tests.test_conditional_sine_newton.ConditionalSineNewtonTests.test_numerator_root_at_a_pole_is_not_certified) ... ok
+test_poles_do_not_leave_false_possible_zero_regions (tests.test_conditional_sine_newton.ConditionalSineNewtonTests.test_poles_do_not_leave_false_possible_zero_regions) ... ok
+test_user_domain_completes_without_minimum_width_failures (tests.test_conditional_sine_newton.ConditionalSineNewtonTests.test_user_domain_completes_without_minimum_width_failures) ... ok
+test_ad_retains_other_inputs_and_does_not_symbolically_differentiate (tests.test_vector_derivative_backends.VectorDerivativeBackendTests.test_ad_retains_other_inputs_and_does_not_symbolically_differentiate) ... ok
+test_all_shapes_certify_with_each_backend (tests.test_vector_derivative_backends.VectorDerivativeBackendTests.test_all_shapes_certify_with_each_backend) ... ok
+test_ui_choices_reach_solver_and_invalidate_previous_results (tests.test_vector_derivative_backends.VectorDerivativeBackendTests.test_ui_choices_reach_solver_and_invalidate_previous_results) ... 2026-12-11 02:43:52.243 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-11 02:43:52.243 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-11 02:43:52.756 The widget with key "newton_subdivisions" was created with a default value but also had its value set via the Session State API.
+Stack (most recent call last):
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\testing\v1\local_script_runner.py", line 144, in _run_script_thread
+    super()._run_script_thread()
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 436, in _run_script_thread
+    self._run_script(request.rerun_data)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 949, in _run_script
+    ) = exec_func_with_error_handling(code_to_exec, ctx)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\streamlit_app.py", line 17, in <module>
+    runpy.run_path(str(Path(__file__).with_name('UI_body.py')), run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\UI_body.py", line 174, in <module>
+    request, build_requested, execute_requested, identify_requested, find_requested, newton_requested = render_left_side_panel(source, filename)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\LeftSidePanel.py", line 125, in render_left_side_panel
+    newton_subdivisions = st.number_input('Maximum box subdivisions',
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 725, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\widgets\number_input.py", line 635, in number_input
+    return self._number_input(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\widgets\number_input.py", line 689, in _number_input
+    check_widget_policies(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\lib\policies.py", line 146, in check_widget_policies
+    check_session_state_rules(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\lib\policies.py", line 90, in check_session_state_rules
+    _LOGGER.warning(
+ok
+test_float_constant_uses_exact_execution_value (tests.test_audit_corrections.AuditCorrectionTests.test_float_constant_uses_exact_execution_value) ... ok
+test_hard_deadline_covers_noncooperative_preprocessing (tests.test_audit_corrections.AuditCorrectionTests.test_hard_deadline_covers_noncooperative_preprocessing) ... ok
+test_modulo_and_floor_division_endpoints_rejected (tests.test_audit_corrections.AuditCorrectionTests.test_modulo_and_floor_division_endpoints_rejected) ... ok
+test_negated_truth_guard_still_excludes_zero (tests.test_audit_corrections.AuditCorrectionTests.test_negated_truth_guard_still_excludes_zero) ... ok
+test_pi_is_not_replaced_by_a_display_decimal (tests.test_audit_corrections.AuditCorrectionTests.test_pi_is_not_replaced_by_a_display_decimal) ... ok
+test_preprocessing_is_included_in_reported_elapsed_time (tests.test_audit_corrections.AuditCorrectionTests.test_preprocessing_is_included_in_reported_elapsed_time) ... ok
+test_source_error_remains_an_error (tests.test_audit_corrections.AuditCorrectionTests.test_source_error_remains_an_error) ... ok
+test_tiny_budget_never_fabricates_empty_root_set (tests.test_audit_corrections.AuditCorrectionTests.test_tiny_budget_never_fabricates_empty_root_set) ... ok
+test_unknown_nonpoint_constant_is_not_silently_scalarized (tests.test_audit_corrections.AuditCorrectionTests.test_unknown_nonpoint_constant_is_not_silently_scalarized) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 39.316s
+
+OK

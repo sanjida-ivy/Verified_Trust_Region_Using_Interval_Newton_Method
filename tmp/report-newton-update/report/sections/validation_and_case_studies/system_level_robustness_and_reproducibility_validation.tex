@@ -1,0 +1,15 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{System-Level Robustness and Reproducibility Validation}
+% ============================================================
+
+The previous sections validate mathematical and algorithmic correctness. System-level tests assess whether the implementation behaves consistently over repeated runs and larger workloads.
+
+% ------------------------------------------------------------
+\subfile{system_level_robustness_and_reproducibility_validation/01_determinism_and_reproducibility_testing.tex}%
+\subfile{system_level_robustness_and_reproducibility_validation/02_regression_testing.tex}%
+\subfile{system_level_robustness_and_reproducibility_validation/03_stress_and_scalability_testing.tex}%
+\subfile{system_level_robustness_and_reproducibility_validation/04_adversarial_edge_case_testing.tex}%
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Numerical Precision and Outward-Rounding Testing}
+\label{sec:precision_outward_rounding}
+
+Numerical precision and outward-rounding testing verifies that floating-point rounding never excludes an attainable real value, and it is required because even a one-unit-in-the-last-place under-enclosure would invalidate the subsequent Interval Newton trust-region certificate \cite{rump2010,ieee1788,benet2024}. For an exact real-valued result $r$ and its computed interval enclosure
+\(
+F(X)=[\underline{F},\overline{F}],
+\)
+the required condition is
+\begin{equation}
+    \underline{F}\leq r\leq\overline{F}.
+    \label{eq:outward_rounding}
+\end{equation}
+
+The implementation compares the computed bounds with independently evaluated higher-precision reference values, without applying a numerical tolerance. Test cases cover adjacent binary64 values generated using \texttt{nextafter}, subnormal numbers, cancellation, very small and large magnitudes, overflow, and operations sensitive to rounding. In particular, finite overflow is conservatively represented using a finite extreme bound and infinity, rather than an interval containing only infinity. Deliberately under-rounded bounds are also injected to confirm that the test detects a loss of enclosure.
+
+These cases follow recommendations to test difficult-to-round values, subnormals, exceptional values, overflow, and implementation-specific directed-rounding behaviour \cite{benet2024}. Passing the tests provides strong implementation evidence but does not alone establish complete IEEE~1788 conformance; the certification claim additionally depends on the analytical enclosure and domain-safety validations.
+\end{document}

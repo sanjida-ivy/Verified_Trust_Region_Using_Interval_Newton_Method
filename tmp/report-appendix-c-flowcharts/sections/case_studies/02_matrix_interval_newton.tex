@@ -1,0 +1,361 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Componentwise Interval Newton: Two Critical Denominator Equations}
+\label{sec:case_matrix_newton}
+
+\noindent\textbf{Method used.} The generalized framework searches every
+critical or branch equation separately with componentwise interval Newton,
+then subdivides inconclusive boxes. The retained boxes enclose a union of
+boundary zero sets, not simultaneous zeros of all boundaries.
+\begin{lstlisting}[language=Python]
+def f(x1, x2):
+    a = 1 / (x1**2 + x2**2 - 5)
+    b = 1 / (2*x1*x2 - 2)
+
+    return a, b
+\end{lstlisting}
+\paragraph{1. Extract the actual equations and initialize.}
+\[
+D=\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix},\qquad
+x^\circ=\begin{pmatrix}1.8\\1.2\end{pmatrix},\qquad\varepsilon=0.05.
+\]
+The two critical division operations supply
+\[
+g_1=x_1^2+x_2^2-5=0,\qquad g_2=2x_1x_2-2=0.
+\]
+At nominal input, $g_1=-0.32$, $g_2=2.32$, so both divisions are defined.
+The nominal outputs are approximately $a=-3.125$ and $b=25/58$;
+the displayed nominal arithmetic uses the entered decimal values.
+The target is $Z_{g_1}\cup Z_{g_2}$. The previous point $(2,1)$ is not
+a common zero of these two equations, since $g_2(2,1)=2$.
+No common-root matrix is used to exclude these separate boundaries.
+On the initial domain,
+\[
+[g_1](D)=[-1.44,0.96],\qquad[g_2](D)=2[1.6,2.8]-2=[1.2,3.6].
+\]
+Thus $g_2$ has no zero on $D$. Only the circular boundary $g_1=0$ remains.
+Its Jacobian row is $(2x_1,2x_2)$, not a $2\times2$ boundary inverse.
+
+\paragraph{2. Apply the componentwise formula.}
+At each sweep compute $c=\operatorname{mid}(X)$, $r=g_1(c)$,
+$G=(2X_1,2X_2)$. In coordinate order, use
+\begin{align*}
+R_j&=\left(r+\sum_{\ell\ne j}G_\ell(X_\ell-c_\ell)\right)
+\cap[g_1](X_1,\ldots,\{c_j\},\ldots,X_2),\\
+N_j&=c_j-R_j/G_j,\qquad X_j^+=X_j\cap N_j.
+\end{align*}
+The midpoint and gradient stay fixed within each sweep; the second
+coordinate uses the already contracted first coordinate. The following
+tables contain every stored sweep of every local boundary-box attempt.
+The queue uses first-in, first-out order. A retained intermediate box that
+contains the nominal input is refined when the nominal value is proved
+off the boundary. This gives two subdivisions, both in $x_2$.
+\paragraph{3.1. Local box calculation}
+\[g=x_{1}^{2} + x_{2}^{2} - 5,\qquad X_0=\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix}.\]
+\[c_0\approx\begin{pmatrix}1.8\\1.2\end{pmatrix},\qquad [g](c_0)\subseteq[-0.32,-0.32].\]
+\[G\subseteq\begin{pmatrix}[3.2,4]&[2,2.8]\end{pmatrix}.\]
+\[R_{x_{1}}\subseteq[-0.76,0.2],\qquad G_{x_{1}}\subseteq[3.2,4].\]
+\[N_{x_{1}}=c_{0,x_{1}}-\frac{R_{x_{1}}}{G_{x_{1}}}\subseteq[1.7375,2.0375].\]
+\[R_{x_{2}}\subseteq[-0.54109375,0.44],\qquad G_{x_{2}}\subseteq[2,2.8].\]
+\[N_{x_{2}}=c_{0,x_{2}}-\frac{R_{x_{2}}}{G_{x_{2}}}\subseteq[0.98,1.470546875].\]
+All recorded sweeps follow below. Midpoints and residuals are approximate;
+interval endpoints are rounded outwards to twelve decimal places. Repeated
+displayed bounds can hide changes in the full stored endpoints.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rp{0.20\linewidth}p{0.17\linewidth}p{0.50\linewidth}@{}}
+\toprule
+$k$ & $c_k$ & $g(c_k)$ & $X_{k+1}=X_k\cap N_k$ \\
+\midrule\endhead
+0 & $\begin{pmatrix}1.8\\1.2\end{pmatrix}$ & $-0.32$ & $\begin{pmatrix}[1.7375,2]\\{}[1,1.4]\end{pmatrix}$ \\
+1 & $\begin{pmatrix}1.86875\\1.2\end{pmatrix}$ & $-0.06777344$ & $\begin{pmatrix}[1.738612859712,2]\\{}[1,1.4]\end{pmatrix}$ \\
+2 & $\begin{pmatrix}1.869306429856\\1.2\end{pmatrix}$ & $-0.06569347$ & $\begin{pmatrix}[1.738654420076,2]\\{}[1,1.4]\end{pmatrix}$ \\
+3 & $\begin{pmatrix}1.869327210038\\1.2\end{pmatrix}$ & $-0.06561578$ & $\begin{pmatrix}[1.738655981488,2]\\{}[1,1.4]\end{pmatrix}$ \\
+4 & $\begin{pmatrix}1.869327990744\\1.2\end{pmatrix}$ & $-0.06561286$ & $\begin{pmatrix}[1.738656040163,2]\\{}[1,1.4]\end{pmatrix}$ \\
+5 & $\begin{pmatrix}1.869328020082\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042368,2]\\{}[1,1.4]\end{pmatrix}$ \\
+6 & $\begin{pmatrix}1.869328021184\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042451,2]\\{}[1,1.4]\end{pmatrix}$ \\
+7 & $\begin{pmatrix}1.869328021226\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+8 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+9 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+10 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+11 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+12 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+13 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+14 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+15 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+16 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+17 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+18 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+19 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+20 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+21 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+22 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+23 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+24 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+25 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+26 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+27 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+28 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+29 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+30 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+31 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+32 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+33 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+34 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+35 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+36 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+37 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+38 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+39 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+40 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+41 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+42 & $\begin{pmatrix}1.869328021227\\1.2\end{pmatrix}$ & $-0.06561275$ & $\begin{pmatrix}[1.738656042454,2]\\{}[1,1.4]\end{pmatrix}$ \\
+\bottomrule\end{longtable}}
+Stopping reason: Boundary enclosure retained; all inputs vary jointly.
+This intermediate box still covers the nominal input, which is proved off the boundary; split the widest relevant coordinate and keep both children.
+\paragraph{3.2. Local box calculation}
+\[g=x_{1}^{2} + x_{2}^{2} - 5,\qquad X_0=\begin{pmatrix}[1.738656042454,2]\\{}[1,1.2]\end{pmatrix}.\]
+\[c_0\approx\begin{pmatrix}1.869328021227\\1.1\end{pmatrix},\qquad [g](c_0)\subseteq[-0.295612749055,-0.295612749054].\]
+\[G\subseteq\begin{pmatrix}[3.477312084909,4]&[2,2.4]\end{pmatrix}.\]
+\[R_{x_{1}}\subseteq[-0.505612749055,-0.065612749054],\qquad G_{x_{1}}\subseteq[3.477312084909,4].\]
+\[N_{x_{1}}=c_{0,x_{1}}-\frac{R_{x_{1}}}{G_{x_{1}}}\subseteq[1.88573120849,2.014731349059].\]
+\[R_{x_{2}}\subseteq[-0.234017809324,0.21],\qquad G_{x_{2}}\subseteq[2,2.4].\]
+\[N_{x_{2}}=c_{0,x_{2}}-\frac{R_{x_{2}}}{G_{x_{2}}}\subseteq[0.995,1.217008904662].\]
+All recorded sweeps follow below. Midpoints and residuals are approximate;
+interval endpoints are rounded outwards to twelve decimal places. Repeated
+displayed bounds can hide changes in the full stored endpoints.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rp{0.20\linewidth}p{0.17\linewidth}p{0.50\linewidth}@{}}
+\toprule
+$k$ & $c_k$ & $g(c_k)$ & $X_{k+1}=X_k\cap N_k$ \\
+\midrule\endhead
+0 & $\begin{pmatrix}1.869328021227\\1.1\end{pmatrix}$ & $-0.2956127$ & $\begin{pmatrix}[1.88573120849,2]\\{}[1,1.2]\end{pmatrix}$ \\
+1 & $\begin{pmatrix}1.942865604245\\1.1\end{pmatrix}$ & $-0.01527324$ & $\begin{pmatrix}[1.885930990448,2]\\{}[1,1.2]\end{pmatrix}$ \\
+2 & $\begin{pmatrix}1.942965495224\\1.1\end{pmatrix}$ & $-0.01488508$ & $\begin{pmatrix}[1.885934003424,2]\\{}[1,1.2]\end{pmatrix}$ \\
+3 & $\begin{pmatrix}1.942967001712\\1.1\end{pmatrix}$ & $-0.01487923$ & $\begin{pmatrix}[1.885934048981,2]\\{}[1,1.2]\end{pmatrix}$ \\
+4 & $\begin{pmatrix}1.942967024491\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.885934049669,2]\\{}[1,1.2]\end{pmatrix}$ \\
+5 & $\begin{pmatrix}1.942967024835\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+6 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+7 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+8 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+9 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+10 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+11 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+12 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+13 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+14 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+15 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+16 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+17 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+18 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+19 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+20 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+21 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+22 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+23 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+24 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+25 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+26 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+27 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+28 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+29 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+30 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+31 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+32 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+33 & $\begin{pmatrix}1.94296702484\\1.1\end{pmatrix}$ & $-0.01487914$ & $\begin{pmatrix}[1.88593404968,2]\\{}[1,1.2]\end{pmatrix}$ \\
+\bottomrule\end{longtable}}
+Stopping reason: Boundary enclosure retained; all inputs vary jointly.
+\paragraph{3.3. Local box calculation}
+\[g=x_{1}^{2} + x_{2}^{2} - 5,\qquad X_0=\begin{pmatrix}[1.738656042454,2]\\{}[1.2,1.4]\end{pmatrix}.\]
+\[c_0\approx\begin{pmatrix}1.869328021227\\1.3\end{pmatrix},\qquad [g](c_0)\subseteq[0.184387250945,0.184387250946].\]
+\[G\subseteq\begin{pmatrix}[3.477312084909,4]&[2.4,2.8]\end{pmatrix}.\]
+\[R_{x_{1}}\subseteq[-0.065612749055,0.454387250946],\qquad G_{x_{1}}\subseteq[3.477312084909,4].\]
+\[N_{x_{1}}=c_{0,x_{1}}-\frac{R_{x_{1}}}{G_{x_{1}}}\subseteq[1.738656042454,1.888196833532].\]
+\[R_{x_{2}}\subseteq[-0.287075166037,0.25528728216],\qquad G_{x_{2}}\subseteq[2.4,2.8].\]
+\[N_{x_{2}}=c_{0,x_{2}}-\frac{R_{x_{2}}}{G_{x_{2}}}\subseteq[1.1936302991,1.419614652516].\]
+All recorded sweeps follow below. Midpoints and residuals are approximate;
+interval endpoints are rounded outwards to twelve decimal places. Repeated
+displayed bounds can hide changes in the full stored endpoints.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rp{0.20\linewidth}p{0.17\linewidth}p{0.50\linewidth}@{}}
+\toprule
+$k$ & $c_k$ & $g(c_k)$ & $X_{k+1}=X_k\cap N_k$ \\
+\midrule\endhead
+0 & $\begin{pmatrix}1.869328021227\\1.3\end{pmatrix}$ & $0.1843873$ & $\begin{pmatrix}[1.738656042454,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+1 & $\begin{pmatrix}1.813426437993\\1.3\end{pmatrix}$ & $-0.02148455$ & $\begin{pmatrix}[1.741958752624,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+2 & $\begin{pmatrix}1.815077793078\\1.3\end{pmatrix}$ & $-0.01549261$ & $\begin{pmatrix}[1.742025720363,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+3 & $\begin{pmatrix}1.815111276948\\1.3\end{pmatrix}$ & $-0.01537105$ & $\begin{pmatrix}[1.742027124192,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+4 & $\begin{pmatrix}1.815111978862\\1.3\end{pmatrix}$ & $-0.0153685$ & $\begin{pmatrix}[1.742027153639,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+5 & $\begin{pmatrix}1.815111993586\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.742027154257,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+6 & $\begin{pmatrix}1.815111993895\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+7 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+8 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+9 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+10 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+11 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+12 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+13 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+14 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+15 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+16 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+17 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+18 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+19 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+20 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+21 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+22 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+23 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+24 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+25 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+26 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+27 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+28 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+29 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+30 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+31 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+32 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+33 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+34 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+35 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+36 & $\begin{pmatrix}1.815111993901\\1.3\end{pmatrix}$ & $-0.01536845$ & $\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.4]\end{pmatrix}$ \\
+\bottomrule\end{longtable}}
+Stopping reason: Boundary enclosure retained; all inputs vary jointly.
+This intermediate box still covers the nominal input, which is proved off the boundary; split the widest relevant coordinate and keep both children.
+\paragraph{3.4. Local box calculation}
+\[g=x_{1}^{2} + x_{2}^{2} - 5,\qquad X_0=\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.2,1.3]\end{pmatrix}.\]
+\[c_0\approx\begin{pmatrix}1.815111993901\\1.25\end{pmatrix},\qquad [g](c_0)\subseteq[-0.142868449596,-0.142868449595].\]
+\[G\subseteq\begin{pmatrix}[3.484054308541,3.776393667064]&[2.4,2.6]\end{pmatrix}.\]
+\[R_{x_{1}}\subseteq[-0.265368449596,-0.015368449595],\qquad G_{x_{1}}\subseteq[3.484054308541,3.776393667064].\]
+\[N_{x_{1}}=c_{0,x_{1}}-\frac{R_{x_{1}}}{G_{x_{1}}}\subseteq[1.819181603944,1.891278559086].\]
+\[R_{x_{2}}\subseteq[-0.128078291869,0.12778728216],\qquad G_{x_{2}}\subseteq[2.4,2.6].\]
+\[N_{x_{2}}=c_{0,x_{2}}-\frac{R_{x_{2}}}{G_{x_{2}}}\subseteq[1.1967552991,1.303365954946].\]
+All recorded sweeps follow below. Midpoints and residuals are approximate;
+interval endpoints are rounded outwards to twelve decimal places. Repeated
+displayed bounds can hide changes in the full stored endpoints.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rp{0.20\linewidth}p{0.17\linewidth}p{0.50\linewidth}@{}}
+\toprule
+$k$ & $c_k$ & $g(c_k)$ & $X_{k+1}=X_k\cap N_k$ \\
+\midrule\endhead
+0 & $\begin{pmatrix}1.815111993901\\1.25\end{pmatrix}$ & $-0.1428684$ & $\begin{pmatrix}[1.819181603944,1.888196833532]\\{}[1.2,1.3]\end{pmatrix}$ \\
+1 & $\begin{pmatrix}1.853689218738\\1.25\end{pmatrix}$ & $-0.00133628$ & $\begin{pmatrix}[1.819181603944,1.887725479897]\\{}[1.2,1.3]\end{pmatrix}$ \\
+2 & $\begin{pmatrix}1.853453541921\\1.25\end{pmatrix}$ & $-0.002209968$ & $\begin{pmatrix}[1.819181603944,1.887725479897]\\{}[1.2,1.3]\end{pmatrix}$ \\
+\bottomrule\end{longtable}}
+Stopping reason: Boundary enclosure retained; all inputs vary jointly.
+\paragraph{3.5. Local box calculation}
+\[g=x_{1}^{2} + x_{2}^{2} - 5,\qquad X_0=\begin{pmatrix}[1.74202715427,1.888196833532]\\{}[1.3,1.4]\end{pmatrix}.\]
+\[c_0\approx\begin{pmatrix}1.815111993901\\1.35\end{pmatrix},\qquad [g](c_0)\subseteq[0.117131550404,0.117131550405].\]
+\[G\subseteq\begin{pmatrix}[3.484054308541,3.776393667064]&[2.6,2.8]\end{pmatrix}.\]
+\[R_{x_{1}}\subseteq[-0.015368449596,0.254631550405],\qquad G_{x_{1}}\subseteq[3.484054308541,3.776393667064].\]
+\[N_{x_{1}}=c_{0,x_{1}}-\frac{R_{x_{1}}}{G_{x_{1}}}\subseteq[1.74202715427,1.819523076002].\]
+\[R_{x_{2}}\subseteq[-0.142841393784,0.133164224102],\qquad G_{x_{2}}\subseteq[2.6,2.8].\]
+\[N_{x_{2}}=c_{0,x_{2}}-\frac{R_{x_{2}}}{G_{x_{2}}}\subseteq[1.29878299073,1.40493899761].\]
+All recorded sweeps follow below. Midpoints and residuals are approximate;
+interval endpoints are rounded outwards to twelve decimal places. Repeated
+displayed bounds can hide changes in the full stored endpoints.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rp{0.20\linewidth}p{0.17\linewidth}p{0.50\linewidth}@{}}
+\toprule
+$k$ & $c_k$ & $g(c_k)$ & $X_{k+1}=X_k\cap N_k$ \\
+\midrule\endhead
+0 & $\begin{pmatrix}1.815111993901\\1.35\end{pmatrix}$ & $0.1171316$ & $\begin{pmatrix}[1.74202715427,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+1 & $\begin{pmatrix}1.780775115136\\1.35\end{pmatrix}$ & $-0.006339989$ & $\begin{pmatrix}[1.743129315423,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+2 & $\begin{pmatrix}1.781326195712\\1.35\end{pmatrix}$ & $-0.004376984$ & $\begin{pmatrix}[1.743141129821,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+3 & $\begin{pmatrix}1.781332102911\\1.35\end{pmatrix}$ & $-0.004355939$ & $\begin{pmatrix}[1.743141259214,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+4 & $\begin{pmatrix}1.781332167608\\1.35\end{pmatrix}$ & $-0.004355709$ & $\begin{pmatrix}[1.743141260631,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+5 & $\begin{pmatrix}1.781332168316\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+6 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+7 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+8 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+9 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+10 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+11 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+12 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+13 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+14 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+15 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+16 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+17 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+18 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+19 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+20 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+21 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+22 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+23 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+24 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+25 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+26 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+27 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+28 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+29 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+30 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+31 & $\begin{pmatrix}1.781332168324\\1.35\end{pmatrix}$ & $-0.004355706$ & $\begin{pmatrix}[1.743141260647,1.819523076002]\\{}[1.3,1.4]\end{pmatrix}$ \\
+\bottomrule\end{longtable}}
+Stopping reason: Boundary enclosure retained; all inputs vary jointly.
+\paragraph{3.6. Local box calculation}
+\[g=2 x_{1} x_{2} - 2,\qquad X_0=\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix}.\]
+Value exclusion stops this box before any Newton sweep. The boundary value enclosure excludes zero.
+\paragraph{4. Record all final root-enclosure matrices.}
+\[B_1=\begin{pmatrix}[\ell_1,u_1]\\{}[1,1.2]\end{pmatrix}.\]
+{\small\begin{align*}
+\ell_1&=1.885934049680536797678855014582484056140116042740295888333725,\\
+u_1&=2.\end{align*}}
+\[B_2=\begin{pmatrix}[\ell_2,u_2]\\{}[1.2,1.3]\end{pmatrix}.\]
+{\small\begin{align*}
+\ell_2&=1.819181603944785107712628794959319692790536909924572697550556,\\
+u_2&=1.887725479896850316204453796621696629935020471636421744433594.\end{align*}}
+\[B_3=\begin{pmatrix}[\ell_3,u_3]\\{}[1.3,1.4]\end{pmatrix}.\]
+{\small\begin{align*}
+\ell_3&=1.743141260647227645139169499770747620010150042395997458565583,\\
+u_3&=1.819523076001249543946206352481537079087767034744940095283205.\end{align*}}
+\[\boxed{\mathcal B=\{B_1,B_2,B_3\},\qquad\mathcal U=\varnothing.}\]
+The boundary phase returned 3 distinct enclosure(s), 2 subdivision(s), and no unresolved boundary boxes. Its labels are conservative boundary coverage, with \texttt{root\_verified=false}; no isolated-root certificate is claimed.
+
+The separate program-output search returned \texttt{UNRESOLVED}: 64 subdivisions, 129 local checks, 36 excluded boxes, and 29 unresolved boxes. It returned 0 certified output roots. These output-search results do not replace the completed boundary coverage.
+\paragraph{5. Calculate the candidate matrices using the margin.}
+For each $B_j$, expand both coordinates by $0.05$, clip to $D$, and subtract
+the joint exclusion box. With the exact endpoints defined above,
+\begin{align*}
+E_1&=D\cap\bigl([\ell_1-0.05,u_1+0.05]\times[0.95,1.25]\bigr),\\
+E_2&=D\cap\bigl([\ell_2-0.05,u_2+0.05]\times[1.15,1.35]\bigr),\\
+E_3&=D\cap\bigl([\ell_3-0.05,u_3+0.05]\times[1.25,1.45]\bigr).
+\end{align*}
+Subtract $E_1,E_2,E_3$ by the system's slab decomposition. The returned
+closed candidates retain the faces at the selected margin:
+\begin{align*}
+C_1&=\begin{pmatrix}[1.6,\ell_3-0.05]\\{}[1,1.4]\end{pmatrix},&
+C_2&=\begin{pmatrix}[\ell_3-0.05,\ell_2-0.05]\\{}[1,1.25]\end{pmatrix},\\
+C_3&=\begin{pmatrix}[\ell_2-0.05,\ell_1-0.05]\\{}[1,1.15]\end{pmatrix},&
+C_4&=\begin{pmatrix}[u_2+0.05,2]\\{}[1.25,1.4]\end{pmatrix},\\
+C_5&=\begin{pmatrix}[u_3+0.05,u_2+0.05]\\{}[1.35,1.4]\end{pmatrix}.
+\end{align*}
+
+\paragraph{6. Independently verify the candidates.}
+The following outward enclosures come from evaluating the two denominator
+equations on the exact candidate boxes, rounded outwards to eight decimal
+places. Every interval excludes zero.
+\begin{center}\small\begin{tabular}{@{}clll@{}}\toprule
+Candidate & $[g_1](C_i)$ & $[g_2](C_i)$ & Verified region \\
+\midrule
+$C_1$ & $[-1.44,-0.17327267]$ & $[1.2,2.74079553]$ & CERTIFIED \\
+$C_2$ & $[-1.13327268,-0.30749645]$ & $[1.38628252,2.42295401]$ & CERTIFIED \\
+$C_3$ & $[-0.86999646,-0.30684616]$ & $[1.5383632,2.22264832]$ & CERTIFIED \\
+$C_4$ & $[0.31728003,0.96]$ & $[2.84431369,3.6]$ & CERTIFIED \\
+$C_5$ & $[0.31761653,0.71478004]$ & $[3.0477123,3.42563135]$ & CERTIFIED \\
+\bottomrule\end{tabular}\end{center}
+The two reciprocal functions and their derivatives are continuous wherever
+these denominators exclude zero. There are no branch decisions to change.
+The independent verifier returned YES for defined outputs, C1 smoothness,
+and nominal-path agreement on all five candidates. Therefore the exact
+returned verified same-path set is
+\[
+\boxed{\mathcal V=C_1\cup C_2\cup C_3\cup C_4\cup C_5.}
+\]
+The nominal input $(1.8,1.2)$ lies inside $E_2$ and outside this returned
+union. Thus this replay does not establish a verified neighbourhood
+containing the nominal input at margin $0.05$. The five individual boxes
+remain verified; the excluded nominal input is not proved unsafe.
+Smaller margins or finer boundary coverage may retain a nominal neighbourhood,
+but no such additional run is substituted for these recorded results.
+\end{document}

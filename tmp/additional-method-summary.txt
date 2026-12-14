@@ -1,0 +1,66 @@
+01 Symbolic Differentiation
+{"id": "01", "method": "Symbolic Differentiation", "route": "Selected square-block Interval Newton with interval parameters", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 65, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 1}}
+01 Forward Mode AD
+{"id": "01", "method": "Forward Mode AD", "route": "Selected square-block Interval Newton with interval parameters", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 65, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 1}}
+01 Reverse Mode AD
+{"id": "01", "method": "Reverse Mode AD", "route": "Selected square-block Interval Newton with interval parameters", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 65, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 1}}
+02 Symbolic Differentiation
+{"id": "02", "method": "Symbolic Differentiation", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 129, "boundary_complete": true, "boundary_boxes": 3, "verified": {"CERTIFIED": 5, "UNSAFE": 0, "UNKNOWN": 0}}
+02 Forward Mode AD
+{"id": "02", "method": "Forward Mode AD", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 129, "boundary_complete": true, "boundary_boxes": 3, "verified": {"CERTIFIED": 5, "UNSAFE": 0, "UNKNOWN": 0}}
+02 Reverse Mode AD
+{"id": "02", "method": "Reverse Mode AD", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 129, "boundary_complete": true, "boundary_boxes": 3, "verified": {"CERTIFIED": 5, "UNSAFE": 0, "UNKNOWN": 0}}
+03 Symbolic Differentiation
+{"id": "03", "method": "Symbolic Differentiation", "route": "Selected square-block Interval Newton with interval parameters", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 129, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 2, "UNSAFE": 0, "UNKNOWN": 0}}
+03 Forward Mode AD
+{"id": "03", "method": "Forward Mode AD", "route": "Selected square-block Interval Newton with interval parameters", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 129, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 2, "UNSAFE": 0, "UNKNOWN": 0}}
+03 Reverse Mode AD
+{"id": "03", "method": "Reverse Mode AD", "route": "Selected square-block Interval Newton with interval parameters", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 129, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 2, "UNSAFE": 0, "UNKNOWN": 0}}
+04 Symbolic Differentiation
+{"id": "04", "method": "Symbolic Differentiation", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 57, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 2, "UNSAFE": 0, "UNKNOWN": 0}}
+04 Forward Mode AD
+{"id": "04", "method": "Forward Mode AD", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 57, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 2, "UNSAFE": 0, "UNKNOWN": 0}}
+04 Reverse Mode AD
+{"id": "04", "method": "Reverse Mode AD", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 57, "boundary_complete": true, "boundary_boxes": 1, "verified": {"CERTIFIED": 2, "UNSAFE": 0, "UNKNOWN": 0}}
+05 Symbolic Differentiation
+{"id": "05", "method": "Symbolic Differentiation", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 65, "boundary_complete": true, "boundary_boxes": 2, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 2}}
+05 Forward Mode AD
+{"id": "05", "method": "Forward Mode AD", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 65, "boundary_complete": true, "boundary_boxes": 2, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 2}}
+05 Reverse Mode AD
+{"id": "05", "method": "Reverse Mode AD", "route": "Matrix Interval Newton", "operators": [], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 65, "boundary_complete": true, "boundary_boxes": 2, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 2}}
+06 Symbolic Differentiation
+{"id": "06", "method": "Symbolic Differentiation", "route": "Matrix Interval Newton", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+06 Forward Mode AD
+{"id": "06", "method": "Forward Mode AD", "route": "Matrix Interval Newton", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+06 Reverse Mode AD
+{"id": "06", "method": "Reverse Mode AD", "route": "Matrix Interval Newton", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+07 Symbolic Differentiation
+{"id": "07", "method": "Symbolic Differentiation", "route": "Selected square-block Interval Newton with interval parameters", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_PATCH", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+07 Forward Mode AD
+{"id": "07", "method": "Forward Mode AD", "route": "Selected square-block Interval Newton with interval parameters", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_PATCH", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+07 Reverse Mode AD
+{"id": "07", "method": "Reverse Mode AD", "route": "Selected square-block Interval Newton with interval parameters", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_PATCH", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+08 Symbolic Differentiation
+{"id": "08", "method": "Symbolic Differentiation", "route": "Selected square subsystem with full-system compatibility verification", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+08 Forward Mode AD
+{"id": "08", "method": "Forward Mode AD", "route": "Selected square subsystem with full-system compatibility verification", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+08 Reverse Mode AD
+{"id": "08", "method": "Reverse Mode AD", "route": "Selected square subsystem with full-system compatibility verification", "operators": ["INTERVAL_NEWTON"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+08b Symbolic Differentiation
+{"id": "08b", "method": "Symbolic Differentiation", "route": "Selected square subsystem with full-system compatibility verification", "operators": [], "output_status": "NO_ROOT", "output_roots": 0, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+08b Forward Mode AD
+{"id": "08b", "method": "Forward Mode AD", "route": "Selected square subsystem with full-system compatibility verification", "operators": [], "output_status": "NO_ROOT", "output_roots": 0, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+08b Reverse Mode AD
+{"id": "08b", "method": "Reverse Mode AD", "route": "Selected square subsystem with full-system compatibility verification", "operators": [], "output_status": "NO_ROOT", "output_roots": 0, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+09 Symbolic Differentiation
+{"id": "09", "method": "Symbolic Differentiation", "route": "Matrix Interval Newton", "operators": ["INTERVAL_NEWTON", "KRAWCZYK"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+09 Forward Mode AD
+{"id": "09", "method": "Forward Mode AD", "route": "Matrix Interval Newton", "operators": ["INTERVAL_NEWTON", "KRAWCZYK"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+09 Reverse Mode AD
+{"id": "09", "method": "Reverse Mode AD", "route": "Matrix Interval Newton", "operators": ["INTERVAL_NEWTON", "KRAWCZYK"], "output_status": "VERIFIED_ROOT", "output_roots": 1, "output_checks": 1, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+10 Symbolic Differentiation
+{"id": "10", "method": "Symbolic Differentiation", "route": "Matrix Interval Newton", "operators": ["KRAWCZYK"], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 7, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+10 Forward Mode AD
+{"id": "10", "method": "Forward Mode AD", "route": "Matrix Interval Newton", "operators": ["KRAWCZYK"], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 7, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+10 Reverse Mode AD
+{"id": "10", "method": "Reverse Mode AD", "route": "Matrix Interval Newton", "operators": ["KRAWCZYK"], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 7, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}

@@ -1,0 +1,319 @@
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x + 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix g(m):
+[ [2, 2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix F(m):
+[ [0, 0] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 1] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 2] ]
+5. Exact Krawczyk preconditioner C:
+[ [1, 1] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 2] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ 1/2 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [1/4, 1/4] ]
+Enclosed center correction -C F(m):
+[ [-1/4, -1/4] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-1/4, 3/4] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 3/4] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 3/4] ]
+2. Midpoint vector m = mid(X):
+[ 3/8 ]
+3. Function result matrix F(m):
+[ [9/64, 9/64] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 3/2] ]
+5. Exact Krawczyk preconditioner C:
+[ [4/3, 4/3] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 3/2] ]
+-F(m) =
+[ [-9/64, -9/64] ]
+m =
+[ 3/8 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [3/16, 3/16] ]
+Enclosed center correction -C F(m):
+[ [-3/16, -3/16] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-3/16, 9/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 9/16] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [0, 9/16] ]
+2. Midpoint vector m = mid(X):
+[ 9/32 ]
+3. Function result matrix F(m):
+[ [81/1024, 81/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 9/8] ]
+5. Exact Krawczyk preconditioner C:
+[ [16/9, 16/9] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 9/8] ]
+-F(m) =
+[ [-81/1024, -81/1024] ]
+m =
+[ 9/32 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [9/64, 9/64] ]
+Enclosed center correction -C F(m):
+[ [-9/64, -9/64] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-9/64, 27/64] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 27/64] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [-1, 0] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 0] ]
+2. Midpoint vector m = mid(X):
+[ -1/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-2, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-1, -1] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-2, 0] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ -1/2 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-1/4, -1/4] ]
+Enclosed center correction -C F(m):
+[ [1/4, 1/4] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-3/4, 1/4] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-3/4, 0] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-3/4, 0] ]
+2. Midpoint vector m = mid(X):
+[ -3/8 ]
+3. Function result matrix F(m):
+[ [9/64, 9/64] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-3/2, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-4/3, -4/3] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-3/2, 0] ]
+-F(m) =
+[ [-9/64, -9/64] ]
+m =
+[ -3/8 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-3/16, -3/16] ]
+Enclosed center correction -C F(m):
+[ [3/16, 3/16] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-9/16, 3/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-9/16, 0] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [-9/16, 0] ]
+2. Midpoint vector m = mid(X):
+[ -9/32 ]
+3. Function result matrix F(m):
+[ [81/1024, 81/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-9/8, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-16/9, -16/9] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-9/8, 0] ]
+-F(m) =
+[ [-81/1024, -81/1024] ]
+m =
+[ -9/32 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-9/64, -9/64] ]
+Enclosed center correction -C F(m):
+[ [9/64, 9/64] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-27/64, 9/64] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-27/64, 0] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [27/128, 27/64] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [27/128, 27/64] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 27/128] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 27/128] ]
+2. Midpoint vector m = mid(X):
+[ 27/256 ]
+3. Function result matrix F(m):
+[ [729/65536, 729/65536] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 27/64] ]
+5. Exact Krawczyk preconditioner C:
+[ [128/27, 128/27] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 27/64] ]
+-F(m) =
+[ [-729/65536, -729/65536] ]
+m =
+[ 27/256 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [27/512, 27/512] ]
+Enclosed center correction -C F(m):
+[ [-27/512, -27/512] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-27/512, 81/512] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 81/512] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 81/512] ]
+2. Midpoint vector m = mid(X):
+[ 81/1024 ]
+3. Function result matrix F(m):
+[ [6561/1048576, 6561/1048576] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 81/256] ]
+5. Exact Krawczyk preconditioner C:
+[ [512/81, 512/81] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 81/256] ]
+-F(m) =
+[ [-6561/1048576, -6561/1048576] ]
+m =
+[ 81/1024 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [81/2048, 81/2048] ]
+Enclosed center correction -C F(m):
+[ [-81/2048, -81/2048] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-81/2048, 243/2048] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 243/2048] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [0, 243/2048] ]
+2. Midpoint vector m = mid(X):
+[ 243/4096 ]
+3. Function result matrix F(m):
+[ [59049/16777216, 59049/16777216] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 243/1024] ]
+5. Exact Krawczyk preconditioner C:
+[ [2048/243, 2048/243] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 243/1024] ]
+-F(m) =
+[ [-59049/16777216, -59049/16777216] ]
+m =
+[ 243/4096 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [243/8192, 243/8192] ]
+Enclosed center correction -C F(m):
+[ [-243/8192, -243/8192] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-243/8192, 729/8192] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 729/8192] ]

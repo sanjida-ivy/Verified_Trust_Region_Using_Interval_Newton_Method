@@ -1,0 +1,129 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Verified Numerical Computation}
+\label{sec:verified_numerical_computation}
+
+Numerical computations are typically performed using finite-precision
+floating-point arithmetic, in which real numbers are represented by a finite
+set of machine numbers and arithmetic operations are therefore subject to
+rounding~\cite{higham2002,ieee754,ozaki2020}.
+Consequently, the result returned
+
+by a conventional numerical algorithm is generally an approximation to the corresponding
+
+exact mathematical quantity rather than, by itself, a mathematically rigorous certificate of that
+quantity~\cite{higham2002,rump2010}.
+
+Let a numerical problem be abstractly described by
+\begin{equation}
+    y = f(x),
+    \label{eq:exact_numerical_problem}
+\end{equation}
+where \(x\) is the input and \(y\) is the exact quantity defined by the mathematical model~\cite{moore2009,tucker2011}.
+A floating-point implementation, on the other hand,yields the computed value
+\begin{equation}
+    \widehat{y} \approx y ,
+    \label{eq:floating_point_approximation}
+\end{equation}
+which may differ from the exact solution due to rounding errors during the computations, the problem's conditioning, and the algorithm's numerical stability.~\cite{higham2002}.
+The computed approximation \(\widehat{y}\) alone does not, in general,
+establish a rigorous bound on the difference between the computed and exact
+quantities~\cite{higham2002,rump2010}.
+
+Verified numerical computation addresses this distinction by combining
+numerical computation with mathematically justified bounds or other
+certificates concerning the exact mathematical problem~\cite{rump2001,rump2010,tucker2011}.
+The literature also refers to \emph{validated numerics},
+\emph{rigorous numerics}, and \emph{self-validating methods} for similar purposes~\cite{rump2001,rump2010,tucker2011}.
+Rump describes self-validating methods as computational procedures that aim to
+provide rigorous mathematical results while retaining the convenience of numerical computations~\cite{rump2001}.
+Moreover, the verification method can be used to confirm the existence,
+uniqueness, or rigorous error bounds if the mathematical formulation and
+verification theorem allow for these conclusions~\cite{rump2001,rump2010}.
+
+A typical verified result can be represented by an enclosure
+\begin{equation}
+    y \in Y =
+    \left[
+        \underline{y},
+        \overline{y}
+    \right],
+    \label{eq:verified_enclosure}
+\end{equation}
+where the bounds are chosen such that the exact quantity \(y\) is guaranteed
+to be inside \(Y\), according to the assumptions of the used verification
+procedure~\cite{moore2009,rump2010,tucker2011}.
+Hence, an approximate value and a verified enclosure have fundamentally
+differ from each other in that the former is a point estimate, while the latter
+is a set-valued encloser with a mathematical statement that it contains the exact
+quantity~\cite{rump2010,tucker2011}.
+
+Interval arithmetic is one of the major methods of verified
+numerical computation that can be used to obtain such enclosures~\cite{moore2009,rump2010,tucker2011}.
+Instead of propagating only individual point values only, interval methods propagate
+sets represented by their lower and upper bounds while maintaining an inclusion
+property for the corresponding real-valued computation~\cite{moore2009}.
+The mathematical definitions of intervals, interval operations, inclusion
+functions, and their limitations are discussed in
+Section~\ref{sec:interval_arithmetic}~\cite{moore2009}.
+
+When interval computations are performed using floating-point arithmetic,
+rounding of the interval endpoints must itself be taken into account if the
+computed bounds are intended to remain rigorous~\cite{rump2010,ozaki2020}.
+A common practice is \emph{directed} or \emph{outward rounding}, wherein
+lower and upper bounds are rounded in directions that preserve enclosure of
+the exact result~\cite{rump2010,ozaki2020}.
+IEEE~754 specifies floating-point formats, arithmetic operations, exceptions,
+and rounding behaviour used by floating-point systems~\cite{ieee754}.
+IEEE~1788-2015 standardized the interval arithmetic framework,
+including interval operations compatible with practically relevant
+IEEE~754 floating-point formats~\cite{ieee1788}.
+The simplified IEEE~1788.1-2017 standard defines a subset of the
+framework based on intervals with IEEE binary64 endpoints and remains an
+active interval-arithmetic standard~\cite{ieee1788_1}.
+
+A rigorous treatment of floating-point rounding does not automatically account
+for all sources of error or uncertainty in a numerical simulation
+\cite{higham2002,tucker2011}.
+Roundoff error is a consequence of using finite-precision arithmetic, whereas discretization
+and truncation errors are introduced by numerical approximation procedures, and
+uncertain model parameters or input data are sources  of additional
+error~\cite{higham2002,tucker2011}.
+These different aspects must be explicitly represented or bounded in some way through appropriate
+mathematical argument to be incorporated into a statement of verification~\cite{rump2010,tucker2011}.
+Thus, the context of a numerical certificate must be defined by the assumptions,
+mathematical model, input representation, and verification procedure used to generate it~\cite{rump2010,tucker2011}.
+
+Verified computation is not limited to simple arithmetic calculations.
+In case of ordinary differential equations is particularly prominent as validated numerical methods provide enclosure of the exact solution of the corresponding initial-value
+problem~\cite{nedialkov1999}.
+Numerical methods of partial
+differential equations have also been employed through computer-assisted proofs to establish
+existence of solutions in the vicinity  of numerically computed solution,
+also providing rigorous a posteriori error estimates for such solutions~\cite{nakao2019}.
+Thus, it has been demonstrated that veriffied numerical computations can be used in context of complex numerical simulations, rather than just simple arithmetic operations~\cite{nedialkov1999,nakao2019}.
+
+For uncertain or varying inputs, the same set-based viewpoint can be generalized
+from an individual result to the range of a numerical mapping over an input
+set~\cite{moore2009,tucker2011}.
+For an admissible input set \(X\), a verified enclosure \(F(X)\) is constructed
+so that
+\begin{equation}
+    \left\{
+        f(x) \;:\; x \in X
+    \right\}
+    \subseteq F(X),
+    \label{eq:verified_range_enclosure}
+\end{equation}
+thereby enclosing every represented output associated with inputs in
+\(X\)~\cite{moore2009}.
+This set-based interpretation provides the numerical-verification foundation
+for the present work, in which the objective is to certify neighbourhoods of
+simulation inputs rather than merely evaluate a finite number of sampled
+perturbations~\cite{moore2009,rump2010}.
+The following sections therefore introduce interval arithmetic and the
+validated nonlinear techniques required to construct and analyse such
+certified input regions~\cite{moore2009,rump2010}.
+\end{document}

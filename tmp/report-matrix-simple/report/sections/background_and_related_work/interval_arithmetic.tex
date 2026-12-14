@@ -1,0 +1,12 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Interval Arithmetic}
+\label{sec:interval_arithmetic}
+
+\subfile{interval_arithmetic/basic_interval_operations_and_rounding.tex}%
+\subfile{interval_arithmetic/interval_extensions_and_inclusion_functions.tex}%
+\subfile{interval_arithmetic/dependency_problem_and_overestimation.tex}%
+\subfile{interval_arithmetic/affine_arithmetic_and_other_mitigations.tex}%
+\end{document}

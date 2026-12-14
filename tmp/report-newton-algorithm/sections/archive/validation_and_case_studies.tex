@@ -1,0 +1,70 @@
+% ============================================================
+\section{Validation and Case Studies}
+\label{sec:validation_case_studies}
+
+The proposed framework is evaluated progressively from elementary mathematical
+functions to a larger numerical program. The validation is organized into five
+levels so that different parts of the verification pipeline can be assessed
+independently before they are combined.
+
+First, mathematically simple functions are used to validate the computation of
+equal-radius trust input regions against independently derived analytical
+results. Second, dedicated boundary-detection examples evaluate whether
+mathematical singularities and restricted domains are identified automatically.
+Third, composite and branched programs test the interaction of several
+operations and control-flow conditions. Fourth, loop examples validate graph
+unrolling and repeated interval propagation. Finally, a larger feedback-loop
+simulation evaluates the complete workflow when branches, loops, nonlinear
+operations, and several critical boundaries occur simultaneously.
+
+For a nominal input
+\begin{equation}
+    m=(m_1,\ldots,m_n)^T,
+\end{equation}
+the equal-radius input region considered throughout the validation is
+\begin{equation}
+    X(\rho)
+    =
+    \prod_{i=1}^{n}
+    [m_i-\rho,\,m_i+\rho],
+    \qquad
+    \rho\geq0.
+    \label{eq:validation_input_box}
+\end{equation}
+
+For analytically tractable examples, the reference radius is
+\begin{equation}
+    \rho^{*}
+    =
+    \sup
+    \left\{
+        \rho\geq0:
+        F(X(\rho))\subseteq Y_{\mathrm{adm}}
+        \text{ and all tracked constraints hold}
+    \right\}.
+    \label{eq:validation_analytical_radius}
+\end{equation}
+
+The software-generated radius is denoted by
+$\rho_{\mathrm{safe}}$. Agreement with the analytical result is measured by
+\begin{equation}
+    e_{\rho}
+    =
+    \left|
+        \rho^{*}-\rho_{\mathrm{safe}}
+    \right|.
+    \label{eq:validation_radius_error}
+\end{equation}
+
+For strict branch constraints, the analytically computed value may represent
+the switching surface itself. In such cases the certified radius must remain
+on the admissible side of the boundary rather than including the equality
+point.
+
+
+% ============================================================
+\input{sections/archive/validation_and_case_studies/mathematical_unit_validation}%
+\input{sections/archive/validation_and_case_studies/critical_operation_detection_validation}%
+\input{sections/archive/validation_and_case_studies/composite_and_branched_validation}%
+\input{sections/archive/validation_and_case_studies/loop_and_computation_graph_validation}%
+\input{sections/archive/validation_and_case_studies/full_simulation_case_study}%

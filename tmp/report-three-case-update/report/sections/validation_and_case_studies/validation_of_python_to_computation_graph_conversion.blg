@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: validation_of_python_to_computation_graph_conversion.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 17 items.
+Database file #1: ../../references.bib
+You've used 19 entries,
+            2773 wiz_defined-function locations,
+            729 strings with 8763 characters,
+and the built_in function-call counts, 8654 in all, are:
+= -- 820
+> -- 413
+< -- 19
++ -- 148
+- -- 126
+* -- 644
+:= -- 1316
+add.period$ -- 82
+call.type$ -- 19
+change.case$ -- 95
+chr.to.int$ -- 16
+cite$ -- 38
+duplicate$ -- 421
+empty$ -- 730
+format.name$ -- 147
+if$ -- 1851
+int.to.chr$ -- 4
+int.to.str$ -- 1
+missing$ -- 14
+newline$ -- 124
+num.names$ -- 76
+pop$ -- 201
+preamble$ -- 1
+purify$ -- 80
+quote$ -- 0
+skip$ -- 317
+stack$ -- 0
+substring$ -- 293
+swap$ -- 77
+text.length$ -- 7
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 199
+warning$ -- 0
+while$ -- 80
+width$ -- 0
+write$ -- 295

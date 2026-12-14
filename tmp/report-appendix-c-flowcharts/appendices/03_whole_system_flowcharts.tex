@@ -1,0 +1,139 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\appendix}
+\begin{document}
+\chapter{Whole-System Flowchart}
+\label{app:interval-ad-flowcharts}
+\label{app:whole-system-flowchart}
+
+\tikzset{
+ flowbox/.style={draw,rounded corners,align=center,text width=4.8cm,
+                 minimum height=7mm,inner sep=3pt},
+ flowside/.style={flowbox,text width=3cm},
+ flowdecision/.style={draw,diamond,aspect=3,align=center,inner sep=2pt},
+ flowarrow/.style={-{Stealth[length=2mm]},thick}}
+
+\section{System Overview}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,node distance=4mm,
+ box/.style={flowbox,text width=4cm},side/.style={flowside},
+ arrow/.style={flowarrow}]
+\node[box] (input) {Python code\\Nominal inputs + $D$};
+\node[box,below=of input] (graph) {Graph + nominal run};
+\node[box,below=of graph] (equations) {Critical / branch\\+ output equations};
+\node[box,below=of equations] (newton) {Apply Interval Newton Method};
+\node[side,right=18mm of newton] (ad) {Symbolic\\Forward AD\\Reverse AD};
+\node[box,below=of newton] (boundaries) {Boundary enclosures};
+\node[side,below=of ad] (outputs) {Output-root results};
+\node[box,below=of boundaries] (candidates) {Candidate intervals\\($\varepsilon$ margin)};
+\node[side,below=of outputs] (unresolved) {Unresolved};
+\node[box,below=of candidates] (verify) {Verify\\Defined $\cdot$ C1 $\cdot$ same path};
+\node[flowdecision,below=of verify] (pass) {All pass?};
+\node[box,below=of pass] (region) {Verified trust region};
+\node[side,right=18mm of region] (unknown) {Not verified};
+\foreach \a/\b in {input/graph,graph/equations,equations/newton,
+                    newton/boundaries,candidates/verify,verify/pass}
+ \draw[arrow] (\a) -- (\b);
+\draw[arrow,dashed] (ad.west) -- (newton.east);
+\draw[arrow] (newton.south east) -- (outputs.west);
+\draw[arrow] (boundaries) -- node[left,font=\scriptsize]{Complete} (candidates);
+\draw[arrow,dashed] (boundaries.east) -- node[above,sloped,font=\scriptsize]{Incomplete} (unresolved.west);
+\draw[arrow] (pass) -- node[left,font=\scriptsize]{Yes} (region);
+\draw[arrow] (pass.east) -| node[above,pos=0.25,font=\scriptsize]{No} (unknown.north);
+\end{tikzpicture}
+\caption{Whole-system workflow.}\label{fig:whole-system-flowchart}
+\end{figure}
+\clearpage
+
+\section{Build Computation Graph}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,node distance=3mm]
+\node[flowbox] (code) {Python code + entry point};
+\node[flowbox,below=of code] (ast) {Parse AST};
+\node[flowbox,below=of ast] (inputs) {Identify input variables};
+\node[flowbox,below=of inputs] (nodes) {Create operation nodes};
+\node[flowbox,below=of nodes] (edges) {Connect dependencies};
+\node[flowbox,below=of edges] (graph) {Static computation graph};
+\foreach \a/\b in {code/ast,ast/inputs,inputs/nodes,nodes/edges,edges/graph}
+ \draw[flowarrow] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Static graph construction.}\label{fig:flow-build-graph}
+\end{figure}
+
+\section{Execute Nominal Path}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,node distance=3mm]
+\node[flowbox] (inputs) {Program + nominal inputs};
+\node[flowbox,below=of inputs] (run) {Run selected program};
+\node[flowbox,below=of run] (values) {Record operations + values};
+\node[flowbox,below=of values] (decisions) {Record branches + loop iterations};
+\node[flowbox,below=of decisions] (graph) {Build nominal graph};
+\node[flowbox,below=of graph] (path) {Highlight executed path};
+\foreach \a/\b in {inputs/run,run/values,values/decisions,decisions/graph,graph/path}
+ \draw[flowarrow] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Nominal execution.}\label{fig:flow-nominal-path}
+\end{figure}
+\clearpage
+
+\section{Identify Critical Operations}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,node distance=3mm]
+\node[flowbox] (graph) {Nominal graph + trace};
+\node[flowbox,below=of graph] (scan) {Scan executed operations};
+\node[flowbox,below=of scan] (types) {Domain / nonsmooth / branch};
+\node[flowbox,below=of types] (equations) {Record boundary expressions};
+\node[flowbox,below=of equations] (mark) {Mark critical nodes};
+\foreach \a/\b in {graph/scan,scan/types,types/equations,equations/mark}
+ \draw[flowarrow] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Critical-operation and boundary detection.}\label{fig:flow-critical-operations}
+\end{figure}
+
+\section{Apply Interval Newton Method}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,node distance=3mm]
+\node[flowbox] (input) {Equations + $D$ + limits};
+\node[flowbox,below=of input] (backend) {Choose derivative method};
+\node[flowside,right=10mm of backend] (ad) {Symbolic\\Forward AD\\Reverse AD};
+\node[flowbox,below=of backend] (operator) {Componentwise\\Matrix / block};
+\node[flowbox,below=of operator] (update) {Newton / Krawczyk iterations};
+\node[flowdecision,below=of update] (done) {Done / limit?};
+\node[flowbox,below=of done] (result) {Final matrices + status};
+\node[flowbox,text width=2cm,left=9mm of done] (split) {Next box\\or split};
+\foreach \a/\b in {input/backend,backend/operator,operator/update,update/done}
+ \draw[flowarrow] (\a) -- (\b);
+\draw[flowarrow,dashed] (ad.west) -- (backend.east);
+\draw[flowarrow] (done) -- node[right,font=\scriptsize]{Yes} (result);
+\draw[flowarrow] (done.west) -- node[above,font=\scriptsize]{No} (split.east);
+\draw[flowarrow] (split.north) |- (operator.west);
+\end{tikzpicture}
+\caption{Separate boundary tasks and the simultaneous output-root task.}
+\label{fig:flow-interval-newton}
+\end{figure}
+\clearpage
+
+\section{Find Verified Input Interval}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,node distance=4mm]
+\node[flowbox] (input) {Boundary enclosures + $D$};
+\node[flowdecision,below=of input] (complete) {Complete?};
+\node[flowside,right=14mm of complete] (unresolved) {Unresolved};
+\node[flowbox,below=of complete] (margin) {Expand boundaries by $\varepsilon$};
+\node[flowbox,below=of margin] (subtract) {Subtract from $D$};
+\node[flowbox,below=of subtract] (candidate) {Candidate interval matrices};
+\node[flowbox,below=of candidate] (verify) {Verify (separate action)\\Defined $\cdot$ C1 $\cdot$ same path};
+\node[flowdecision,below=of verify] (pass) {All pass?};
+\node[flowbox,below=of pass] (region) {Verified trust region};
+\node[flowside,right=14mm of pass] (unknown) {Not verified};
+\draw[flowarrow] (input) -- (complete);
+\draw[flowarrow] (complete) -- node[right,font=\scriptsize]{Yes} (margin);
+\draw[flowarrow] (complete) -- node[above,font=\scriptsize]{No} (unresolved);
+\foreach \a/\b in {margin/subtract,subtract/candidate,candidate/verify,verify/pass}
+ \draw[flowarrow] (\a) -- (\b);
+\draw[flowarrow] (pass) -- node[right,font=\scriptsize]{Yes} (region);
+\draw[flowarrow] (pass) -- node[above,font=\scriptsize]{No} (unknown);
+\end{tikzpicture}
+\caption{Candidate formation, followed by independent verification.}
+\label{fig:flow-verified-input-interval}
+\end{figure}
+\end{document}

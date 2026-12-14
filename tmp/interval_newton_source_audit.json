@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-11",
+  "scope": "Complete line-by-line source review of the listed solver, arithmetic, boundary-resolution, verification and UI integration files. This is not a review of every repository file or third-party dependency, nor a formal correctness proof.",
+  "production_code_changed": false,
+  "files": [
+    {
+      "path": "Apply_Interval_Newton_Method/__init__.py",
+      "reviewed_lines": [
+        1,
+        11
+      ],
+      "sha256": "20108440f952d785179994791c9939fe1e5d46ff0610440352e8633347cd99ee"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/ad_rules.py",
+      "reviewed_lines": [
+        1,
+        98
+      ],
+      "sha256": "c751b16bdc62d7a86cf2e56ab6a92ec008e28ed41b73ea3c2090663b57eee61c"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/boundary_equations.py",
+      "reviewed_lines": [
+        1,
+        68
+      ],
+      "sha256": "59d04ecabde128439b93d519a214684fbaf91eca26740754f42e3f75eec32032"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/coupled_boundaries.py",
+      "reviewed_lines": [
+        1,
+        84
+      ],
+      "sha256": "605018673c36b1367f6cfd61bedbcf89eac0de727614bc219ce9ae8ba35b5c10"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/derivatives.py",
+      "reviewed_lines": [
+        1,
+        33
+      ],
+      "sha256": "890a8e2e1e5a9cf949702454bed6ed7f58a77fb7a6127532c2f63fa8d91cb9c0"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/forward_ad.py",
+      "reviewed_lines": [
+        1,
+        15
+      ],
+      "sha256": "f8b6e6debc38eab2dd0170b5c788377fb3b12be21b3f4055cc532110763404c4"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/interval_newton.py",
+      "reviewed_lines": [
+        1,
+        328
+      ],
+      "sha256": "f9f875180290ca569d190ea3c1a8425edfd76ea6271616ef9888fa6d19aea7ee"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/joint_newton.py",
+      "reviewed_lines": [
+        1,
+        402
+      ],
+      "sha256": "4960a96d0cb0873f5d7edd33960fcec62bbfbc177b2fa3cc2ab83154f8333c8f"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/local_coverage.py",
+      "reviewed_lines": [
+        1,
+        132
+      ],
+      "sha256": "17e7e98c6358926c67403c9f11f046c968205870fc990d595bd23674f19fe181"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/rectangular_newton.py",
+      "reviewed_lines": [
+        1,
+        179
+      ],
+      "sha256": "a5fb95c9e168facd8fdaa65d49b8059ea791d7f81a059b8d6494ded5df38d294"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/reverse_ad.py",
+      "reviewed_lines": [
+        1,
+        14
+      ],
+      "sha256": "56660d826a3533258a7600ed3377553e4ce5c0cf850d7d745f334c3bfe922c1f"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/root_isolation.py",
+      "reviewed_lines": [
+        1,
+        195
+      ],
+      "sha256": "cb48b5c1fe1ea02426fa2d6cbecff6773d282d93464a102c8979c543d4526129"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/terminal_trace.py",
+      "reviewed_lines": [
+        1,
+        22
+      ],
+      "sha256": "5ffdb4227c46b95ee1a5ac0a24e3265d1d082e975e25f0140d630c5a2caed84d"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/vector_newton.py",
+      "reviewed_lines": [
+        1,
+        245
+      ],
+      "sha256": "418d237c1de0d25996384a190d02622d45342d7f96b090aa3e77f48c497f439e"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/vector_workflow.py",
+      "reviewed_lines": [
+        1,
+        140
+      ],
+      "sha256": "d723ae42d29a27e9e2ac9fd6cc971003813d726a610b4bad99cc0f89f7b7deb4"
+    },
+    {
+      "path": "Apply_Interval_Newton_Method/verification.py",
+      "reviewed_lines": [
+        1,
+        323
+      ],
+      "sha256": "b43469808f1f0f19886ff901443a9b46618034545f02d096650299064b1a5201"
+    },
+    {
+      "path": "Find_Cont_Diff_Interval/__init__.py",
+      "reviewed_lines": [
+        1,
+        4
+      ],
+      "sha256": "fc89e0fa21670c67c61c8c9e5319f1101ee8898d4794a02a098ab1d63f8147f1"
+    },
+    {
+      "path": "Find_Cont_Diff_Interval/box_exclusion.py",
+      "reviewed_lines": [
+        1,
+        145
+      ],
+      "sha256": "f89ecf16b5fb16836296e3d974d620656cdc3d24536664fb9b013cf2deb53a8e"
+    },
+    {
+      "path": "Find_Cont_Diff_Interval/differentiable_interval.py",
+      "reviewed_lines": [
+        1,
+        138
+      ],
+      "sha256": "790027535c6c1c03761f7b13ef6520cee959097c1f097bdc46702056b1cb6040"
+    },
+    {
+      "path": "ExecutionTracing/runtime.py",
+      "reviewed_lines": [
+        1,
+        482
+      ],
+      "sha256": "1f7f8f3932497ecbd78e3f51f184279efeb7de91e3a98d9559273114af38c51f"
+    },
+    {
+      "path": "ExecutionTracing/analysis_limits.py",
+      "reviewed_lines": [
+        1,
+        5
+      ],
+      "sha256": "80316ae6941c2d08951521da1453a4201db5e9aec23400dfdbc7fdd6deac0d7c"
+    },
+    {
+      "path": "Verify/__init__.py",
+      "reviewed_lines": [
+        1,
+        4
+      ],
+      "sha256": "9092a00fac0fd6ce60220cda6deb463dce0a50769d89b5645d18f83dee6742d9"
+    },
+    {
+      "path": "Verify/verification.py",
+      "reviewed_lines": [
+        1,
+        420
+      ],
+      "sha256": "5d87f30540022a2d2cecc51d6614b160cab13cab50a1c37ab01c0a41306d4366"
+    },
+    {
+      "path": "UI/UI_body.py",
+      "reviewed_lines": [
+        1,
+        443
+      ],
+      "sha256": "17c2bd847dd0f5f853aa806d1c147a17bbb7e023734f3804030d871f038e0bc2"
+    },
+    {
+      "path": "UI/LeftSidePanel.py",
+      "reviewed_lines": [
+        1,
+        170
+      ],
+      "sha256": "0b52ce9b145f89f283dc172563cf4f2cf82a82332ba5307b827e716c16f3b6fa"
+    },
+    {
+      "path": "UI/vector_results.py",
+      "reviewed_lines": [
+        1,
+        208
+      ],
+      "sha256": "d75ebee9fbdb4aca8de4823643ee872e492fe33e435d1a61dfdb08f135103534"
+    },
+    {
+      "path": "UI/workflow.py",
+      "reviewed_lines": [
+        1,
+        83
+      ],
+      "sha256": "619b85c83596a174f82a8cdc1c6cb1e14cb595febc4ae411f9d376069f5de29d"
+    },
+    {
+      "path": "UI/verified_boxes.py",
+      "reviewed_lines": [
+        1,
+        157
+      ],
+      "sha256": "8856bd769a6939d73ad5e3efdbd85255d916c9ae26657608ee6f7649d881a246"
+    },
+    {
+      "path": "UI/streamlit_app.py",
+      "reviewed_lines": [
+        1,
+        17
+      ],
+      "sha256": "b30810529f807b52e82222fe7a7bb547320bc4d90d55c667a5230c1b068c6cb6"
+    },
+    {
+      "path": "UI/execution_errors.py",
+      "reviewed_lines": [
+        1,
+        61
+      ],
+      "sha256": "d8f36e6a30c618b507566d9722cb08bc46c52bd02bdb2f30d9fcaceecc88356e"
+    },
+    {
+      "path": "CriticalOperationDetection/symbolic_expression.py",
+      "reviewed_lines": [
+        1,
+        134
+      ],
+      "sha256": "aa07a6ba5b0bc2b0720930536f355427c810c05bdf79311c6cfa4a9272ee0232"
+    },
+    {
+      "path": "CriticalOperationDetection/resolved_boundaries.py",
+      "reviewed_lines": [
+        1,
+        91
+      ],
+      "sha256": "86f2e7038cf9a75f15991f262e518d33de791031e718ffdc2f43bf7b229b6b82"
+    },
+    {
+      "path": "CriticalOperationDetection/boundary_builder.py",
+      "reviewed_lines": [
+        1,
+        52
+      ],
+      "sha256": "f6fca42e254eebf315ec8a47c9a5a662ed07d11c777e838b045689dba5fc9188"
+    },
+    {
+      "path": "CriticalOperationDetection/critical_detector.py",
+      "reviewed_lines": [
+        1,
+        103
+      ],
+      "sha256": "94443ecd21d7d039c1f9bc0387eb75f015bad43876cd91e43bfcc0724f72c5f1"
+    },
+    {
+      "path": "CriticalOperationDetection/critical_registry.py",
+      "reviewed_lines": [
+        1,
+        75
+      ],
+      "sha256": "506a48865dcf1245d0d3cae361656c1ed1188d4f27f781bf440bbf742b741a2b"
+    },
+    {
+      "path": "CriticalOperationDetection/nominal_classification.py",
+      "reviewed_lines": [
+        1,
+        152
+      ],
+      "sha256": "c6010733c31913ffe44269943767ecdb9fb1612428fea14375300cde68ff07da"
+    },
+    {
+      "path": "CriticalOperationDetection/record_builder.py",
+      "reviewed_lines": [
+        1,
+        85
+      ],
+      "sha256": "86a0b7f58601d843f30a15fea71241564d2572e56c54a453b461f5f849c8affe"
+    }
+  ],
+  "source_file_count": 37,
+  "physical_lines": 5318,
+  "documentation_reviewed": [
+    "Apply_Interval_Newton_Method/README.md",
+    "Find_Cont_Diff_Interval/README.md"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "HIGH",
+      "title": "Symbolic constant conversion changes the equation being certified",
+      "locations": [
+        "CriticalOperationDetection/symbolic_expression.py:27",
+        "CriticalOperationDetection/symbolic_expression.py:90"
+      ],
+      "evidence": "For x >= 0.1, the graph constant is 3602879701896397/36028797018963968 but the root solver certifies x=1/10. For x >= math.pi, the certified point 3141592653589793/10**15 does not intersect the runtime enclosure of pi.",
+      "recommendation": "Preserve exact graph constants consistently. Recognize mathematical constants symbolically; do not turn a non-point constant enclosure into an exact decimal. Check certificates against the original expression."
+    },
+    {
+      "id": "F2",
+      "priority": "HIGH",
+      "title": "C1 verifier admits integer jump points at box endpoints for modulo and floor division",
+      "locations": [
+        "Apply_Interval_Newton_Method/verification.py:89",
+        "ExecutionTracing/runtime.py:377"
+      ],
+      "evidence": "verify_execution_box and differentiable-box search certify x%1 and x//1 on [1,3/2], although both have a jump at x=1.",
+      "qualification": "This concerns differentiability of the original program at every included input. The normal UI boundary-exclusion phase can prevent exposure, and currently rejects unresolved integer families; the C1 verification API itself is still unsound for this claim.",
+      "recommendation": "Require strict exclusion of integer quotient boundaries, or fail closed for these operations."
+    },
+    {
+      "id": "F3",
+      "priority": "MEDIUM",
+      "title": "Advertised time allowance does not include symbolic preprocessing",
+      "locations": [
+        "Apply_Interval_Newton_Method/coupled_boundaries.py:31",
+        "Apply_Interval_Newton_Method/rectangular_newton.py:98"
+      ],
+      "evidence": "A controlled 50ms equation-extraction delay with a 1ms requested budget completes preprocessing before any budget is started; solver elapsed_seconds excludes the delay. SymPy simplify/rank/polynomial operations also have no interruptible deadline.",
+      "recommendation": "Measure the entire action under one deadline and use a bounded worker for non-cooperative symbolic computations."
+    },
+    {
+      "id": "F4",
+      "priority": "MEDIUM",
+      "title": "Complete test suite is not green and contains stale references and module-mocking interference",
+      "evidence": "237 tests: 4 failures and 11 errors. Three test modules import missing trust_region_verifier. A mocked sys.modules scope leaves stale UI module attributes, producing reload ImportError and subsequent missing-widget errors. Other failures include outdated settings/colour expectations and a changed domain-exclusion expectation.",
+      "recommendation": "Repair obsolete imports and expectations, isolate module-mocking tests, and rerun full discovery."
+    }
+  ],
+  "mathematical_assessment": {
+    "square": "Standard inverse-enclosure interval Newton with exclusion, regularity and existence tests; singular cases remain unresolved.",
+    "underdetermined": "Regular square-block interval Newton with interval parameters. It verifies a root per parameter value, not that every point of the output rectangle is a zero.",
+    "overdetermined": "Square subsystem contraction with all equations retained; existence uses exact identities or an exact common midpoint. Conservative, not complete overdetermined polynomial certification.",
+    "componentwise": "Mixed-midpoint scalar Newton contractors preserve possible zeros; retained boundary boxes do not carry existence certificates.",
+    "region": "Individual-boundary union exclusion followed by definedness/C1/path checks. Conservative nominal-box selection, not a largest-region algorithm.",
+    "not_implemented": [
+      "A general Krawczyk backend",
+      "A full Hansen-Sengupta backend",
+      "Rational-univariate-representation certification for general overdetermined polynomial systems"
+    ]
+  },
+  "validation": {
+    "full_suite": {
+      "tests": 237,
+      "failures": 4,
+      "errors": 11,
+      "log": "tmp/interval-audit-full-tests.txt"
+    },
+    "targeted_suite": {
+      "tests": 94,
+      "passed": true,
+      "log": "tmp/interval-audit-targeted-tests.txt"
+    },
+    "arithmetic": {
+      "elementary_point_checks": 396,
+      "exact_inverse_entry_checks": 180,
+      "failures": [],
+      "scope": "Spot checks corroborate arithmetic; they do not prove inclusion for all inputs."
+    },
+    "probes": "tmp/interval_audit_probes.json",
+    "probe_script": "tmp/audit_interval_workflow.py"
+  },
+  "sources": [
+    {
+      "title": "Neumaier, Interval Methods for Systems of Equations (1990)",
+      "url": "https://www.cambridge.org/core/books/interval-methods-for-systems-of-equations/1BC3BDF16A2F4EC44EAFAD75051733DA"
+    },
+    {
+      "title": "Kubica, Interval Methods for Solving Underdetermined Nonlinear Equations Systems, Reliable Computing 15, 207\u2013217 (2011)",
+      "url": "https://www.reliable-computing.org/reliable-computing-15-pp-207-217.pdf"
+    },
+    {
+      "title": "Van Hentenryck, McAllester and Kapur, SIAM J. Numer. Anal. 34(2), 797\u2013827 (1997)",
+      "url": "https://doi.org/10.1137/S0036142995281504"
+    },
+    {
+      "title": "Duff, Hein and Sottile, Certification for polynomial systems via square subsystems, J. Symbolic Computation 109, 367\u2013385 (2022)",
+      "url": "https://doi.org/10.1016/j.jsc.2020.07.010"
+    },
+    {
+      "title": "Jaulin, Kieffer, Didrit and Walter, Applied Interval Analysis (2001)",
+      "url": "https://doi.org/10.1007/978-1-4471-0249-6"
+    }
+  ]
+}

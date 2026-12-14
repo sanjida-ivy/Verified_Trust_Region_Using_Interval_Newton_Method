@@ -1,0 +1,171 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{A Singular Output Root: Contraction Without Certification}
+\label{sec:case_added_singular}
+
+The following listing was run through the application with Symbolic
+Differentiation, Forward Mode AD and Reverse Mode AD. It retains a real
+branch operation, whose switching equation is searched separately from
+the simultaneous program-output equations.
+\begin{lstlisting}[language=Python]
+def f(x):
+    if x > -2:
+        return x*x
+    return x + 4
+\end{lstlisting}
+\paragraph{1. Choose an explicit short search budget.}
+\[
+D=[-1,1],\quad x^\circ=0.5,\quad F(x)=x^2,\quad
+\tau=10^{-8},\quad L=3,\quad S_{\max}=2.
+\]
+This case deliberately allows only three local operator steps per box
+and two output-search subdivisions. The other settings remain $T=60$
+seconds and $\varepsilon=0.05$. Symbolic, forward and reverse differentiation
+all return $J_0=[-2,2]$.
+
+\paragraph{2. Detect failure of the initial inverse and preconditioner.}
+At $c_0=0$, $F(c_0)=0$ but $\operatorname{mid}(J_0)=0$. Both the verified
+inverse and the Krawczyk point preconditioner fail. The exact point zero
+does not pass this solver's regular-Jacobian certificate. Subdivide at $0$.
+
+\paragraph{3. Contract the children without claiming existence.}
+For a positive child $X=[0,b]$, the Krawczyk calculation is
+\[
+c=b/2,\quad F(c)=b^2/4,\quad J=[0,2b],\quad C=1/b,\quad E=[-1,1],
+\]
+\[
+K=b/2-(1/b)(b^2/4)+[-1,1][-b/2,b/2]=[-b/4,3b/4].
+\]
+Hence $X^+=[0,3b/4]$. The negative child contracts symmetrically.
+However $\eta=1$ and the Krawczyk image is not included in its input
+box, so these steps supply no root-existence certificate. The following
+tables show every recorded attempt, including the initial singular box
+and the child excluded by value evaluation.
+\paragraph{Recorded local attempt 1.}
+The first stored operator box (after any preparatory row contractions),
+or the reported box when there is no recorded update, is
+\[X_{\mathrm{recorded}}=\begin{pmatrix}[-1,1]\end{pmatrix}.\]
+No Newton/Krawczyk update was recorded. Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+\paragraph{Recorded local attempt 2.}
+The first stored operator box (after any preparatory row contractions),
+or the reported box when there is no recorded update, is
+\[X_{\mathrm{recorded}}=\begin{pmatrix}[0,1]\end{pmatrix}.\]
+Midpoints and point residuals below are approximate; non-point
+residuals and interval endpoints are displayed outwards. The next update
+uses the full stored intervals, not these rounded displays.
+\begin{center}\small\begin{tabular}{@{}rll@{}}\toprule
+$k$ & Midpoint / dependent midpoint & Evaluated residual\\
+\midrule
+0 & $\begin{pmatrix}0.5\end{pmatrix}$ & $\begin{pmatrix}0.25\end{pmatrix}$\\
+1 & $\begin{pmatrix}0.375\end{pmatrix}$ & $\begin{pmatrix}0.140625\end{pmatrix}$\\
+2 & $\begin{pmatrix}0.28125\end{pmatrix}$ & $\begin{pmatrix}0.07910156\end{pmatrix}$\\
+\bottomrule\end{tabular}\end{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rlp{0.38\linewidth}p{0.38\linewidth}@{}}\toprule
+$k$ & Operator & Image $N_k$ or $K_k$ & Intersection $X_{k+1}$\\
+\midrule\endhead
+0 & Krawczyk & $\begin{pmatrix}[-0.25,0.75]\end{pmatrix}$ & $\begin{pmatrix}[0,0.75]\end{pmatrix}$\\
+1 & Krawczyk & $\begin{pmatrix}[-0.1875,0.5625]\end{pmatrix}$ & $\begin{pmatrix}[0,0.5625]\end{pmatrix}$\\
+2 & Krawczyk & $\begin{pmatrix}[-0.140625,0.421875]\end{pmatrix}$ & $\begin{pmatrix}[0,0.421875]\end{pmatrix}$\\
+\bottomrule\end{longtable}}
+Stopping reason: Iteration limit reached.
+\paragraph{Recorded local attempt 3.}
+The first stored operator box (after any preparatory row contractions),
+or the reported box when there is no recorded update, is
+\[X_{\mathrm{recorded}}=\begin{pmatrix}[-1,0]\end{pmatrix}.\]
+Midpoints and point residuals below are approximate; non-point
+residuals and interval endpoints are displayed outwards. The next update
+uses the full stored intervals, not these rounded displays.
+\begin{center}\small\begin{tabular}{@{}rll@{}}\toprule
+$k$ & Midpoint / dependent midpoint & Evaluated residual\\
+\midrule
+0 & $\begin{pmatrix}-0.5\end{pmatrix}$ & $\begin{pmatrix}0.25\end{pmatrix}$\\
+1 & $\begin{pmatrix}-0.375\end{pmatrix}$ & $\begin{pmatrix}0.140625\end{pmatrix}$\\
+2 & $\begin{pmatrix}-0.28125\end{pmatrix}$ & $\begin{pmatrix}0.07910156\end{pmatrix}$\\
+\bottomrule\end{tabular}\end{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rlp{0.38\linewidth}p{0.38\linewidth}@{}}\toprule
+$k$ & Operator & Image $N_k$ or $K_k$ & Intersection $X_{k+1}$\\
+\midrule\endhead
+0 & Krawczyk & $\begin{pmatrix}[-0.75,0.25]\end{pmatrix}$ & $\begin{pmatrix}[-0.75,0]\end{pmatrix}$\\
+1 & Krawczyk & $\begin{pmatrix}[-0.5625,0.1875]\end{pmatrix}$ & $\begin{pmatrix}[-0.5625,0]\end{pmatrix}$\\
+2 & Krawczyk & $\begin{pmatrix}[-0.421875,0.140625]\end{pmatrix}$ & $\begin{pmatrix}[-0.421875,0]\end{pmatrix}$\\
+\bottomrule\end{longtable}}
+Stopping reason: Iteration limit reached.
+\paragraph{Recorded local attempt 4.}
+The first stored operator box (after any preparatory row contractions),
+or the reported box when there is no recorded update, is
+\[X_{\mathrm{recorded}}=\begin{pmatrix}[0.2109375,0.421875]\end{pmatrix}.\]
+No Newton/Krawczyk update was recorded. A component enclosure excludes zero on the box.
+\paragraph{Recorded local attempt 5.}
+The first stored operator box (after any preparatory row contractions),
+or the reported box when there is no recorded update, is
+\[X_{\mathrm{recorded}}=\begin{pmatrix}[0,0.2109375]\end{pmatrix}.\]
+Midpoints and point residuals below are approximate; non-point
+residuals and interval endpoints are displayed outwards. The next update
+uses the full stored intervals, not these rounded displays.
+\begin{center}\small\begin{tabular}{@{}rll@{}}\toprule
+$k$ & Midpoint / dependent midpoint & Evaluated residual\\
+\midrule
+0 & $\begin{pmatrix}0.10546875\end{pmatrix}$ & $\begin{pmatrix}0.01112366\end{pmatrix}$\\
+1 & $\begin{pmatrix}0.0791015625\end{pmatrix}$ & $\begin{pmatrix}0.006257057\end{pmatrix}$\\
+2 & $\begin{pmatrix}0.059326171875\end{pmatrix}$ & $\begin{pmatrix}0.003519595\end{pmatrix}$\\
+\bottomrule\end{tabular}\end{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rlp{0.38\linewidth}p{0.38\linewidth}@{}}\toprule
+$k$ & Operator & Image $N_k$ or $K_k$ & Intersection $X_{k+1}$\\
+\midrule\endhead
+0 & Krawczyk & $\begin{pmatrix}[-0.052734375,0.158203125]\end{pmatrix}$ & $\begin{pmatrix}[0,0.158203125]\end{pmatrix}$\\
+1 & Krawczyk & $\begin{pmatrix}[-0.03955078125,0.11865234375]\end{pmatrix}$ & $\begin{pmatrix}[0,0.11865234375]\end{pmatrix}$\\
+2 & Krawczyk & $\begin{pmatrix}[-0.029663085938,0.088989257813]\end{pmatrix}$ & $\begin{pmatrix}[0,0.088989257813]\end{pmatrix}$\\
+\bottomrule\end{longtable}}
+Stopping reason: Iteration limit reached.
+
+\paragraph{4. Preserve the final unresolved enclosure matrices.}
+The two-subdivision limit is reached with
+\[
+\boxed{\mathcal U=\left\{
+\begin{pmatrix}[-27/64,0]\end{pmatrix},\quad
+\begin{pmatrix}[0,729/8192]\end{pmatrix}\right\},\qquad
+\texttt{UNRESOLVED}.}
+\]
+Their union conservatively encloses the possible output zero, but neither
+is reported as a verified root box. Algebraically $x=0$ is a root; the
+limitation is the implemented regularity-based certification test, not a
+proof of nonexistence. All three derivative backends return this same result.
+\paragraph{Derivative-backend replay.}
+The initial Jacobian matrices and the final output-root matrices were
+identical across these three runs. This is a result for this example,
+not an assumption made by the solver.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Derivative selection & Output-root result & Recorded operator steps\\
+\midrule
+Symbolic differentiation & \texttt{UNRESOLVED} & 9\\
+Forward Mode AD & \texttt{UNRESOLVED} & 9\\
+Reverse Mode AD & \texttt{UNRESOLVED} & 9\\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Verified Trust Region: boundary exclusion and independent verification.}
+The recorded branch boundary is $x+2=0$. On $D$,
+\[
+[x+2](D)=[1,3],\qquad\text{recorded branch: }\mathrm{true}.
+\]
+Zero is excluded, so the boundary phase returns no boundary box:
+$\mathcal B=\varnothing$, $\mathcal U=\varnothing$. There is no
+margin-expanded boundary box to subtract, even with $\varepsilon=0.05$.
+Thus Form Candidate Input Intervals returns the entire domain, $C=D$.
+Independent verification proves defined outputs, C1 arithmetic and the
+nominal branch throughout this box, returning YES for all three checks.
+Consequently,
+\[
+\boxed{\mathcal V=C=D=\begin{pmatrix}[-1,1]\end{pmatrix},\quad\texttt{CERTIFIED}.}
+\]
+The nominal input is contained in this region. Program output zeros are
+included: an output zero is not a critical-operation or switching boundary.
+
+In this example output-root certification remains unresolved while the
+independent trust-region test succeeds: the polynomial $x^2$ is defined
+and C1 at its zero, and the branch stays fixed. These are different proof
+questions.
+\end{document}

@@ -1,0 +1,341 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+
+% ============================================================
+\subsubsection{Basic RNN Simulation}
+\label{sec:basic_rnn_case}
+% ============================================================
+
+This section records a historical run of a scalar recurrent neural network
+(RNN) with three uncertain input values. The generated run reported a 157-node
+graph, but the corresponding source program is absent from the submitted
+checkout and was not rerun in the final validation campaign. The result is
+therefore retained as historical functional evidence, not as part of the 13
+final exact runs.
+
+% ------------------------------------------------------------
+\paragraph{Primal program and nominal execution.}
+% ------------------------------------------------------------
+
+Starting from $h_0=0$, the recurrent model is
+
+\begin{equation}
+z_t=W_{xh}x_t+W_{hh}h_{t-1}+b_h,
+\qquad
+h_t=\sigma(z_t)=\frac{1}{1+e^{-z_t}},
+\qquad
+ y_t=W_{hy}h_t+b_y,
+\end{equation}
+
+with total loss
+
+\begin{equation}
+L=\sum_{t=1}^{3}\frac{1}{2}(y_t-d_t)^2.
+\label{eq:rnn_loss}
+\end{equation}
+
+Let $\mathbf g=\nabla_{\boldsymbol\theta}L$ denote the parameter gradient and
+$G=\lVert\mathbf g\rVert_2$. Gradient clipping applies the scale
+
+\begin{equation}
+s=
+\begin{cases}
+C/G, & G>C,\\
+1,   & G\leq C,
+\end{cases}
+\qquad
+\boldsymbol\theta^{+}
+=
+\boldsymbol\theta-\eta s\mathbf g.
+\label{eq:rnn_clipping_model}
+\end{equation}
+
+The mathematical model and its Python implementation are summarized in
+Figure~\ref{fig:rnn_model_code}.
+
+\begin{figure}[htbp]
+\centering
+\small
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\textbf{Mathematical representation}
+
+\[
+h_0=0,
+\qquad
+h_t=\sigma(W_{xh}x_t+W_{hh}h_{t-1}+b_h),
+\]
+\[
+y_t=W_{hy}h_t+b_y,
+\qquad
+L=\sum_{t=1}^{3}\frac12(y_t-d_t)^2,
+\]
+\[
+G=\lVert\nabla_{\boldsymbol\theta}L\rVert_2,
+\qquad
+s=\min\!\left(1,\frac{C}{G}\right).
+\]
+
+Switching surface:
+\[
+G-C=0.
+\]
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\textbf{Python implementation}
+
+\begin{lstlisting}[style=pythonstyle]
+def basic_rnn_step(xs, ds, theta,
+                   eta=0.1, C=0.5):
+    loss, grad = rnn_loss_and_grad(
+        xs, ds, theta
+    )
+    G = l2_norm(grad)
+
+    if G > C:
+        scale = C / G
+    else:
+        scale = 1.0
+
+    theta_next = theta - eta * scale * grad
+    return loss, G, theta_next
+
+
+x = [1.0, -1.0, 2.0]
+d = [0.5, 0.2, 0.8]
+\end{lstlisting}
+\end{minipage}
+
+\caption{Primal mathematical model and Python implementation of the
+basic-RNN simulation. The helper routines evaluate the unrolled loss and its
+parameter gradient.}
+\label{fig:rnn_model_code}
+\end{figure}
+
+For the nominal input and fixed model data
+
+\begin{equation}
+\mathbf m=(1,-1,2),
+\qquad
+\mathbf d=(0.5,0.2,0.8),
+\end{equation}
+
+\begin{equation}
+(W_{xh},W_{hh},W_{hy},b_h,b_y)=(0.5,0.8,1.0,0.1,0),
+\qquad
+\eta=0.1,
+\qquad
+C=0.5,
+\end{equation}
+
+the nominal values are
+
+\begin{equation}
+L(\mathbf m)=0.0649816761753,
+\qquad
+G(\mathbf m)=0.590815141714.
+\label{eq:rnn_nominal_values}
+\end{equation}
+
+Since $G(\mathbf m)-C=0.090815141714>0$, the nominal execution takes the
+active gradient-clipping branch.
+
+% ------------------------------------------------------------
+\paragraph{Computational graph and active path.}
+% ------------------------------------------------------------
+
+The three recurrent steps are unrolled into a directed acyclic computation
+graph. Its forward path evaluates the hidden states, outputs, and accumulated
+loss; reverse-mode differentiation then produces $\mathbf g$ and $G$. The
+nominal active path is
+
+\begin{equation}
+(x_1,x_2,x_3)
+\longrightarrow
+(h_1,h_2,h_3)
+\longrightarrow
+L
+\longrightarrow
+\mathbf g
+\longrightarrow
+G>C
+\longrightarrow
+s=\frac{C}{G}.
+\end{equation}
+
+The extracted graph contains 157 nodes. Its nominal graph error is zero, so the
+graph execution agrees with the primal program at the nominal input.
+
+Because the original source file is unavailable, Figure~\ref{fig:rnn_step_dag}
+is a dependency-level reconstruction from the retained equations and result
+record, not a claim about unrecovered node identifiers.  Three copies of the
+recurrent cell are connected through $h_t$ before the loss, gradient, norm, and
+clipping nodes are evaluated.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+ >=Latex,
+ box/.style={draw,rounded corners,align=center,minimum height=7mm,
+             minimum width=14mm,font=\small},
+ decision/.style={draw,diamond,aspect=2.0,align=center,inner sep=1pt,
+                  font=\small},
+ flow/.style={->,thick}
+]
+\node[box] (in) at (0,0) {$x_t,h_{t-1}$};
+\node[box] (z) at (2.0,0) {$z_t$};
+\node[box] (sig) at (4.0,0) {$e^{-z_t}$\\$1/(1+e^{-z_t})$};
+\node[box] (h) at (6.0,0) {$h_t$};
+\node[box] (loss) at (8.0,0) {$y_t,\ell_t$};
+\node[box] (grad) at (8.0,-1.35) {$L,\mathbf g,G$};
+\node[decision] (clip) at (5.7,-1.35) {$G-C>0$};
+\node[box] (scale) at (3.2,-1.35) {$s=C/G$ or $1$};
+\draw[flow] (in) -- (z);
+\draw[flow] (z) -- (sig);
+\draw[flow] (sig) -- (h);
+\draw[flow] (h) -- (loss);
+\draw[flow] (loss) -- (grad);
+\draw[flow] (grad) -- (clip);
+\draw[flow] (clip) -- (scale);
+\end{tikzpicture}
+\caption{Dependency-level DAG for one recurrent RNN step and the downstream
+gradient-clipping decision.  The value $h_t$ also feeds the input
+$h_{t-1}$ of the next copied cell.}
+\label{fig:rnn_step_dag}
+\end{figure}
+
+\paragraph{Critical nodes and safe-radius construction.}
+The exponential in the sigmoid has no finite-real domain boundary, and its
+reciprocal denominator $1+e^{-z_t}$ is strictly positive.  On the nominal
+clipping path, $G>C=0.5$ also protects the active division $C/G$ from zero.
+The decisive constraint in the retained run is therefore the switching
+surface $G-C=0$: its true branch requires
+$\inf(G(X(\rho))-C)>0$.  This path constraint is checked jointly with loss
+containment $L(X(\rho))\subseteq[0.05,0.08]$ and all recorded operation-domain
+constraints.  Boundary localisation identifies 	exttt{gt\_1 lower}; complete
+whole-box evaluation then accepts
+$\rho_{\mathrm{safe}}=0.181569560207370$.  Given the missing source, this
+explanation is limited to the preserved model and certificate record.
+
+% ------------------------------------------------------------
+\paragraph{Interval model and verification constraints.}
+% ------------------------------------------------------------
+
+Only the three input values are uncertain. Their equal-radius box is
+
+\begin{equation}
+X(\rho)
+=
+[1-\rho,1+\rho]
+\times
+[-1-\rho,-1+\rho]
+\times
+[2-\rho,2+\rho],
+\qquad
+\rho\in[0,0.25].
+\label{eq:rnn_input_box}
+\end{equation}
+
+The configured admissible loss interval is
+
+\begin{equation}
+Y=[0.05,0.08].
+\end{equation}
+
+Certification requires the simultaneous conditions
+
+\begin{equation}
+\underbrace{\inf\bigl(G(X(\rho))-C\bigr)>0}_{\text{clipping-path preservation}},
+\qquad
+\underbrace{L(X(\rho))\subseteq Y}_{\text{loss containment}},
+\qquad
+\underbrace{\mathcal C_{\mathrm{dom}}(X(\rho))}_{\text{domain safety}}.
+\label{eq:rnn_verification_constraints}
+\end{equation}
+
+% ------------------------------------------------------------
+\paragraph{Boundary localisation.}
+% ------------------------------------------------------------
+
+The verifier searches the configured radius interval $[0,0.25]$ and tracks the
+lower side of the clipping predicate $G-C>0$. The first active limiting record
+is \texttt{gt\_1 lower}. Interval contraction followed by complete forward
+verification yields the conservative certified radius
+
+\begin{equation}
+\boxed{
+\rho_{\mathrm{safe}}=0.181569560207370
+}.
+\label{eq:rnn_safe_radius}
+\end{equation}
+
+% ------------------------------------------------------------
+\paragraph{Verified certificate.}
+% ------------------------------------------------------------
+
+The corresponding certified input box is
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+x_1&\in[0.818430440,1.181569560],\\
+x_2&\in[-1.181569560,-0.818430440],\\
+x_3&\in[1.818430440,2.181569560].
+\end{aligned}
+}
+\label{eq:rnn_safe_box}
+\end{equation}
+
+The forward interval loss enclosure is approximately
+
+\begin{equation}
+L(X)
+\subset
+[0.0534440469,0.0777408466]
+\subset
+[0.05,0.08].
+\label{eq:rnn_loss_enclosure}
+\end{equation}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Certificate item} & \textbf{Result}\\
+\midrule
+Nominal input & $(1,-1,2)$\\
+Nominal loss & $0.0649816761753$\\
+Nominal gradient norm & $0.590815141714$\\
+Clipping threshold & $C=0.5$\\
+Nominal branch & $G>C$\\
+Output target & $[0.05,0.08]$\\
+Search interval & $[0,0.25]$\\
+Computation-graph size & $157$ nodes\\
+Certified radius & $0.181569560207370$\\
+Limiting constraint & \texttt{gt\_1 lower}\\
+Nominal graph error & $0$\\
+Loss verification & PASS\\
+Branch verification & PASS\\
+Whole-graph verification & PASS\\
+\bottomrule
+\end{tabular}
+\caption{Historical certificate record for the basic-RNN simulation; the
+source was not available for the final rerun.}
+\label{tab:rnn_certificate}
+\end{table}
+
+% ------------------------------------------------------------
+\paragraph{Interpretation.}
+% ------------------------------------------------------------
+
+The retained record indicates that the earlier implementation handled this
+unrolled differentiable program and reported PASS for the saved configuration.
+Because the source is unavailable in the final checkout, the observation is
+not used to support the final regression or exact-validation counts.
+
+\end{document}

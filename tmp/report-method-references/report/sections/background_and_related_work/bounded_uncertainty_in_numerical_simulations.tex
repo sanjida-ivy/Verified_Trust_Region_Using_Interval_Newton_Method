@@ -1,0 +1,21 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Bounded Uncertainty in Numerical Simulations}
+\label{sec:bounded_uncertainty}
+
+Interval analysis provides a natural framework for numerical problems in which
+the exact value of an input parameter is not known, but deterministic lower and
+upper bounds are available~\cite{moore2009,jaulin2001}.
+Unlike probabilistic uncertainty models, such a representation does not require
+the specification of a probability distribution; instead, all values inside the
+prescribed bounds are considered admissible~\cite{jaulin2001,jaulin1993}.
+This bounded-error viewpoint has been widely used in parameter estimation,
+state estimation, control, and other numerical applications in which guaranteed
+sets of feasible values are required~\cite{jaulin1993,jaulin2001}.
+
+\subfile{bounded_uncertainty_in_numerical_simulations/modeling_input_uncertainty_as_intervals.tex}%
+\subfile{bounded_uncertainty_in_numerical_simulations/interval_forward_propagation_in_simulation_code.tex}%
+\subfile{bounded_uncertainty_in_numerical_simulations/verified_output_enclosures_under_constraints.tex}%
+\end{document}

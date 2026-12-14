@@ -1,0 +1,129 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\appendix}
+\begin{document}
+\chapter{Interval Automatic Differentiation Flowcharts}
+\label{app:interval-ad-flowcharts}
+
+The following diagrams document the two derivative paths implemented in
+\path{src/safe_input_region/derivative_backends.py}. They show the mathematical
+operations performed by the system's \texttt{IntervalGradientSession}, rather
+than the order in which functions are declared in the source file.
+For a graph node $v_k=\phi_k(v_{p_1},\ldots,v_{p_m})$, write $V_k$ for its
+interval value on the input box $X=\prod_{i=1}^n X_i$.
+The requested scalar function is $c=v_q$ for a variable constraint or
+$c=v_L-v_R$ for a gap constraint; numerical constants have zero derivatives.
+All arithmetic in the diagrams is interval arithmetic.
+
+Before either path, Auto is resolved once for the solve; an explicit mode is
+retained. A gradient cache hit returns the stored result immediately.
+The cache key contains the graph state, exact input-box endpoints, and constraint
+function. A cache miss follows the corresponding diagram and stores its result,
+evicting the least recently used entry if the default capacity of 64 is exceeded.
+Lower and upper constraint bounds share the same function gradient.
+
+\section{Forward Interval AD}
+\label{sec:appendix-forward-ad-flow}
+The tangent $D_{k,i}$ represents the interval sensitivity of $v_k$ to input
+$x_i$. The session finds the relevant input directions and processes them in
+batches of at most 16 by default. Within a batch, recursive dependency evaluation
+reuses previously computed node values and tangents. Figure~\ref{fig:appendix-forward-ad-flow}
+shows this path, including the special treatment of conditional nodes.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+  font=\small, node distance=5mm,
+  box/.style={draw,rounded corners,align=center,text width=11.8cm,inner sep=5pt},
+  decision/.style={draw,diamond,aspect=5,align=center,inner sep=2pt},
+  arrow/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (start) {Cache miss: graph, input box $X$, and scalar constraint $c$};
+\node[box,below=of start] (relevant) {Find ancestor references and relevant inputs $S$; initialise $G_i=[0,0]$ for every input};
+\node[box,below=of relevant] (seed) {Choose the next seed batch $B\subseteq S$, $|B|\leq16$ (default).\\
+Set $V_j=X_j$ and $D_{j,i}=[\delta_{ji},\delta_{ji}]$ for $i\in B$};
+\node[box,below=of seed] (eval) {Recursively evaluate required ancestors; reuse stored values and tangents.\\
+For an ordinary node, compute $V_k=\Phi_k(V_{p_1},\ldots,V_{p_m})$};
+\node[box,below=of eval] (rules) {Apply \texttt{\_forward\_op\_gradient} for each $i\in B$, e.g.\\
+$v_k=ab:\quad D_{k,i}=D_{a,i}V_b+V_aD_{b,i}$,\\
+$v_k=a/b:\quad D_{k,i}=(D_{a,i}V_b-V_aD_{b,i})/V_b^2$};
+\node[box,below=of rules] (conditional) {Special case $v_k=\mathrm{if}(C,v_t,v_f)$:\\
+$\inf C>0:\ (V_k,D_{k,i})=(V_t,D_{t,i})$;\\
+$\sup C\leq0:\ (V_k,D_{k,i})=(V_f,D_{f,i})$;\\
+otherwise evaluate both branches, enclose their values, and set\\
+$D_{k,i}=\operatorname{hull}(D_{t,i},D_{f,i})$};
+\node[box,below=of conditional] (assemble) {After all required targets are evaluated, update each $i\in B$:\\
+$G_i=D_{q,i}$ if $c=v_q$;\quad $G_i=D_{L,i}-D_{R,i}$ if $c=v_L-v_R$};
+\node[decision,below=of assemble] (more) {More seed batches?};
+\node[box,below=of more] (end) {Increment evaluation count, cache $G$, and return $(G_1,\ldots,G_n)$};
+\foreach \a/\b in {start/relevant,relevant/seed,seed/eval,eval/rules,rules/conditional,conditional/assemble,assemble/more}
+  \draw[arrow] (\a) -- (\b);
+\draw[arrow] (more) -- node[right]{No} (end);
+\coordinate (gutter) at (-6.7,0);
+\draw[arrow] (more.west) -- (gutter |- more.west) -- node[left]{Yes} (gutter |- seed.west) -- (seed.west);
+\end{tikzpicture}
+\caption{Forward interval AD on a gradient-cache miss. The conditional box is an alternative node rule, not an additional operation after every ordinary node. Nonparticipating input derivatives remain zero.}
+\label{fig:appendix-forward-ad-flow}
+\end{figure}
+\clearpage
+
+\section{Reverse Interval AD}
+\label{sec:appendix-reverse-ad-flow}
+Reverse mode first replays interval values and then propagates adjoints $A_k$
+from the scalar constraint towards graph inputs. Figure~\ref{fig:appendix-reverse-ad-flow}
+shows the implementation. The shared primal tape is reused only for the same
+graph state and exact input box; new constraint references extend that tape.
+Each uncached constraint gradient has its own adjoint sweep.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+  font=\small, node distance=5mm,
+  box/.style={draw,rounded corners,align=center,text width=11.8cm,inner sep=5pt},
+  decision/.style={draw,diamond,aspect=5,align=center,inner sep=2pt},
+  arrow/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (start) {Cache miss: graph, input box $X$, and scalar constraint $c$};
+\node[box,below=of start] (primal) {Reuse primal values and tape for the same graph and box; otherwise reset.\\
+\texttt{\_interval\_replay\_for\_references} evaluates missing ancestors:\\
+$V_k=\Phi_k(V_{p_1},\ldots,V_{p_m})$; append new nodes in dependency order};
+\node[box,below=of primal] (branch) {For a conditional, evaluate only the definite branch:\\
+true if $\inf C>0$, false if $\sup C\leq0$; otherwise evaluate both};
+\node[box,below=of branch] (seed) {Initialise absent adjoints as $[0,0]$ and add seeds:\\
+$c=v_q:\ A_q\mathrel{+}=[1,1]$;\\
+$c=v_L-v_R:\ A_L\mathrel{+}=[1,1],\ A_R\mathrel{+}=[-1,-1]$};
+\node[box,below=of seed] (next) {Visit the next node $k$ in reverse tape order};
+\node[decision,below=of next] (skip) {$A_k$ absent or exactly zero?};
+\node[box,below=of skip] (partials) {Compute local interval partials $P_{k,r}$ with \texttt{\_local\_partials}.\\
+For $v_k=ab$: $(P_{k,a},P_{k,b})=(V_b,V_a)$.\\
+For a conditional, partials for (condition, true, false) are\\
+$(0,1,0)$, $(0,0,1)$, or $(0,[0,1],[0,1])$, respectively};
+\node[box,below=of partials] (accumulate) {For each nonconstant parent reference $p_r$, accumulate\\
+$A_{p_r}\leftarrow A_{p_r}+A_kP_{k,r}$.\\
+Skip exactly zero partials and contributions};
+\node[decision,below=of accumulate] (more) {More tape nodes?};
+\node[box,below=of more] (end) {Set $G_i=A_i$ for every input; missing adjoints give $[0,0]$.\\
+Increment evaluation count, cache $G$, and return $(G_1,\ldots,G_n)$};
+\foreach \a/\b in {start/primal,primal/branch,branch/seed,seed/next,next/skip,partials/accumulate,accumulate/more}
+  \draw[arrow] (\a) -- (\b);
+\draw[arrow] (skip) -- node[right]{No} (partials);
+\coordinate (rightgutter) at (6.7,0);
+\draw[arrow] (skip.east) -- (rightgutter |- skip.east) -- node[right]{Yes} (rightgutter |- more.east) -- (more.east);
+\draw[arrow] (more) -- node[right]{No} (end);
+\coordinate (leftgutter) at (-6.7,0);
+\draw[arrow] (more.west) -- (leftgutter |- more.west) -- node[left]{Yes} (leftgutter |- next.west) -- (next.west);
+\end{tikzpicture}
+\caption{Reverse interval AD on a gradient-cache miss: interval replay followed by scalar-constraint adjoint accumulation. Scalar entries in the conditional partials denote point intervals.}
+\label{fig:appendix-reverse-ad-flow}
+\end{figure}
+\clearpage
+
+\paragraph{Interpretation of the implemented rules.}
+On a smooth, domain-valid represented computation, the returned intervals bound
+the corresponding derivatives under the interval primitive assumptions.
+At ambiguous or nonsmooth selections, they are the conservative slope bounds
+used by the code, rather than a claim of classical differentiability.
+Forward \texttt{min}/\texttt{max} uses a hull of branch tangents; Reverse uses
+an unambiguous operand's partials when intervals are strictly separated and
+$[0,1]$ for each operand otherwise. Unsupported operations use whole intervals;
+Reverse also uses whole local partials for Boolean comparison nodes.
+The underlying differentiation principles are reviewed in
+Section~\ref{sec:interval_forward_ad}.
+\end{document}

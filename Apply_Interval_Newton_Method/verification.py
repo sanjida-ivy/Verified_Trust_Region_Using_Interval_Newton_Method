@@ -1,5 +1,4 @@
 """Verified scalar coordinate regions; no joint multidimensional claims."""
-import ast
 from fractions import Fraction
 import math
 
@@ -15,82 +14,102 @@ from Apply_Interval_Newton_Method.boundary_equations import boundary_equations
 from Apply_Interval_Newton_Method.interval_newton import interval_newton, evaluate, interval_text
 from Apply_Interval_Newton_Method.root_isolation import isolate_boundary_roots
 
+from ExecutionTracing.smoothness import require_smooth_operation, require_smooth_comparison
+
 STORED_BOUNDARY_EQUATIONS = True
 PROVED_DOMAIN_EXCLUSIONS = True
 
 
-def verify_execution(graph, name, candidate, nominal):
+def verify_execution(graph, name, candidate, nominal, *, candidate_box=None):
     """Prove a midpoint execution path and its scalar operations C1 on X.
 
     Every branch decision must be constant throughout X. Unknown operations,
-    unstable selectors, integer crossings and variable-input loops fail closed.
+    unstable selectors and integer crossings fail closed. Finite loops replay
+    every occurrence and require fixed integer range bounds.
     """
-    source_tree = ast.parse(graph['source'])
-    scope = source_tree if graph['entry_point'] is None else next(
-        node for node in source_tree.body
-        if isinstance(node, ast.FunctionDef) and node.name == graph['entry_point'])
-    if any(isinstance(node, (ast.For, ast.While)) for node in ast.walk(scope)):
-        raise ValueError('Variable-input loop verification is unsupported.')
+    nodes_by_id = {node['id']: node for node in graph['nodes']}
     incoming = {}
     for edge in graph['edges']:
         if edge['kind'] == 'data':
             incoming.setdefault(edge['target'], []).append((edge['operand'], edge['source']))
     branch_decisions = {event['condition_id']: event['taken']
                         for event in graph['execution_trace'] if event['event'] == 'branch'}
-    values = {}
+    values, dependent = {}, {}
     for node in graph['nodes']:
         checkpoint('verify.program_interval')
         if node.get('piecewise_owner'):
             continue
         kind, node_id = node['kind'], node['id']
         if kind == 'input':
-            values[node_id] = candidate if node['label'] == name else Interval.point(nominal[node['label']])
+            dependent[node_id] = True
+            values[node_id] = (candidate_box[node['label']] if candidate_box is not None else
+                               candidate if node['label'] == name else Interval.point(nominal[node['label']]))
             continue
         if kind == 'constant':
+            dependent[node_id] = False
             values[node_id] = Interval(*(Fraction(value) for value in node['nominal_bounds']))
             continue
         references = node.get('operands')
         if references is None:
             references = [ref for _, ref in sorted(incoming.get(node_id, []))]
         arguments = [values[ref] for ref in references]
+        dependent[node_id] = any(dependent[ref] for ref in references)
+        if kind == 'iteration':
+            if any(value.lo != value.hi or value.lo.denominator != 1 for value in arguments):
+                raise ValueError('Range bounds must be fixed integers throughout this box.')
+            values[node_id] = Interval(*(Fraction(value) for value in node['nominal_bounds']))
+            dependent[node_id] = False
+            continue
         if kind in ('assignment', 'output') and len(arguments) == 1:
             values[node_id] = arguments[0]
             continue
         operation = node.get('operation', node['label'])
         if kind == 'comparison':
-            if references[0] != references[1] and (arguments[0]-arguments[1]).contains_zero():
-                raise ValueError('A comparison switching boundary is not excluded.')
+            require_smooth_comparison(arguments, references, dependent[node_id])
+            if references[0] == references[1]:
+                arguments = [Interval.point(0), Interval.point(0)]
             values[node_id] = compare(operation, *arguments)
             if node_id in branch_decisions and truth(values[node_id]) != branch_decisions[node_id]:
                 raise ValueError('Execution path is not stable throughout the interval.')
             continue
         if kind != 'operation':
             raise ValueError(f'Unsupported node: {kind}')
-        argument = arguments[0]
-        if operation in ('abs', 'fabs', 'relu') and argument.contains_zero():
-            raise ValueError('An absolute-value/ReLU boundary is not excluded.')
-        if operation == 'sqrt' and argument.hi <= 0:
-            reason = ('Square-root argument is strictly negative throughout the interval: outside the real domain.'
-                      if argument.hi < 0 else
-                      'Square-root argument is nonpositive throughout the interval: no continuously differentiable region.')
-            raise ProvedViolation(reason)
-        if operation == 'sqrt' and argument.lo <= 0:
-            raise ValueError('Square root requires a strictly positive argument for this C1 proof.')
-        if operation in ('asin', 'acos') and not (-1 < argument.lo <= argument.hi < 1):
-            raise ValueError('Inverse trig derivative boundary is not excluded.')
-        if operation in ('min', 'max'):
-            selected = any(all(i == j or references[i] == references[j] or
-                               (value.hi < other.lo if operation == 'min' else value.lo > other.hi)
-                               for j, other in enumerate(arguments))
-                           for i, value in enumerate(arguments))
-            if not selected:
-                raise ValueError('Cannot prove a fixed smooth min/max selection.')
-        if operation in ('floor', 'ceil', 'trunc'):
-            raise ValueError('Integer/discontinuous operations are not supported by this C1 verifier.')
+        # Definedness comes first: a wholly negative sqrt interval is a
+        # proved domain violation, whereas sqrt touching zero is a C1 unknown.
         values[node_id] = evaluate_operation(operation, arguments)
+        require_smooth_operation(operation, arguments, references, depends_on_inputs=dependent[node_id],
+                                 dependent_arguments=[dependent[ref] for ref in references])
+        if operation in ('floor', 'ceil', 'trunc', '//'):
+            dependent[node_id] = False  # Proved locally constant in an open integer cell.
+    def prove_truth_boundary_excluded(node_id):
+        node = nodes_by_id[node_id]
+        if node['kind'] in ('constant', 'comparison'):
+            return  # Comparisons already received strict boundary checks.
+        if node.get('operation', node['label']) in ('not', 'and', 'or'):
+            refs = node.get('operands')
+            if refs is None:
+                refs = [ref for _, ref in sorted(incoming.get(node_id, []))]
+            for ref in refs:
+                prove_truth_boundary_excluded(ref)
+        elif dependent[node_id] and values[node_id].contains_zero():
+            raise ValueError('A scalar truth switching boundary is not excluded for C1 verification.')
+
+    # Check bounds even for empty ranges, which have no iteration nodes.
+    for event in graph['execution_trace']:
+        if event['event'] == 'range_bounds':
+            for ref in event['operands']:
+                value = values[ref]
+                if value.lo != value.hi or value.lo.denominator != 1:
+                    raise ValueError('Range bounds must be fixed integers throughout this box.')
+                if dependent[ref]:
+                    raise ValueError('C1 range bounds must be proved locally constant, not just integer at one input.')
+    from Verify.verification import _internal_selections
+    if _internal_selections(graph, values) != _internal_selections(graph):
+        raise ValueError('Nominal internal selections were not proved.')
     path = []
     for event in graph['execution_trace']:
         if event['event'] == 'branch':
+            prove_truth_boundary_excluded(event['condition_id'])
             taken = truth(values[event['condition_id']])
             if taken != event['taken']:
                 raise ValueError('Execution path is not stable throughout the interval.')
@@ -101,6 +120,19 @@ def verify_execution(graph, name, candidate, nominal):
         if output not in values:
             raise ValueError('Final output was not verified.')
     return tuple(path)
+
+
+def verify_execution_box(graph, bounds):
+    """Prove C1 operations and the recorded path jointly on a complete box.
+
+    Finite loops use occurrence-specific guards and fixed integer range bounds.
+    Unsupported operations fail closed; every input varies jointly.
+    """
+    if set(bounds) != set(graph['nominal_inputs']):
+        raise ValueError('Provide a box interval for every graph input.')
+    box = {name: value if isinstance(value, Interval) else
+           Interval(*(Fraction(str(v)) for v in value)) for name, value in bounds.items()}
+    return verify_execution(graph, None, None, graph['nominal_inputs'], candidate_box=box)
 
 
 def _closed(left, right):

@@ -1,0 +1,217 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Componentwise Interval Newton: Conditional Sine and Its Verified Trust Region}
+\label{sec:case_componentwise_newton}
+
+\noindent\textbf{1. Source, nominal execution, and branch boundary.}\par\smallskip
+\begin{lstlisting}[language=Python]
+import math
+
+def conditional_sine(x, p):
+    c = math.sin(x) - p
+    if c >= 0:
+        y = c
+    else:
+        y = c + 1
+    return y
+
+x = 2.0
+p = 0.5
+result = conditional_sine(x, p)
+\end{lstlisting}
+Select \texttt{conditional\_sine} as the entry point, with nominal inputs
+$(x^\circ,p^\circ)=(2,1/2)$ and joint domain
+\[
+ D=[3/2,5/2]\times[0,3/2].
+\]
+The graph calculates $a=\sin x$, $c=a-p$, tests $c\ge0$, and selects
+either $y=c$ or $y=c+1$. At the nominal input,
+\[
+ c^\circ=\sin2-1/2\approx0.409297426825682>0,
+ \qquad y^\circ=c^\circ.
+\]
+The recorded branch is therefore the true branch. Its switching equation is
+\[
+ \boxed{g(x,p)=\sin x-p=0.}
+\]
+One scalar boundary with two varying inputs selects componentwise boundary
+Newton. This equation is smooth; the complete piecewise program is
+discontinuous on its zero set: its limits from $g<0$ and $g>0$ are $1$
+and $0$, respectively. Excluding that switching set is consequently
+necessary for the final C1 and nominal-path certificate.
+
+\paragraph{2. Interval values, derivatives, and the zero-containing component.}
+The $x$ interval contains $\pi/2$, so its sine maximum is $1$. Write
+\[
+ S=[\sin]([3/2,5/2])\subseteq[\sigma,1],
+ \qquad \sigma\approx0.598472144103956494,
+\]
+where $\sigma$ denotes the exact outward lower endpoint retained by the
+solver's $60$-digit grid, below $\sin(5/2)$. This symbol preserves the
+stored endpoint without substituting a rounded decimal into the proof.
+Then
+\[
+ [g](D)\subseteq[\sigma,1]-[0,3/2]=[\sigma-3/2,1],
+ \qquad0\in[g](D).
+\]
+The interval gradient, displayed outwards, is
+\[
+ G_x=[\cos]([3/2,5/2])
+ \subseteq[-0.801143615547,0.070737201668],\qquad
+ G_p=[-1,-1].
+\]
+Since $0\in G_x$, the contractor skips the $x$ division. Since
+$0\notin G_p$, it can contract $p$ while retaining the whole $x$ interval.
+
+\paragraph{3. First sweep: contract the dependent coordinate.}
+The midpoint is $(c_x,c_p)=(2,3/4)$, with
+\[
+ [g](c)=[\sin](2)-3/4\approx[0.159297426825682,0.159297426825682].
+\]
+The displayed point value above abbreviates a narrow enclosing interval.
+Retain $X_x=[3/2,5/2]$. For $p$, calculate
+\begin{align*}
+ R_p^{\rm mv}&=[g](c)+G_x([3/2,5/2]-2),\\
+ R_p^{\rm dir}&=[\sin]([3/2,5/2])-3/4,\\
+ R_p&=R_p^{\rm mv}\cap R_p^{\rm dir}
+       \subseteq[\sigma-3/4,1/4],\\
+ N_p&=3/4-\frac{R_p}{[-1,-1]}
+       \subseteq3/4+[\sigma-3/4,1/4]=[\sigma,1],\\
+ X_p^+&=[0,3/2]\cap N_p=[\sigma,1].
+\end{align*}
+For orientation, $R_p^{\rm mv}$ is approximately
+$[-0.241274381,0.559869235]$; the direct evaluation sharpens it to
+approximately $[-0.151527856,0.25]$. Thus
+\[
+ \boxed{X^{(1)}=[3/2,5/2]\times[\sigma,1].}
+\]
+
+\paragraph{4. Second sweep, stopping test, and boundary coverage.}
+Recompute
+\[
+ c_x=2,\quad c_p=(\sigma+1)/2\approx0.799236072051978,
+ \quad[g](c)\approx0.110061354773703.
+\]
+Again skip $x$ because $0\in G_x$. Intersect the two residual evaluations:
+\begin{align*}
+ R_p&=\bigl([g](c)+G_x([-1/2,1/2])\bigr)
+       \cap\bigl([\sin]([3/2,5/2])-c_p\bigr)\\
+ &\subseteq[\sigma-c_p,1-c_p]
+   \approx[-0.200763927948022,0.200763927948022],\\
+ N_p&=c_p-R_p/[-1,-1]=[\sigma,1],\\
+ X^{(2)}&=X^{(1)}\cap\bigl([3/2,5/2]\times N_p\bigr)=X^{(1)}.
+\end{align*}
+No further contraction occurs. The regular $p$ derivative permits
+conservative coverage, and $p^\circ=1/2<\sigma$ lies outside that box;
+no refinement around the nominal point is required.
+\begin{table}[H]
+ \centering\small
+ \caption{Complete componentwise boundary history for conditional sine.}
+ \label{tab:case-componentwise-history}
+ \begin{tabular}{@{}clll@{}}
+ \toprule
+ Sweep & Midpoint $(c_x,c_p)$ & $x$ update & Retained $p$ interval \\
+ \midrule
+ $0$ & $(2,3/4)$ & Skipped: $0\in G_x$ & $[\sigma,1]$ \\
+ $1$ & $(2,(\sigma+1)/2)$ & Skipped: $0\in G_x$ & $[\sigma,1]$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+The queue is exhausted with zero subdivisions and no unresolved boundary
+boxes. Its result is
+\[
+ B=[3/2,5/2]\times[\sigma,1],\qquad
+ \texttt{BOUNDARY\_ENCLOSURE},\quad\texttt{root\_verified=false}.
+\]
+The exact switching curve $p=\sin x$ lies in $B$; not every point of
+$B$ satisfies the equation. The separate output equation on the true branch
+is also $g=0$, but a root there lies on the discontinuity of the complete
+program. On the false branch, $y=0$ would require $g=-1$, which is
+impossible in $D$ because $g\ge\sigma-3/2>-1$. A smooth output-root
+patch certificate for the complete program must not be inferred at the
+switching curve.
+
+\paragraph{5. Expand the boundary enclosure and form candidate boxes.}
+Take $\varepsilon=1/20=0.05$. Expand in both input coordinates and clip
+to the original domain:
+\[
+ B^{+\varepsilon}\cap D
+ =[3/2,5/2]\times[\sigma-1/20,21/20].
+\]
+The $x$ expansion already covers the full $x$ domain. Slab subtraction
+therefore leaves two closed candidates, with their faces at the chosen margin:
+\begin{align*}
+ C_+&=[3/2,5/2]\times[0,\sigma-1/20],\\
+ C_-&=[3/2,5/2]\times[21/20,3/2].
+\end{align*}
+They remain geometric candidates until the independent verifier checks them.
+
+\paragraph{6. Verify definedness, C1 smoothness, and the nominal branch.}
+On the lower candidate,
+\[
+ [g](C_+)\subseteq[\sigma,1]-[0,\sigma-1/20]=[1/20,1].
+\]
+Thus $g\ge1/20>0$ everywhere, the condition $c\ge0$ is always true,
+and the program uses its nominal formula $y=\sin x-p$. Its outputs and
+derivatives satisfy
+\[
+ [y](C_+)\subseteq[1/20,1],\qquad
+ \nabla y=(\cos x,-1),
+\]
+which are finite and continuous on a neighbourhood of the closed box.
+The switching surface is strictly excluded, and $(2,1/2)\in C_+$.
+All three verification obligations hold.
+
+On the upper candidate,
+\[
+ [g](C_-)\subseteq[\sigma-3/2,-1/20]<0.
+\]
+The program is again defined and smooth, but it always takes the false
+branch $y=g+1$, with $[y](C_-)\subseteq[\sigma-1/2,19/20]$.
+This branch differs from the nominal execution, so it is not admitted to
+the nominal verified trust region.
+\begin{table}[H]
+ \centering\small
+ \caption{Independent verification after boundary exclusion.}
+ \label{tab:case-conditional-sine-verification}
+ \begin{tabular}{@{}lllll@{}}
+ \toprule
+ Candidate & Defined outputs & C1 & Nominal path & Trust-region result \\
+ \midrule
+ $C_+$ & YES & YES & YES & CERTIFIED \\
+ $C_-$ & YES & YES & NO & Not certified for this path \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+The second row is a proved different path, not an unsafe input claim.
+
+\paragraph{7. Final verified trust region and a centred box.}
+The retained same-path region is
+\[
+ \boxed{\mathcal V=C_+=[3/2,5/2]\times[0,\sigma-1/20].}
+\]
+For a readable inward-rounded verified subbox, one may display
+\[
+ [1.5,2.5]\times[0,0.54847214410395]\subseteq\mathcal V.
+\]
+The largest equal-radius box centred at $(2,1/2)$ and contained in this
+certified rectangle has radius
+\begin{align*}
+ \rho_{\mathcal V}
+ &=\min\{2-3/2,5/2-2,1/2-0,\sigma-1/20-1/2\}\\
+ &=\sigma-11/20\approx0.048472144103956494.
+\end{align*}
+For example, the exact decimal choice $\rho=0.04847214410395$ gives
+\[
+ \boxed{
+ [1.95152785589605,2.04847214410395]
+ \times[0.45152785589605,0.54847214410395]
+ \subseteq\mathcal V.}
+\]
+This radius is maximal only within the returned conservative rectangle.
+It is not a claim that the curved same-branch domain has been globally
+maximized. The independent verification, rather than boundary contraction
+alone, establishes the final trust-region certificate.
+\end{document}

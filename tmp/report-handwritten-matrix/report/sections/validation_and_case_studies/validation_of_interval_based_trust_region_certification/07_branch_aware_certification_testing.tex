@@ -1,0 +1,27 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Branch-Aware Certification Testing}
+\label{sec:branch_aware_certification}
+
+Branch-aware certification verifies that the entire certified input region preserves the nominal execution path; it is required because a region that crosses a branch switching surface cannot guarantee the same computation graph and therefore cannot be treated as a single verified execution path \cite{moore2009,cousot1977,Godefroid2005}.
+
+For a nominal branch condition
+\begin{equation}
+g(x) > 0,
+\end{equation}
+the interval extension \(G(X)\) is evaluated over the candidate input box \(X\). By the enclosure property of interval arithmetic, \(G(X)\) contains all possible values of \(g(x)\) for \(x\in X\) \cite{moore2009}. Hence, strict path preservation requires
+\begin{equation}
+\begin{cases}
+\inf G(X) > 0, & \text{nominal branch is true},\\[2mm]
+\sup G(X) \leq 0, & \text{nominal branch is false}.
+\end{cases}
+\label{eq:branch_certification}
+\end{equation}
+If neither condition can be established, the box is conservatively classified as \emph{not path-certified}.
+
+The implemented test first compares the branch sequence obtained from native Python execution with the branch nodes generated in the computation graph. Each branch predicate is then interval-evaluated on both manually selected probe boxes and the final box returned by the trust-region solver. This combines interval-based semantic enclosure with execution-path validation, following the principles of abstract interpretation and dynamic path analysis \cite{cousot1977,Godefroid2005}.
+
+For the test case with nominal input \(x=1\) and predicate \(x>0\), the box \(X=[0.5,1.5]\) is correctly certified because \(G(X)>0\), whereas boxes touching or crossing the switching surface are rejected for the nominal true branch. The final certified box is therefore accepted only when every observed branch remains consistent with the nominal execution path.
+\end{document}

@@ -1,0 +1,578 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\appendix}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+% ---------------------------------------------------------------------------- %
+% This file is part of the template for reports of seminars, labs, B.Sc./M.Sc.
+% theses, etc. to be submitted to the institute for Software and Tools for
+% Computational Engineering (STCE).
+%
+% Copyright (C) 2025 STCE
+% ---------------------------------------------------------------------------- %
+
+% ---------------------------------------------------------------------------- %
+% SOFTWARE DOCUMENTATION (if applicable)
+% ---------------------------------------------------------------------------- %
+\chapter{Software Documentation}
+\label{app:software-documentation}
+
+This appendix documents the software prototype developed during the thesis.  The
+software computes conservative safe input regions for supported numerical Python
+programs.  Starting from a nominal execution of a simulation program, the system
+constructs a computation graph, detects critical operations and branch-switching
+surfaces, applies interval propagation and scalar Interval Newton analysis, and
+accepts the final radius only after interval-containment verification.
+
+\section{User Guide}
+\label{sec:user-guide}
+
+\subsection{Finding the Software}
+\label{subsec:finding-software}
+
+The implementation is stored in a Git repository.  A fresh copy can be obtained
+with
+
+\begin{verbatim}
+git clone https://github.com/sanjida-ivy/Safe-Input-Region.git
+cd Safe-Input-Region
+\end{verbatim}
+
+The repository contains the application source code, example input programs,
+generated computation graphs, runtime traces, documentation files, and validation
+tests.  Example source programs are stored in
+
+\begin{verbatim}
+input/uploaded_python/
+\end{verbatim}
+
+Generated computation graphs and traces are stored in
+
+\begin{verbatim}
+input/generated_equations/
+\end{verbatim}
+
+\subsection{Building and Installing the Software}
+\label{subsec:building-software}
+
+The prototype is a Python application and does not require compilation with
+CMake or Make.  A Python virtual environment is recommended.  On Windows, the
+software can be installed with
+
+\begin{verbatim}
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+\end{verbatim}
+
+The graphical interface uses Streamlit.  Graph rendering uses Graphviz.  If
+Graphviz is not installed, the numerical analysis can still be executed, but
+graph image export may be unavailable.  On Linux, Graphviz can be installed with
+
+\begin{verbatim}
+sudo apt-get install graphviz
+\end{verbatim}
+
+On Windows, Graphviz should be installed from the official installer and the
+\texttt{dot} executable should be available on the system path.
+
+\subsection{Installing the Packaged Windows Release}
+\label{subsec:windows-release}
+
+For users who do not want to install Python and the source dependencies, the
+repository includes a Windows packaging workflow.  Release artifacts are
+generated below the repository's \path{release/} directory.  The intended
+end-user package is
+
+\begin{verbatim}
+release/Safe-Input-Region-Share/
+\end{verbatim}
+
+and contains the signed one-click installer
+\path{Safe-Input-Region-Setup-<version>.exe}, a short \path{README.txt}, and a
+\path{SHA256SUMS.txt} integrity record.  The complete share directory can be
+published as a ZIP archive or attached to a project release.  After download,
+the user verifies the SHA-256 hash, runs the installer, and starts the software
+from the desktop or Start-menu shortcut.  The installer targets the current
+Windows account and the installed desktop application includes its own runtime;
+the end user therefore does not need a separate Python, Streamlit, Graphviz, or
+Docker installation.
+
+The neighbouring directory
+
+\begin{verbatim}
+release/Safe-Input-Region-Windows-x64/
+\end{verbatim}
+
+is intermediate packaging output.  In particular, an executable produced by
+the unsigned diagnostic build is intended only for development and must not be
+presented as the public release.  Before distribution, the installer and all
+loadable executable components must be signed with an RSA Authenticode
+certificate issued by a provider trusted through the Microsoft Trusted Root
+Program, or with Microsoft's Artifact Signing service.  The packaging script
+then verifies the signature and writes the final share directory.  Publication
+in the Microsoft Store is optional; a correctly signed non-Store application
+can satisfy Smart App Control's signing requirement.
+\footnote{Microsoft, ``Sign your app for Smart App Control compliance,''
+\url{https://learn.microsoft.com/windows/apps/develop/smart-app-control/code-signing-for-smart-app-control},
+accessed 29 September 2026.}
+
+No Windows security setting is expected to be disabled for the signed release.
+Smart App Control may block an unknown unsigned development executable, and it
+does not provide a per-application bypass.  Disabling Smart App Control reduces
+system protection and is therefore not part of the installation procedure.
+For evaluation before a trusted signature is available, the safer alternatives
+are to run the source version, or to test the unsigned build in Windows Sandbox
+or an isolated virtual machine after verifying its checksum.  Windows
+SmartScreen may offer \emph{More info} and \emph{Run anyway} for some
+unrecognised downloads, but Smart App Control can supersede that reputation
+prompt.
+\footnote{Microsoft, ``Smart App Control overview,''
+\url{https://learn.microsoft.com/windows/apps/develop/smart-app-control/overview},
+and ``SmartScreen reputation for Windows app developers,''
+\url{https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation},
+accessed 29 September 2026.}
+
+\subsection{Running the Software}
+\label{subsec:running-software}
+
+The main application is started from the project directory with
+
+\begin{verbatim}
+streamlit run streamlit_app.py
+\end{verbatim}
+
+After this command is executed, Streamlit opens the application in a web browser.
+The application can then be used to load a supported Python simulation, configure
+nominal inputs, generate a computation graph, and compute a verified safe input
+region.
+
+A typical user session consists of the following steps.
+
+\begin{enumerate}
+    \item Start the Streamlit application.
+    \item Select or upload a supported numerical Python program.
+    \item Select the function to analyse, if several functions are available.
+    \item Enter the nominal input values.
+    \item Optionally enter output target intervals.
+    \item Configure the maximum search radius and Interval Newton settings.
+    \item Generate and inspect the computation graph.
+    \item Run the global safe-region analysis.
+    \item Inspect the certified radius, final input box, limiting constraint, and
+          verification result.
+    \item Optionally select intermediate graph nodes for local diagnostic
+          analysis.
+\end{enumerate}
+
+\subsection{Navigating the Application}
+\label{subsec:navigating-application}
+
+This section follows the main navigation path through the graphical interface.
+The figures below are the final captured views stored under
+\path{figures/software/}. To reproduce them, start the application, load the
+named example, enter the stated configuration, run the analysis, and export
+the displayed graph or result panel.
+
+\subsubsection{Step 1: Start Page}
+
+The start page gives access to the available input modes and analysis controls.
+The user first chooses whether an existing graph, equation input, or Python
+source file should be analysed.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../figures/software/01-start-page.png}
+    \caption{Start page of the Streamlit application.}
+    \label{fig:software-start-page}
+\end{figure}
+
+\subsubsection{Step 2: Select or Upload a Python Program}
+
+For source-level analysis, the user selects a supported numerical Python file.
+Example programs are provided in the directory
+\texttt{input/uploaded\_python/}.  The software traces one bounded nominal
+execution of the selected function and converts the executed operations into a
+computation graph.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.22\textwidth]{../figures/software/02-upload-python-file.png}
+    \caption{Selecting or uploading a Python source file.}
+    \label{fig:software-upload-python}
+\end{figure}
+
+\subsubsection{Step 3: Configure Runtime Inputs}
+
+After the source file and target function have been selected, the user enters
+the nominal input values.  These values define the centre point \(m\) of the
+equal-radius input box
+
+\[
+X(\rho) = \prod_i [m_i - \rho, m_i + \rho].
+\]
+
+The user may also specify output target intervals, the maximum search radius,
+and the number of Interval Newton iterations.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.22\textwidth]{../figures/software/03-runtime-settings.png}
+    \caption{Runtime configuration, nominal inputs, output targets, and analysis settings.}
+    \label{fig:software-runtime-settings}
+\end{figure}
+
+\subsubsection{Step 4: Inspect the Computation Graph}
+
+The generated computation graph contains input nodes, intermediate operations,
+branch guards, loop-unrolled operations, and output nodes.  This graph is the
+object that is analysed by the interval and Interval Newton pipeline.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../figures/software/04-computation-graph.png}
+    \caption{Generated computation graph for the selected bounded execution.}
+    \label{fig:software-computation-graph}
+\end{figure}
+
+\subsubsection{Step 5: Run the Safe-Region Analysis}
+
+In \emph{Solver settings}, the \emph{Derivative method} selector offers
+forward mode, reverse mode, and Auto. The selected backend supplies interval
+constraint gradients to the same slope-bound and Interval Newton pipeline.
+Forward mode propagates input tangents; reverse mode evaluates interval
+values and accumulates adjoints backward from each scalar constraint.
+The current Auto heuristic compares work estimates from participating input
+directions and required ancestor subgraphs, counting each scalar function
+once; ties select forward. Section~\ref{sec:interval_forward_ad}
+introduces the underlying forward- and reverse-mode principles. Improved calibration of Auto selection
+remains future work. Run records retain the requested and used methods as
+\texttt{derivative\_method\_requested} and
+\texttt{derivative\_method\_used}. The whole-box verification and
+certification standard remain unchanged for every selection.
+
+When the analysis is executed, the software detects local operation-domain
+constraints and branch-switching constraints.  These constraints are combined
+with optional output targets.  The scalar radius problem is then analysed by
+Interval Newton, and the resulting candidate radius is checked by final forward
+interval verification.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../figures/software/05-analysis-result.png}
+    \caption{Safe-region analysis result, including certified radius and verification status.}
+    \label{fig:software-analysis-result}
+\end{figure}
+
+\subsubsection{Step 6: Use Node-Level Diagnostics}
+
+The application also supports diagnostic analysis of selected intermediate
+nodes.  This mode is useful for identifying which operation or branch condition
+limits the global safe input region.
+
+
+\subsubsection{Navigation Overview}
+
+The navigation steps above summarize the main workflow in a compact form.
+
+
+
+
+
+\subsection{Sample Session}
+\label{subsec:sample-session}
+
+A separate software-documentation example is the differentiable signal clipper with feedback
+loop:
+
+\begin{verbatim}
+input/uploaded_python/1d_differentiable_signal_clipper_with_feedback_loop.py
+\end{verbatim}
+
+The analysed function is
+
+\begin{verbatim}
+clipper_loop_loss(initial_x, threshold=1.0, linear_gain=0.1)
+\end{verbatim}
+
+A useful nominal input for this documentation-only example is
+
+\begin{verbatim}
+initial_x   = 0.85
+threshold   = 1.0
+linear_gain = 0.1
+\end{verbatim}
+
+These documentation-only nominal inputs and targets are separate from the
+current case-study evidence. The provenance distinction is summarised in
+Appendix~\ref{app:independent-benchmarks}; the values below illustrate the user
+interface and must not be read as a case-study certificate. This example contains
+a bounded loop, branch decisions, and reciprocal-domain
+constraints.  Therefore, it demonstrates how several local safety restrictions
+are combined into one global safe input region.
+
+For this example, the branch logic is
+
+\[
+g(x) = \texttt{current\_state} - \texttt{threshold}.
+\]
+
+If \(g(x) > 0\), the clipped branch is executed.  Otherwise, the pass-through
+branch is executed.  The final certified radius is limited by the nearest
+branch-switching surface or operation-domain boundary.
+
+If only \texttt{initial\_x} is treated as uncertain, the expected safe radius is
+approximately
+
+\[
+\rho \approx 0.05.
+\]
+
+If all scalar inputs are treated as uncertain with the same equal radius, the
+expected safe radius is smaller, approximately
+
+\[
+\rho \approx 0.0125.
+\]
+
+This distinction is important because the implemented global workflow uses an
+equal-radius input box over all graph inputs.
+
+\subsection{Validating the Software}
+\label{subsec:validating-software}
+
+The software includes a pytest regression suite. It is run with
+
+\begin{verbatim}
+python -m pytest -q
+\end{verbatim}
+
+The validation tests cover graph loading, interval arithmetic, equation parsing,
+runtime tracing, critical-operation detection, branch preservation, Interval
+Newton contraction, final safe-region verification, and selected-node analysis.
+
+Representative validation cases are shown in
+Table~\ref{tab:software-validation-cases}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.28\textwidth}p{0.60\textwidth}}
+\hline
+Validation case & Expected behaviour \\
+\hline
+Reciprocal function &
+The certified radius is limited before the denominator reaches zero or before
+the output target interval is violated. \\
+
+Absolute value at zero &
+A nominal point on the nonsmooth boundary is reported as non-certified unless
+all relevant regimes are analysed explicitly. \\
+
+Logarithm and square root &
+Positive-domain constraints are generated automatically. \\
+
+Branch condition &
+The branch-switching surface is detected and the certified region preserves the
+nominal branch. \\
+
+Looped signal clipper &
+The unrolled loop produces several branch and domain constraints; the smallest
+active boundary limits the global radius. \\
+
+Selected-node analysis &
+A local node constraint can be analysed separately and compared with the global
+safe radius. \\
+\hline
+\end{tabular}
+\caption{Representative validation cases for the software prototype.}
+\label{tab:software-validation-cases}
+\end{table}
+
+Generated graph fixtures should be regenerated when example source programs,
+variable names, or runtime settings are changed.  Otherwise, tests that depend
+on generated files may refer to stale artifacts.
+
+\subsection{Limitations and Pitfalls}
+\label{subsec:software-limitations}
+
+The current implementation is a research prototype.  Its guarantees apply to the
+represented computation graph and the recorded bounded nominal execution trace.
+
+Important limitations are:
+
+\begin{itemize}
+    \item The system certifies the represented bounded trace, not arbitrary
+          Python semantics.
+    \item Loops must be bounded during tracing.
+    \item Dynamic data structures, recursion, random behaviour, file I/O, and
+          unsupported external libraries are outside the certified scope.
+    \item The global input region is currently an equal-radius box around the
+          nominal input.
+    \item Inactive branch code is not certified as an executable path.  Instead,
+          the analysis certifies that the nominal branch remains active over the
+          reported safe region.
+    \item Interval arithmetic is implemented with floating-point endpoints and
+          conservative outward expansion.  Full conformance with a formal
+          interval-arithmetic standard is not claimed.
+    \item Generated graph fixtures should be regenerated when example source
+          programs or variable names are changed.
+\end{itemize}
+
+\section{Developer Guide}
+\label{sec:developer-guide}
+
+\subsection{Understanding the Source Code}
+\label{subsec:understanding-source-code}
+
+The implementation follows a modular pipeline.  First, a supported Python source
+program is traced at a nominal input.  The executed operations are converted into
+a scalar computation graph.  The graph is evaluated at the nominal input and
+checked against the source output.  Critical operation constraints and
+branch-switching constraints are then generated.  These constraints are
+propagated through the graph, converted into scalar boundary functions in the
+radius variable \(\rho\), and analysed by Interval Newton.  The final radius is
+accepted only after forward interval-containment verification.
+
+The main source files are listed in Table~\ref{tab:developer-files}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}}
+\hline
+File & Purpose \\
+\hline
+\path{streamlit_app.py} &
+Main graphical user interface. \\
+
+\path{runtime_execution_tracer.py} &
+Controlled execution tracer for supported numerical Python programs. \\
+
+\path{python_code_input.py} &
+Converts uploaded Python files into graph and trace artifacts. \\
+
+\path{computation_graph.py} &
+Graph model, nominal evaluation, interval evaluation, and semantic validation. \\
+
+\path{operations.py} &
+Registry of supported numerical and interval operations. \\
+
+\path{interval_arithmetic.py} &
+Interval arithmetic primitives. \\
+
+\path{forward_pass_execution.py} &
+Detection of critical operations and branch-switching constraints. \\
+
+\path{backward_propagation_execution.py} &
+Backward interval contraction through supported graph operations. \\
+
+\path{equal_radius_affine.py} &
+Dependency-aware equal-radius interval propagation for supported affine
+expressions. \\
+
+\path{interval_newton_method.py} &
+Scalar Interval Newton boundary localization in the radius variable \(\rho\). \\
+
+\path{final_safe_region.py} &
+Main orchestration of global safe-region computation and final verification. \\
+
+\path{selected_node_analysis.py} &
+Diagnostic analysis for individual intermediate graph nodes. \\
+\hline
+\end{tabular}
+\caption{Main source files of the software prototype.}
+\label{tab:developer-files}
+\end{table}
+
+The main programmatic entry point for the global analysis is
+
+\begin{verbatim}
+analyze_graph(graph, settings)
+\end{verbatim}
+
+from \path{final_safe_region.py}.  The returned result contains the nominal
+values, detected constraints, contracted input box, Interval Newton trace,
+certified safe radius, final input box, and final verification result.
+
+\subsection{Internal Analysis Pipeline}
+\label{subsec:internal-analysis-pipeline}
+
+The \path{derivative_backends.py} module provides the forward and reverse
+backends through a common constraint-gradient interface. Set
+\texttt{AnalysisSettings.derivative\_method} to \texttt{forward},
+\texttt{reverse}, or \texttt{auto}. Reverse adjoint propagation computes
+sensitivities; backward interval contractors separately narrow value domains.
+
+The internal workflow is:
+
+\begin{enumerate}
+    \item Read or upload a supported numerical Python program.
+    \item Trace one bounded nominal execution.
+    \item Convert the executed operations into a computation graph.
+    \item Evaluate the graph at the nominal input.
+    \item Validate that the generated graph reproduces the nominal source
+          output.
+    \item Detect local operation-domain constraints and branch-switching
+          constraints.
+    \item Optionally add user-defined output target intervals.
+    \item Apply backward interval contraction where supported.
+    \item Construct scalar boundary functions in the equal-radius variable
+          \(\rho\).
+    \item Apply scalar Interval Newton boundary localization.
+    \item Reconstruct the final input box \(X(\rho)\).
+    \item Verify all output targets and tracked constraints by forward interval
+          evaluation.
+\end{enumerate}
+
+\subsection{Improving or Extending the Software}
+\label{subsec:extending-software}
+
+To add a new primitive operation, all relevant parts of the pipeline should be
+updated consistently:
+
+\begin{enumerate}
+    \item Add numerical and interval semantics in \path{operations.py}.
+    \item Add interval arithmetic support in \path{interval_arithmetic.py}, if
+          required.
+    \item Add critical-operation detection in
+          \path{forward_pass_execution.py}, if the operation has a domain,
+          singularity, or differentiability boundary.
+    \item Add inverse contraction rules in
+          \path{backward_propagation_execution.py}, if backward propagation
+          should support the operation.
+    \item Add the forward tangent rule and reverse local partials in
+          \path{derivative_backends.py}. Check their connection to the
+          radius slope in \path{interval_newton_method.py}; extend Newton
+          eligibility in \path{final_safe_region.py} only with a justified
+          radius-boundary derivative model.
+    \item Add or update tests in the \texttt{tests/} directory.
+\end{enumerate}
+
+When extending the Python tracer, a new language feature should only be marked
+certifiable if its behaviour can be represented exactly in the computation graph
+and verified by interval analysis.  Unsupported features should either be
+rejected with a clear message or treated as visualization-only, without claiming
+a certified safe region.
+
+\subsection{Developer Validation}
+\label{subsec:developer-validation}
+
+After modifying the implementation, the developer should run
+
+\begin{verbatim}
+python -m pytest -q
+\end{verbatim}
+
+A change should be considered complete only if the following conditions hold:
+
+\begin{itemize}
+    \item The generated graph reproduces the nominal source output.
+    \item Automatically detected constraints correspond to the intended critical
+          operations and branch surfaces.
+    \item The scalar Interval Newton trace is numerically meaningful for the
+          limiting boundary.
+    \item The final reported radius is accepted by forward interval-containment
+          verification.
+    \item Existing validation examples still behave as expected.
+\end{itemize}
+\end{document}

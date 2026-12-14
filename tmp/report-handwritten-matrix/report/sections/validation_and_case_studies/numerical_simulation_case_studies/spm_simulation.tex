@@ -1,0 +1,230 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+
+\subsubsection{Single-Particle Battery Simulation}
+\label{sec:spm_simulation_case}
+
+This case study applies the runtime converter and interval verifier to a
+compact single-particle-model (SPM) recurrence.  It combines a current-dependent
+flux branch, a fixed iteration bound, a data-dependent early-exit test, and
+repeated square-root, division, and logarithm operations.  The implementation
+uses the five uncertain inputs
+$(c_n,c_p,I,T,\Delta t)$; the iteration limit
+$N_{\max}=\texttt{max\_steps}=100$ is a fixed structural parameter and is
+therefore excluded from the equal-radius input box.
+
+\paragraph{Compact model.}
+With Faraday constant $F$, gas constant $R$, electrode areas $a_i$, electrode
+lengths $L_i$, and equilibrium potentials $U_i$, the implemented fluxes are
+\begin{equation}
+ J_n=
+ \begin{cases}
+  I/(Fa_nL_n), & I>0,\\
+  -I/(Fa_nL_n), & I\leq0,
+ \end{cases}
+ \qquad
+ J_p=
+ \begin{cases}
+  -I/(Fa_pL_p), & I>0,\\
+  I/(Fa_pL_p), & I\leq0.
+ \end{cases}
+ \label{eq:spm_fluxes}
+\end{equation}
+For $k=0,\ldots,N_{\max}-1$, the state and exchange-current factors are
+updated according to
+\begin{align}
+ c_n^{(k+1)}&=c_n^{(k)}-\Delta t\,J_n,
+ &c_p^{(k+1)}&=c_p^{(k)}-\Delta t\,J_p,\label{eq:spm_state_update}\\
+ j_{0,n}^{(k+1)}&=\sqrt{c_n^{(k+1)}}
+                   \sqrt{1-c_n^{(k+1)}},
+ &j_{0,p}^{(k+1)}&=\sqrt{c_p^{(k+1)}}
+                   \sqrt{1-c_p^{(k+1)}}.\label{eq:spm_exchange_current}
+\end{align}
+The Butler--Volmer arguments and overpotentials are
+\begin{align}
+ z_n^{(k+1)}&=\frac{I}{2j_{0,n}^{(k+1)}a_nL_n},
+ &z_p^{(k+1)}&=\frac{I}{2j_{0,p}^{(k+1)}a_pL_p},\label{eq:spm_z}\\
+ \eta_i^{(k+1)}
+ &=\frac{2RT}{F}
+   \log\!\left(z_i^{(k+1)}+
+   \sqrt{\left(z_i^{(k+1)}\right)^2+1}\right),
+ &&i\in\{n,p\}.\label{eq:spm_overpotential}
+\end{align}
+The returned voltage is the value from the last executed iteration,
+\begin{equation}
+ \boxed{V^{(k+1)}=U_p-U_n-\eta_p^{(k+1)}-\eta_n^{(k+1)}}.
+ \label{eq:spm_voltage}
+\end{equation}
+Execution terminates early if
+\begin{equation}
+ \boxed{
+ |c_n^{(k+1)}-c_n^{(k)}|
+ +|c_p^{(k+1)}-c_p^{(k)}|leq10^{-8}}
+ \label{eq:spm_termination}
+\end{equation}
+and otherwise stops after $N_{\max}=100$ iterations.
+
+\paragraph{Nominal trace and graph.}
+The supplied program uses
+\begin{equation}
+ (c_n^{(0)},c_p^{(0)},I,T,\Delta t)
+ =(0.8,0.4,1,298.15,0.01).
+\end{equation}
+Thus the positive-current branch is selected.  The stopping metric is constant,
+\begin{equation}
+ \Delta c=2.072861066487019\times10^{-7}>10^{-8},
+\end{equation}
+so the nominal run executes all 100 iterations.  It produces
+\begin{equation}
+ \begin{aligned}
+ c_n^{(100)}&=0.799989635694668,\\
+ c_p^{(100)}&=0.400010364305332,\\
+ V^{(100)}&=3.900140496310981.
+ \end{aligned}
+\end{equation}
+The controlled interpreter reports exact conversion and successful semantic
+comparison with the Python result.  Since loops are represented by nominal
+execution and unrolling, the 100 iterations form an acyclic graph of 7810
+nodes rather than a cyclic graph.  The trace contains 200 branch records:
+100 true decisions for $I>0$ and 100 false early-exit decisions.  A certificate
+must preserve both decision sequences and hence the iteration count.
+
+Figure~\ref{fig:spm_iteration_dag} shows one of the 100 copied iteration
+cells.  The negative and positive electrode paths have the same structure and
+are grouped in paired nodes to keep the graph legible.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+ >=Latex,
+ box/.style={draw,rounded corners,align=center,minimum height=8mm,
+             minimum width=15mm,inner sep=3pt,font=\scriptsize},
+ decision/.style={draw,diamond,aspect=2.0,align=center,inner sep=1pt,
+                  font=\scriptsize},
+ flow/.style={->,thick,shorten >=1pt}
+]
+\node[box] (in) at (0,0) {$c_n^{(k)},c_p^{(k)},I,T,\Delta t$};
+\node[decision] (sign) at (2.3,0) {$I>0$};
+\node[box] (flux) at (4.2,0) {$J_n,J_p$};
+\node[box] (state) at (6.4,0) {$c_n^{(k+1)}$\\$c_p^{(k+1)}$};
+
+% Upper lane: electrochemical voltage calculation.
+\node[box] (sqrt) at (8.8,1.15) {$\sqrt{c_i^{(k+1)}}$\\$\sqrt{1-c_i^{(k+1)}}$\\$j_{0,i}^{(k+1)}$};
+\node[box] (z) at (11.2,1.15) {$z_i^{(k+1)}$\\$=I/(2j_{0,i}a_iL_i)$};
+\node[box] (eta) at (13.8,1.15) {$\sqrt{z_i^2+1}$\\$\log(z_i+\sqrt{z_i^2+1})$\\$\eta_i^{(k+1)}$};
+\node[box] (voltage) at (16.1,1.15) {$V^{(k+1)}$};
+
+% Lower lane: stopping test and loop-carried state.
+\node[box] (change) at (8.8,-1.15) {$\Delta c_n,\Delta c_p$\\$|\Delta c_n|+|\Delta c_p|$};
+\node[decision] (term) at (11.4,-1.15) {$\leq10^{-8}$};
+\node[box] (next) at (14.0,-1.15) {break or continue\\with $c_n^{(k+1)},c_p^{(k+1)}$};
+
+\draw[flow] (in) -- (sign);
+\draw[flow] (sign) -- (flux);
+\draw[flow] (flux) -- (state);
+\draw[flow] (state) -- (sqrt);
+\draw[flow] (state) -- (change);
+\draw[flow] (sqrt) -- (z);
+\draw[flow] (z) -- (eta);
+\draw[flow] (eta) -- (voltage);
+\draw[flow] (change) -- (term);
+\draw[flow] (term) -- (next);
+\end{tikzpicture}
+}
+\caption{One unrolled SPM iteration.  The square-root, division, logarithm,
+absolute-value, current-branch, and termination nodes each generate a
+constraint record used by the radius search.}
+\label{fig:spm_iteration_dag}
+\end{figure}
+
+\paragraph{Critical-operation constraints.}
+The converter emits a separate domain or smoothness constraint for every
+executed critical operation.  In this model, interval verification requires
+\begin{equation}
+ 0<c_n^{(k)}<1,
+ \qquad
+ 0<c_p^{(k)}<1
+ \qquad (k=1,\ldots,100),
+ \label{eq:spm_concentration_domain}
+\end{equation}
+because the implemented square-root rule requires a strictly positive
+argument.  This condition simultaneously keeps $j_{0,n}$ and $j_{0,p}$ away
+from zero, as required by the divisions in~\eqref{eq:spm_z}.  The inner
+radicands $(z_i^{(k)})^2+1$ must remain strictly positive, and the arguments
+$z_i^{(k)}+\sqrt{(z_i^{(k)})^2+1}$ must remain positive for every logarithm.
+The constant flux denominators $Fa_iL_i=96485$ are checked but are
+input-independent and therefore do not define a radius boundary.
+
+Path preservation additionally requires the current surface $I=0$ not to be
+crossed and every nominally false termination predicate in
+\eqref{eq:spm_termination} to remain false.  The two absolute values in that
+predicate are nonsmooth at a zero concentration increment; the verifier
+therefore also constrains their arguments to retain their nominal signs.
+These constraints are imposed on intermediate values at every unrolled
+iteration, not only on the final voltage.
+
+For a trial $\rho$, the verifier interval-evaluates all 100 cells and forms a
+scalar boundary equation for each domain, nonsmoothness, current-branch, and
+termination record.  Interval Newton and subdivision localise candidate
+values of $\rho$, after which the entire 7810-node graph is reevaluated on the
+closed candidate box.  Thus a locally detected boundary can reduce the search
+radius, but only the final simultaneous check can produce
+$\rho_{\mathrm{safe}}$.  Here the first absolute-value constraint reaches its
+candidate boundary at the nominal end of the radius interval, and no positive
+candidate survives complete whole-box verification.
+
+\paragraph{Observed certification result.}
+The supplied console run localised a candidate boundary enclosure
+\begin{equation}
+ \rho_{\mathrm{boundary}}
+ \in[0,1.907349\times10^{-6}],
+\end{equation}
+and identified the upper constraint of the first absolute-value node
+(\texttt{abs\_1 upper}) as the limiting recorded candidate.  The separately
+accepted safe radius was, however,
+\begin{equation}
+ \boxed{\rho_{\mathrm{safe}}=0}.
+\end{equation}
+At this degenerate box, the output, domain, and branch checks passed, whereas
+the final whole-box verification was reported as \emph{not certified}.  The
+run therefore establishes correct nominal tracing and point evaluation, but
+it does not certify any positive trust-region neighbourhood.  In particular,
+the candidate boundary enclosure must not be interpreted as a certified
+radius.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Case-study item} & \textbf{Observed result} \\
+\midrule
+Uncertain inputs & $(c_n,c_p,I,T,\Delta t)$ \\
+Structural input & $N_{\max}=100$; excluded from $X(\rho)$ \\
+Nominal execution & positive-current branch; 100 iterations \\
+Nominal voltage & $3.900140496310981$ \\
+Conversion and semantic check & exact; passed \\
+Runtime graph & 7810 nodes \\
+Recorded branch decisions & 200 \\
+Critical operations & division, square root, logarithm, absolute value \\
+Candidate boundary & $[0,1.907349\times10^{-6}]$ \\
+Limiting recorded candidate & \texttt{abs\_1 upper} \\
+Accepted safe radius & $0$ \\
+Output/domain/branch checks & passed at the point box \\
+Whole-box verification & not certified \\
+\bottomrule
+\end{tabular}
+\caption{Trace and certification result for the compact SPM simulation.}
+\label{tab:spm_case_result}
+\end{table}
+
+This example illustrates the distinction between exact source conversion and
+successful neighbourhood certification.  A program may be traced faithfully
+and satisfy every critical-operation domain at its nominal input while the
+combined path and nonsmoothness constraints still prevent the verifier from
+accepting a positive equal-radius box.
+
+\end{document}

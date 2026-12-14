@@ -1,0 +1,37 @@
+\begin{thebibliography}{4}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Necula(2000)]{Necula2000TranslationValidation}
+George~C. Necula.
+\newblock Translation validation for an optimizing compiler.
+\newblock In \emph{Proceedings of the ACM SIGPLAN Conference on Programming
+  Language Design and Implementation}, pages 83--95, 2000.
+\newblock \doi{10.1145/349299.349314}.
+
+\bibitem[Pnueli et~al.(1998)Pnueli, Siegel, and
+  Singerman]{Pnueli1998TranslationValidation}
+Amir Pnueli, Michael Siegel, and Eli Singerman.
+\newblock Translation validation.
+\newblock In \emph{Tools and Algorithms for the Construction and Analysis of
+  Systems}, volume 1384 of \emph{Lecture Notes in Computer Science}, pages
+  151--166. Springer, 1998.
+\newblock \doi{10.1007/BFb0054170}.
+
+\bibitem[{Python Software Foundation}(n.d.)]{PythonMathIsClose}
+{Python Software Foundation}.
+\newblock \emph{{Python} Documentation: {math.isclose}}, n.d.
+\newblock URL \url{https://docs.python.org/3/library/math.html#math.isclose}.
+\newblock Accessed September 16, 2026.
+
+\bibitem[Tristan and Leroy(2009)]{Tristan2009VerifiedValidation}
+Jean-Baptiste Tristan and Xavier Leroy.
+\newblock Verified validation of {Lazy Code Motion}.
+\newblock In \emph{PLDI 2009: Programming Language Design and Implementation},
+  pages 316--326. ACM, 2009.
+\newblock \doi{10.1145/1542476.1542512}.
+
+\end{thebibliography}

@@ -1,0 +1,68 @@
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-10, 10] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-10, 10] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 0 - ([0, 0]) / ([1, 1])
+N_x1(X) = [0, 0]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [0, 0]    ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [0, 0]    ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [0, 0]    ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 0 - ([0, 0]) / ([1, 1])
+N_x1(X) = [0, 0]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [0, 0]    ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [0, 0]    ]
+======================================================================
+FAIL: test_fixed_loop_program_is_certified (tests.test_interval_newton.IntervalNewtonTests.test_fixed_loop_program_is_certified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_interval_newton.py", line 146, in test_fixed_loop_program_is_certified
+    self.assertEqual(result['status'],'UNRESOLVED')
+AssertionError: 'VERIFIED' != 'UNRESOLVED'
+- VERIFIED
++ UNRESOLVED
+
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.563s
+
+FAILED (failures=1)

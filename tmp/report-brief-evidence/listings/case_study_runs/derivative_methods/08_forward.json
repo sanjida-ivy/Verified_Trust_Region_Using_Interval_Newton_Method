@@ -1,0 +1,662 @@
+{
+  "id": "08",
+  "source": "def f(x):\n    if x > 0:\n        g = x*x - 2\n        return g, 2*g\n    return x - 1, 2*x - 2",
+  "entry": "f",
+  "nominal": {
+    "x": 1.5
+  },
+  "domains": {
+    "x": [
+      "1",
+      "2"
+    ]
+  },
+  "settings": {
+    "max_iterations": 50,
+    "max_subdivisions": 64,
+    "total_newton_seconds": 60,
+    "tolerance": "1e-8",
+    "epsilon": "0.05"
+  },
+  "method": "Forward Mode AD",
+  "records": [
+    {
+      "occurrence_id": "event-2",
+      "node_id": "n2",
+      "operation": ">",
+      "operation_type": "Branch",
+      "operation_expression": "x > 0",
+      "b_i": "x - 0",
+      "V_i": "sgn(x(X) - (0)(X)) = sgn(x(m) - (0)(m))",
+      "C_i": [
+        "x > 0",
+        "Branch",
+        "x - 0",
+        "sgn(x(X) - (0)(X)) = sgn(x(m) - (0)(m))"
+      ],
+      "line": 2,
+      "operand_node_ids": [
+        "n0",
+        "n1"
+      ],
+      "boundaries": [
+        {
+          "expression": "n0 - n1",
+          "operand_node_ids": [
+            "n0",
+            "n1"
+          ],
+          "relation": "= 0",
+          "note": "Candidate selector/comparison surface.",
+          "boundary_function": "x",
+          "boundary_equation": "x = 0",
+          "variables": [
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "x",
+          "arithmetic_boundary_equation": "x = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The truth/comparison test is away from its switching surface.",
+      "boundary_functions": [
+        "x"
+      ],
+      "boundary_equations": [
+        "x = 0"
+      ],
+      "variables": [
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    }
+  ],
+  "result": {
+    "boundary_coverage_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x"
+      ],
+      "dimension": 1,
+      "initial_box": {
+        "x": [
+          "1",
+          "2"
+        ]
+      },
+      "root_vectors": [],
+      "newton_checks": [
+        {
+          "equation": "x",
+          "initial_box": {
+            "x": [
+              "1",
+              "2"
+            ]
+          },
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ]
+          },
+          "status": "NO_BOUNDARY",
+          "reason": "The boundary value enclosure excludes zero.",
+          "gradient": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "value": [
+            "1",
+            "2"
+          ],
+          "history": [],
+          "root_verified": false,
+          "search_equation": "x",
+          "denominator_condition": null,
+          "check_id": 0,
+          "disposition": "NO_BOUNDARY"
+        }
+      ],
+      "equations": [
+        "x"
+      ],
+      "boundary_semantics": "union_of_individual_zero_sets",
+      "boundary_errors": [],
+      "boundary_searches": [
+        {
+          "equation": "x",
+          "roots": [],
+          "unresolved_boxes": [],
+          "newton_checks": [
+            {
+              "equation": "x",
+              "initial_box": {
+                "x": [
+                  "1",
+                  "2"
+                ]
+              },
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ]
+              },
+              "status": "NO_BOUNDARY",
+              "reason": "The boundary value enclosure excludes zero.",
+              "gradient": [
+                [
+                  "1",
+                  "1"
+                ]
+              ],
+              "value": [
+                "1",
+                "2"
+              ],
+              "history": [],
+              "root_verified": false,
+              "search_equation": "x",
+              "denominator_condition": null,
+              "check_id": 0,
+              "disposition": "NO_BOUNDARY"
+            }
+          ],
+          "excluded_boxes": [
+            {
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ]
+              },
+              "reason": "The boundary value enclosure excludes zero."
+            }
+          ],
+          "subdivisions": 0,
+          "search_complete": true
+        }
+      ],
+      "subdivisions": 0,
+      "incomplete": false,
+      "elapsed_seconds": 0.4379999999946449,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Forward Mode AD"
+    },
+    "newton_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x"
+      ],
+      "dimension": 1,
+      "initial_box": {
+        "x": [
+          "1",
+          "2"
+        ]
+      },
+      "root_vectors": [],
+      "newton_checks": [
+        {
+          "equation": "x",
+          "initial_box": {
+            "x": [
+              "1",
+              "2"
+            ]
+          },
+          "box": {
+            "x": [
+              "1",
+              "2"
+            ]
+          },
+          "status": "NO_BOUNDARY",
+          "reason": "The boundary value enclosure excludes zero.",
+          "gradient": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "value": [
+            "1",
+            "2"
+          ],
+          "history": [],
+          "root_verified": false,
+          "search_equation": "x",
+          "denominator_condition": null,
+          "check_id": 0,
+          "disposition": "NO_BOUNDARY"
+        }
+      ],
+      "equations": [
+        "x"
+      ],
+      "boundary_semantics": "union_of_individual_zero_sets",
+      "boundary_errors": [],
+      "boundary_searches": [
+        {
+          "equation": "x",
+          "roots": [],
+          "unresolved_boxes": [],
+          "newton_checks": [
+            {
+              "equation": "x",
+              "initial_box": {
+                "x": [
+                  "1",
+                  "2"
+                ]
+              },
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ]
+              },
+              "status": "NO_BOUNDARY",
+              "reason": "The boundary value enclosure excludes zero.",
+              "gradient": [
+                [
+                  "1",
+                  "1"
+                ]
+              ],
+              "value": [
+                "1",
+                "2"
+              ],
+              "history": [],
+              "root_verified": false,
+              "search_equation": "x",
+              "denominator_condition": null,
+              "check_id": 0,
+              "disposition": "NO_BOUNDARY"
+            }
+          ],
+          "excluded_boxes": [
+            {
+              "box": {
+                "x": [
+                  "1",
+                  "2"
+                ]
+              },
+              "reason": "The boundary value enclosure excludes zero."
+            }
+          ],
+          "subdivisions": 0,
+          "search_complete": true
+        }
+      ],
+      "subdivisions": 0,
+      "incomplete": false,
+      "elapsed_seconds": 0.4379999999946449,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Forward Mode AD"
+    },
+    "output_root_results": {
+      "mode": "coupled_boundary_roots",
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        "x**2 - 2",
+        "2*x**2 - 4"
+      ],
+      "initial_box": {
+        "x": [
+          "1",
+          "2"
+        ]
+      },
+      "certified_boxes": [
+        {
+          "status": "VERIFIED_ROOT",
+          "reason": "A unique common root is proved using a regular subsystem and exact compatibility.",
+          "box": {
+            "x": [
+              "1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000",
+              "707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "181/128",
+                  "1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000"
+                ]
+              },
+              "jacobian": [
+                [
+                  [
+                    "181/64",
+                    "1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000"
+                  ]
+                ],
+                [
+                  [
+                    "181/32",
+                    "1414417613636363636363636363636363636363636363636363636363637/250000000000000000000000000000000000000000000000000000000000"
+                  ]
+                ]
+              ],
+              "selected_rows": [
+                0
+              ],
+              "dependent_variables": [
+                "x"
+              ],
+              "parameter_variables": [],
+              "newton_box": {
+                "x": [
+                  "1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000",
+                  "707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000"
+                ]
+              },
+              "midpoint": {
+                "x": "2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000"
+              },
+              "f_midpoint": [
+                [
+                  "299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                  "299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                ]
+              ],
+              "inverse_enclosure": [
+                [
+                  [
+                    "500000000000000000000000000000000000000000000000000000000000/1414417613636363636363636363636363636363636363636363636363637",
+                    "64/181"
+                  ]
+                ]
+              ],
+              "preconditioner": null,
+              "operator": "INTERVAL_NEWTON",
+              "contraction_norm": null,
+              "intersection": {
+                "x": [
+                  "1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000",
+                  "707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000"
+                ]
+              }
+            }
+          ],
+          "root_verified": true,
+          "unique": true,
+          "existence_certificate": {
+            "kind": "SUBSYSTEM_WITH_EXACT_IDENTITIES",
+            "selected_rows": [
+              0
+            ],
+            "point": null
+          }
+        }
+      ],
+      "excluded_boxes": [],
+      "unresolved_boxes": [],
+      "newton_checks": [
+        {
+          "status": "VERIFIED_ROOT",
+          "reason": "A unique common root is proved using a regular subsystem and exact compatibility.",
+          "box": {
+            "x": [
+              "1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000",
+              "707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "181/128",
+                  "1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000"
+                ]
+              },
+              "jacobian": [
+                [
+                  [
+                    "181/64",
+                    "1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000"
+                  ]
+                ],
+                [
+                  [
+                    "181/32",
+                    "1414417613636363636363636363636363636363636363636363636363637/250000000000000000000000000000000000000000000000000000000000"
+                  ]
+                ]
+              ],
+              "selected_rows": [
+                0
+              ],
+              "dependent_variables": [
+                "x"
+              ],
+              "parameter_variables": [],
+              "newton_box": {
+                "x": [
+                  "1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000",
+                  "707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000"
+                ]
+              },
+              "midpoint": {
+                "x": "2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000"
+              },
+              "f_midpoint": [
+                [
+                  "299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                  "299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                ]
+              ],
+              "inverse_enclosure": [
+                [
+                  [
+                    "500000000000000000000000000000000000000000000000000000000000/1414417613636363636363636363636363636363636363636363636363637",
+                    "64/181"
+                  ]
+                ]
+              ],
+              "preconditioner": null,
+              "operator": "INTERVAL_NEWTON",
+              "contraction_norm": null,
+              "intersection": {
+                "x": [
+                  "1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000",
+                  "707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000"
+                ]
+              }
+            }
+          ],
+          "root_verified": true,
+          "unique": true,
+          "existence_certificate": {
+            "kind": "SUBSYSTEM_WITH_EXACT_IDENTITIES",
+            "selected_rows": [
+              0
+            ],
+            "point": null
+          }
+        }
+      ],
+      "search_complete": true,
+      "subdivisions": 0,
+      "scope": "Program output-zero equations on the recorded nominal path, separate from critical boundaries.",
+      "equation_source": "program_outputs",
+      "jacobian_shape": [
+        2,
+        1
+      ],
+      "system_type": "overdetermined",
+      "elapsed_seconds": 0.5940000000118744,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Forward Mode AD",
+      "status": "VERIFIED_ROOT",
+      "reason": "Common roots of the complete boundary system are enclosed."
+    },
+    "differentiation_method": "Forward Mode AD",
+    "newton_framework": {
+      "name": "Generalized vector Interval Newton framework",
+      "boundary_method": "Componentwise Interval Newton; each boundary searched separately",
+      "output_method": "Selected square subsystem with full-system compatibility verification",
+      "jacobian_shape": [
+        2,
+        1
+      ],
+      "operators_observed": [
+        "INTERVAL_NEWTON"
+      ],
+      "output_status": "VERIFIED_ROOT",
+      "boundary_complete": true,
+      "output_complete": true,
+      "compatibility_policy": "A subsystem certificate alone is insufficient. A common-root certificate requires verified regularity and either an exact common-point zero or inclusion plus exact identities for every extra equation.",
+      "unresolved_policy": "Singular, unsupported, or budget-limited boxes remain unresolved; a small box or residual is not an existence proof."
+    },
+    "newton_elapsed_seconds": 1.0320000000065193
+  },
+  "candidates": {
+    "mode": "vector_interval_candidates",
+    "variables": [
+      "x"
+    ],
+    "dimension": 1,
+    "initial_box": {
+      "x": [
+        "1",
+        "2"
+      ]
+    },
+    "epsilon": "1/20",
+    "excluded_neighborhoods": [],
+    "candidate_boxes": [
+      {
+        "box": {
+          "x": [
+            "1",
+            "2"
+          ]
+        },
+        "status": "CANDIDATE"
+      }
+    ],
+    "complete": true,
+    "selection": "all_boxes",
+    "reason": "",
+    "scope": "Joint boxes after epsilon boundary exclusion. Smoothness is checked by Verify.",
+    "workflow_step": 5,
+    "task": "Form candidate input intervals",
+    "region_kind": "epsilon_candidates",
+    "c1_certified": false,
+    "trust_region_status": "NOT_VERIFIED",
+    "newton_coverage_used": true,
+    "newton_coverage_complete": true,
+    "unresolved_boxes": [],
+    "nominal_point_in_candidates": true,
+    "elapsed_seconds": 0.3279999999795109,
+    "time_limit_seconds": 60
+  },
+  "verification": {
+    "mode": "vector_box_verification",
+    "variables": [
+      "x"
+    ],
+    "boxes": [
+      {
+        "interval": "{'x': ['1', '2']}",
+        "contains_nominal": true,
+        "status": "CERTIFIED",
+        "nominal_path": "YES",
+        "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+        "counterexample": null,
+        "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+        "nominal_path_counterexample": null,
+        "samples_checked": 3,
+        "certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ]
+            },
+            "output_bounds": {
+              "n9": [
+                "-1",
+                "2"
+              ],
+              "n10": [
+                "-2",
+                "4"
+              ]
+            },
+            "same_nominal_path": true
+          }
+        ],
+        "unresolved_pieces": [],
+        "path_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ]
+            }
+          }
+        ],
+        "path_unresolved_pieces": [],
+        "smoothness": "YES",
+        "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+        "smoothness_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1",
+                "2"
+              ]
+            }
+          }
+        ],
+        "smoothness_unresolved_pieces": [],
+        "verified_region": "CERTIFIED",
+        "box": {
+          "x": [
+            "1",
+            "2"
+          ]
+        },
+        "exact_bounds": {
+          "x": [
+            "1",
+            "2"
+          ]
+        },
+        "defined_outputs": "YES"
+      }
+    ],
+    "scope": "All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked separately. A verified region requires all three. Certificates concern real arithmetic, not Python floating-point behavior.",
+    "verification_version": 2,
+    "totals": {
+      "CERTIFIED": 1,
+      "UNSAFE": 0,
+      "UNKNOWN": 0
+    },
+    "verified_region_totals": {
+      "CERTIFIED": 1,
+      "UNSAFE": 0,
+      "UNKNOWN": 0
+    },
+    "excluded_neighborhoods": [],
+    "epsilon": "1/20"
+  }
+}

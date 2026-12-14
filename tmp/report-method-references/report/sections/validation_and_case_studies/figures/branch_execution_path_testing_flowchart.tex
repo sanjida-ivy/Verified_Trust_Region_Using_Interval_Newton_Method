@@ -1,0 +1,51 @@
+\clearpage
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[y=1.2cm,
+p/.style={draw,rounded corners=1.5pt,fill=black!3,text width=6cm,align=center,inner sep=4pt,font=\fontsize{9}{10.5}\selectfont},
+s/.style={p,text width=4.4cm},
+d/.style={draw,diamond,aspect=3.4,fill=black!7,text width=4.3cm,align=center,inner sep=1pt,font=\fontsize{9}{10.5}\selectfont},
+f/.style={-{Stealth[length=1.7mm]},line width=.45pt},
+l/.style={fill=white,inner sep=2pt,font=\fontsize{8}{9}\selectfont}]
+\node[p] (A) at (0,0) {Original Python function};
+\node[p] (B) at (0,-.85) {Identify branch predicates and boundaries};
+\node[p] (C) at (0,-1.85) {Generate inputs: below, equal, above thresholds\\and nested-branch combinations};
+\node[p] (D) at (0,-2.85) {Select next input case};
+\node[s] (E) at (-2.7,-4) {Execute instrumented Python};
+\node[s] (F) at (2.7,-4) {Convert the same input execution\\to a computation graph};
+\node[s] (G) at (-2.7,-5.35) {Record predicate outcomes, branch order, executed statements and transitions};
+\node[s] (H) at (2.7,-5.35) {Evaluate graph and record predicates, selected path and executed nodes};
+\node[d] (I) at (0,-7) {Do execution paths agree?};
+\node[d] (K) at (0,-9) {Do numerical outputs agree\\within tolerance?};
+\node[p,text width=2.7cm] (J) at (-5,-10.6) {FAIL case---even if outputs agree};
+\node[p,text width=2.7cm] (L) at (0,-10.6) {PASS case};
+\node[d] (M) at (0,-12) {More input cases?};
+\node[p] (N) at (0,-13.5) {Calculate path agreement\\and branch-outcome coverage};
+\node[d] (O) at (0,-15.4) {100\% path agreement,\\all outputs match,\\required coverage achieved?};
+\node[s] (P) at (-2.7,-17.5) {PASS suite};
+\node[s] (Q) at (2.7,-17.5) {FAIL suite\\Report mismatches and coverage gaps};
+\draw[f] (A) -- (B);
+\draw[f] (B) -- (C);
+\draw[f] (C) -- (D);
+\draw[f] (D.south) -- (0,-3.35) -| (E.north);
+\draw[f] (D.south) -- (0,-3.35) -| (F.north);
+\draw[f] (E) -- (G);
+\draw[f] (F) -- (H);
+\draw[f] (G.south) -- (-2.7,-6.15) -| (I.north);
+\draw[f] (H.south) -- (2.7,-6.15) -| (I.north);
+\draw[f] (I.west) -| node[l,pos=.6,text width=2.6cm,align=center] {No: different branch, missing transition, wrong order or inactive-path node} (J.north);
+\draw[f] (I) -- node[l] {Yes} (K);
+\draw[f] (K.west) -| node[l,pos=.2] {No} (J.north);
+\draw[f] (K) -- node[l] {Yes} (L);
+\draw[f] (J.south) |- (M.west);
+\draw[f] (L) -- (M);
+\draw[f] (M.east) -- (6.2,-12) -- node[l,rotate=90] {Yes} (6.2,-2.85) -- (D.east);
+\draw[f] (M) -- node[l] {No} (N);
+\draw[f] (N) -- (O);
+\draw[f] (O.south) -- (0,-16.75) -| node[l,pos=.75] {Yes} (P.north);
+\draw[f] (O.south) -- (0,-16.75) -| node[l,pos=.75] {No} (Q.north);
+\end{tikzpicture}
+\caption{Branch and execution-path testing workflow. A path mismatch fails a case even when numerical outputs agree.}
+\label{fig:branch-execution-path-testing-workflow}
+\end{figure}
+\clearpage

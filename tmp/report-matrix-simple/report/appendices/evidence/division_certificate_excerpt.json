@@ -1,0 +1,84 @@
+{
+  "file": "division.py",
+  "nominal": {
+    "x1": 0.4,
+    "x2": 0.6
+  },
+  "targets": {
+    "output": [
+      0.5,
+      0.85
+    ]
+  },
+  "rho_upper": 0.05,
+  "safe_radius": 0.04999999999999999,
+  "input_box": {
+    "x1": [
+      0.35000000000000003,
+      0.45
+    ],
+    "x2": [
+      0.55,
+      0.6499999999999999
+    ]
+  },
+  "output_enclosures": {
+    "output": [
+      0.5384615384615384,
+      0.8181818181818183
+    ]
+  },
+  "constraints": [
+    {
+      "node": "output",
+      "label": "output",
+      "origin": "final output target constraint"
+    },
+    {
+      "node": "div_1",
+      "label": "x2",
+      "origin": "local operation-domain safety rule"
+    }
+  ],
+  "verification": {
+    "rho": 0.04999999999999999,
+    "passed": true,
+    "output_targets": "passed",
+    "domain_constraints": "passed",
+    "nonsmooth_constraints": "passed",
+    "branch_constraints": "passed",
+    "constraint_results": [
+      {
+        "constraint": "output",
+        "label": "output",
+        "origin": "final output target constraint",
+        "interval": "[0.5, 0.85]",
+        "checked": "[0.538461538462, 0.818181818182]",
+        "passed": true
+      },
+      {
+        "constraint": "div_1",
+        "label": "x2",
+        "origin": "local operation-domain safety rule",
+        "interval": "[0.06, inf]",
+        "checked": "[0.55, 0.65]",
+        "passed": true
+      }
+    ],
+    "limiting_branch_preserved": "",
+    "output_details": {
+      "output": {
+        "checked": "[0.538461538462, 0.818181818182]",
+        "target": "[0.5, 0.85]",
+        "passed": true
+      }
+    },
+    "user_constraints": "passed",
+    "interval_newton_ran": true,
+    "status": "verified",
+    "rho_safe": 0.04999999999999999,
+    "rho_boundary": "[0.05, 0.05]",
+    "newton_candidate": 0.04999999999999999
+  },
+  "reached_search_bound": true
+}

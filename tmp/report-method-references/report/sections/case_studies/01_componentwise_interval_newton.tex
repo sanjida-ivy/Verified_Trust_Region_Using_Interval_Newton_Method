@@ -1,0 +1,279 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Componentwise Interval Newton: Conditional Sine}
+\label{sec:case_componentwise_newton}
+
+\noindent\textbf{Method used.} The application encloses the scalar switching
+boundary componentwise, keeping both inputs interval-valued. It reports
+conservative boundary coverage, then verifies the margin-separated candidates.
+
+
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python]
+import math
+
+def conditional_sine(x, p):
+    c = math.sin(x) - p
+    if c >= 0:
+        y = c
+    else:
+        y = c + 1
+    return y
+
+x = 2.0
+p = 0.5
+result = conditional_sine(x, p)
+\end{lstlisting}
+\end{minipage}
+The listing was read from the report and run through the same public
+boundary-search, output-root, candidate-formation, and verification functions
+called by the application. This replay used symbolic differentiation,
+$50$ Newton sweeps per box, $32$ subdivisions per root-search phase,
+$30$ seconds per phase, $\tau=10^{-8}$, and $\varepsilon=0.05$.
+The numerical results below are the returned values from that run.
+
+At the nominal input, the graph evaluates
+\[
+ a=\sin2\approx0.909297426825682,\qquad
+ c=a-0.5\approx0.409297426825682>0.
+\]
+Thus the nominal branch is true and $y=c$. The recorded comparison
+\texttt{c >= 0} supplies the switching equation
+\[
+ \boxed{g(x,p)=\sin x-p=0.}
+\]
+There is one boundary equation and two varying inputs, so its zero set is
+a curve. The componentwise calculation below encloses that curve.
+
+\paragraph{1. Initialize the interval vector.}
+\[
+ \boxed{X^{(0)}=D=
+ \begin{pmatrix}X_x\\X_p\end{pmatrix}
+ =\begin{pmatrix}[1.5,2.5]\\{}[0,1.5]\end{pmatrix}.}
+\]
+The interval sine evaluation includes its maximum at $\pi/2$.
+The run retained the lower endpoint
+\[
+ \sigma=0.598472144103956494051854702186162271703597171576915230788892.
+\]
+Using this exact stored endpoint,
+\[
+ S=[\sin]([1.5,2.5])=[\sigma,1],\qquad
+ [g](D)=[\sigma,1]-[0,1.5]=[\sigma-1.5,1].
+\]
+The value interval contains zero, so the boundary cannot be excluded.
+Decimal displays of intermediate intervals below are rounded outwards;
+calculations retain the full stored intervals.
+
+\paragraph{2. Compute the midpoint vector.}
+\[
+ m^{(0)}=\operatorname{mid}(X^{(0)})
+ =\begin{pmatrix}(1.5+2.5)/2\\(0+1.5)/2\end{pmatrix}
+ =\boxed{\begin{pmatrix}2\\0.75\end{pmatrix}}.
+\]
+This Newton midpoint differs from the nominal input $(2,0.5)$.
+
+\paragraph{3. Evaluate the boundary function at the midpoint.}
+\[
+ g(m^{(0)})=\sin2-0.75\approx0.159297426825682.
+\]
+The solver uses an enclosing interval for this value; the scalar above is
+its rounded display.
+
+\paragraph{4. Compute the interval Jacobian row.}
+\[
+ g'(x,p)=\begin{pmatrix}\partial g/\partial x&\partial g/\partial p\end{pmatrix}
+ =\begin{pmatrix}\cos x&-1\end{pmatrix},
+\]
+\[
+ J_g(X^{(0)})=\begin{pmatrix}G_x&G_p\end{pmatrix},\qquad
+ G_x=[\cos]([1.5,2.5]),\quad G_p=[-1,-1].
+\]
+The returned cosine enclosure is displayed outwards as
+\[
+ G_x\subseteq[-0.801143615547,0.070737201668].
+\]
+Consequently,
+\[
+ 0\in G_x\ \Longrightarrow\ \text{skip division in the }x\text{ coordinate},
+ \qquad
+ 0\notin G_p\ \Longrightarrow\ \text{update }p.
+\]
+This is a $1\times2$ Jacobian row, so no square matrix inverse is taken.
+
+\paragraph{5. Compute the componentwise Newton update.}
+\noindent\textbf{(i) Retain the $x$ interval.}
+\[
+ X_x=[1.5,2.5].
+\]
+\noindent\textbf{(ii) Form the $p$ residual, retaining all $x$ values.}
+The mean-value residual and direct partial-midpoint residual are
+\begin{align*}
+ R_p^{\rm mv}
+ &=[g](m^{(0)})+G_x(X_x-m_x^{(0)})\\
+ &=[g](2,0.75)+G_x[-0.5,0.5]\\
+ &\subseteq[-0.241274380948,0.559869234600],\\
+ R_p^{\rm dir}
+ &=[g](X_x,0.75)=[\sin]([1.5,2.5])-0.75\\
+ &=[\sigma-0.75,0.25].
+\end{align*}
+Intersecting the actual stored residual intervals gives
+\[
+ R_p=R_p^{\rm mv}\cap R_p^{\rm dir}=[\sigma-0.75,0.25].
+\]
+\noindent\textbf{(iii) Divide by the nonzero derivative interval.}
+\begin{align*}
+ N_p^{(0)}&=m_p^{(0)}-\frac{R_p}{G_p}\\
+ &=0.75-\frac{[\sigma-0.75,0.25]}{[-1,-1]}\\
+ &=0.75-[-0.25,0.75-\sigma]=[\sigma,1].
+\end{align*}
+Together with the retained $x$ coordinate, the recorded update vector is
+\[
+ \boxed{N^{(0)}=\begin{pmatrix}[1.5,2.5]\\{}[\sigma,1]\end{pmatrix}.}
+\]
+
+\paragraph{6. Update the interval vector and repeat.}
+\[
+ X^{(1)}=X^{(0)}\cap N^{(0)}
+ =\begin{pmatrix}[1.5,2.5]\cap[1.5,2.5]\\{}[0,1.5]\cap[\sigma,1]\end{pmatrix}
+ =\boxed{\begin{pmatrix}[1.5,2.5]\\{}[\sigma,1]\end{pmatrix}}.
+\]
+For the second sweep, recompute the midpoint and function value:
+\[
+ m^{(1)}=\begin{pmatrix}2\\(\sigma+1)/2\end{pmatrix}
+ \approx\begin{pmatrix}2\\0.799236072051978\end{pmatrix},\qquad
+ g(m^{(1)})\approx0.110061354773703.
+\]
+The Jacobian row is unchanged. Skip the $x$ division again and calculate
+\begin{align*}
+ R_p^{\rm mv}
+ &=[g](m^{(1)})+G_x[-0.5,0.5]
+ \subseteq[-0.290510453000,0.510633162548],\\
+ R_p^{\rm dir}
+ &=[\sigma,1]-(\sigma+1)/2
+ =[(\sigma-1)/2,(1-\sigma)/2],\\
+ R_p&=R_p^{\rm mv}\cap R_p^{\rm dir}
+ =[(\sigma-1)/2,(1-\sigma)/2],\\
+ N_p^{(1)}
+ &=\frac{\sigma+1}{2}-\frac{[(\sigma-1)/2,(1-\sigma)/2]}{[-1,-1]}
+ =[\sigma,1].
+\end{align*}
+Hence
+\[
+ \boxed{X^{(2)}=X^{(1)}\cap
+ \begin{pmatrix}[1.5,2.5]\\{}[\sigma,1]\end{pmatrix}=X^{(1)}.}
+\]
+\begin{table}[H]
+\centering\small
+\caption{Every boundary Newton sweep returned by the system.}
+\label{tab:case-componentwise-history}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$k$ & $m_x^{(k)}$ & $m_p^{(k)}$ & $g(m^{(k)})$ (approximately) & Retained $p$ interval \\
+\midrule
+$0$ & $2$ & $0.75$ & $0.159297426825682$ & $[\sigma,1]$ \\
+$1$ & $2$ & $(\sigma+1)/2$ & $0.110061354773703$ & $[\sigma,1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{7. Record the boundary-enclosure matrix.}
+The second sweep makes no change, so the calculation stops with
+\[
+ \boxed{B=\begin{pmatrix}[1.5,2.5]\\{}[\sigma,1]\end{pmatrix}
+ \supseteq\{(x,p):x\in[1.5,2.5],\ p=\sin x\}.}
+\]
+The system returns \texttt{BOUNDARY\_ENCLOSURE}, with
+\texttt{root\_verified=false}. This is conservative coverage of a curve,
+not an isolated-root certificate or a rectangle consisting entirely of zeros.
+Boundary coverage is complete: two sweeps, zero subdivisions, and no
+unresolved boundary boxes. Its width remains about $0.40153$ in $p$;
+stopping is due to unchanged coverage, not attainment of $\tau$.
+
+The button also runs a separate output-zero search. For this replay it
+returned \texttt{UNRESOLVED}: $32$ subdivisions, $65$ box checks, $6$
+excluded boxes, $27$ unresolved boxes, and no certified output root.
+These are not the results of the two-sweep boundary calculation above.
+At $g=0$ the full program switches between $g$ and $g+1$ and is
+discontinuous; its smooth output-root certificate must not be inferred
+from the smooth equation $g=0$. Candidate formation can nevertheless use
+the completed boundary coverage, and the final region is checked independently.
+
+\paragraph{Verified Trust Region.}
+Use the system's \emph{Form Candidate Input Intervals} action with
+$\varepsilon=0.05$. Expand the stored boundary box and clip it to $D$:
+\[
+ B^{+\varepsilon}
+ =\begin{pmatrix}[1.5-0.05,2.5+0.05]\\{}[\sigma-0.05,1+0.05]\end{pmatrix}
+ =\begin{pmatrix}[1.45,2.55]\\{}[\sigma-0.05,1.05]\end{pmatrix},
+\]
+\[
+ E=D\cap B^{+\varepsilon}
+ =\begin{pmatrix}[1.5,2.5]\\{}[\sigma-0.05,1.05]\end{pmatrix}.
+\]
+Subtract this joint exclusion box. Separation in $p$ suffices, so each
+candidate retains the full $x$ interval:
+\[
+ \boxed{C_+=\begin{pmatrix}[1.5,2.5]\\{}[0,\sigma-0.05]\end{pmatrix},\qquad
+ C_-=\begin{pmatrix}[1.5,2.5]\\{}[1.05,1.5]\end{pmatrix}.}
+\]
+These are the two candidate matrices actually returned by the system.
+Their faces are retained at the selected margin. They must stay separate
+to avoid reintroducing the switching band.
+
+The \emph{Verify} module independently replays the source on each box.
+For $C_+$,
+\[
+ [g](C_+)=[\sigma,1]-[0,\sigma-0.05]=[0.05,1]>0.
+\]
+The nominal true branch is therefore fixed throughout the box:
+$y=\sin x-p\in[0.05,1]$, with continuous derivatives $(\cos x,-1)$.
+For $C_-$,
+\[
+ [g](C_-)=[\sigma,1]-[1.05,1.5]=[\sigma-1.5,-0.05]<0.
+\]
+Its outputs are also defined and C1, but it always follows the other
+branch, $y=g+1\in[\sigma-0.5,0.95]$.
+\begin{table}[H]
+\centering\small
+\caption{Actual independent verification results for the two candidates.}
+\label{tab:case-conditional-sine-verification}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Candidate & Defined outputs & C1 & Nominal path & Verified-region status \\
+\midrule
+$C_+$ & YES & YES & YES & CERTIFIED \\
+$C_-$ & YES & YES & NO & UNKNOWN \\
+\bottomrule
+\end{tabular}
+\end{table}
+Here \texttt{UNKNOWN} in the last column means no nominal-path region
+certificate; the differing branch is proved, and the box is not labelled unsafe.
+The final region returned for the nominal execution is
+\[
+ \boxed{\mathcal V=C_+=
+ \begin{pmatrix}[1.5,2.5]\\{}[0,\sigma-0.05]\end{pmatrix},
+ \qquad\texttt{CERTIFIED}.}
+\]
+A readable inward-rounded verified subbox is
+\[
+ \begin{pmatrix}[1.5,2.5]\\{}[0,0.54847214410395]\end{pmatrix}
+ \subseteq\mathcal V.
+\]
+It contains the nominal input $(2,0.5)$. The largest equal-radius box
+centred there and contained in $\mathcal V$ has
+\[
+ \rho_{\mathcal V}=\min\{0.5,0.5,0.5,\sigma-0.05-0.5\}
+ =\sigma-0.55\approx0.048472144103956494,
+\]
+\[
+ X(\rho_{\mathcal V})=
+ \begin{pmatrix}[2-\rho_{\mathcal V},2+\rho_{\mathcal V}]\\{}
+ [0.5-\rho_{\mathcal V},0.5+\rho_{\mathcal V}]\end{pmatrix}
+ \subseteq\mathcal V.
+\]
+This radius is inscribed in the returned conservative rectangle; it does
+not assert a globally maximal region inside the curved nominal-branch domain.
+\end{document}

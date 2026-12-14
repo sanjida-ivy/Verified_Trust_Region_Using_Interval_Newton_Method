@@ -1,0 +1,35 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Basic Interval Operations and Rounding}
+\label{sec:basic_interval_operations}
+A closed real interval \(X\) is defined as \(X=[\underline{x},\overline{x}]\), the set \(\{x\in\mathbb{R}: \underline{x}\le x\le \overline{x}\}\).  If \(X=[a,b]\) and \(Y=[c,d]\), their sum and difference are given by 
+\[
+X+Y=[\,a+c,\;b+d\,], 
+\qquad
+X-Y=[\,a-d,\;b-c\,],
+\] 
+and their product and quotient (when \(0\notin Y\)) by 
+\[
+X\cdot Y=[\,\min\{ac,ad,bc,bd\},\;\max\{ac,ad,bc,bd\}\,], 
+\quad
+X/Y = X\cdot \bigl[1/d,\;1/c\bigr].
+\]
+These operations are the natural Minkowski extensions: e.g.\ \(X\oplus Y = \{x+y: x\in X, y\in Y\}\) with analogous definitions for \(\ominus,\otimes,\oslash\).  Basic algebraic properties hold (e.g.\ associativity, commutativity).  
+
+In floating-point implementations, interval endpoints must be computed with directed rounding to maintain enclosure guarantees.  Specifically, when computing an interval operation, one rounds the lower bound toward \(-\infty\) and the upper bound toward \(+\infty\) (outward rounding) so that the true result is never excluded.  The IEEE~754 standard provides rounding modes for this purpose.  For example, adding \(a+c\) for the lower endpoint is done in round-down mode, and adding \(b+d\) for the upper endpoint is done in round-up mode.  Similarly for multiplication and division, appropriate rounding of each extremum guarantees rigorous containment of the exact real result.  IEEE~754 (currently IEEE~754-2019) defines these rounding modes, and the IEEE~1788 standard for interval arithmetic codifies their use to ensure that every computed interval result contains the true mathematical range.  
+
+These guarantees apply only when each endpoint operation is itself rounded in
+the required direction. The present implementation evaluates with ordinary
+binary64 operations and expands computed endpoints using \texttt{nextafter}.
+For basic arithmetic, this is a practical way to compensate for the final
+rounding step. For transcendental functions, however, a one-unit expansion of
+a platform \texttt{libm} result is not automatically a proof of correct
+rounding on every supported platform. The corresponding tests therefore
+provide audited enclosure evidence for the documented environment, not a
+platform-independent formal guarantee. A stronger claim would require a
+validated MPFR/MPFI-style backend or a documented error bound for each
+supported elementary function. Interval arithmetic also does not account for
+model or discretization errors unless those errors are represented explicitly.
+\end{document}

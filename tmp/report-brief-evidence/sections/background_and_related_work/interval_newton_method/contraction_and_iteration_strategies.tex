@@ -1,0 +1,48 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Contraction and Iteration Strategies}
+\label{sec:interval_newton_iteration}
+
+When the intersection
+\begin{equation}
+    X_{\mathrm{new}}=X\cap N(X)
+\end{equation}
+is nonempty and narrower than \(X\), the Interval Newton step acts as a
+contractor by removing values that cannot correspond to a root
+\cite{moore2009,neumaier1990}.
+The procedure can be repeated,
+\begin{equation}
+    X_{k+1}
+    =
+    X_k\cap N(X_k),
+    \qquad k=0,1,2,\ldots,
+    \label{eq:interval_newton_iteration}
+\end{equation}
+thereby generating nested enclosures of the remaining candidate root set
+\cite{moore2009,kearfott1996}.
+
+If the derivative enclosure contains zero,
+\begin{equation}
+    0\in F'(X),
+\end{equation}
+the ordinary bounded scalar quotient in
+Equation~\eqref{eq:interval_newton_operator} may become unbounded or fail to
+provide useful contraction~\cite{moore2009,neumaier1990}.
+A common validated strategy is therefore to subdivide the current interval and
+apply the Interval Newton test separately to the resulting subintervals
+\cite{kearfott1996,hansen2004}.
+Subdivision is also useful when a large interval contains several roots or when
+interval overestimation prevents an effective contraction
+\cite{neumaier1990,kearfott1996}.
+
+Interval Newton is consequently often embedded in a branch-and-bound or
+branch-and-contract procedure in which intervals are successively excluded,
+contracted, verified, or subdivided until sufficiently narrow root enclosures
+are obtained~\cite{kearfott1996,hansen2004}.
+For the present work, this validated boundary-localization capability is
+particularly relevant because limiting admissibility conditions can later be
+expressed as scalar equations whose roots correspond to candidate boundaries
+of a certified input region.
+\end{document}

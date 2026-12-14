@@ -1,0 +1,94 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Conclusion and Outlook}
+\label{sec:conclusion}
+
+This thesis investigated whether a numerical Python program can be surrounded
+by a nontrivial input neighbourhood in which selected outputs, intermediate
+operations, and branch decisions remain admissible. The resulting framework
+combines an executed-path computation graph with interval evaluation,
+constraint contraction, a scalar radius search, and an independent final
+whole-box check. Its output is deliberately more informative than a radius
+alone: the analysis also records the operation or switching condition that
+limits the region.
+
+A central part of this pipeline is differentiation. Forward and reverse
+interval AD are implemented as interchangeable derivative backends. Forward
+mode seeds input tangents; reverse mode seeds scalar constraints and
+accumulates interval adjoints backward through the graph. Both provide
+input-derivative enclosures, from which the system constructs its radius
+slope interval. The global workflow uses this interval for Newton refinement
+only when the constraints pass the affine eligibility gate; other cases use
+whole-box verified bisection. Section~\ref{sec:interval_forward_ad}
+reviews the underlying accumulation principles and their connection to the computation-graph view of
+algorithmic differentiation
+\cite{griewank2008,naumann2011,naumann2015ad}. Finite differences remain useful
+as an independent diagnostic, but they are neither the implemented derivative
+mechanism nor a basis for certification.
+
+The validation results support the layered design. Elementary tests exercise
+the interval operations and derivative rules; source-to-graph comparisons
+check the executed program semantics; and the five worked case studies
+distinguish conservative boundary coverage, unique output roots, parameterized
+root patches, fallback contraction before certification, and occurrence-specific
+loop-path verification. The final safety argument is not
+the Newton iterate itself. A candidate radius is accepted only when interval
+evaluation of the complete box satisfies every tracked requirement. This
+separation is important because the radius envelope need not be smooth even
+when the operations inside one branch are smooth.
+
+The study also identifies limits that must be kept visible. Classical Interval
+Newton existence and uniqueness statements apply only on smooth, path-stable
+subdomains with a valid derivative enclosure. At absolute-value, min/max,
+ReLU, or branch switching surfaces, the implementation propagates conservative
+slope hulls and relies on subdivision, rejection, and separate predicate
+checks; it does not invoke the classical theorem there. Repeated variables can
+make interval bounds conservative, and the current \texttt{nextafter}-based
+handling of transcendental functions is an audited enclosure strategy for the
+tested environment rather than a platform-independent proof of correct
+rounding. Strict certification additionally requires containment checks with
+zero tolerance. A run that permits a positive containment tolerance should be
+reported only as an approximate audit.
+
+The final command \texttt{python -m pytest -q} reported 467 tests and 663
+subtests passing with no failures. The corrections covered source-layout
+imports, current case-study metadata and configuration, power-constraint
+discovery, conservative overflow handling, and floating-point residual
+uncertainty in affine propagation. Passing this suite is evidence for the
+tested configurations, not a universal correctness proof.
+
+The formal claim is therefore deliberately scoped. For an accepted source
+program and nominal trace, the system constructs a finite, path-specialised
+graph and checks a universal property over every real input in the reported
+closed box. Conditional on faithful translation, complete extraction of the
+stated constraints, and enclosing interval primitives, a successful
+zero-tolerance whole-box replay proves the output, domain, nonsmooth, and
+control-flow obligations for that graph. It does not prove arbitrary Python
+semantics, bit-exact floating-point behaviour on every platform, physical-model
+validity, or global maximality. An unsupported program, inconclusive enclosure,
+or failed replay produces non-certification, which must not be read as proof of
+unsafety.
+
+The remaining derivative-backend future work is improved Auto selection.
+The existing dependency-subgraph work estimate can be refined
+using measured runtime, peak memory, graph structure, and enclosure quality.
+The focused forward-versus-reverse tests cover derivative enclosure and a
+shared certified-radius example; they do not yet establish comparative runtime
+or memory performance across the case studies. Reverse mode itself is
+implemented. Auto selection must preserve the same derivative preconditions,
+whole-box verification, and certification standard.
+
+Overall, the thesis demonstrates a source-to-certified-region workflow that
+combines Python execution tracing, computation-graph construction, interval
+propagation, selectable forward or reverse interval AD, and scalar Interval
+Newton boundary localisation. Its central safeguard is deliberately simple:
+after the boundary search, a fresh outward-rounded evaluation must prove every
+tracked obligation over the complete closed box
+$X(\rho_{\mathrm{safe}})$. The reported radius is therefore verified for the
+tested configuration, but is not claimed to be globally maximal. The
+contribution lies in integrating and adapting these established methods for
+program-level certification rather than proposing a new theory of interval
+arithmetic, Interval Newton, or automatic differentiation.
+\end{document}

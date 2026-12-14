@@ -1,0 +1,1780 @@
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-2, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-2, 3] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+3. Function result matrix g(m):
+[ [1/2, 1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 1/2 - ([1/2, 1/2]) / ([1, 1])
+N_x(X) = [0, 0]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 0] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 0 - ([0, 0]) / ([1, 1])
+N_x(X) = [0, 0]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x - 1
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [0, 3] ]
+[ [0, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 3] ]
+[ [0, 3] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [1/2, 1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [0, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([1/2, 1/2]) / ([1, 1])
+N_x(X) = [1, 1]
+y: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1, 1] ]
+[ [0, 3] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 1] ]
+[ [0, 3] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [1, 1] ]
+[ [0, 3] ]
+2. Midpoint vector m = mid(X):
+[ 1   ]
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [0, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 1 - ([0, 0]) / ([1, 1])
+N_x(X) = [1, 1]
+y: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1, 1] ]
+[ [0, 3] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 1] ]
+[ [0, 3] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = y - 2
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [0, 3] ]
+[ [0, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 3] ]
+[ [0, 3] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [-1/2, -1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_y(X) = 3/2 - ([-1/2, -1/2]) / ([1, 1])
+N_y(X) = [2, 2]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 3] ]
+[ [2, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 3] ]
+[ [2, 2] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 3] ]
+[ [2, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 2   ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_y(X) = 2 - ([0, 0]) / ([1, 1])
+N_y(X) = [2, 2]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 3] ]
+[ [2, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 3] ]
+[ [2, 2] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-10, 10] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-10, 10] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [-1, -1] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-20, 20] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-10, 10] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-10, 10] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-10, 0]  ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-10, 0]  ]
+2. Midpoint vector m = mid(X):
+[ 0  ]
+[ -5 ]
+3. Function result matrix g(m):
+[ [24, 24] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-20, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-10, 0]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-10, 0]  ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [0, 10]   ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [0, 10]   ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 5 ]
+3. Function result matrix g(m):
+[ [24, 24] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [0, 20] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [0, 10]   ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [0, 10]   ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-10, -5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-10, -5] ]
+2. Midpoint vector m = mid(X):
+[ 0     ]
+[ -15/2 ]
+3. Function result matrix g(m):
+[ [221/4, 221/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-20, -10] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-5, 0]   ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-5, 0]   ]
+2. Midpoint vector m = mid(X):
+[ 0    ]
+[ -5/2 ]
+3. Function result matrix g(m):
+[ [21/4, 21/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-10, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-5, 0]   ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-5, 0]   ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [0, 5]    ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [0, 5]    ]
+2. Midpoint vector m = mid(X):
+[ 0   ]
+[ 5/2 ]
+3. Function result matrix g(m):
+[ [21/4, 21/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [0, 10] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [0, 5]    ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [0, 5]    ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [5, 10]   ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [5, 10]   ]
+2. Midpoint vector m = mid(X):
+[ 0    ]
+[ 15/2 ]
+3. Function result matrix g(m):
+[ [221/4, 221/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [10, 20] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10]  ]
+[ [-5, -5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10]  ]
+[ [-5, -5/2] ]
+2. Midpoint vector m = mid(X):
+[ 0     ]
+[ -15/4 ]
+3. Function result matrix g(m):
+[ [209/16, 209/16] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-10, -5] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-5/2, 0] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-5/2, 0] ]
+2. Midpoint vector m = mid(X):
+[ 0    ]
+[ -5/4 ]
+3. Function result matrix g(m):
+[ [9/16, 9/16] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-5, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-5/2, 0] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-5/2, 0] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [0, 5/2]  ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [0, 5/2]  ]
+2. Midpoint vector m = mid(X):
+[ 0   ]
+[ 5/4 ]
+3. Function result matrix g(m):
+[ [9/16, 9/16] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [0, 5] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [0, 5/2]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [0, 5/2]  ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [5/2, 5]  ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [5/2, 5]  ]
+2. Midpoint vector m = mid(X):
+[ 0    ]
+[ 15/4 ]
+3. Function result matrix g(m):
+[ [209/16, 209/16] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [5, 10] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10]    ]
+[ [-5/2, -5/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10]    ]
+[ [-5/2, -5/4] ]
+2. Midpoint vector m = mid(X):
+[ 0     ]
+[ -15/8 ]
+3. Function result matrix g(m):
+[ [161/64, 161/64] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-5, -5/2] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-5/4, 0] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-5/4, 0] ]
+2. Midpoint vector m = mid(X):
+[ 0    ]
+[ -5/8 ]
+3. Function result matrix g(m):
+[ [-39/64, -39/64] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-5/2, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-5/4, 0] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-5/4, 0] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [0, 5/4]  ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [0, 5/4]  ]
+2. Midpoint vector m = mid(X):
+[ 0   ]
+[ 5/8 ]
+3. Function result matrix g(m):
+[ [-39/64, -39/64] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [0, 5/2] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [0, 5/4]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [0, 5/4]  ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10]  ]
+[ [5/4, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10]  ]
+[ [5/4, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 0    ]
+[ 15/8 ]
+3. Function result matrix g(m):
+[ [161/64, 161/64] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [5/2, 5] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10]    ]
+[ [-5/4, -5/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10]    ]
+[ [-5/4, -5/8] ]
+2. Midpoint vector m = mid(X):
+[ 0      ]
+[ -15/16 ]
+3. Function result matrix g(m):
+[ [-31/256, -31/256] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-5/2, -5/4] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = -15/16 - ([-31/256, -31/256]) / ([-5/2, -5/4])
+N_x1(X) = [-331/320, -631/640]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]            ]
+[ [-331/320, -631/640] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]            ]
+[ [-331/320, -631/640] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-10, 10]            ]
+[ [-331/320, -631/640] ]
+2. Midpoint vector m = mid(X):
+[ 0          ]
+[ -1293/1280 ]
+3. Function result matrix g(m):
+[ [33449/1638400, 33449/1638400] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-331/160, -631/320] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = -1293/1280 - ([33449/1638400, 33449/1638400]) / ([-331/160, -631/320])
+N_x1(X) = [-1000287658138217522658610271903323262839879154078549848942599/1000000000000000000000000000000000000000000000000000000000000, -199960566065768621236133122028526148969889064976228209191759/200000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                                  ]
+[ [-1000287658138217522658610271903323262839879154078549848942599/1000000000000000000000000000000000000000000000000000000000000, -199960566065768621236133122028526148969889064976228209191759/200000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                                  ]
+[ [-1000287658138217522658610271903323262839879154078549848942599/1000000000000000000000000000000000000000000000000000000000000, -199960566065768621236133122028526148969889064976228209191759/200000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                                  ]
+[ [-1000287658138217522658610271903323262839879154078549848942599/1000000000000000000000000000000000000000000000000000000000000, -199960566065768621236133122028526148969889064976228209191759/200000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0                                                                                                                            ]
+[ -1000045244233530314419637941022977003844662239479845447450697/1000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [90490514101296584903493996896251275362978147666833343560161436619672325068929564083795907758793700325616056245785809/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 90490514101296584903493996896251275362978147666833343560161436619672325068929564083795907758793700325616056245785809/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-1000287658138217522658610271903323262839879154078549848942599/500000000000000000000000000000000000000000000000000000000000, -199960566065768621236133122028526148969889064976228209191759/100000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = -1000045244233530314419637941022977003844662239479845447450697/1000000000000000000000000000000000000000000000000000000000000 - ([90490514101296584903493996896251275362978147666833343560161436619672325068929564083795907758793700325616056245785809/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 90490514101296584903493996896251275362978147666833343560161436619672325068929564083795907758793700325616056245785809/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([-1000287658138217522658610271903323262839879154078549848942599/500000000000000000000000000000000000000000000000000000000000, -199960566065768621236133122028526148969889064976228209191759/100000000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [-1000000011987903230611795051775961516076532631061284906689759/1000000000000000000000000000000000000000000000000000000000000, -6249999937835799475083414403342139933109706082059583543457/6250000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                              ]
+[ [-1000000011987903230611795051775961516076532631061284906689759/1000000000000000000000000000000000000000000000000000000000000, -6249999937835799475083414403342139933109706082059583543457/6250000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                              ]
+[ [-1000000011987903230611795051775961516076532631061284906689759/1000000000000000000000000000000000000000000000000000000000000, -6249999937835799475083414403342139933109706082059583543457/6250000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 4 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                              ]
+[ [-1000000011987903230611795051775961516076532631061284906689759/1000000000000000000000000000000000000000000000000000000000000, -6249999937835799475083414403342139933109706082059583543457/6250000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0                                                                                                                            ]
+[ -2000000002041631146625141356310703905374085604190818273642879/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [8166524590668823164112705065280377624924399453680561469933068872880728120403059715821268955583880650469227408641/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 8166524590668823164112705065280377624924399453680561469933068872880728120403059715821268955583880650469227408641/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-1000000011987903230611795051775961516076532631061284906689759/500000000000000000000000000000000000000000000000000000000000, -6249999937835799475083414403342139933109706082059583543457/3125000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = -2000000002041631146625141356310703905374085604190818273642879/2000000000000000000000000000000000000000000000000000000000000 - ([8166524590668823164112705065280377624924399453680561469933068872880728120403059715821268955583880650469227408641/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 8166524590668823164112705065280377624924399453680561469933068872880728120403059715821268955583880650469227408641/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([-1000000011987903230611795051775961516076532631061284906689759/500000000000000000000000000000000000000000000000000000000000, -6249999937835799475083414403342139933109706082059583543457/3125000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [-62500000000000000732275371959920050804051901526172729373189/62500000000000000000000000000000000000000000000000000000000, -999999999999999989325658236733703297720266538705598439905743/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                               ]
+[ [-62500000000000000732275371959920050804051901526172729373189/62500000000000000000000000000000000000000000000000000000000, -999999999999999989325658236733703297720266538705598439905743/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                               ]
+[ [-62500000000000000732275371959920050804051901526172729373189/62500000000000000000000000000000000000000000000000000000000, -999999999999999989325658236733703297720266538705598439905743/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 5 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                               ]
+[ [-62500000000000000732275371959920050804051901526172729373189/62500000000000000000000000000000000000000000000000000000000, -999999999999999989325658236733703297720266538705598439905743/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0                                                                                                                            ]
+[ -2000000000000000001042064188092424110585096963124362109876767/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [4168256752369696443426285624602171495012572759776354922596682398743907953922543286290243068211926372289/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 4168256752369696443426285624602171495012572759776354922596682398743907953922543286290243068211926372289/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-62500000000000000732275371959920050804051901526172729373189/31250000000000000000000000000000000000000000000000000000000, -999999999999999989325658236733703297720266538705598439905743/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = -2000000000000000001042064188092424110585096963124362109876767/2000000000000000000000000000000000000000000000000000000000000 - ([4168256752369696443426285624602171495012572759776354922596682398743907953922543286290243068211926372289/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 4168256752369696443426285624602171495012572759776354922596682398743907953922543286290243068211926372289/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([-62500000000000000732275371959920050804051901526172729373189/31250000000000000000000000000000000000000000000000000000000, -999999999999999989325658236733703297720266538705598439905743/500000000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [-200000000000000000000000000000000001193777261203769039614079/200000000000000000000000000000000000000000000000000000000000, -249999999999999999999999999999999998575647034251833858763991/250000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                                ]
+[ [-200000000000000000000000000000000001193777261203769039614079/200000000000000000000000000000000000000000000000000000000000, -249999999999999999999999999999999998575647034251833858763991/250000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                                ]
+[ [-200000000000000000000000000000000001193777261203769039614079/200000000000000000000000000000000000000000000000000000000000, -249999999999999999999999999999999998575647034251833858763991/250000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 6 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                                ]
+[ [-200000000000000000000000000000000001193777261203769039614079/200000000000000000000000000000000000000000000000000000000000, -249999999999999999999999999999999998575647034251833858763991/250000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0                                                                                                                            ]
+[ -2000000000000000000000000000000000000271474443026180633126359/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [1085897772104722532505436000000000000073698373216374994591416741836971006226460596881/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1085897772104722532505436000000000000073698373216374994591416741836971006226460596881/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-200000000000000000000000000000000001193777261203769039614079/100000000000000000000000000000000000000000000000000000000000, -249999999999999999999999999999999998575647034251833858763991/125000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = -2000000000000000000000000000000000000271474443026180633126359/2000000000000000000000000000000000000000000000000000000000000 - ([1085897772104722532505436000000000000073698373216374994591416741836971006226460596881/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1085897772104722532505436000000000000073698373216374994591416741836971006226460596881/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([-200000000000000000000000000000000001193777261203769039614079/100000000000000000000000000000000000000000000000000000000000, -249999999999999999999999999999999998575647034251833858763991/125000000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [-1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000, -999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                                   ]
+[ [-1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000, -999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                                   ]
+[ [-1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000, -999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 7 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                                   ]
+[ [-1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000, -999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0  ]
+[ -1 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-1000000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000000000000000000000000000000000, -999999999999999999999999999999999999999999999999999999999999/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = -1 - ([0, 0]) / ([-1000000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000000000000000000000000000000000, -999999999999999999999999999999999999999999999999999999999999/500000000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [-1, -1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-1, -1]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-1, -1]  ]
+
+--- Iteration 8 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-1, -1]  ]
+2. Midpoint vector m = mid(X):
+[ 0  ]
+[ -1 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-2, -2] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = -1 - ([0, 0]) / ([-2, -2])
+N_x1(X) = [-1, -1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-1, -1]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-1, -1]  ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-5/8, 0] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-5/8, 0] ]
+2. Midpoint vector m = mid(X):
+[ 0     ]
+[ -5/16 ]
+3. Function result matrix g(m):
+[ [-231/256, -231/256] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-5/4, 0] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [0, 5/8]  ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [0, 5/8]  ]
+2. Midpoint vector m = mid(X):
+[ 0    ]
+[ 5/16 ]
+3. Function result matrix g(m):
+[ [-231/256, -231/256] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [0, 5/4] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10]  ]
+[ [5/8, 5/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10]  ]
+[ [5/8, 5/4] ]
+2. Midpoint vector m = mid(X):
+[ 0     ]
+[ 15/16 ]
+3. Function result matrix g(m):
+[ [-31/256, -31/256] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [5/4, 5/2] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 15/16 - ([-31/256, -31/256]) / ([5/4, 5/2])
+N_x1(X) = [631/640, 331/320]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]          ]
+[ [631/640, 331/320] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]          ]
+[ [631/640, 331/320] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-10, 10]          ]
+[ [631/640, 331/320] ]
+2. Midpoint vector m = mid(X):
+[ 0         ]
+[ 1293/1280 ]
+3. Function result matrix g(m):
+[ [33449/1638400, 33449/1638400] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [631/320, 331/160] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 1293/1280 - ([33449/1638400, 33449/1638400]) / ([631/320, 331/160])
+N_x1(X) = [199960566065768621236133122028526148969889064976228209191759/200000000000000000000000000000000000000000000000000000000000, 1000287658138217522658610271903323262839879154078549848942599/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                                ]
+[ [199960566065768621236133122028526148969889064976228209191759/200000000000000000000000000000000000000000000000000000000000, 1000287658138217522658610271903323262839879154078549848942599/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                                ]
+[ [199960566065768621236133122028526148969889064976228209191759/200000000000000000000000000000000000000000000000000000000000, 1000287658138217522658610271903323262839879154078549848942599/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                                ]
+[ [199960566065768621236133122028526148969889064976228209191759/200000000000000000000000000000000000000000000000000000000000, 1000287658138217522658610271903323262839879154078549848942599/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0                                                                                                                           ]
+[ 1000045244233530314419637941022977003844662239479845447450697/1000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [90490514101296584903493996896251275362978147666833343560161436619672325068929564083795907758793700325616056245785809/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 90490514101296584903493996896251275362978147666833343560161436619672325068929564083795907758793700325616056245785809/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [199960566065768621236133122028526148969889064976228209191759/100000000000000000000000000000000000000000000000000000000000, 1000287658138217522658610271903323262839879154078549848942599/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 1000045244233530314419637941022977003844662239479845447450697/1000000000000000000000000000000000000000000000000000000000000 - ([90490514101296584903493996896251275362978147666833343560161436619672325068929564083795907758793700325616056245785809/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 90490514101296584903493996896251275362978147666833343560161436619672325068929564083795907758793700325616056245785809/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([199960566065768621236133122028526148969889064976228209191759/100000000000000000000000000000000000000000000000000000000000, 1000287658138217522658610271903323262839879154078549848942599/500000000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [6249999937835799475083414403342139933109706082059583543457/6250000000000000000000000000000000000000000000000000000000, 1000000011987903230611795051775961516076532631061284906689759/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                            ]
+[ [6249999937835799475083414403342139933109706082059583543457/6250000000000000000000000000000000000000000000000000000000, 1000000011987903230611795051775961516076532631061284906689759/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                            ]
+[ [6249999937835799475083414403342139933109706082059583543457/6250000000000000000000000000000000000000000000000000000000, 1000000011987903230611795051775961516076532631061284906689759/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 4 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                            ]
+[ [6249999937835799475083414403342139933109706082059583543457/6250000000000000000000000000000000000000000000000000000000, 1000000011987903230611795051775961516076532631061284906689759/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0                                                                                                                           ]
+[ 2000000002041631146625141356310703905374085604190818273642879/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [8166524590668823164112705065280377624924399453680561469933068872880728120403059715821268955583880650469227408641/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 8166524590668823164112705065280377624924399453680561469933068872880728120403059715821268955583880650469227408641/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [6249999937835799475083414403342139933109706082059583543457/3125000000000000000000000000000000000000000000000000000000, 1000000011987903230611795051775961516076532631061284906689759/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 2000000002041631146625141356310703905374085604190818273642879/2000000000000000000000000000000000000000000000000000000000000 - ([8166524590668823164112705065280377624924399453680561469933068872880728120403059715821268955583880650469227408641/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 8166524590668823164112705065280377624924399453680561469933068872880728120403059715821268955583880650469227408641/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([6249999937835799475083414403342139933109706082059583543457/3125000000000000000000000000000000000000000000000000000000, 1000000011987903230611795051775961516076532631061284906689759/500000000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [999999999999999989325658236733703297720266538705598439905743/1000000000000000000000000000000000000000000000000000000000000, 62500000000000000732275371959920050804051901526172729373189/62500000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                             ]
+[ [999999999999999989325658236733703297720266538705598439905743/1000000000000000000000000000000000000000000000000000000000000, 62500000000000000732275371959920050804051901526172729373189/62500000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                             ]
+[ [999999999999999989325658236733703297720266538705598439905743/1000000000000000000000000000000000000000000000000000000000000, 62500000000000000732275371959920050804051901526172729373189/62500000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 5 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                             ]
+[ [999999999999999989325658236733703297720266538705598439905743/1000000000000000000000000000000000000000000000000000000000000, 62500000000000000732275371959920050804051901526172729373189/62500000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0                                                                                                                           ]
+[ 2000000000000000001042064188092424110585096963124362109876767/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [4168256752369696443426285624602171495012572759776354922596682398743907953922543286290243068211926372289/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 4168256752369696443426285624602171495012572759776354922596682398743907953922543286290243068211926372289/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [999999999999999989325658236733703297720266538705598439905743/500000000000000000000000000000000000000000000000000000000000, 62500000000000000732275371959920050804051901526172729373189/31250000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 2000000000000000001042064188092424110585096963124362109876767/2000000000000000000000000000000000000000000000000000000000000 - ([4168256752369696443426285624602171495012572759776354922596682398743907953922543286290243068211926372289/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 4168256752369696443426285624602171495012572759776354922596682398743907953922543286290243068211926372289/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([999999999999999989325658236733703297720266538705598439905743/500000000000000000000000000000000000000000000000000000000000, 62500000000000000732275371959920050804051901526172729373189/31250000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [249999999999999999999999999999999998575647034251833858763991/250000000000000000000000000000000000000000000000000000000000, 200000000000000000000000000000000001193777261203769039614079/200000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                              ]
+[ [249999999999999999999999999999999998575647034251833858763991/250000000000000000000000000000000000000000000000000000000000, 200000000000000000000000000000000001193777261203769039614079/200000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                              ]
+[ [249999999999999999999999999999999998575647034251833858763991/250000000000000000000000000000000000000000000000000000000000, 200000000000000000000000000000000001193777261203769039614079/200000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 6 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                              ]
+[ [249999999999999999999999999999999998575647034251833858763991/250000000000000000000000000000000000000000000000000000000000, 200000000000000000000000000000000001193777261203769039614079/200000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0                                                                                                                           ]
+[ 2000000000000000000000000000000000000271474443026180633126359/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [1085897772104722532505436000000000000073698373216374994591416741836971006226460596881/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1085897772104722532505436000000000000073698373216374994591416741836971006226460596881/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [249999999999999999999999999999999998575647034251833858763991/125000000000000000000000000000000000000000000000000000000000, 200000000000000000000000000000000001193777261203769039614079/100000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 2000000000000000000000000000000000000271474443026180633126359/2000000000000000000000000000000000000000000000000000000000000 - ([1085897772104722532505436000000000000073698373216374994591416741836971006226460596881/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1085897772104722532505436000000000000073698373216374994591416741836971006226460596881/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([249999999999999999999999999999999998575647034251833858763991/125000000000000000000000000000000000000000000000000000000000, 200000000000000000000000000000000001193777261203769039614079/100000000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10]                                                                                                                                                                                                                                                 ]
+[ [999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10]                                                                                                                                                                                                                                                 ]
+[ [999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 7 ---
+Current interval vector X:
+[ [-10, 10]                                                                                                                                                                                                                                                 ]
+[ [999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 1 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [999999999999999999999999999999999999999999999999999999999999/500000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 1 - ([0, 0]) / ([999999999999999999999999999999999999999999999999999999999999/500000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000000000000000000000000000000000])
+N_x1(X) = [1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [1, 1]    ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [1, 1]    ]
+
+--- Iteration 8 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [1, 1]    ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 1 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [2, 2] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+Substituted N_x1(X) = 1 - ([0, 0]) / ([2, 2])
+N_x1(X) = [1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [1, 1]    ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [1, 1]    ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x + y - 3
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [0, 4] ]
+[ [0, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 4] ]
+[ [0, 1] ]
+2. Midpoint vector m = mid(X):
+[ 2   ]
+[ 1/2 ]
+3. Function result matrix g(m):
+[ [-1/2, -1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2 - ([-1, 0]) / ([1, 1])
+N_x(X) = [2, 3]
+Substituted N_y(X) = 1/2 - ([-1/2, 1/2]) / ([1, 1])
+N_y(X) = [0, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [2, 3] ]
+[ [0, 1] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [2, 3] ]
+[ [0, 1] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [2, 3] ]
+[ [0, 1] ]
+2. Midpoint vector m = mid(X):
+[ 5/2 ]
+[ 1/2 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 5/2 - ([-1/2, 1/2]) / ([1, 1])
+N_x(X) = [2, 3]
+Substituted N_y(X) = 1/2 - ([-1/2, 1/2]) / ([1, 1])
+N_y(X) = [0, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [2, 3] ]
+[ [0, 1] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [2, 3] ]
+[ [0, 1] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-2, 2] ]
+[ [0, 2]  ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-2, 2] ]
+[ [0, 2]  ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 1 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [0, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 0 - ([0, 0]) / ([1, 1])
+N_x(X) = [0, 0]
+y: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+[ [0, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+[ [0, 2] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 0] ]
+[ [0, 2] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 1 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [0, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 0 - ([0, 0]) / ([1, 1])
+N_x(X) = [0, 0]
+y: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+[ [0, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+[ [0, 2] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-2, 2] ]
+[ [0, 2]  ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-2, 2] ]
+[ [0, 2]  ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 1 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [0, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 0 - ([0, 0]) / ([1, 1])
+N_x(X) = [0, 0]
+y: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+[ [0, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+[ [0, 2] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-1/1000000, 2] ]
+[ [0, 2]          ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1/1000000, 2] ]
+[ [0, 2]          ]
+2. Midpoint vector m = mid(X):
+[ 1999999/2000000 ]
+[ 1               ]
+3. Function result matrix g(m):
+[ [1999999/2000000, 1999999/2000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [0, 0] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 1999999/2000000 - ([1999999/2000000, 1999999/2000000]) / ([1, 1])
+N_x(X) = [0, 0]
+y: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+[ [0, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+[ [0, 2] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 + y - 4
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+[ [0, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+[ [0, 3] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [-1/4, -1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4]  [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([-7/4, 5/4]) / ([2, 4])
+N_x(X) = [7/8, 19/8]
+Substituted N_y(X) = 3/2 - ([-3/2, 3/2]) / ([1, 1])
+N_y(X) = [0, 3]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [7/8, 19/8] ]
+[ [0, 3]      ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 2] ]
+[ [0, 3] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x - y
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [9/10, 11/10]  ]
+[ [19/10, 21/10] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/10, 11/10]  ]
+[ [19/10, 21/10] ]
+2. Midpoint vector m = mid(X):
+[ 1 ]
+[ 2 ]
+3. Function result matrix g(m):
+[ [-1, -1] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [-1, -1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x1**2 - 1
+Variable order: x0, x1
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-10, 10] ]
+[ [-10, 10] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-10, 10] ]
+[ [-10, 10] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [-1, -1] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 0]  [-20, 20] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x0: derivative interval contains zero; retain current coordinate interval.
+x1: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-10, 10] ]
+[ [-10, 10] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-10, 10] ]
+[ [-10, 10] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = -x - y + 1
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [0, 3/5] ]
+[ [0, 3/5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 3/5] ]
+[ [0, 3/5] ]
+2. Midpoint vector m = mid(X):
+[ 3/10 ]
+[ 3/10 ]
+3. Function result matrix g(m):
+[ [2/5, 2/5] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1, -1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/10 - ([1/10, 7/10]) / ([-1, -1])
+N_x(X) = [2/5, 1]
+Substituted N_y(X) = 3/10 - ([1/10, 3/10]) / ([-1, -1])
+N_y(X) = [2/5, 3/5]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [2/5, 1]   ]
+[ [2/5, 3/5] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [2/5, 3/5] ]
+[ [2/5, 3/5] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [2/5, 3/5] ]
+[ [2/5, 3/5] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+[ 1/2 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1, -1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 1/2 - ([-1/10, 1/10]) / ([-1, -1])
+N_x(X) = [2/5, 3/5]
+Substituted N_y(X) = 1/2 - ([-1/10, 1/10]) / ([-1, -1])
+N_y(X) = [2/5, 3/5]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [2/5, 3/5] ]
+[ [2/5, 3/5] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [2/5, 3/5] ]
+[ [2/5, 3/5] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = -p + sin(x)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-100, 100] ]
+[ [-100, 100] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-100, 100] ]
+[ [-100, 100] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1, 1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_p(X) = 0 - ([-1, 1]) / ([-1, -1])
+N_p(X) = [-1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-100, 100] ]
+[ [-1, 1]     ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-100, 100] ]
+[ [-1, 1]     ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-100, 100] ]
+[ [-1, 1]     ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1, 1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_p(X) = 0 - ([-1, 1]) / ([-1, -1])
+N_p(X) = [-1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-100, 100] ]
+[ [-1, 1]     ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-100, 100] ]
+[ [-1, 1]     ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = -p + sin(x)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-100, 100] ]
+[ [-100, 100] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-100, 100] ]
+[ [-100, 100] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1, 1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_p(X) = 0 - ([-1, 1]) / ([-1, -1])
+N_p(X) = [-1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-100, 100] ]
+[ [-1, 1]     ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-100, 100] ]
+[ [-1, 1]     ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-100, 100] ]
+[ [-1, 1]     ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1, 1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_p(X) = 0 - ([-1, 1]) / ([-1, -1])
+N_p(X) = [-1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-100, 100] ]
+[ [-1, 1]     ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-100, 100] ]
+[ [-1, 1]     ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 2*p - 2*sin(x) + 3
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-100, 100] ]
+[ [-100, 100] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-100, 100] ]
+[ [-100, 100] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [3, 3] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-2, 2]  [2, 2] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_p(X) = 0 - ([1, 5]) / ([2, 2])
+N_p(X) = [-5/2, -1/2]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-100, 100]  ]
+[ [-5/2, -1/2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-100, 100]  ]
+[ [-5/2, -1/2] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-100, 100]  ]
+[ [-5/2, -1/2] ]
+2. Midpoint vector m = mid(X):
+[ 0    ]
+[ -3/2 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-2, 2]  [2, 2] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+Substituted N_p(X) = -3/2 - ([-2, 2]) / ([2, 2])
+N_p(X) = [-5/2, -1/2]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-100, 100]  ]
+[ [-5/2, -1/2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-100, 100]  ]
+[ [-5/2, -1/2] ]
+.....................2026-12-13 16:28:52.084 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:28:52.084 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:28:52.608 The widget with key "newton_subdivisions" was created with a default value but also had its value set via the Session State API.
+Stack (most recent call last):
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\testing\v1\local_script_runner.py", line 144, in _run_script_thread
+    super()._run_script_thread()
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 436, in _run_script_thread
+    self._run_script(request.rerun_data)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 949, in _run_script
+    ) = exec_func_with_error_handling(code_to_exec, ctx)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\streamlit_app.py", line 17, in <module>
+    runpy.run_path(str(Path(__file__).with_name('UI_body.py')), run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\UI_body.py", line 184, in <module>
+    request, build_requested, execute_requested, identify_requested, find_requested, newton_requested = render_left_side_panel(source, filename)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\LeftSidePanel.py", line 125, in render_left_side_panel
+    newton_subdivisions = st.number_input('Maximum box subdivisions',
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 725, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\widgets\number_input.py", line 635, in number_input
+    return self._number_input(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\widgets\number_input.py", line 689, in _number_input
+    check_widget_policies(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\lib\policies.py", line 146, in check_widget_policies
+    check_session_state_rules(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\lib\policies.py", line 90, in check_session_state_rules
+    _LOGGER.warning(
+.2026-12-13 16:28:53.935 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:28:53.935 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:28:55.495 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:28:55.495 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:28:57.087 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:28:57.087 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:28:58.716 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:28:58.716 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:00.595 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:29:00.595 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:01.653 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:29:01.653 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:03.293 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:29:03.293 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:04.939 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:29:04.939 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:06.510 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:29:06.510 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:07.800 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:29:07.800 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:09.358 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-13 16:29:09.358 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:10.820 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 + 1
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [13/4, 13/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+.2026-12-13 16:29:10.963 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:11.115 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([1/4, 1/4]) / ([2, 4])
+N_x(X) = [11/8, 23/16]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [11/8, 23/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [11/8, 23/16] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [11/8, 23/16] ]
+2. Midpoint vector m = mid(X):
+[ 45/32 ]
+3. Function result matrix g(m):
+[ [-23/1024, -23/1024] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [11/4, 23/8] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 45/32 - ([-23/1024, -23/1024]) / ([11/4, 23/8])
+N_x(X) = [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [181/64, 1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000 - ([299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([181/64, 1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000])
+N_x(X) = [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([1/4, 1/4]) / ([2, 4])
+N_x(X) = [11/8, 23/16]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [11/8, 23/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [11/8, 23/16] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [11/8, 23/16] ]
+2. Midpoint vector m = mid(X):
+[ 45/32 ]
+3. Function result matrix g(m):
+[ [-23/1024, -23/1024] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [11/4, 23/8] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 45/32 - ([-23/1024, -23/1024]) / ([11/4, 23/8])
+N_x(X) = [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [181/64, 1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000 - ([299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([181/64, 1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000])
+N_x(X) = [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+.2026-12-13 16:29:11.287 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [2, 4] ]
+5. Matrix inverse enclosure V(X):
+[ [1/4, 1/2] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [2, 4] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ 3/2 ]
+With values: N(X) = ['3/2'] - [['[1/4, 1/2]']] * ['[1/4, 1/4]']
+Matrix product V(X) F(m):
+[ [1/16, 1/8] ]
+Enclosed correction s:
+[ [-1/8, -1/16] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [11/8, 23/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [11/8, 23/16] ]
+Root existence proved: NEWTON_INCLUSION; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [11/8, 23/16] ]
+2. Midpoint vector m = mid(X):
+[ 45/32 ]
+3. Function result matrix F(m):
+[ [-23/1024, -23/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [11/4, 23/8] ]
+5. Matrix inverse enclosure V(X):
+[ [8/23, 4/11] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [11/4, 23/8] ]
+-F(m) =
+[ [23/1024, 23/1024] ]
+m =
+[ 45/32 ]
+With values: N(X) = ['45/32'] - [['[8/23, 4/11]']] * ['[-23/1024, -23/1024]']
+Matrix product V(X) F(m):
+[ [-23/2816, -1/128] ]
+Enclosed correction s:
+[ [1/128, 23/2816] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: NEWTON_INCLUSION; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [181/64, 1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000] ]
+5. Matrix inverse enclosure V(X):
+[ [500000000000000000000000000000000000000000000000000000000000/1414417613636363636363636363636363636363636363636363636363637, 64/181] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [181/64, 1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000] ]
+-F(m) =
+[ [-299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000'] - [['[500000000000000000000000000000000000000000000000000000000000/1414417613636363636363636363636363636363636363636363636363637, 64/181]']] * ['[299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/11315340909090909090909090909090909090909090909090909090909096000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/11312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+Enclosed correction s:
+[ [-299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/11312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/11315340909090909090909090909090909090909090909090909090909096000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: NEWTON_INCLUSION; uniqueness follows from verified Jacobian regularity.
+2026-12-13 16:29:12.019 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x - y
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-2, 2] ]
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-2, 2] ]
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 0 - ([-1, 1]) / ([1, 1])
+N_x(X) = [-1, 1]
+Substituted N_y(X) = 0 - ([-1, 1]) / ([-1, -1])
+N_y(X) = [-1, 1]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [-1, 1] ]
+[ [-1, 1] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-1, 1] ]
+[ [-1, 1] ]
+.2026-12-13 16:29:12.078 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+.2026-12-13 16:29:12.130 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [2, 4] ]
+5. Matrix inverse enclosure V(X):
+[ [1/4, 1/2] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [2, 4] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ 3/2 ]
+With values: N(X) = ['3/2'] - [['[1/4, 1/2]']] * ['[1/4, 1/4]']
+Matrix product V(X) F(m):
+[ [1/16, 1/8] ]
+Enclosed correction s:
+[ [-1/8, -1/16] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [11/8, 23/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [11/8, 23/16] ]
+Root existence proved: NEWTON_INCLUSION; uniqueness follows from verified Jacobian regularity.
+.
+----------------------------------------------------------------------
+Ran 39 tests in 25.241s
+
+OK

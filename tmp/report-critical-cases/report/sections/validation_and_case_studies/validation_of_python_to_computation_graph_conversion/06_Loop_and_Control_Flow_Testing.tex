@@ -1,0 +1,97 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Loop and Control-Flow Testing}
+\label{sec:loop_control_flow_testing}
+
+Loop and control-flow testing verifies that the generated computation graph
+preserves the exact dynamic execution of Python loops for a given input,
+because agreement of the final output alone can conceal incorrect iterations,
+branch decisions, control transfers, or intermediate states. The method follows
+the principle of translation validation, in which each generated representation
+is checked against the corresponding source execution
+\cite{Pnueli1998TranslationValidation,Zuck2005LoopValidation}.
+
+For each test case, an independently instrumented copy of the source function is
+executed by CPython to obtain a reference trace, while the original unmodified
+function is converted into and evaluated as a computation graph. The two
+executions are compared using
+
+\begin{equation}
+\mathcal{T}
+=
+\left(
+\pi,\,
+\gamma,\,
+\nu,\,
+\iota,\,
+\sigma,\,
+\chi,\,
+\varepsilon,\,
+y
+\right),
+\end{equation}
+
+where \(\pi\) is the ordered statement path, \(\gamma\) is the sequence of
+branch and loop-guard decisions, \(\nu\) contains the iteration counts,
+\(\iota\) contains the \texttt{for}-loop target values, \(\sigma\) represents
+the loop-carried intermediate states, \(\chi\) records
+\texttt{break}, \texttt{continue}, and \texttt{return} events,
+\(\varepsilon\) describes the loop exit and \texttt{else} behaviour, and
+\(y\) is the final output.
+
+\begin{table}[tbp]
+\centering
+\caption{Validation criteria for loop and control-flow testing.}
+\label{tab:loop_control_validation}
+\small
+\begin{tabular}{p{0.31\linewidth} p{0.61\linewidth}}
+\hline
+\textbf{Criterion} & \textbf{Validation objective} \\
+\hline
+Statement path
+& Verify the order of executed assignments, conditions, loops, and control-transfer statements. \\
+
+Guard decisions
+& Compare every executed \texttt{if} and \texttt{while} decision. \\
+
+Loop iterations
+& Compare total and per-activation iteration counts, including nested-loop invocations. \\
+
+Iterator values
+& Verify the values assigned to \texttt{for}-loop target variables. \\
+
+Intermediate state
+& Compare scalar assignment checkpoints and loop-carried values. \\
+
+Control transfers
+& Verify executed \texttt{break}, \texttt{continue}, and early-\texttt{return} events. \\
+
+Termination semantics
+& Distinguish exhaustion, a false guard, \texttt{break}, and \texttt{return}, and verify whether the loop \texttt{else} suite executes. \\
+
+Final output
+& Compare source and graph outputs using configured absolute and relative tolerances. \\
+\hline
+\end{tabular}
+\end{table}
+
+The test cases exercise zero, one, and multiple iterations, as recommended by
+the loop-boundary adequacy criterion \cite{TUDelftLoopBoundary}. For nested
+loops, coverage is measured per dynamic activation; therefore, two inner-loop
+invocations containing one iteration each are represented as
+\([1,1]\), rather than incorrectly classified as one two-iteration execution.
+The cases additionally cover calculated and descending ranges, convergence
+loops, branches inside loops, early returns, \texttt{break},
+\texttt{continue}, loop \texttt{else}, and the maximum-iteration limit.
+These behaviours are evaluated according to the Python language semantics
+\cite{PythonCompoundStatements,PythonSimpleStatements}.
+
+A test case passes only when the source and graph traces agree for all applicable
+criteria. Negative tests deliberately corrupt an intermediate graph value or
+omit a loop-boundary case to confirm that the validator reports the defect even
+when the final numerical output remains unchanged. The method provides dynamic,
+input-specific evidence of conversion correctness; it does not constitute a
+proof of equivalence for every possible input or execution path.
+\end{document}

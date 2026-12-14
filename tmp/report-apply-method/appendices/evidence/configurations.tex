@@ -1,0 +1,22 @@
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.0cm}r@{}}
+\caption{Exact-run configurations transcribed from the stored JSON.}\label{tab:appendix-configurations}\\
+\toprule Case & Nominal parameters & Output target & $\rho_{\max}$ \\ \midrule
+\endfirsthead
+\toprule Case & Nominal parameters & Output target & $\rho_{\max}$ \\ \midrule
+\endhead
+\path{division.py} & x1=0.4, x2=0.6 & output: [0.5, 0.85] & $0.05$ \\
+\path{reciprocal.py} & x=2.0 & output: [0.45, 0.55] & $0.25$ \\
+\path{reciprocal_product.py} & x1=2.0, x2=4.0 & output: [0.0625, 0.1875] & $0.5$ \\
+\path{branch_boundary.py} & x=2.0, T=1.0 & output: [1.5, 2.5] & $0.5$ \\
+\path{branch_boundary_v2.py} & x=2.0, T=1.0 & output: [0.8, 1.2] & $0.1$ \\
+\path{branch_boundary_loop.py} & x=-2.0, T=1.0 & output: [-0.6, -0.4] & $0.1$ \\
+\path{logarithm.py} & x=1.0 & output: [-0.1, 0.1] & $0.1$ \\
+\path{ReLU.py} & m=0.4 & output: [0.0, 0.8] & $0.4$ \\
+\path{minimum.py} & x0=2.0, x1=3.0 & output: [1.5, 2.5] & $0.4$ \\
+\path{maximum.py} & x0=2.0, x1=3.0 & output: [2.5, 3.5] & $0.4$ \\
+\path{reciprocal_branch.py} & x1=2.0, x2=4.0, T=1.0 & output: [0.05, 0.2] & $0.1$ \\
+\path{reciprocal_branch_loop.py} & x1=2.0, x2=4.0, T=3.0, steps=2 & output: [0.1, 0.3] & $0.1$ \\
+Feedback loop & initial\_x=0.79, T=1.05, a=0.08, epsilon=0.015, max\_steps=1000 & output: [0.0, 10.0] & $0.01$ \\
+\bottomrule\end{longtable}\normalsize

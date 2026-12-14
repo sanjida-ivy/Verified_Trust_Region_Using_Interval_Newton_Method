@@ -1,0 +1,769 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\appendix}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+
+\chapter{Supporting Material and Verification Evidence}
+\label{ch:supporting_materials}
+
+This appendix collects the system-specific material needed to audit,
+reproduce, and interpret the certificates discussed in the main chapter. It
+separates evidential detail from the principal methodological argument: the
+main text defines the verification contract and reports the conclusions,
+whereas this appendix records the concrete artefacts, full-precision values,
+diagnostic fields, and reproduction procedure behind those conclusions.
+
+\section{System Evidence Chain}
+\label{app:system-evidence-chain}
+
+A positive radius is supported by a chain of mutually distinct artefacts. No
+single intermediate artefact is sufficient on its own:
+\begin{equation}
+\begin{aligned}
+  &\text{source file and explicit nominal configuration}
+  \longrightarrow \text{bounded runtime trace} \\
+  &\longrightarrow \text{validated computation graph}
+  \longrightarrow \text{constraint registry} \\
+  &\longrightarrow \text{boundary-search record}
+  \longrightarrow \text{fresh whole-box verification} \\
+  &\longrightarrow \text{reported }\rho_{\mathrm{safe}}.
+\end{aligned}
+\label{eq:appendix_evidence_chain}
+\end{equation}
+Table~\ref{tab:certificate_evidence_fields} identifies what must be retained
+at each stage and the role it plays in the final claim.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Minimum evidence required to audit a reported safe radius.}
+\label{tab:certificate_evidence_fields}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm}
+    >{\raggedright\arraybackslash}p{4.7cm}X}
+\toprule
+Evidence group & Representative fields & Verification role \\
+\midrule
+Program identity and configuration
+  & source path or hash, selected function, nominal inputs, structural inputs,
+    output targets, search bound, tolerances, resource limits
+  & Defines the exact analysis instance and prevents a result from being
+    detached from the program and settings that produced it. \\
+\addlinespace
+Runtime trace
+  & trace inputs, source outputs, operation occurrences, branch and loop
+    decisions, source locations, warnings
+  & Records the bounded nominal execution from which the path-specialised graph
+    is constructed. \\
+\addlinespace
+Graph fidelity
+  & graph inputs, nodes and outputs, nominal graph values, source--graph errors,
+    conversion status
+  & Establishes that the certifiable runtime graph is executable and agrees
+    with the recorded nominal source execution. \\
+\addlinespace
+Constraint registry
+  & node, label, origin, admissible interval, nominal satisfaction, category
+  & Makes output, domain, nonsmooth, branch, and user obligations explicit and
+    traceable to graph quantities. \\
+\addlinespace
+Boundary search
+  & candidate radius, boundary enclosure, limiting constraint, Interval Newton
+    iterations, subdivision depth
+  & Explains how a possible limiting surface was localised; this information is
+    diagnostic and is not the certificate. \\
+\addlinespace
+Final verification
+  & reconstructed input box, checked output/intermediate enclosures, category
+    statuses, overall status, accepted $\rho_{\mathrm{safe}}$
+  & Supplies the authoritative whole-box containment result. Only an overall
+    verified status authorises a positive certificate. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For a strict certificate, the recorded configuration must use zero containment
+tolerance. A positive tolerance changes the interpretation to an approximate
+audit. Likewise, a boundary candidate, a successful nominal comparison, or a
+finite sample with no violations cannot replace the final interval containment
+record.
+
+\paragraph{Complete recorded example: division.}
+The retained source \path{case_studies/python/division.py} defines
+\texttt{division(x1,x2)} with \texttt{result = x1 / x2} on line 2 and
+returns that result on line 3. The exact-run configuration is
+$(x_1^\ast,x_2^\ast)=(0.4,0.6)$, output target $[0.5,0.85]$, and
+search upper bound $0.05$. The three-node graph is
+\[
+ (x_1,x_2)\xrightarrow{\texttt{div\_1}}
+ \texttt{trace\_1}\xrightarrow{\text{output alias}}\texttt{output}.
+\]
+Its nominal output is $0.6666666666666667$, equal to the recorded Python
+output. The registry contains the output target and a denominator obligation
+$x_2\in[0.06,\infty)$, generated with safety factor $0.9$. The retained
+candidate and accepted radius are both $0.04999999999999999$. The final
+input and output fields are
+\begin{align*}
+ X_1&=[0.35000000000000003,0.45],\\
+ X_2&=[0.55,0.6499999999999999],\\
+ Y&=[0.5384615384615384,0.8181818181818183].
+\end{align*}
+Thus $Y\subseteq[0.5,0.85]$ and $\inf X_2\ge0.06$; the stored overall
+status is \texttt{verified}. This is a search-capped result. The displayed
+box endpoints are copied from the historical binary64 record; they are not
+an independent proof that box construction itself rounded outwards from exact
+real-valued decimal endpoints. Section~\ref{app:numerical-reliability}
+states the resulting scope of the claim.
+
+\section{Constraint Catalogue Used by the Certifier}
+\label{app:constraint-catalogue}
+
+The constraint registry is the bridge between graph construction and the
+universal property checked over the final box. Table~
+\ref{tab:constraint-catalogue} summarises the categories that must be present
+when the corresponding graph feature occurs.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Constraint categories and their whole-box acceptance conditions.}
+\label{tab:constraint-catalogue}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}
+    >{\raggedright\arraybackslash}p{4.1cm}X}
+\toprule
+Category & Graph quantity & Required enclosure relation \\
+\midrule
+Output target & selected scalar output $y_k$ &
+  $Y_k(X(\rho))\subseteq Y_{k,\mathrm{adm}}$ \\
+Domain safety & denominator, reciprocal/power base, logarithm or square-root argument &
+  Sign-preserving nonzero or strictly positive interval, as required by the operation \\
+Nonsmooth surface & argument of absolute value/ReLU or gap $a-b$ for minimum/maximum &
+  Enclosure remains on the nominal smooth side of zero \\
+Branch and loop path & comparison gap $h=a-b$ &
+  Enclosure remains strictly on the nominal side with the configured branch margin \\
+User constraint & selected intermediate node or gap &
+  Recomputed enclosure is contained in the explicitly supplied admissible interval \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every constraint record should retain its origin. This distinguishes a final
+output requirement from an automatically generated operation-domain rule, a
+nonsmooth boundary, a branch switching surface, or a user-defined
+intermediate restriction. Duplicate labels are insufficient identifiers in an
+unrolled loop; the graph node or operation occurrence is required as well.
+
+\paragraph{Implemented inequalities and margins.}
+Let $q_0$ be the nominal constrained quantity, $Q=[\underline q,\overline q]$
+its recomputed enclosure, $s\in(0,1)$ the safety factor, and
+$c=(1-s)|q_0|$. The current helpers in
+\path{src/safe_input_region/forward_pass_execution.py} impose the following
+closed-set acceptance tests:
+\begin{itemize}
+ \item Division denominators, reciprocals, negative integer powers, and
+       absolute-value/ReLU arguments preserve their nominal sign:
+       $\underline q\ge c$ for $q_0>0$, or $\overline q\le-c$ for $q_0<0$.
+ \item Logarithm, square-root, and noninteger-power arguments require
+       $q_0>0$ and $\underline q\ge(1-s)q_0$.
+ \item For minimum/maximum, the gap $q=a-b$ must satisfy
+       $Q\subseteq[q_0-s|q_0|,q_0+s|q_0|]$, with $q_0\ne0$.
+ \item For a branch gap $h=a-b$, the nominal positive side requires
+       $\inf H\ge\delta$, and the negative side requires
+       $\sup H\le-\delta$, where the configured branch margin is $\delta$.
+ \item Output and user constraints use inclusive containment
+       $\underline q\ge L$, $\overline q\le U$ in the supplied $[L,U]$.
+\end{itemize}
+With the recorded default $s=0.9$, these closed acceptance boundaries retain
+a positive mathematical clearance from a singularity or switching surface.
+The current analysis default is $\delta=10^{-10}$. A positive margin preserves
+strict separation; a zero margin must not be interpreted as proof of a strict
+predicate at equality. Nominal zero values are rejected by the sign/gap rules.
+The square-root requirement is an implementation differentiability restriction:
+the real function is defined at zero, but its classical derivative there is
+not finite. Consequently, rejection at zero is not a general mathematical
+domain error for square root.
+
+\section{Robust Stopping-Index Derivation}
+\label{app:stopping-derivation}
+
+Let
+\[
+\Delta_k(\rho)=\mathcal I[x_{k+1}-x_k](X(\rho)),
+\qquad
+E(\rho)=[\varepsilon_{\mathrm{lower}}(\rho),
+          \varepsilon_{\mathrm{upper}}(\rho)].
+\]
+For an interval $D$, $\operatorname{mig}(D)$ is the smallest attainable
+absolute value and $\operatorname{mag}(D)$ is the largest. To prove that every
+execution represented by the box continues at iteration $k<K^\ast$, even the
+smallest possible change must exceed the largest possible tolerance:
+\begin{equation}
+ \operatorname{mig}(\Delta_k)>\sup E(\rho).
+\end{equation}
+To prove that every represented execution stops at $K^\ast$, the largest
+possible change must not exceed the smallest possible tolerance:
+\begin{equation}
+ \operatorname{mag}(\Delta_{K^\ast})\le\inf E(\rho).
+\end{equation}
+Both sides of each test are scalars. This avoids the ambiguous and incorrect
+practice of comparing $\operatorname{mig}(\Delta)$ or
+$\operatorname{mag}(\Delta)$ directly with an interval.
+In the runtime graph, each continuation and termination decision must
+additionally appear as a recorded guard constraint so the certified box
+preserves the nominal stopping index.
+
+\paragraph{Two-update stopping calculation.}
+For a transparent worked calculation, consider $x_{k+1}=x_k/2$, with
+$x_0\in[1.9,2.1]$ and fixed tolerance $0.6$; stop after an update when
+$|x_{k+1}-x_k|\le0.6$. Then
+$x_1\in[0.95,1.05]$ and $x_2\in[0.475,0.525]$.
+Even the independent interval subtraction gives
+\[
+ \Delta_0\subseteq[-1.15,-0.85],\qquad
+ \Delta_1\subseteq[-0.575,-0.425].
+\]
+Hence $\operatorname{mig}(\Delta_0)\ge0.85>0.6$ and
+$\operatorname{mag}(\Delta_1)\le0.575<0.6$: every execution continues after
+the first update and stops after the second ($K^\ast=1$ under zero-based
+indexing). The first guard gap $|\Delta_0|-0.6$ lies in $[0.25,0.55]$,
+and the second in $[-0.175,-0.025]$, so both also retain a margin
+$10^{-10}$ from switching. This is a constructed calculation, not an
+additional measured feedback-loop experiment.
+
+\section{Detailed Exact-Run Evidence}
+\label{app:exact-run-records}
+
+The main chapter reports only the aggregate end-to-end outcome. The detailed
+table is placed here because it is audit evidence rather than part of the
+method derivation. The following values are transcribed from
+\path{results/validation/validation_exact_runs.json}. The
+\texttt{boundary\_radius} field is reproduced as recorded; when
+\texttt{reached\_search\_bound} is true, it is a configured search endpoint,
+not a localised switching boundary.
+
+\input{\subfix{evidence/configurations.tex}}
+All listed parameters are uncertain except the fixed integer loop counts:
+\texttt{steps}=2 for the reciprocal recurrence and
+\texttt{max\_steps}=1000 for the feedback loop. These counts remain in the
+nominal configuration but are excluded from the radius box.
+
+\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.15cm}r>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\caption{Full-precision radius fields from the 13 exact validation runs.}
+\label{tab:exact-run-full-precision}\\
+\toprule
+Case & Nodes & Recorded boundary/search endpoint & Verified $\rho_{\mathrm{safe}}$ \\
+\midrule
+\endfirsthead
+\toprule
+Case & Nodes & Recorded boundary/search endpoint & Verified $\rho_{\mathrm{safe}}$ \\
+\midrule
+\endhead
+\path{division.py} & 3 & $0.04999999999999999$ & $0.04999999999999999$ \\
+\path{reciprocal.py} & 3 & $0.18181818181818127$ & $0.18181818181818127$ \\
+\path{reciprocal_product.py} & 5 & $0.4833885215764158$ & $0.4833885215764158$ \\
+\path{branch_boundary.py} & 9 & $0.4999980926513672$ & $0.4999980926513672$ \\
+\path{branch_boundary_v2.py} & 9 & $0.09999999999999998$ & $0.09999999999999998$ \\
+\path{branch_boundary_loop.py} & 27 & $0.09999999999999998$ & $0.09999999999999998$ \\
+\path{logarithm.py} & 3 & $0.09516258196404034$ & $0.09516258196404034$ \\
+\path{ReLU.py} & 3 & $0.3599999999999997$ & $0.3599999999999997$ \\
+\path{minimum.py} & 3 & $0.3999999999999999$ & $0.3999999999999999$ \\
+\path{maximum.py} & 2 & $0.3999999999999999$ & $0.3999999999999999$ \\
+\path{reciprocal_branch.py} & 12 & $0.09999999999999964$ & $0.09999999999999964$ \\
+\path{reciprocal_branch_loop.py} & 35 & $0.09999999999999964$ & $0.09999999999999964$ \\
+Feedback loop & 219 & $0.0009534205386483477$ & $0.0009534205386483477$ \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+The first six decimal digits shown in the main chapter are presentation
+rounding only. Computation and final verification use the full binary64 values
+stored in the artifact.
+
+Table~\ref{tab:exact-run-audit-metadata} records the associated constraint and
+solver metadata. An em dash in the limiting-record column means that no
+interior limiting constraint was needed because the configured search bound
+was verified.
+
+\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.45cm}rrrr>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{1.2cm}@{}}
+\caption{Audit metadata for the exact validation runs.}
+\label{tab:exact-run-audit-metadata}\\
+\toprule
+Case & Constraints & Newton iter. & Max. depth & Samples & Limiting record & Status \\
+\midrule
+\endfirsthead
+\toprule
+Case & Constraints & Newton iter. & Max. depth & Samples & Limiting record & Status \\
+\midrule
+\endhead
+\path{division.py} & 2 & 0 & 0 & 1000 & --- & verified \\
+\path{reciprocal.py} & 2 & 19 & 0 & 1000 & output upper & verified \\
+\path{reciprocal_product.py} & 2 & 26 & 0 & 1000 & output upper & verified \\
+\path{branch_boundary.py} & 2 & 21 & 18 & 1000 & output upper & verified \\
+\path{branch_boundary_v2.py} & 4 & 0 & 0 & 1000 & --- & verified \\
+\path{branch_boundary_loop.py} & 6 & 0 & 0 & 1000 & --- & verified \\
+\path{logarithm.py} & 2 & 6 & 0 & 1000 & output lower & verified \\
+\path{ReLU.py} & 2 & 2 & 0 & 1000 & \texttt{max\_1 lower} & verified \\
+\path{minimum.py} & 2 & 0 & 0 & 1000 & --- & verified \\
+\path{maximum.py} & 2 & 0 & 0 & 1000 & --- & verified \\
+\path{reciprocal_branch.py} & 3 & 0 & 0 & 1000 & --- & verified \\
+\path{reciprocal_branch_loop.py} & 5 & 0 & 0 & 1000 & --- & verified \\
+Feedback loop & 49 & 67 & 18 & 1000 & \texttt{abs\_6 lower} & verified \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+All 13 records report zero violations among their 1000 diagnostic samples.
+These samples are corroborating tests only; the \texttt{verified} status comes
+from the whole-box interval check. The run set contains five interior
+boundary-limited flags and eight search-bound flags (the ReLU flag is
+inconsistent with its configured bound, as discussed below). For the feedback
+loop, the structural parameter \texttt{max\_steps} is fixed and explicitly
+excluded from $X(\rho)$.
+
+\paragraph{Analytical comparison and record limitations.}
+Table~\ref{tab:appendix-analytical-errors} compares the stored values with
+search-capped real-arithmetic references under the stated targets and margins.
+For reciprocal, $\rho=2-1/0.55$; for reciprocal product,
+$(2-\rho)(4-\rho)=1/0.1875$ gives
+$\rho=3-\sqrt{1+1/0.1875}$; for logarithm,
+$\rho=1-\exp(-0.1)$. The positive branch gap has lower endpoint
+$1-2\rho$, so its margin permits $\rho\le(1-10^{-10})/2$.
+For ReLU, the nominal clearance is $0.04$, giving $\rho\le0.36$.
+Other search-capped entries use the configured upper bound, since their
+tracked inequalities remain satisfied there. Decimal constants are interpreted
+as the stated mathematical data; differences include binary64 representation
+and conservative search error, rather than measuring implementation roundoff
+alone. No independent analytical maximum has been derived for the nonlinear
+feedback recurrence; its entry is explicitly left unavailable.
+\input{\subfix{evidence/analytical_errors.tex}}
+
+The ReLU record's \texttt{reached\_search\_bound=true} conflicts with its
+$\rho_{\max}=0.4$ and accepted radius $0.3599999999999997$.
+The clearance constraint explains the smaller radius; the flag is retained
+as a historical metadata discrepancy, not used as evidence that $0.4$ passed.
+Thus eight stored flags are true, but only seven entries actually coincide
+with their configured search endpoint.
+
+The Newton iteration counts in Table~\ref{tab:exact-run-audit-metadata}
+are historical search diagnostics. They do not establish that a nonlinear
+endpoint envelope had a validated classical derivative. The current checkout
+restricts Newton eligibility to affine constrained quantities and uses
+whole-box bisection otherwise. Section~\ref{app:newton-worked-examples}
+provides a mathematically justified affine trace; the 13 current graph replays
+in Table~\ref{tab:appendix-current-replays} are kept separate from the old
+radius and iteration tables.
+
+\section{Certificate Record Interpretation}
+\label{app:certificate-record-interpretation}
+
+\paragraph{Actual JSON projection.}
+The following fields are copied from the division record (unshown fields are
+omitted, not renamed). The complete selected record is retained as
+\path{appendices/evidence/division_certificate_excerpt.json}.
+\begin{verbatim}
+{
+  "safe_radius": 0.04999999999999999,
+  "reached_search_bound": true,
+  "verification": {
+    "passed": true,
+    "status": "verified",
+    "constraint_results": [
+      {
+        "constraint": "output",
+        "interval": "[0.5, 0.85]",
+        "checked": "[0.538461538462, 0.818181818182]",
+        "passed": true
+      },
+      {
+        "constraint": "div_1",
+        "label": "x2",
+        "interval": "[0.06, inf]",
+        "checked": "[0.55, 0.65]",
+        "passed": true
+      }
+    ]
+  }
+}
+\end{verbatim}
+The \texttt{checked} strings are formatted diagnostic bounds. The numeric
+\path{input_box} and \path{output_enclosures} fields supply the full
+precision used in Section~\ref{app:system-evidence-chain}; a rounded string
+alone should not be reparsed as the certificate's numerical data.
+
+The JSON record intentionally separates search information from acceptance
+information. The following reading order prevents the most common
+misinterpretations:
+\begin{enumerate}
+  \item Check warnings, structural inputs, and the trace/graph nominal-output
+        comparison. A stale or unsupported trace invalidates all later fields.
+  \item Inspect \path{constraints} and \path{constraint_count} to confirm
+        that expected domain, nonsmooth, branch, output, and user constraints
+        are present.
+  \item Treat \path{boundary_radius}, \path{limiting_constraint},
+        \path{iteration_count}, and \path{max_subdivision_depth} as
+        boundary-localisation diagnostics.
+  \item Read \path{verification.passed}, the category statuses, and every
+        \path{constraint_results} entry. These fields contain the required
+        interval, recomputed checked enclosure, and pass/fail result.
+  \item Interpret \path{safe_radius} as certified only when the final status
+        is \texttt{verified}. If \path{reached_search_bound} is true, the
+        value is verified up to the configured limit but is not globally
+        maximal.
+\end{enumerate}
+
+The auxiliary fields \path{sample_count},
+\path{sample_violations}, and \path{boundary_diagnostic} are regression
+and plausibility evidence. In particular, an outside probe that still passes
+does not invalidate the safe box; it only shows that the reported boundary was
+a search limit or a conservative localisation rather than a proved maximal
+radius.
+
+\section{Failure and Non-Certification Matrix}
+\label{app:failure-matrix}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Interpretation of unsuccessful or limited analysis outcomes.}
+\label{tab:failure-matrix}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}
+    >{\raggedright\arraybackslash}p{4.4cm}X}
+\toprule
+Outcome & Evidence to report & Permitted conclusion \\
+\midrule
+Unsupported semantics
+  & rejected construct/call, source location, visualisation-only status
+  & No verification claim is formed for the program. \\
+Nominal infeasibility
+  & failed constraint at $X(0)$ and its checked enclosure
+  & The configured centre is outside the stated admissible set; no point or
+    positive-radius certificate is available. \\
+Inconclusive search
+  & zero-containing derivative, non-contracting cell, exhausted depth/budget,
+    or unresolved enclosure
+  & Safety was not proved. This is not evidence that an unsafe input exists. \\
+Final replay failure
+  & candidate radius, failing category, node, required set, checked enclosure,
+    and any reduced retry
+  & The candidate is not certified; only a separately accepted smaller radius
+    may be reported. \\
+Search bound verified
+  & successful final verification with the recorded search-bound flag set
+  & The complete configured box is verified; no statement is made about larger
+    radii. \\
+Positive certificate
+  & overall verified status and all category/constraint checks passed
+  & Every represented real input in $X(\rho_{\mathrm{safe}})$ satisfies the
+    tracked obligations, subject to the verification assumptions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Actual unsuccessful records.}
+The retained \path{results/test_runs/failure_non_certification/report.json}
+uses seed 20260909 and generated-case count 12. The case prefix indexes a
+generated configuration; its status labels belong to the audit adapter,
+not to the production solver's API. The following selected records make
+the classifications concrete:
+\begin{table}[htbp]\centering\small
+\caption{Selected unsuccessful records from the stored failure campaign.}
+\label{tab:appendix-failure-records}
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}p{3.1cm}X@{}}\toprule
+Case identifier & Outcome & Recorded evidence\\\midrule
+\path{0/nominal} & nominal infeasible &
+ $y^\ast=0.8170080500243008$ lies below the target lower bound
+ $0.9231630005135241$; Newton did not run.\\
+\path{0/range} (first probe) & non-certified &
+ At $\rho=0.21230990097844665$, the checked output
+ $[0.604698149045854,1.0293179510027477]$ exceeds target
+ $[0.7108530995350775,0.9231630005135241]$.\\
+\path{0/reciprocal/crossing} & domain error &
+ A denominator box crosses zero; the adapter returns no certified radius.\\
+\path{0/branch} & branch unresolved &
+ A crossing comparison box cannot preserve its recorded active branch.\\
+\path{0/unsupported} & unsupported operation &
+ The production evaluator rejects the inserted unsupported operator.\\
+\path{0/newton/no-contraction} & Newton failed &
+ The Newton image contains the complete input cell; no contraction is proved.\\\bottomrule
+\end{tabularx}\end{table}
+The failing range probe does not isolate interval dependency as its cause.
+The deliberately loose Newton midpoint enclosure in the no-contraction case
+is a controlled overestimation example; it is not a measured failure of a
+physical simulation. The full generated configurations and detailed errors
+can be regenerated by the retained failure runner:
+\begin{verbatim}
+python tests/interval_certification/failure_non_certification/
+  failure_non_certification.py --seed 20260909 --count 12
+\end{verbatim}
+Join the displayed source path onto one command line when executing it.
+No classification above converts a lack of proof into a proved unsafe input.
+
+\section{Reproduction Protocol and Artefact Map}
+\label{app:reproduction-protocol}
+
+The previously reported implementation checks were run from the repository root:
+\begin{verbatim}
+python -m pytest -q
+python scripts/run_validation_exact.py
+\end{verbatim}
+The regression suite reported
+\begin{verbatim}
+467 passed, 663 subtests passed, 0 failed
+\end{verbatim}
+and the archived exact runner wrote 13 records. Every configured final verification
+reported a passing status. For the feedback loop, the record contains 219
+graph nodes, 49 constraints, \texttt{abs\_6 lower} as the first limiting
+candidate, and
+$\rho_{\mathrm{safe}}=0.0009534205386483477$. The fixed
+\texttt{max\_steps} parameter is explicitly excluded from $X(\rho)$.
+
+For an auditable rerun, the following should be retained together: the source
+revision, Python and dependency versions, operating system and architecture,
+the exact command line, nominal and structural inputs, target intervals,
+search/solver configuration, generated runtime graph and trace, JSON result,
+and test output. Randomised campaigns must additionally retain their seeds and
+first counterexamples. This thesis reports the captured artefacts available for
+the final run; where a complete environment lock or original source was not
+available, the corresponding record is described as historical rather than
+silently treated as reproducible.
+
+\paragraph{Executable current evidence capture.}
+The historical \path{scripts/run_validation_exact.py} command above is
+unavailable in the inspected checkout. It is retained solely as the earlier
+recorded command. The new evidence capture is run from the report directory:
+\begin{verbatim}
+D:\Thesis\Safe-Input-Region\.venv\Scripts\python.exe ^
+  appendices/reproduce_appendix_evidence.py ^
+  --repo D:/Thesis/Safe-Input-Region --repeats 9
+\end{verbatim}
+The caret denotes \texttt{cmd.exe} line continuation; in PowerShell enter the
+command on one line with a leading \texttt{\&}. It writes only to
+\path{appendices/evidence/}, preserves the historical JSON, benchmarks the
+two specified graphs, and replays the 13 saved runtime graphs with recorded
+\texttt{AnalysisSettings}. It does not regenerate those source traces or
+assert that original solver settings have been recovered.
+
+The captured environment is Python 3.12.14, Windows 11 build 26200, AMD64.
+The repository HEAD is
+\path{e197f4f3850ccd1ac3436fcb604e013b66f06a2b}, with uncommitted changes.
+\path{reproducibility_manifest.json} records the actual dirty status,
+installed dependency versions, source/graph/result SHA-256 values, executable,
+platform, and repeat count. \path{source_snapshot.zip} preserves the Python
+sources, certification tests, example sources and replay graphs used by this
+capture; \path{snapshot_manifest.json} records its SHA-256 and each included
+file hash. \path{dependencies-lock.txt} is an environment inventory, not a
+portable guarantee that optional GPU dependencies install on another platform.
+The measurements are deterministic in configuration and use no random seed;
+the separate historical failure campaign uses seed 20260909.
+
+\paragraph{Expected outputs and verification scope.}
+The focused command
+\begin{verbatim}
+python -m pytest tests/interval_certification/derivative_backends \
+  tests/interval_certification/precision_rounding -q
+\end{verbatim}
+is run from the software repository using its virtual-environment Python;
+the displayed line break is typographical. The current run reported
+\texttt{33 passed, 21 subtests passed}. This is a focused check, not a
+new run of the historical full-suite count above. The capture produces
+\texttt{ad\_comparison.json}, \texttt{current\_graph\_replays.json}, the
+division projection, all 13 configurations, and the manifest/snapshot files.
+Expected functional results are nine-point derivative containment for each
+mode, affine safe radius within $10^{-8}$ of $1/3$, and passing final statuses
+for all 13 graph replays. Runtime and traced memory values are observations
+and need not reproduce bit for bit.
+\input{\subfix{evidence/current_replays.tex}}
+
+\section{Detailed Graph Artefacts}
+\label{app:detailed-graph-artifacts}
+
+\begin{table}[htbp]\centering\small
+\caption{Node-level extract from the retained division runtime graph.}
+\label{tab:appendix-graph-extract}
+\begin{tabularx}{\textwidth}{@{}lllp{2.5cm}X@{}}\toprule
+Node & Operation & Inputs & Source/event & Constraint connection\\\midrule
+\texttt{div\_1} & div & $x_1,x_2$ & line 2; event 6 &
+ Denominator $x_2\ge0.06$; nominal value $0.6666666666666667$.\\
+\texttt{trace\_1} & trace & \texttt{div\_1} & line 2; event 7 &
+ Assignment alias \texttt{result}; preserves the preceding numerical value.\\
+\texttt{output} & trace & \texttt{trace\_1} & output support alias &
+ Final target $[0.5,0.85]$; no invented source/event identifier.\\\bottomrule
+\end{tabularx}\end{table}
+The exact identifier is
+\path{results/generated_graphs/division_runtime_trace_graph.json}; its
+embedded \texttt{runtime\_trace} supplies function, nominal inputs, source
+locations and execution events. Its hash is retained in the manifest.
+
+The main chapter uses a simplified semantic graph so that labels remain
+legible at normal page scale. The complete generated reciprocal-branch graph is
+retained as the repository artifact
+\path{figures/software/reciprocal_branch_runtime_trace_graph.png}. Detailed
+feedback and recurrent-loop graphs are likewise retained under
+\path{figures/software/}. These artefacts preserve node identifiers, operation
+occurrences, and trace structure needed to connect source locations and
+constraint records without forcing unreadable full graphs into the main text.
+
+Graph images are explanatory artefacts rather than certificates. Their node
+identifiers should be cross-checked against the machine-readable runtime graph
+and final constraint records; only the final whole-box verification status
+supports the system-level claim.
+
+\section{Forward versus Reverse Interval AD Validation}
+\label{app:forward-reverse-validation}
+
+The current recorded comparison uses $f(x,y)=xy+\sin x$ on
+$[0.9,1.1]\times[1.8,2.2]$. Its exact derivative ranges are
+$f_x\in[1.8+\cos(1.1),2.2+\cos(0.9)]$ and $f_y\in[0.9,1.1]$.
+Forward mode returns
+\begin{align*}
+ F_x&=[2.253596121425576,2.8216099682706663],\\
+ F_y&=[0.8999999999999997,1.1000000000000008],
+\end{align*}
+whereas reverse mode returns
+\begin{align*}
+ R_x&=[2.2535961214255757,2.8216099682706677],\\
+ R_y&=[0.8999999999999995,1.1000000000000012].
+\end{align*}
+The widths are approximately $0.568013846845$ and $0.2$ for both modes;
+their endpoints differ by a few binary64 rounding units. The independently
+written point formulas $y+\cos x$ and $x$ pass containment at all nine
+Cartesian combinations of $x\in\{0.9,1,1.1\}$ and
+$y\in\{1.8,2,2.2\}$. This point oracle is a diagnostic, not a
+high-precision or universal enclosure proof. Auto chooses forward on this
+graph under the current work estimate.
+
+Timing uses one warmup and nine sequential repetitions per mode, with
+\texttt{perf\_counter\_ns}; allocation measurement uses one separate
+\texttt{tracemalloc} call. The AD columns measure the smooth graph's scalar
+gradient; the solve columns measure the complete affine problem
+$f=x+2y$, centre $(0,0)$, target $[-1,1]$, search interval $[0,1]$,
+30 Newton iterations, and otherwise default settings. Every mode passes
+final replay, with radius within $10^{-8}$ of $1/3$.
+\input{\subfix{evidence/ad_measurements.tex}}
+Peak memory means traced Python allocations, not total resident memory.
+Auto resolution for the smooth gradient occurs before timing. Small timing
+differences and one allocation sample cannot establish a general speed or
+memory advantage; no large-dimensional scaling conclusion is inferred.
+Full endpoints, acceptance records and Newton traces are in
+\path{ad_comparison.json}. The seeds, shared-subgraph and signed-gap tests
+are retained in the source snapshot. The accumulation principles are
+reviewed in Section~\ref{sec:interval_forward_ad}.
+
+\section{Independent Benchmark Evidence and Provenance}
+\label{app:independent-benchmarks}
+
+The simulation cases differ in provenance and recoverability. They should
+not be aggregated as four independently rerun certificates.
+\begin{table}[htbp]\centering\small
+\caption{Simulation evidence inventory; missing configurations remain explicit.}
+\label{tab:appendix-benchmark-provenance}
+\begin{tabularx}{\textwidth}{@{}p{2.1cm}p{4.6cm}X@{}}\toprule
+Case & Configuration and recorded result & Provenance and available evidence\\\midrule
+Feedback & $(0.79,1.05,0.08,0.015)$; fixed 1000 steps;
+ target $[0,10]$; bound $0.01$;
+ $\rho=0.0009534205386483477$; \texttt{abs\_6 lower}. &
+ Thesis scalar example; original stored runtime graph and exact-run JSON are
+ available. Current graph replay is separately recorded. The current source
+ also contains an adapted feedback example; its name does not establish
+ equivalence to this archived trace.\\
+RNN & $(1,-1,2)$; target $[0.05,0.08]$; bound $0.25$;
+ clipping $C=0.5$; $\rho=0.181569560207370$; \texttt{gt\_1 lower}. &
+ Historical scalar recurrent example; original source is unavailable.
+ The saved chapter record is functional evidence, not a current independent
+ reproduction or part of the 13-run count.\\
+MLP & $(0.65,0.55,0.70,0.40)$; nominal output
+ $0.582399230518967$; $\rho=0.00827598571777$;
+ \texttt{max\_9 lower}. &
+ Scalar two-hidden-layer classifier; retained graph has 206 nodes and
+ historical PASS. Original full run settings and source are unavailable;
+ output target and search bound are not reconstructed from the radius.\\
+SPM & $(0.8,0.4,1,298.15,0.01)$; fixed 100 steps;
+ voltage $3.900140496310981$; candidate
+ $[0,1.907349\times10^{-6}]$; \texttt{abs\_1 upper}. &
+ Compact scalar battery recurrence; reported whole-box status is not
+ certified and radius field is zero. A complete machine-readable certificate
+ and original run environment are unavailable.\\\bottomrule
+\end{tabularx}\end{table}
+The RNN, MLP and SPM values are retained historical simulation records;
+they are not measurements from the four worked Newton cases in
+Section~\ref{sec:newton_case_studies} or new benchmark measurements.
+The models are thesis examples rather than established external benchmark
+datasets. Missing source, target, weight, or environment records prevent a
+complete independent rerun and are limitations of the available evidence.
+
+\section{Interval Newton Worked Examples}
+\label{app:newton-worked-examples}
+
+\paragraph{Affine boundary with a valid derivative.}
+For $q=x+2y$ over the equal-radius box centred at zero,
+$Q=[-3\rho,3\rho]$ and the upper-target margin is
+$g(\rho)=3\rho-1$. Its derivative is exactly $3$ throughout
+$R=[0,1]$, so the classical Newton image at $r_0=0.5$ is
+$N(R)=0.5-0.5/3=\{1/3\}$ in exact arithmetic. The actual forward-mode
+trace records
+\begin{align*}
+ G'(R)&=[2.9999999999999987,3.000000000000002],\\
+ G(r_0)&=[0.5000000000000009,0.5000000000000009],\\
+ N(R)\cap R&=[0.33333333333333287,0.33333333333333326].
+\end{align*}
+The retained trace is for the lower side; by symmetry it has the same margin
+$3\rho-1$. The final accepted lower endpoint is
+$0.33333333333333287$, whose checked output enclosure is
+$[-0.9999999999999991,0.9999999999999991]\subseteq[-1,1]$.
+The floating derivative interval contains $3$ and excludes zero. This
+supports affine contraction and the separately recorded whole-box acceptance.
+
+\paragraph{Bisection fallback.}
+The historical failure record \path{0/newton/zero-derivative} uses
+$g(r)=r^2$ on the cell
+\[
+ [-0.8170080500243008,0.8170080500243008].
+\]
+Its valid derivative enclosure is
+\[
+ [-1.6340161000486015,1.6340161000486015];
+\]
+This interval contains zero, so classical Newton division is unavailable.
+The recorded status is \path{NEWTON_FAILED}; no root uniqueness is proved.
+For the distinct radius problem $q=(x+y)^2$, centre $(0,0)$ and target
+$[-1,1]$, the actual whole-box upper endpoint is $4\rho^2$.
+Containment bisection can accept $\rho=0.5$ and reject $\rho=0.75$,
+without dividing by a zero-containing derivative. The nonlinear-boundary
+test in \path{test_unified_workflow.py}
+checks this behaviour for nine repeated outputs and both backends, expecting
+radius $0.5$ within $10^{-8}$ and no Newton root enclosure. This is a
+separate test case, not an invented continuation of the failed Newton trace.
+
+\section{Numerical Reliability and Reproducibility Limits}
+\label{app:numerical-reliability}
+
+The precision suite compares graph enclosures with independently promoted
+real-arithmetic evaluations of binary64 input data at 100 and 200 decimal
+digits, without a containment tolerance. It includes neighbouring floats,
+subnormals, cancellation, finite overflow, powers, and transcendental
+operations; injected under-rounded bounds must fail. These are empirical
+tests with finite reference precision, not an IEEE~1788 conformance proof or
+a proof of universal outward rounding. The focused passing test count in
+Section~\ref{app:reproduction-protocol} includes the rounding harness tests,
+not a newly executed campaign over every simulation.
+
+The historical JSON does not retain an explicit containment-tolerance field
+or enough environment information to demonstrate the strict zero-tolerance
+contract independently. Moreover, its division box illustrates the separate
+need to audit centre-plus-radius endpoint construction. A saved
+\texttt{verified} label therefore records the implementation's acceptance;
+the universal real-input claim additionally assumes sound interval
+arithmetic, enclosure of the intended input box, complete tracked constraints,
+and correct trace specialisation. An empirical replay cannot establish those
+assumptions by itself. The new manifest identifies the current source bytes
+and environment; it does not retrospectively identify the historical binary.
+
+Branch preservation is relative to the nominal path and fixed structural
+inputs. It does not certify untraced execution paths, arbitrary Python
+semantics, or maximality beyond the configured search bound. The numerical
+comparison tolerance $10^{-8}$ used in AD regression is distinct from the
+containment test; timing and rounded display strings carry no verification
+authority.
+
+\end{document}

@@ -1,0 +1,74 @@
+\paragraph{Selection of the local method.}
+Let $F:\mathbb R^n\rightarrow\mathbb R^q$, where $n$ counts input
+variables and $q$ counts simultaneous equations. For the application output
+search these are output-zero equations; individual critical boundaries are
+searched separately. Table~\ref{tab:newton-method-selection} gives the
+implemented selection policy and its mathematical basis. The references
+support the operators and verification principles, not an identical software
+dispatch rule. Every Newton certificate requires valid interval enclosures
+and continuously differentiable equations on the box under consideration.
+
+\begin{table}[htbp]
+ \centering\footnotesize
+ \renewcommand{\arraystretch}{1.16}
+ \setlength{\tabcolsep}{3pt}
+ \caption{Local method selection for boundary and output-root searches.}
+ \label{tab:newton-method-selection}
+ \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}
+ >{\raggedright\arraybackslash}p{0.24\linewidth}
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+ \toprule
+ Condition & Selected method & Permissible conclusion & References \\
+ \midrule
+ One boundary $g=0$ & Componentwise interval Newton &
+ Conservative zero-set enclosure or exclusion; the boundary routine does
+ not issue an existence certificate. & \cite{moore2009,kubica2011} \\
+ Square system $q=n$ & Matrix interval Newton &
+ Exclusion, or a unique root when interval regularity and Newton inclusion
+ (or an exact root test) are proved. & \cite{moore2009,hansenGreenberg1983,neumaier1990} \\
+ Underdetermined system $q<n$ & Selected square-block interval Newton;
+ $n-q$ interval parameters &
+ Verified solution patch if the selected block is regular and its Newton
+ image is included uniformly for all parameters. & \cite{kubica2011,kubica2015,neumaier1990} \\
+ Overdetermined system $q>n$ & Selected square subsystem with exact
+ full-system compatibility checks$^{*}$ &
+ Common root only after regular subsystem verification plus exact identities
+ for extra equations, or an exact common-point root test. &
+ \cite{moore2009,neumaier1990,duff2022} \\
+ Square inverse enclosure unavailable & Preconditioned Krawczyk operator &
+ Root-preserving contraction or exclusion; unique root if
+ $K(X)\subseteq X$ and $\|I-CJ(X)\|_\infty<1$. &
+ \cite{moore2009,neumaier1990} \\
+ Local tests inconclusive & Interval subdivision / branch-and-prune &
+ Retry local tests on child boxes; retain unfinished boxes as unresolved
+ when a stopping limit is reached. & \cite{kubica2011,kubica2015} \\
+ \bottomrule
+ \end{tabularx}
+ \par\smallskip
+ \begin{minipage}{\linewidth}\footnotesize
+ $^{*}$The overdetermined row is this implementation's conservative
+ adaptation of square-system verification. Duff et al. discuss the need
+ for additional information to certify roots of an overdetermined polynomial
+ system from a square subsystem; their algebraic certification algorithms
+ are not the algorithms implemented here.
+ \end{minipage}
+\end{table}
+
+Componentwise Newton is not intrinsically incapable of proving existence:
+appropriate inclusion and regularity conditions can certify parameterized
+solutions~\cite{kubica2011}. The first row describes the deliberately weaker
+certificate returned by this application's boundary-coverage routine.
+Likewise, square-block selection alone is a rank heuristic, not a certificate.
+The verified block and uniform inclusion tests stated below supply the proof.
+
+The square-system reference \emph{An Interval Newton Method} is by Hansen
+and Greenberg~\cite{hansenGreenberg1983}. The implemented matrix update is
+the inverse-enclosure calculation below, not an assertion that the complete
+Hansen--Greenberg hybrid algorithm is reproduced. The preconditioned Krawczyk
+formula is supported directly by the standard treatments
+\cite{moore2009,neumaier1990}. Krawczyk and Neumaier's later paper
+\cite{krawczyk1986} studies improved interval Newton operators and fixed
+intervals; it is related background rather than the sole source for the
+specific fallback test in the table.
+

@@ -1,0 +1,50 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Delft University of Technology}(n.d.)]{TUDelftLoopBoundary}
+{Delft University of Technology}.
+\newblock Loop boundary criteria.
+\newblock
+  \url{https://ocw.tudelft.nl/course-readings/3-4-4-loop-boundary-criteria/},
+  n.d.
+\newblock Accessed: 2026-09-16.
+
+\bibitem[Pnueli et~al.(1998)Pnueli, Siegel, and
+  Singerman]{Pnueli1998TranslationValidation}
+Amir Pnueli, Michael Siegel, and Eli Singerman.
+\newblock Translation validation.
+\newblock In \emph{Tools and Algorithms for the Construction and Analysis of
+  Systems}, volume 1384 of \emph{Lecture Notes in Computer Science}, pages
+  151--166. Springer, 1998.
+\newblock \doi{10.1007/BFb0054170}.
+
+\bibitem[{Python Software
+  Foundation}(n.d.{\natexlab{a}})]{PythonCompoundStatements}
+{Python Software Foundation}.
+\newblock The python language reference: Compound statements.
+\newblock \url{https://docs.python.org/3/reference/compound_stmts.html},
+  n.d.{\natexlab{a}}.
+\newblock Accessed: 2026-09-16.
+
+\bibitem[{Python Software
+  Foundation}(n.d.{\natexlab{b}})]{PythonSimpleStatements}
+{Python Software Foundation}.
+\newblock The python language reference: Simple statements.
+\newblock \url{https://docs.python.org/3/reference/simple_stmts.html},
+  n.d.{\natexlab{b}}.
+\newblock Accessed: 2026-09-16.
+
+\bibitem[Zuck et~al.(2005)Zuck, Pnueli, Goldberg, Barrett, Fang, and
+  Hu]{Zuck2005LoopValidation}
+Lenore~D. Zuck, Amir Pnueli, Benjamin Goldberg, Clark~W. Barrett, Yi~Fang, and
+  Ying Hu.
+\newblock Translation and run-time validation of loop transformations.
+\newblock \emph{Formal Methods in System Design}, 27\penalty0 (3):\penalty0
+  335--360, 2005.
+\newblock \doi{10.1007/s10703-005-3402-z}.
+
+\end{thebibliography}

@@ -13,6 +13,7 @@ AUTO_INPUT_ROOT_SEARCH = True
 ROOT_SEARCH_STOP_REASONS = True
 INTERVAL_AD_BACKENDS = True
 LOCAL_PARAMETER_COVERAGE = True
+VECTOR_INTERVAL_EVALUATION = True
 
 from ExecutionTracing.runtime import (
     Interval, elementary, monotone_function, pi_interval,
@@ -53,6 +54,10 @@ def _branch_condition(condition, variable, interval):
 def evaluate(expression, variable, interval, *, allow_branch_hull=False):
     """Enclose a supported symbolic expression; never use floating lambdify."""
     checkpoint('symbolic.interval_evaluation')
+    if expression.is_Symbol and isinstance(variable, dict):
+        if expression not in variable:
+            raise ValueError(f'No interval supplied for {expression}.')
+        return variable[expression]
     if expression.func in (sp.Min, sp.Max):
         values = [evaluate(arg, variable, interval, allow_branch_hull=allow_branch_hull)
                   for arg in expression.args]

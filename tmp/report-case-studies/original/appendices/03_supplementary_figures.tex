@@ -1,0 +1,47 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\appendix}
+\begin{document}
+\chapter{Supplementary Figures}
+\label{app:supplementary_figures}
+
+This appendix collects existing runtime-graph exports for inspecting larger
+dependency structures alongside the simplified diagrams in the main text.
+The exports are explanatory artefacts: their appearance does not establish
+interval containment, and the exact-run records in
+Appendix~\ref{ch:supporting_materials} remain the numerical evidence.
+Application screenshots are retained in the software documentation,
+Appendix~\ref{app:software-documentation}.
+
+\section{Reciprocal Branch Graph}
+
+Figure~\ref{fig:appendix_reciprocal_graph} provides an exported graph view
+to accompany the reciprocal branch case in Section~\ref{sec:reciprocal_branch}.
+Compare its operation dependencies with the simplified graph in
+Figure~\ref{fig:reciprocal_branch_graph}; branch and domain constraints must
+still be checked by the verification pipeline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{../figures/software/reciprocal_branch_runtime_trace_graph.png}
+\caption{Supplementary runtime-graph export for the reciprocal branch example.}
+\label{fig:appendix_reciprocal_graph}
+\end{figure}
+\section{Feedback Loop Graph Overview}
+
+The feedback case in Section~\ref{sec:branched_feedback_case} contains
+repeated operation occurrences. Figure~\ref{fig:appendix_feedback_graph}
+shows the retained graph overview for orientation. The single-iteration
+diagram in Figure~\ref{fig:feedback_iteration_dag} explains the local
+structure more clearly; the overview illustrates how repeated iterations
+increase the size of the represented graph. Its node labels are too dense
+for reading at overview scale; use the main-text diagram for individual
+operations. This view shows the overall dependency structure.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{../figures/software/feedback_graph_overview.png}
+\caption{Supplementary overview of the feedback-loop computation graph.}
+\label{fig:appendix_feedback_graph}
+\end{figure}
+\clearpage
+\end{document}

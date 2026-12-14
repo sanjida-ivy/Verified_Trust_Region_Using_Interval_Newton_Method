@@ -1,0 +1,583 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Proposed System for Verified Trust-Region Computation}
+\label{sec:Contribution}
+
+This thesis proposes a source-to-certificate system for computing a verified
+input neighbourhood around a nominal execution of a numerical Python program.
+The system starts from the program that is actually executed, rather than from
+a separately maintained symbolic model. It records a bounded nominal run,
+constructs a scalar computation graph, derives safety constraints from both
+the program and the user specification, searches for the first limiting
+boundary in an equal-radius input family, and independently verifies the
+resulting complete input box. The output is therefore not only a radius, but a
+traceable statement of which output, domain, nonsmooth, and branch conditions
+were checked.
+
+For nominal input vector $m=(m_1,\ldots,m_n)$, the analysed family is
+\begin{equation}
+    X(\rho)=\prod_{i=1}^{n}[m_i-\rho,m_i+\rho],
+    \qquad \rho\in[0,\rho_{\max}].
+    \label{eq:proposed_equal_radius_box}
+\end{equation}
+All selected inputs may therefore vary independently by at most the same
+radius. This parameterisation converts the search for a multidimensional box
+into a scalar boundary-localisation problem while retaining a full
+multidimensional verification step.
+
+\subsection{Verification Contract and Claim Semantics}
+\label{subsec:verification_contract}
+
+The object verified by the implementation must be distinguished from the
+source file as a whole. Let $P$ be an accepted Python input program, let $m$
+be the nominal numerical input, and let
+\begin{equation}
+    \Gamma_{P,m}=(V,E,\{\phi_i\}_{i=1}^{l})
+    \label{eq:path_specialised_graph}
+\end{equation}
+be the finite directed acyclic graph emitted by controlled execution at $m$.
+Every non-input node applies one supported scalar primitive $\phi_i$ to
+previously defined nodes. Loops are represented by finitely many unrolled
+operation occurrences. Branches and loop exits are represented by the
+executed operations together with explicit guard constraints. Thus
+$\Gamma_{P,m}$ is a path-specialised semantic abstraction of $P$, not a model
+of arbitrary Python execution.
+
+The graph has two related numerical interpretations. Its nominal evaluation
+uses binary64 values to check agreement with the controlled source execution.
+Its verification interpretation treats the supported primitives as real
+functions over their declared domains and evaluates inclusion functions with
+binary64 interval endpoints. Accordingly, the certificate concerns the
+real-valued graph semantics induced by the accepted trace. It is not a
+bit-exact proof of every CPython floating-point execution, and it does not
+include discretisation, modelling, measurement, or external-library error
+unless such uncertainty is explicitly represented in the inputs or
+constraints.
+
+Let $z_j(x)$ denote every tracked output, intermediate operand, nonsmooth gap,
+or branch gap of this graph, and let $S_j$ be its admissible set. The
+verification obligation for a proposed radius is
+\begin{equation}
+    \mathcal{V}(\rho)\;:\Longleftrightarrow\;
+    \forall x\in X(\rho),\quad
+    x\in D_{\Gamma}
+    \;\land\;
+    z_j(x)\in S_j\quad(j=1,\ldots,q),
+    \label{eq:formal_verification_obligation}
+\end{equation}
+where $D_{\Gamma}$ is the intersection of the mathematical domains of all
+executed graph primitives. The $S_j$ encode output limits, user constraints,
+sign-preserving operation domains, smooth-side requirements, and preservation
+of every recorded control-flow decision. Structural inputs are fixed and are
+not quantified over in $X(\rho)$.
+
+\paragraph{Conditional soundness statement.}
+Suppose that (i) the controlled tracer translates the accepted execution to
+$\Gamma_{P,m}$ without omitting a numerical dependency relevant to the
+quantified inputs; (ii) every graph interval primitive encloses its real
+primitive on the complete operand intervals, including outward rounding;
+(iii) the generated constraint set contains every output, domain, nonsmooth,
+branch, and user obligation stated in Equation~
+\eqref{eq:formal_verification_obligation}; and (iv) the final verifier accepts
+only exact set containment, with zero containment tolerance. If the final
+whole-box replay accepts $X(\rho_{\mathrm{safe}})$, then
+\begin{equation}
+    \mathcal{V}(\rho_{\mathrm{safe}})
+    \label{eq:conditional_soundness_result}
+\end{equation}
+holds for the real-valued semantics of $\Gamma_{P,m}$. This follows by
+structural induction over the acyclic graph: the input intervals contain all
+quantified inputs, each inclusion function encloses its node range when its
+predecessor intervals do, and final containment places every resulting
+enclosure inside its required set. Guard containment additionally proves that
+all quantified executions remain on the recorded path.
+
+This is a conditional, implementation-level soundness claim. The validation
+campaign supplies evidence for its premises but is not a machine-checked proof
+of the translator, interval library, or constraint generator. If any premise
+is unavailable---for example because the trace uses an unsupported construct,
+an uncertain exponent was frozen, a positive containment tolerance is enabled,
+or a required enclosure cannot be established---the correct result is
+non-certification rather than a weakened safety claim.
+
+\subsection{Layered System Architecture and Data Contracts}
+
+The implemented system is organised as a sequence of layers with explicit data
+contracts rather than as a single solver call. Each layer consumes a concrete
+artefact produced by the previous layer and can refuse to pass an invalid or
+unsupported state forward. Figure~\ref{fig:proposed_system_architecture}
+summarises this architecture. The central distinction is between the
+\emph{search path}, which locates a plausible limiting radius, and the
+\emph{certification path}, which independently checks the complete closed box.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        x=1cm,y=1cm,>=Latex,
+        every node/.style={font=\scriptsize,align=left},
+        layer/.style={rectangle,rounded corners=2pt,draw=black!65,thick,
+            minimum width=13.6cm,text width=13.0cm,inner xsep=6pt,inner ysep=5pt},
+        data/.style={rectangle,rounded corners=2pt,draw=black!50,
+            fill=black!3,text width=12.7cm,inner xsep=5pt,inner ysep=3pt},
+        link/.style={->,thick,draw=black!65}
+    ]
+        \node[layer,fill=blue!7] (capture) at (0,0) {
+\textbf{1. Source acquisition and controlled nominal trace}\par
+            Python file, selected entry function, nominal inputs $m$, structural inputs,
+            output targets, and execution budgets are converted into a bounded runtime
+            trace with operation occurrences, branch/loop guards, source locations, and warnings.};
+
+        \node[data] (traceartefact) at (0,-1.45) {
+            \textbf{Data contract A:} runtime graph JSON + trace metadata + nominal source outputs + trace nominal inputs};
+
+        \node[layer,fill=cyan!7] (semantic) at (0,-2.80) {
+\textbf{2. Executable semantic model and fidelity gate}\par
+            \texttt{ComputationGraph} validates node references and supported operations,
+            replays the nominal graph, checks current inputs against the trace, and compares
+            graph outputs with recorded source outputs before numerical analysis begins.};
+
+        \node[layer,fill=orange!9] (safety) at (0,-4.45) {
+\textbf{3. Unified safety model}\par
+            Output targets, user-selected intermediate intervals, local domain rules,
+            nonsmooth surfaces, and branch switching surfaces are normalised as
+            \texttt{SafeConstraint} objects with origin, node, allowed interval, nominal
+            value, and satisfaction status.};
+
+        \node[layer,fill=violet!7] (engines) at (0,-6.20) {
+\textbf{4. Validated numerical engines}\par
+            Forward interval/affine evaluation encloses graph values; reverse contractors
+            reduce admissible domains; interval forward-mode AD encloses sensitivities.
+            These engines share the same graph and constraint objects.};
+
+        \node[layer,fill=yellow!10] (coordinator) at (0,-7.95) {
+\textbf{5. Radius-search coordinator}\par
+            Each finite constraint side becomes a scalar boundary margin in $\rho$.
+            Interval Newton and subdivision isolate the earliest boundary; large
+            multi-output problems use containment-driven verified bisection. The result is
+            a \emph{candidate} radius, not yet a certificate.};
+
+        \node[layer,fill=green!9] (certifier) at (0,-9.80) {
+\textbf{6. Independent whole-box certifier}\par
+            The system rebuilds $X(\rho)$, performs a fresh complete graph enclosure, and
+            separately checks output, domain, nonsmooth, branch, and user constraints.
+            A failed check triggers conservative radius reduction or non-certification.};
+
+        \node[layer,fill=teal!7] (evidence) at (0,-11.55) {
+\textbf{7. Evidence and presentation}\par
+            \texttt{AnalysisResult}, Markdown/JSON reports, and the interactive debugger
+            expose $\rho_{\mathrm{candidate}}$, $\rho_{\mathrm{safe}}$, the limiting surface,
+            Newton/subdivision iterations, the verified box, checked enclosures, and final statuses.};
+
+        \draw[link] (capture) -- (traceartefact);
+        \draw[link] (traceartefact) -- (semantic);
+        \draw[link] (semantic) -- (safety);
+        \draw[link] (safety) -- (engines);
+        \draw[link] (engines) -- (coordinator);
+        \draw[link] (coordinator) -- node[right,font=\scriptsize\itshape]{search result} (certifier);
+        \draw[link] (certifier) -- node[right,font=\scriptsize\itshape]{verified result} (evidence);
+    \end{tikzpicture}
+    \caption{Layered architecture of the implemented verified trust-region system. The search coordinator proposes a boundary radius; the independent certifier is the only layer that can accept a safe radius.}
+    \label{fig:proposed_system_architecture}
+\end{figure}
+
+Table~\ref{tab:system_stage_contracts} makes the layer boundaries explicit.
+In particular, the rows labelled ``search'' and ``certify'' produce different
+quantities and must not be conflated.
+
+\begin{table}[H]
+    \centering
+    \caption{Implementation responsibilities, produced artefacts, and refusal conditions.}
+    \label{tab:system_stage_contracts}
+    \scriptsize
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.40cm}
+        >{\raggedright\arraybackslash}p{3.60cm}X
+        >{\raggedright\arraybackslash}p{3.25cm}}
+        \toprule
+        Stage & Primary implementation & Produced artefact & Refusal or conservative fallback \\
+        \midrule
+        Inspect and trace
+            & \begin{tabular}[t]{@{}l@{}}\texttt{runtime\_execution\_}\\\texttt{tracer.py}\end{tabular}
+            & Runtime graph, occurrence trace, guard metadata, source outputs, warnings
+            & Unsupported syntax/call, missing entry point, or loop/node budget exceeded \\
+        \addlinespace
+        Validate graph
+            & \path{computation_graph.py}
+            & Executable scalar graph and nominal values
+            & Unknown operation/reference, stale trace inputs, or source/graph output mismatch \\
+        \addlinespace
+        Build safety model
+            & \begin{tabular}[t]{@{}l@{}}\texttt{forward\_pass\_}\\\texttt{execution.py}\end{tabular}
+            & Merged variable and gap constraints with provenance
+            & Nominal value outside any required interval gives no positive certificate \\
+        \addlinespace
+        Contract domains
+            & \begin{tabular}[t]{@{}l@{}}\texttt{backward\_propagation\_}\\\texttt{execution.py}\end{tabular}
+            & Contracted input/intermediate domains and a search upper bound
+            & Empty intersection returns the nominal point or a failed analysis path \\
+        \addlinespace
+        Search radius
+            & \begin{tabular}[t]{@{}l@{}}\texttt{interval\_newton\_}\\\texttt{method.py}\end{tabular}
+            & Boundary candidates, root enclosure, iterations, limiting constraint
+            & Zero-containing derivative invokes subdivision; unresolved cells are not accepted \\
+        \addlinespace
+        Certify box
+            & \path{final_safe_region.py}
+            & $\rho_{\mathrm{safe}}$, verified box, checked domains, category statuses
+            & Failed containment reduces the radius; failure at $\rho=0$ yields non-certification \\
+        \addlinespace
+        Report evidence
+            & \path{reporting.py} and debugger UI
+            & Markdown/JSON certificate, diagnostics, and source-linked explanation
+            & Candidate radius is labelled separately and never reported as certified by itself \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Source Inspection and Controlled Runtime Capture}
+
+The acquisition layer first parses the uploaded Python file without executing
+it. The preflight routine exposes supported top-level numerical functions and
+their scalar parameters, chooses a deterministic recommended entry point, and
+reports unsupported signatures such as variadic arguments. The controlled
+tracer then interprets the selected function at the nominal inputs. Its default
+resource limits are 4096 loop iterations and 200,000 graph nodes, preventing an
+unbounded or unexpectedly large execution from being presented as a finite
+certificate model.
+
+The trace records operation occurrences rather than only source expressions.
+Consequently, repeated loop operations and reused statements remain distinct
+in the executable graph. It also records branch and loop guards, source
+locations, the nominal inputs used to build the trace, and the nominal source
+outputs. Unsupported constructs raise a dedicated trace exception. They do not
+fall through to a visually plausible static graph for certification.
+
+\subsubsection{Executable Graph Semantics and the Fidelity Gate}
+
+The runtime graph is loaded as a \texttt{ComputationGraph}. Construction checks
+that node identifiers are unique, each reference is already defined, every
+operation has an implemented numerical rule, and each declared output exists.
+Nominal forward evaluation is lazy at \texttt{if} nodes: after evaluating the
+guard, only the selected branch is required. This mirrors the recorded nominal
+execution and avoids evaluating an inactive branch merely for display.
+
+Interval execution is more conservative. If a guard enclosure is strictly
+positive or non-positive, only the corresponding branch is evaluated. If the
+guard interval contains the switching value, both branches are evaluated and
+their interval result is combined. Independently, the branch constraint later
+requires the guard to remain on the nominal side; therefore a box that reaches
+both outcomes cannot pass the final trace-preservation check.
+
+Before constraint synthesis, the fidelity gate compares the current inputs
+with the trace inputs and compares graph outputs with the source outputs. The
+implemented tolerances are $10^{-12}$ for detecting stale nominal inputs and
+an absolute/relative output comparison of $10^{-10}$ and $10^{-9}$,
+respectively. Any mismatch returns a semantic-validation failure with
+$\rho_{\mathrm{safe}}=0$ rather than continuing with inconsistent artefacts.
+
+\subsubsection{Constraint Synthesis and Global Domain Contraction}
+
+Every safety requirement is represented by the same \texttt{SafeConstraint}
+data structure. A variable constraint restricts one graph value to an allowed
+interval. A gap constraint restricts a surface $h=a-b$ and is used for branch
+predicates and two-argument switching operations. Each record contains the
+responsible graph node, operation, nominal value, allowed interval, reason,
+origin, and whether the nominal point satisfies it. Duplicate node/operation/
+label combinations are removed when automatic, output, and user constraints
+are merged.
+
+Backward propagation is then used as a contractor. It starts with the configured
+search box, applies output and safety intervals, traverses graph nodes in
+reverse with inverse interval rules, and performs another forward enclosure.
+This fixed-point process repeats for at most 25 iterations by default. Gap
+constraints are propagated in both directions through
+$a\in H+b$ and $b\in a-H$. The resulting contracted input box narrows the
+radius search, but it is not a certificate: inverse rules can be incomplete,
+and an empty or imprecise contraction never authorises a radius.
+
+\subsubsection{Shared Forward, Backward, and Derivative Engines}
+
+The numerical layer uses one computation graph for three complementary tasks.
+Forward evaluation produces interval enclosures of outputs, guards, and tracked
+intermediates. Backward contraction removes values inconsistent with targets
+and safety intervals. Interval forward-mode automatic differentiation seeds
+each input with an interval unit tangent and propagates local chain rules for
+arithmetic, transcendental, piecewise, and branch nodes.
+
+For an uncertain branch, derivative enclosures from both branches are joined.
+For a nonsmooth operation, the derivative rule returns a conservative slope
+interval, such as $[-1,1]$ for absolute value at zero or $[0,1]$ for ReLU at
+zero. These broad derivatives may prevent Newton contraction, but they do not
+create a false certificate: subdivision or the final containment path must
+resolve the case. Forward evaluation first uses the equal-radius affine engine
+when available and falls back to ordinary interval propagation when necessary.
+
+\subsubsection{Radius Search and Solver Selection}
+
+For every finite lower or upper side of every constraint, the coordinator
+constructs a scalar margin. For an upper side $b$,
+\begin{equation}
+    g(\rho)=\sup q\bigl(X(\rho)\bigr)-b,
+    \label{eq:rho_boundary_margin}
+\end{equation}
+and the lower-side margin reverses the sign. The radius derivative enclosure is
+formed from the absolute interval sensitivities of the constraint with respect
+to all uncertain inputs. This margin is an interval envelope: its infimum or
+supremum may change active input corner as $\rho$ varies, and branch or
+nonsmooth surfaces can make it non-differentiable. A classical scalar Interval
+Newton image
+\begin{equation}
+    N(R)=r_0-\frac{g(r_0)}{G'(R)},
+    \qquad r_0=\operatorname{mid}(R),
+    \label{eq:implemented_radius_newton}
+\end{equation}
+is therefore used as a validated root contractor only when the current cell is
+smooth and path-stable, $G'(R)$ encloses the derivative throughout $R$, and
+$0\notin G'(R)$. The current implementation conservatively restricts
+eligibility to affine constrained quantities, whose radius endpoint
+derivative is the sum of absolute input coefficients. Nonlinear quantities
+use whole-box containment bisection while retaining interval AD diagnostics.
+In the eligible regime, exclusion and contraction have the classical
+Interval Newton interpretation. Outside that regime the calculation conveys
+no existence or uniqueness claim: the current radius cell is classified by
+whole-box containment and subdivided, up to depth 18 by default. Constant
+constraints are classified separately so an input-independent satisfied
+condition cannot become a spurious limiting boundary.
+
+The coordinator processes both sides of all constraints and selects the
+smallest valid boundary candidate. The current workflow performs backward
+target propagation and interval AD for all output counts; eligibility of the
+constraint expressions determines whether Newton or whole-box bisection is
+used. In both
+paths the lower, verified side of the final radius bracket is retained.
+
+Consequently, the Interval Newton result is a localisation enclosure for a
+possible active boundary. It can explain which constraint limits the search
+and can accelerate refinement, but neither a root enclosure nor a contracted
+radius interval is the trust-region certificate. Boundary localisation may be
+inconclusive while a smaller box is certifiable, and a numerically plausible
+boundary may still be rejected by the independent final replay.
+
+\subsubsection{Independent Acceptance and Evidence Generation}
+
+The boundary candidate is passed to a separate acceptance routine. If the
+limiting constraint is a strict branch surface, the routine subtracts an
+inward clearance of
+\begin{equation}
+    \delta_{\mathrm{branch}}
+      =\max\!\left(10^{-12},10^{-10}\lvert\rho_{\mathrm{boundary}}\rvert\right).
+    \label{eq:branch_inward_clearance}
+\end{equation}
+It then reconstructs $X(\rho)$ from the nominal inputs and performs a fresh
+complete enclosure. Output targets and domain, nonsmooth, branch, and user
+constraints receive separate pass/not-certified statuses. If any check fails,
+the radius is reduced by a bracketed search and rechecked; a failed nominal
+box yields no certificate.
+
+More precisely, if $Z_j(X)$ is the recomputed interval enclosure for tracked
+quantity $z_j$, acceptance requires
+\begin{equation}
+    Z_j\bigl(X(\rho_{\mathrm{safe}})\bigr)\subseteq S_j
+    \qquad\text{for every }j,
+    \label{eq:whole_box_acceptance}
+\end{equation}
+with no sampled-point substitution and no positive containment tolerance.
+Because the boxes are nested, $X(r)\subseteq X(\rho_{\mathrm{safe}})$ for
+$0\leq r\leq\rho_{\mathrm{safe}}$, the same enclosure argument proves every
+smaller radius as well. Passing Equation~\eqref{eq:whole_box_acceptance} proves
+sufficiency of the reported box; it does not prove that a rejected larger box
+contains an actual violation, because rejection may be caused by conservative
+over-enclosure.
+
+The final \texttt{AnalysisResult} deliberately stores both
+$\rho_{\mathrm{candidate}}$ and $\rho_{\mathrm{safe}}$. It also stores the
+root enclosure, any branch clearance, the limiting constraint and boundary
+equation, the contracted and final input boxes, checked graph domains, the
+iteration log, and the categorical verification record. The Markdown and JSON
+reports expose these fields, while the source-linked debugger visualises them.
+A selected-operation dependency slice remains diagnostic; only the global
+final verification record supports the system-level claim.
+
+\subsection{Handling of Critical Operations}
+
+A critical operation is an operation whose domain, differentiability, or
+control-flow meaning can change under input perturbation. The source analyser
+first records source-level occurrences for explanation, while the graph-level
+analysis constructs the constraints used by the global certificate. Table
+\ref{tab:critical_operation_handling} summarises the implemented rules.
+
+\begin{table}[H]
+    \centering
+    \caption{Critical-operation boundaries and their treatment in the proposed system.}
+    \label{tab:critical_operation_handling}
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.65cm}
+        >{\raggedright\arraybackslash}p{3.15cm}X}
+        \toprule
+        Operation class & Extracted boundary & System response \\
+        \midrule
+        Division, reciprocal, and negative integer powers
+            & Denominator or base $d=0$
+            & Preserve the nominal sign of $d$ with a nonzero clearance. If the nominal value is zero, certification stops at $\rho=0$. \\
+        \addlinespace
+        Logarithm, square root, and noninteger powers
+            & Argument $u=0$
+            & Require positivity throughout the box. The square-root rule stays strict because its derivative is singular at zero. \\
+        \addlinespace
+        Absolute value, ReLU, minimum, and maximum
+            & Kink or selector surface $h=0$
+            & Keep the enclosure on the nominal smooth side. If the surface can be reached, it limits the radius or causes non-certification. \\
+        \addlinespace
+        Comparisons and represented \texttt{if} conditions
+            & Canonical surface $h=a-b=0$
+            & Preserve the nominal sign of $h$ with a branch margin. Composite predicates are traced back to their underlying comparison surfaces. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Domain-Sensitive Operations}
+
+For division and reciprocal nodes, the relevant intermediate denominator must
+remain separated from zero. If its nominal value is positive, the allowed
+interval is restricted to the positive half-line with a configurable inward
+clearance; a negative nominal denominator is treated symmetrically. Logarithms
+and real noninteger powers require a positive argument. Square roots are also
+kept strictly positive in the certified region because the implemented
+derivative rule contains $1/(2\sqrt{u})$ and is not regular at $u=0$.
+
+These rules are attached to the \emph{intermediate node that supplies the
+argument}, not merely to the final output. Forward interval propagation can
+therefore reject a candidate even when the final range appears harmless. A
+nominal execution that already lies on an invalid domain boundary is marked
+unsatisfied at the centre and cannot produce a positive trust-region
+certificate.
+
+\subsubsection{Nonsmooth Operations}
+
+For $\lvert u\rvert$ and ReLU, the surface is $u=0$; for
+$\min(a,b)$ and $\max(a,b)$, it is $h=a-b=0$. The system preserves the side
+selected at the nominal point so that the analysed graph remains locally
+smooth for interval differentiation. Boolean min/max nodes used only to
+compose a branch predicate are not double-counted as independent numerical
+kinks; instead, the underlying comparison surfaces are constrained. This
+distinction prevents an implementation detail of predicate composition from
+artificially becoming the reported limiting operation.
+
+\subsubsection{Branch Conditions}
+
+Every comparison that contributes to a represented \texttt{if} condition is
+written in canonical form
+\begin{equation}
+    h(x)=a(x)-b(x)=0.
+    \label{eq:canonical_branch_surface}
+\end{equation}
+If $h(m)>0$, interval evaluation must prove
+$h(X(\rho))\subseteq[\varepsilon,\infty)$; if $h(m)<0$, it must prove
+$h(X(\rho))\subseteq(-\infty,-\varepsilon]$. Here $\varepsilon$ is the branch
+margin. A nominal point exactly on the switching surface is not assigned an
+arbitrary side and is therefore not positively certifiable. When the scalar
+boundary search reaches a strict branch surface, the accepted radius also
+receives a small inward clearance before the final whole-box replay.
+
+The resulting certificate is \emph{trace-preserving}: it proves safety for the
+bounded computation graph associated with the recorded execution while also
+proving that its tracked branch decisions remain stable. If a candidate box
+allows both branch outcomes, the system does not silently continue with the
+nominal path. It reduces the radius, refines the search, or reports that no
+positive region was certified.
+
+\subsection{Certification Outcomes and Evidence}
+
+The final result distinguishes boundary information from certification. The
+Interval Newton trace contains the tested radius intervals, midpoint values,
+margin and derivative enclosures, Newton images, subdivision depth, and the
+identified limiting constraint. These data explain where the region stops
+growing, but they do not by themselves establish that the whole box is safe.
+The authoritative acceptance record is the final verification result, which
+reports separate statuses for output targets, local operation domains,
+nonsmooth surfaces, branch surfaces, and user constraints.
+
+The system has three deliberate outcomes:
+\begin{enumerate}
+    \item \textbf{Positive verified region.} A radius
+    $\rho_{\mathrm{safe}}>0$ is returned only when the complete interval replay
+    proves all tracked conditions over $X(\rho_{\mathrm{safe}})$.
+
+    \item \textbf{Nominal point only.} The system may verify $X(0)$ while being
+    unable to establish any positive radius. This is reported explicitly and
+    is not presented as a nonzero trust region.
+
+    \item \textbf{Non-certification.} Unsupported semantics, stale or
+    inconsistent traces, a violated nominal constraint, unresolved interval
+    propagation, or failure of any final containment check produces no system
+    certificate. Non-certification does not claim that the program is unsafe;
+    it states that safety was not proved under the implemented model.
+\end{enumerate}
+
+The evidence remains connected to source locations and graph nodes, allowing a
+user to identify whether the limiting factor is an output bound, a denominator,
+a positive-domain boundary, a nonsmooth point, or a possible change of control
+flow. The local dependency-slice visualisation for a selected operation is a
+diagnostic explanation only; the reported system radius always comes from the
+global constraint set and the final whole-box verification.
+
+\subsubsection{Failure Diagnostics and Their Interpretation}
+
+Each unsuccessful run is classified at the earliest layer that cannot satisfy
+its data contract. Trace diagnostics identify unsupported syntax, calls,
+signatures, output structures, and exhausted loop or node budgets. Fidelity
+diagnostics report stale nominal inputs, malformed graph references, unknown
+operations, and source--graph output disagreement. Constraint diagnostics
+identify an infeasible nominal output, an invalid operation domain, a nominal
+kink, or a guard exactly on its switching surface. Search diagnostics record a
+zero-containing derivative, a non-contracting Newton image, exhausted
+subdivision, or a boundary outside the configured search interval. Final
+verification diagnostics report the failing category, graph node and source
+location, required set, computed enclosure, candidate radius, and any reduced
+radius that was retried.
+
+These records distinguish four logically different situations:
+\begin{enumerate}
+    \item \emph{unsupported model}: the program is outside the accepted
+          semantics, so no verification claim is formed;
+    \item \emph{nominal infeasibility}: $X(0)$ violates a stated obligation,
+          so even a point certificate is unavailable;
+    \item \emph{inconclusive analysis}: the property may be true, but the
+          available enclosure, contraction, or resource budget did not prove
+          it; and
+    \item \emph{verified only up to the search bound}: the configured upper
+          radius is safe, but no maximality statement follows beyond it.
+\end{enumerate}
+A numeric zero is therefore not, by itself, a certificate status. Likewise,
+``not certified'' is not a counterexample and must not be reported as proof of
+unsafety unless a concrete violating input has independently been established.
+
+\subsection{Scope of the Verified Claim}
+
+The certificate applies to supported operations represented in the bounded
+runtime computation graph. It is not a verifier for arbitrary Python semantics,
+unbounded loop behaviour, dynamic structures outside the trace, or code absent
+from the graph. The equal-radius result is conservative: unless the configured
+search has exhausted all larger radii, it proves that the reported box is safe
+but does not prove that no larger or anisotropic safe region exists.
+
+The claim also depends on the abstraction boundary stated in Section~
+\ref{subsec:verification_contract}. In particular, it does not prove bit-level
+equivalence to CPython for all perturbed inputs, the correctness of an external
+physical model, or freedom from implementation defects in the verifier itself.
+The use of tested \texttt{nextafter}-based endpoint expansion for
+transcendental functions is an audited enclosure strategy on the evaluation
+platform; it is not claimed as a platform-independent correctly rounded
+transcendental backend. These limitations restrict the strength and
+portability of the certificate but do not alter the reported experimental
+results.
+
+Within this scope, the proposed system provides a complete and explainable path
+from numerical source code to a verified neighbourhood. Its central design
+principle is that critical operations are made explicit as constraints, scalar
+Interval Newton is used to localise where those constraints may become active,
+and acceptance is reserved for an independent interval proof over the complete
+input box.
+
+\end{document}

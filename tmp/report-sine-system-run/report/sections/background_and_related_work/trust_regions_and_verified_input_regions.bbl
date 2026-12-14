@@ -1,0 +1,65 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Conn et~al.(2000)Conn, Gould, and Toint]{conn2000}
+Andrew~R. Conn, Nicholas I.~M. Gould, and Philippe~L. Toint.
+\newblock \emph{Trust Region Methods}.
+\newblock MOS-SIAM Series on Optimization. Society for Industrial and Applied
+  Mathematics, Philadelphia, PA, USA, 2000.
+\newblock ISBN 978-0-89871-460-9.
+\newblock \doi{10.1137/1.9780898719857}.
+\newblock URL \url{https://doi.org/10.1137/1.9780898719857}.
+
+\bibitem[Jaulin and Walter(1993)]{jaulin1993}
+Luc Jaulin and {\'E}ric Walter.
+\newblock Set inversion via interval analysis for nonlinear bounded-error
+  estimation.
+\newblock \emph{Automatica}, 29\penalty0 (4):\penalty0 1053--1064, 1993.
+\newblock \doi{10.1016/0005-1098(93)90106-4}.
+
+\bibitem[Jaulin et~al.(2001)Jaulin, Kieffer, Didrit, and Walter]{jaulin2001}
+Luc Jaulin, Michel Kieffer, Olivier Didrit, and {\'E}ric Walter.
+\newblock \emph{Applied Interval Analysis: With Examples in Parameter and State
+  Estimation, Robust Control and Robotics}.
+\newblock Springer, London, UK, 2001.
+\newblock ISBN 978-1-85233-219-8.
+\newblock \doi{10.1007/978-1-4471-0249-6}.
+\newblock URL \url{https://doi.org/10.1007/978-1-4471-0249-6}.
+
+\bibitem[Kr{\"a}mer et~al.(2022)Kr{\"a}mer, Blatter, Darulova, and
+  Ulbrich]{kramer2022}
+Jonas Kr{\"a}mer, Lionel Blatter, Eva Darulova, and Mattias Ulbrich.
+\newblock Inferring interval-valued floating-point preconditions.
+\newblock In Dana Fisman and Grigore Rosu, editors, \emph{Tools and Algorithms
+  for the Construction and Analysis of Systems}, volume 13243 of \emph{Lecture
+  Notes in Computer Science}, pages 303--321. Springer, 2022.
+\newblock \doi{10.1007/978-3-030-99524-9_16}.
+\newblock URL \url{https://doi.org/10.1007/978-3-030-99524-9_16}.
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2009.
+\newblock ISBN 978-0-89871-669-6.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\bibitem[Nocedal and Wright(2006)]{nocedal2006}
+J.~Nocedal and S.~J. Wright.
+\newblock \emph{Numerical Optimization}.
+\newblock Springer, New York, 2 edition, 2006.
+\newblock ISBN 978-0-387-30303-1.
+\newblock \doi{10.1007/978-0-387-40065-5}.
+
+\bibitem[Rump(2010)]{rump2010}
+Siegfried~M. Rump.
+\newblock Verification methods: Rigorous results using floating-point
+  arithmetic.
+\newblock \emph{Acta Numerica}, 19:\penalty0 287--449, 2010.
+\newblock \doi{10.1017/S096249291000005X}.
+
+\end{thebibliography}

@@ -1,0 +1,1852 @@
+{
+  "representation": "static_program",
+  "source": "def f(x, y):\n    if x + y >= 0:\n        return x*x + y*y - 5, x*y - 2\n    return x - y, x + y",
+  "entry_point": "f",
+  "input_names": [
+    "x",
+    "y"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "input",
+      "label": "y",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "y"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "y"
+      ],
+      "input_dependencies": [
+        "y"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        7,
+        2,
+        12,
+        "operation",
+        "+"
+      ],
+      "expression": "x + y",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "constant",
+      "label": "0",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        16,
+        2,
+        17,
+        "constant",
+        "0"
+      ],
+      "expression": "0",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s4",
+      "kind": "comparison",
+      "label": ">=",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        7,
+        2,
+        17,
+        "comparison",
+        ">="
+      ],
+      "expression": "x + y >= 0",
+      "comparison_index": 0,
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "operation",
+      "label": "*",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        15,
+        3,
+        18,
+        "operation",
+        "*"
+      ],
+      "expression": "x*x",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "operation",
+      "label": "*",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        21,
+        3,
+        24,
+        "operation",
+        "*"
+      ],
+      "expression": "y*y",
+      "data_input_dependencies": [
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        15,
+        3,
+        24,
+        "operation",
+        "+"
+      ],
+      "expression": "x*x + y*y",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "constant",
+      "label": "5",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        27,
+        3,
+        28,
+        "constant",
+        "5"
+      ],
+      "expression": "5",
+      "data_input_dependencies": [],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s9",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        15,
+        3,
+        28,
+        "operation",
+        "-"
+      ],
+      "expression": "x*x + y*y - 5",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "operation",
+      "label": "*",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        30,
+        3,
+        33,
+        "operation",
+        "*"
+      ],
+      "expression": "x*y",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "constant",
+      "label": "2",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        36,
+        3,
+        37,
+        "constant",
+        "2"
+      ],
+      "expression": "2",
+      "data_input_dependencies": [],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        30,
+        3,
+        37,
+        "operation",
+        "-"
+      ],
+      "expression": "x*y - 2",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "output",
+      "label": "return[0]",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        8,
+        3,
+        37,
+        "output",
+        "return[0]"
+      ],
+      "expression": "return x*x + y*y - 5, x*y - 2",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "output",
+      "label": "return[1]",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        8,
+        3,
+        37,
+        "output",
+        "return[1]"
+      ],
+      "expression": "return x*x + y*y - 5, x*y - 2",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s15",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        11,
+        4,
+        16,
+        "operation",
+        "-"
+      ],
+      "expression": "x - y",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s16",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        18,
+        4,
+        23,
+        "operation",
+        "+"
+      ],
+      "expression": "x + y",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s17",
+      "kind": "output",
+      "label": "return[0]",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        4,
+        4,
+        23,
+        "output",
+        "return[0]"
+      ],
+      "expression": "return x - y, x + y",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "id": "s18",
+      "kind": "output",
+      "label": "return[1]",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        4,
+        4,
+        23,
+        "output",
+        "return[1]"
+      ],
+      "expression": "return x - y, x + y",
+      "data_input_dependencies": [
+        "x",
+        "y"
+      ],
+      "input_dependencies": [
+        "x",
+        "y"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s4",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s3",
+      "target": "s4",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s0",
+      "target": "s5",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s0",
+      "target": "s5",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s4",
+      "target": "s5",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s1",
+      "target": "s6",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s6",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s4",
+      "target": "s6",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s5",
+      "target": "s7",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s6",
+      "target": "s7",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s4",
+      "target": "s7",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s4",
+      "target": "s8",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s9",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s8",
+      "target": "s9",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s4",
+      "target": "s9",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s0",
+      "target": "s10",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s10",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s4",
+      "target": "s10",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s4",
+      "target": "s11",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s10",
+      "target": "s12",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s11",
+      "target": "s12",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s4",
+      "target": "s12",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s9",
+      "target": "s13",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s13",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s12",
+      "target": "s14",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s14",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s0",
+      "target": "s15",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s15",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s4",
+      "target": "s15",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s0",
+      "target": "s16",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s16",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s4",
+      "target": "s16",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s15",
+      "target": "s17",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s17",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s16",
+      "target": "s18",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s18",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    }
+  ],
+  "outputs": [
+    "s13",
+    "s14",
+    "s17",
+    "s18"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x",
+        "y"
+      ],
+      "outputs": [
+        "s13",
+        "s14"
+      ],
+      "shape": [
+        2,
+        2
+      ],
+      "is_square": true,
+      "components": [
+        {
+          "index": 0,
+          "output": "s13",
+          "input_dependencies": [
+            "x",
+            "y"
+          ],
+          "data_input_dependencies": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "index": 1,
+          "output": "s14",
+          "input_dependencies": [
+            "x",
+            "y"
+          ],
+          "data_input_dependencies": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "input_names": [
+        "x",
+        "y"
+      ],
+      "outputs": [
+        "s17",
+        "s18"
+      ],
+      "shape": [
+        2,
+        2
+      ],
+      "is_square": true,
+      "components": [
+        {
+          "index": 0,
+          "output": "s17",
+          "input_dependencies": [
+            "x",
+            "y"
+          ],
+          "data_input_dependencies": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "index": 1,
+          "output": "s18",
+          "input_dependencies": [
+            "x",
+            "y"
+          ],
+          "data_input_dependencies": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {}
+}
+Graph construction completed. Graph has 15 nodes and 28 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def f(x, y):\n'
+           '    if x + y >= 0:\n'
+           '        return x*x + y*y - 5, x*y - 2\n'
+           '    return x - y, x + y',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 1.8,
+            'nominal_bounds': ['8106479329266893/4503599627370496',
+                               '8106479329266893/4503599627370496'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'input',
+            'label': 'y',
+            'value': 1.2,
+            'nominal_bounds': ['5404319552844595/4503599627370496',
+                               '5404319552844595/4503599627370496'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'y'],
+            'data_input_dependencies': ['y'],
+            'input_dependencies': ['y']},
+           {'id': 'n2',
+            'kind': 'operation',
+            'label': '+',
+            'value': 3,
+            'nominal_bounds': ['3', '3'],
+            'line': 2,
+            'expression': 'x + y',
+            'source_key': [2, 7, 2, 12, 'operation', '+'],
+            'data_input_dependencies': ['x', 'y'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n3',
+            'kind': 'constant',
+            'label': '0',
+            'value': 0,
+            'nominal_bounds': ['0', '0'],
+            'line': 2,
+            'expression': '0',
+            'source_key': [2, 16, 2, 17, 'constant', '0'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n4',
+            'kind': 'comparison',
+            'label': '>=',
+            'value': True,
+            'nominal_bounds': ['1', '1'],
+            'line': 2,
+            'expression': 'x + y >= 0',
+            'source_key': [2, 7, 2, 17, 'comparison', '>='],
+            'comparison_index': 0,
+            'data_input_dependencies': ['x', 'y'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n5',
+            'kind': 'operation',
+            'label': '*',
+            'value': 3.24,
+            'nominal_bounds': ['65715007115831415416180825873449/20282409603651670423947251286016',
+                               '65715007115831415416180825873449/20282409603651670423947251286016'],
+            'line': 3,
+            'expression': 'x*x',
+            'source_key': [3, 15, 3, 18, 'operation', '*'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n6',
+            'kind': 'operation',
+            'label': '*',
+            'value': 1.44,
+            'nominal_bounds': ['29206669829258403248756220714025/20282409603651670423947251286016',
+                               '29206669829258403248756220714025/20282409603651670423947251286016'],
+            'line': 3,
+            'expression': 'y*y',
+            'source_key': [3, 21, 3, 24, 'operation', '*'],
+            'data_input_dependencies': ['y'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n7',
+            'kind': 'operation',
+            'label': '+',
+            'value': 4.68,
+            'nominal_bounds': ['47460838472544909332468523293737/10141204801825835211973625643008',
+                               '47460838472544909332468523293737/10141204801825835211973625643008'],
+            'line': 3,
+            'expression': 'x*x + y*y',
+            'source_key': [3, 15, 3, 24, 'operation', '+'],
+            'data_input_dependencies': ['x', 'y'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n8',
+            'kind': 'constant',
+            'label': '5',
+            'value': 5,
+            'nominal_bounds': ['5', '5'],
+            'line': 3,
+            'expression': '5',
+            'source_key': [3, 27, 3, 28, 'constant', '5'],
+            'data_input_dependencies': [],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n9',
+            'kind': 'operation',
+            'label': '-',
+            'value': -0.31999999999999995,
+            'nominal_bounds': ['-3245185536584266727399604921303/10141204801825835211973625643008',
+                               '-3245185536584266727399604921303/10141204801825835211973625643008'],
+            'line': 3,
+            'expression': 'x*x + y*y - 5',
+            'source_key': [3, 15, 3, 28, 'operation', '-'],
+            'data_input_dependencies': ['x', 'y'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n10',
+            'kind': 'operation',
+            'label': '*',
+            'value': 2.16,
+            'nominal_bounds': ['43810004743887607575294107493335/20282409603651670423947251286016',
+                               '43810004743887607575294107493335/20282409603651670423947251286016'],
+            'line': 3,
+            'expression': 'x*y',
+            'source_key': [3, 30, 3, 33, 'operation', '*'],
+            'data_input_dependencies': ['x', 'y'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n11',
+            'kind': 'constant',
+            'label': '2',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 3,
+            'expression': '2',
+            'source_key': [3, 36, 3, 37, 'constant', '2'],
+            'data_input_dependencies': [],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n12',
+            'kind': 'operation',
+            'label': '-',
+            'value': 0.15999999999999998,
+            'nominal_bounds': ['3245185536584266727399604921303/20282409603651670423947251286016',
+                               '3245185536584266727399604921303/20282409603651670423947251286016'],
+            'line': 3,
+            'expression': 'x*y - 2',
+            'source_key': [3, 30, 3, 37, 'operation', '-'],
+            'data_input_dependencies': ['x', 'y'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n13',
+            'kind': 'output',
+            'label': 'return[0]',
+            'value': -0.31999999999999995,
+            'nominal_bounds': ['-3245185536584266727399604921303/10141204801825835211973625643008',
+                               '-3245185536584266727399604921303/10141204801825835211973625643008'],
+            'line': 3,
+            'expression': 'return x*x + y*y - 5, x*y - 2',
+            'source_key': [3, 8, 3, 37, 'output', 'return[0]'],
+            'data_input_dependencies': ['x', 'y'],
+            'input_dependencies': ['x', 'y']},
+           {'id': 'n14',
+            'kind': 'output',
+            'label': 'return[1]',
+            'value': 0.15999999999999998,
+            'nominal_bounds': ['3245185536584266727399604921303/20282409603651670423947251286016',
+                               '3245185536584266727399604921303/20282409603651670423947251286016'],
+            'line': 3,
+            'expression': 'return x*x + y*y - 5, x*y - 2',
+            'source_key': [3, 8, 3, 37, 'output', 'return[1]'],
+            'data_input_dependencies': ['x', 'y'],
+            'input_dependencies': ['x', 'y']}],
+ 'edges': [{'source': 'n0', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n2', 'kind': 'data', 'operand': 2},
+           {'source': 'n2', 'target': 'n4', 'kind': 'data', 'operand': 1},
+           {'source': 'n3', 'target': 'n4', 'kind': 'data', 'operand': 2},
+           {'source': 'n0', 'target': 'n5', 'kind': 'data', 'operand': 1},
+           {'source': 'n0', 'target': 'n5', 'kind': 'data', 'operand': 2},
+           {'source': 'n4', 'target': 'n5', 'kind': 'control', 'operand': None},
+           {'source': 'n1', 'target': 'n6', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n6', 'kind': 'data', 'operand': 2},
+           {'source': 'n4', 'target': 'n6', 'kind': 'control', 'operand': None},
+           {'source': 'n5', 'target': 'n7', 'kind': 'data', 'operand': 1},
+           {'source': 'n6', 'target': 'n7', 'kind': 'data', 'operand': 2},
+           {'source': 'n4', 'target': 'n7', 'kind': 'control', 'operand': None},
+           {'source': 'n4', 'target': 'n8', 'kind': 'control', 'operand': None},
+           {'source': 'n7', 'target': 'n9', 'kind': 'data', 'operand': 1},
+           {'source': 'n8', 'target': 'n9', 'kind': 'data', 'operand': 2},
+           {'source': 'n4', 'target': 'n9', 'kind': 'control', 'operand': None},
+           {'source': 'n0', 'target': 'n10', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n10', 'kind': 'data', 'operand': 2},
+           {'source': 'n4',
+            'target': 'n10',
+            'kind': 'control',
+            'operand': None},
+           {'source': 'n4',
+            'target': 'n11',
+            'kind': 'control',
+            'operand': None},
+           {'source': 'n10', 'target': 'n12', 'kind': 'data', 'operand': 1},
+           {'source': 'n11', 'target': 'n12', 'kind': 'data', 'operand': 2},
+           {'source': 'n4',
+            'target': 'n12',
+            'kind': 'control',
+            'operand': None},
+           {'source': 'n9', 'target': 'n13', 'kind': 'data', 'operand': 1},
+           {'source': 'n4',
+            'target': 'n13',
+            'kind': 'control',
+            'operand': None},
+           {'source': 'n12', 'target': 'n14', 'kind': 'data', 'operand': 1},
+           {'source': 'n4',
+            'target': 'n14',
+            'kind': 'control',
+            'operand': None}],
+ 'outputs': ['n13', 'n14'],
+ 'execution_path': [{'line': 2,
+                     'kind': 'if',
+                     'taken': True,
+                     'condition': 'n4',
+                     'branches': {'true': ['return (x * x + y * y - 5, x * y - '
+                                           '2)'],
+                                  'false': []},
+                     'branch_syntax': {'true': ["Return(value=Tuple(elts=[BinOp(left=BinOp(left=BinOp(left=Name(id='x', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=15, end_lineno=3, '
+                                                'end_col_offset=16), '
+                                                "op=Mult(), right=Name(id='x', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=17, end_lineno=3, '
+                                                'end_col_offset=18), lineno=3, '
+                                                'col_offset=15, end_lineno=3, '
+                                                'end_col_offset=18), op=Add(), '
+                                                "right=BinOp(left=Name(id='y', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=21, end_lineno=3, '
+                                                'end_col_offset=22), '
+                                                "op=Mult(), right=Name(id='y', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=23, end_lineno=3, '
+                                                'end_col_offset=24), lineno=3, '
+                                                'col_offset=21, end_lineno=3, '
+                                                'end_col_offset=24), lineno=3, '
+                                                'col_offset=15, end_lineno=3, '
+                                                'end_col_offset=24), op=Sub(), '
+                                                'right=Constant(value=5, '
+                                                'lineno=3, col_offset=27, '
+                                                'end_lineno=3, '
+                                                'end_col_offset=28), lineno=3, '
+                                                'col_offset=15, end_lineno=3, '
+                                                'end_col_offset=28), '
+                                                "BinOp(left=BinOp(left=Name(id='x', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=30, end_lineno=3, '
+                                                'end_col_offset=31), '
+                                                "op=Mult(), right=Name(id='y', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=32, end_lineno=3, '
+                                                'end_col_offset=33), lineno=3, '
+                                                'col_offset=30, end_lineno=3, '
+                                                'end_col_offset=33), op=Sub(), '
+                                                'right=Constant(value=2, '
+                                                'lineno=3, col_offset=36, '
+                                                'end_lineno=3, '
+                                                'end_col_offset=37), lineno=3, '
+                                                'col_offset=30, end_lineno=3, '
+                                                'end_col_offset=37)], '
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=15, end_lineno=3, '
+                                                'end_col_offset=37), lineno=3, '
+                                                'col_offset=8, end_lineno=3, '
+                                                'end_col_offset=37)'],
+                                       'false': []}}],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 1.8,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['8106479329266893/4503599627370496',
+                                         '8106479329266893/4503599627370496'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'input',
+                      'node_id': 'n1',
+                      'label': 'y',
+                      'value': 1.2,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['5404319552844595/4503599627370496',
+                                         '5404319552844595/4503599627370496'],
+                      'operands': []},
+                     {'sequence': 2,
+                      'event': 'operation',
+                      'node_id': 'n2',
+                      'label': '+',
+                      'value': 3,
+                      'line': 2,
+                      'expression': 'x + y',
+                      'nominal_bounds': ['3', '3'],
+                      'operands': ['n0', 'n1']},
+                     {'sequence': 3,
+                      'event': 'constant',
+                      'node_id': 'n3',
+                      'label': '0',
+                      'value': 0,
+                      'line': 2,
+                      'expression': '0',
+                      'nominal_bounds': ['0', '0'],
+                      'operands': []},
+                     {'sequence': 4,
+                      'event': 'comparison',
+                      'node_id': 'n4',
+                      'label': '>=',
+                      'value': True,
+                      'line': 2,
+                      'expression': 'x + y >= 0',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n2', 'n3']},
+                     {'sequence': 5,
+                      'event': 'branch',
+                      'condition_id': 'n4',
+                      'taken': True,
+                      'line': 2,
+                      'branch_type': 'if'},
+                     {'sequence': 6,
+                      'event': 'operation',
+                      'node_id': 'n5',
+                      'label': '*',
+                      'value': 3.24,
+                      'line': 3,
+                      'expression': 'x*x',
+                      'nominal_bounds': ['65715007115831415416180825873449/20282409603651670423947251286016',
+                                         '65715007115831415416180825873449/20282409603651670423947251286016'],
+                      'operands': ['n0', 'n0']},
+                     {'sequence': 7,
+                      'event': 'operation',
+                      'node_id': 'n6',
+                      'label': '*',
+                      'value': 1.44,
+                      'line': 3,
+                      'expression': 'y*y',
+                      'nominal_bounds': ['29206669829258403248756220714025/20282409603651670423947251286016',
+                                         '29206669829258403248756220714025/20282409603651670423947251286016'],
+                      'operands': ['n1', 'n1']},
+                     {'sequence': 8,
+                      'event': 'operation',
+                      'node_id': 'n7',
+                      'label': '+',
+                      'value': 4.68,
+                      'line': 3,
+                      'expression': 'x*x + y*y',
+                      'nominal_bounds': ['47460838472544909332468523293737/10141204801825835211973625643008',
+                                         '47460838472544909332468523293737/10141204801825835211973625643008'],
+                      'operands': ['n5', 'n6']},
+                     {'sequence': 9,
+                      'event': 'constant',
+                      'node_id': 'n8',
+                      'label': '5',
+                      'value': 5,
+                      'line': 3,
+                      'expression': '5',
+                      'nominal_bounds': ['5', '5'],
+                      'operands': []},
+                     {'sequence': 10,
+                      'event': 'operation',
+                      'node_id': 'n9',
+                      'label': '-',
+                      'value': -0.31999999999999995,
+                      'line': 3,
+                      'expression': 'x*x + y*y - 5',
+                      'nominal_bounds': ['-3245185536584266727399604921303/10141204801825835211973625643008',
+                                         '-3245185536584266727399604921303/10141204801825835211973625643008'],
+                      'operands': ['n7', 'n8']},
+                     {'sequence': 11,
+                      'event': 'operation',
+                      'node_id': 'n10',
+                      'label': '*',
+                      'value': 2.16,
+                      'line': 3,
+                      'expression': 'x*y',
+                      'nominal_bounds': ['43810004743887607575294107493335/20282409603651670423947251286016',
+                                         '43810004743887607575294107493335/20282409603651670423947251286016'],
+                      'operands': ['n0', 'n1']},
+                     {'sequence': 12,
+                      'event': 'constant',
+                      'node_id': 'n11',
+                      'label': '2',
+                      'value': 2,
+                      'line': 3,
+                      'expression': '2',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 13,
+                      'event': 'operation',
+                      'node_id': 'n12',
+                      'label': '-',
+                      'value': 0.15999999999999998,
+                      'line': 3,
+                      'expression': 'x*y - 2',
+                      'nominal_bounds': ['3245185536584266727399604921303/20282409603651670423947251286016',
+                                         '3245185536584266727399604921303/20282409603651670423947251286016'],
+                      'operands': ['n10', 'n11']},
+                     {'sequence': 14,
+                      'event': 'output',
+                      'node_id': 'n13',
+                      'label': 'return[0]',
+                      'value': -0.31999999999999995,
+                      'line': 3,
+                      'expression': 'return x*x + y*y - 5, x*y - 2',
+                      'nominal_bounds': ['-3245185536584266727399604921303/10141204801825835211973625643008',
+                                         '-3245185536584266727399604921303/10141204801825835211973625643008'],
+                      'operands': ['n9']},
+                     {'sequence': 15,
+                      'event': 'output',
+                      'node_id': 'n14',
+                      'label': 'return[1]',
+                      'value': 0.15999999999999998,
+                      'line': 3,
+                      'expression': 'return x*x + y*y - 5, x*y - 2',
+                      'nominal_bounds': ['3245185536584266727399604921303/20282409603651670423947251286016',
+                                         '3245185536584266727399604921303/20282409603651670423947251286016'],
+                      'operands': ['n12']}],
+ 'execution_steps': 21,
+ 'nominal_inputs': {'x': 1.8, 'y': 1.2},
+ 'entry_point': 'f',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x', 'y'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x', 'y'],
+                       'outputs': ['n13', 'n14'],
+                       'shape': [2, 2],
+                       'is_square': True,
+                       'components': [{'index': 0,
+                                       'output': 'n13',
+                                       'input_dependencies': ['x', 'y'],
+                                       'data_input_dependencies': ['x', 'y']},
+                                      {'index': 1,
+                                       'output': 'n14',
+                                       'input_dependencies': ['x', 'y'],
+                                       'data_input_dependencies': ['x',
+                                                                   'y']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-4',
+  'node_id': 'n4',
+  'operation': '>=',
+  'operation_type': 'Branch',
+  'operation_expression': 'x + y >= 0',
+  'b_i': 'x + y - 0',
+  'V_i': 'sgn((x + y)(X) - (0)(X)) = sgn((x + y)(m) - (0)(m))',
+  'C_i': ('x + y >= 0',
+          'Branch',
+          'x + y - 0',
+          'sgn((x + y)(X) - (0)(X)) = sgn((x + y)(m) - (0)(m))'),
+  'line': 2,
+  'operand_node_ids': ['n2', 'n3'],
+  'boundaries': [{'expression': 'n2 - n3',
+                  'operand_node_ids': ['n2', 'n3'],
+                  'relation': '= 0',
+                  'note': 'Candidate selector/comparison surface.',
+                  'boundary_function': 'x + y',
+                  'boundary_equation': 'x + y = 0',
+                  'variables': ['x', 'y'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x + y',
+                  'arithmetic_boundary_equation': 'x + y = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The truth/comparison test is away from its '
+                          'switching surface.',
+  'boundary_functions': ['x + y'],
+  'boundary_equations': ['x + y = 0'],
+  'variables': ['x', 'y'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x + y ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x + y
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+2. Midpoint vector m = mid(X):
+[ 9/5 ]
+[ 6/5 ]
+3. Function result matrix g(m):
+[ [3, 3] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x, y
+1. Initial interval vector X_0:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+2. Midpoint vector m = mid(X):
+[ 9/5 ]
+[ 6/5 ]
+3. Function result matrix F(m):
+[ [-8/25, -8/25] ]
+[ [4/25, 4/25]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [16/5, 4]  [2, 14/5] ]
+[ [1, 7/5]   [8/5, 2]  ]
+5. Matrix inverse enclosure V(X):
+[ [4/15, 5/3]   [-7/3, -1/3] ]
+[ [-7/6, -1/6]  [8/15, 10/3] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [16/5, 4]  [2, 14/5] ]
+[ [1, 7/5]   [8/5, 2]  ]
+-F(m) =
+[ [8/25, 8/25]   ]
+[ [-4/25, -4/25] ]
+m =
+[ 9/5 ]
+[ 6/5 ]
+With values: N(X) = ['9/5', '6/5'] - [['[4/15, 5/3]', '[-7/3, -1/3]'], ['[-7/6, -1/6]', '[8/15, 10/3]']] * ['[-8/25, -8/25]', '[4/25, 4/25]']
+Matrix product V(X) F(m):
+[ [-68/75, -52/375] ]
+[ [52/375, 68/75]   ]
+Enclosed correction s:
+[ [52/375, 68/75]   ]
+[ [-68/75, -52/375] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2706666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000] ]
+[ [293333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000 ]
+[ 1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [969333333333333333333333333333333333333333333333333333333333/250000000000000000000000000000000000000000000000000000000000, 4]  [2, 530666666666666666666666666666666666666666666666666666666667/250000000000000000000000000000000000000000000000000000000000] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [323111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000, 250000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]  [-58962962962962962962962962962962962962962962962962962962963/146222222222222222222222222222222222222222222222222222222222, -1/3]                                                                                                                      ]
+[ [-58962962962962962962962962962962962962962962962962962962963/292444444444444444444444444444444444444444444444444444444444, -1/6]                                                                                                                        [323111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [969333333333333333333333333333333333333333333333333333333333/250000000000000000000000000000000000000000000000000000000000, 4]  [2, 530666666666666666666666666666666666666666666666666666666667/250000000000000000000000000000000000000000000000000000000000] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]     ]
+[ [-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000 ]
+[ 1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000', '1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000'] - [['[323111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000, 250000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]', '[-58962962962962962962962962962962962962962962962962962962963/146222222222222222222222222222222222222222222222222222222222, -1/3]'], ['[-58962962962962962962962962962962962962962962962962962962963/292444444444444444444444444444444444444444444444444444444444, -1/6]', '[323111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]']] * ['[-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 1001954256895193065405831363278171788810086682427107959022853/500000000000000000000000000000000000000000000000000000000000] ]
+[ [498045743104806934594168636721828211189913317572892040977147/500000000000000000000000000000000000000000000000000000000000, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000 ]
+[ 200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [199845181945679012345679012345679012345679012345679012345679/50000000000000000000000000000000000000000000000000000000000, 4]   [2, 100154818054320987654320987654320987654320987654320987654321/50000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [199845181945679012345679012345679012345679012345679012345679/600000000000000000000000000000000000000000000000000000000000, 50000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]  [-100154818054320987654320987654320987654320987654320987654321/299071091674074074074074074074074074074074074074074074074074, -1/3]                                                                                                                     ]
+[ [-100154818054320987654320987654320987654320987654320987654321/598142183348148148148148148148148148148148148148148148148148, -1/6]                                                                                                                     [199845181945679012345679012345679012345679012345679012345679/300000000000000000000000000000000000000000000000000000000000, 100000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [199845181945679012345679012345679012345679012345679012345679/50000000000000000000000000000000000000000000000000000000000, 4]   [2, 100154818054320987654320987654320987654320987654320987654321/50000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000 ]
+[ 200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000', '200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000'] - [['[199845181945679012345679012345679012345679012345679012345679/600000000000000000000000000000000000000000000000000000000000, 50000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]', '[-100154818054320987654320987654320987654320987654320987654321/299071091674074074074074074074074074074074074074074074074074, -1/3]'], ['[-100154818054320987654320987654320987654320987654320987654321/598142183348148148148148148148148148148148148148148148148148, -1/6]', '[199845181945679012345679012345679012345679012345679012345679/300000000000000000000000000000000000000000000000000000000000, 100000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]']] * ['[-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2000002203638440436947970071147550475377457184022587559334721/1000000000000000000000000000000000000000000000000000000000000] ]
+[ [999997796361559563052029928852449524622542815977412440665279/1000000000000000000000000000000000000000000000000000000000000, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 4 ---
+Current interval vector X:
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000 ]
+[ 2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1999999001616317065373913648367774911357359832355175206027887/500000000000000000000000000000000000000000000000000000000000, 4]   [2, 1000000998383682934626086351632225088642640167644824793972113/500000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [666666333872105688457971216122591637119119944118391735342629/2000000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]  [-111111222042631437180676261292469454293626685293869421552457/333332667744211376915942432245183274238239888236783470685258, -1/3]                                                                                                                        ]
+[ [-111111222042631437180676261292469454293626685293869421552457/666665335488422753831884864490366548476479776473566941370516, -1/6]                                                                                                                        [666666333872105688457971216122591637119119944118391735342629/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [1999999001616317065373913648367774911357359832355175206027887/500000000000000000000000000000000000000000000000000000000000, 4]   [2, 1000000998383682934626086351632225088642640167644824793972113/500000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000 ]
+[ 2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000', '2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000'] - [['[666666333872105688457971216122591637119119944118391735342629/2000000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]', '[-111111222042631437180676261292469454293626685293869421552457/333332667744211376915942432245183274238239888236783470685258, -1/3]'], ['[-111111222042631437180676261292469454293626685293869421552457/666665335488422753831884864490366548476479776473566941370516, -1/6]', '[666666333872105688457971216122591637119119944118391735342629/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]']] * ['[-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [99999999999979233962930868091940128211543554057334545171383/50000000000000000000000000000000000000000000000000000000000, 1000000000000456853777509559983691085280853744988599191674289/500000000000000000000000000000000000000000000000000000000000] ]
+[ [499999999999543146222490440016308914719146255011400808325711/500000000000000000000000000000000000000000000000000000000000, 50000000000020766037069131908059871788456445942665454828617/50000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [99999999999979233962930868091940128211543554057334545171383/50000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 50000000000020766037069131908059871788456445942665454828617/50000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x + y
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+2. Midpoint vector m = mid(X):
+[ 9/5 ]
+[ 6/5 ]
+3. Function result matrix g(m):
+[ [3, 3] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x, y
+1. Initial interval vector X_0:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+2. Midpoint vector m = mid(X):
+[ 9/5 ]
+[ 6/5 ]
+3. Function result matrix F(m):
+[ [-8/25, -8/25] ]
+[ [4/25, 4/25]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [16/5, 4]  [2, 14/5] ]
+[ [1, 7/5]   [8/5, 2]  ]
+5. Matrix inverse enclosure V(X):
+[ [4/15, 5/3]   [-7/3, -1/3] ]
+[ [-7/6, -1/6]  [8/15, 10/3] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [16/5, 4]  [2, 14/5] ]
+[ [1, 7/5]   [8/5, 2]  ]
+-F(m) =
+[ [8/25, 8/25]   ]
+[ [-4/25, -4/25] ]
+m =
+[ 9/5 ]
+[ 6/5 ]
+With values: N(X) = ['9/5', '6/5'] - [['[4/15, 5/3]', '[-7/3, -1/3]'], ['[-7/6, -1/6]', '[8/15, 10/3]']] * ['[-8/25, -8/25]', '[4/25, 4/25]']
+Matrix product V(X) F(m):
+[ [-68/75, -52/375] ]
+[ [52/375, 68/75]   ]
+Enclosed correction s:
+[ [52/375, 68/75]   ]
+[ [-68/75, -52/375] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2706666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000] ]
+[ [293333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000 ]
+[ 1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [969333333333333333333333333333333333333333333333333333333333/250000000000000000000000000000000000000000000000000000000000, 4]  [2, 530666666666666666666666666666666666666666666666666666666667/250000000000000000000000000000000000000000000000000000000000] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [323111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000, 250000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]  [-58962962962962962962962962962962962962962962962962962962963/146222222222222222222222222222222222222222222222222222222222, -1/3]                                                                                                                      ]
+[ [-58962962962962962962962962962962962962962962962962962962963/292444444444444444444444444444444444444444444444444444444444, -1/6]                                                                                                                        [323111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [969333333333333333333333333333333333333333333333333333333333/250000000000000000000000000000000000000000000000000000000000, 4]  [2, 530666666666666666666666666666666666666666666666666666666667/250000000000000000000000000000000000000000000000000000000000] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]     ]
+[ [-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000 ]
+[ 1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000', '1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000'] - [['[323111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000, 250000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]', '[-58962962962962962962962962962962962962962962962962962962963/146222222222222222222222222222222222222222222222222222222222, -1/3]'], ['[-58962962962962962962962962962962962962962962962962962962963/292444444444444444444444444444444444444444444444444444444444, -1/6]', '[323111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]']] * ['[-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 1001954256895193065405831363278171788810086682427107959022853/500000000000000000000000000000000000000000000000000000000000] ]
+[ [498045743104806934594168636721828211189913317572892040977147/500000000000000000000000000000000000000000000000000000000000, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000 ]
+[ 200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [199845181945679012345679012345679012345679012345679012345679/50000000000000000000000000000000000000000000000000000000000, 4]   [2, 100154818054320987654320987654320987654320987654320987654321/50000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [199845181945679012345679012345679012345679012345679012345679/600000000000000000000000000000000000000000000000000000000000, 50000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]  [-100154818054320987654320987654320987654320987654320987654321/299071091674074074074074074074074074074074074074074074074074, -1/3]                                                                                                                     ]
+[ [-100154818054320987654320987654320987654320987654320987654321/598142183348148148148148148148148148148148148148148148148148, -1/6]                                                                                                                     [199845181945679012345679012345679012345679012345679012345679/300000000000000000000000000000000000000000000000000000000000, 100000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [199845181945679012345679012345679012345679012345679012345679/50000000000000000000000000000000000000000000000000000000000, 4]   [2, 100154818054320987654320987654320987654320987654320987654321/50000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000 ]
+[ 200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000', '200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000'] - [['[199845181945679012345679012345679012345679012345679012345679/600000000000000000000000000000000000000000000000000000000000, 50000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]', '[-100154818054320987654320987654320987654320987654320987654321/299071091674074074074074074074074074074074074074074074074074, -1/3]'], ['[-100154818054320987654320987654320987654320987654320987654321/598142183348148148148148148148148148148148148148148148148148, -1/6]', '[199845181945679012345679012345679012345679012345679012345679/300000000000000000000000000000000000000000000000000000000000, 100000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]']] * ['[-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2000002203638440436947970071147550475377457184022587559334721/1000000000000000000000000000000000000000000000000000000000000] ]
+[ [999997796361559563052029928852449524622542815977412440665279/1000000000000000000000000000000000000000000000000000000000000, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 4 ---
+Current interval vector X:
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000 ]
+[ 2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1999999001616317065373913648367774911357359832355175206027887/500000000000000000000000000000000000000000000000000000000000, 4]   [2, 1000000998383682934626086351632225088642640167644824793972113/500000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [666666333872105688457971216122591637119119944118391735342629/2000000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]  [-111111222042631437180676261292469454293626685293869421552457/333332667744211376915942432245183274238239888236783470685258, -1/3]                                                                                                                        ]
+[ [-111111222042631437180676261292469454293626685293869421552457/666665335488422753831884864490366548476479776473566941370516, -1/6]                                                                                                                        [666666333872105688457971216122591637119119944118391735342629/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [1999999001616317065373913648367774911357359832355175206027887/500000000000000000000000000000000000000000000000000000000000, 4]   [2, 1000000998383682934626086351632225088642640167644824793972113/500000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000 ]
+[ 2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000', '2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000'] - [['[666666333872105688457971216122591637119119944118391735342629/2000000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]', '[-111111222042631437180676261292469454293626685293869421552457/333332667744211376915942432245183274238239888236783470685258, -1/3]'], ['[-111111222042631437180676261292469454293626685293869421552457/666665335488422753831884864490366548476479776473566941370516, -1/6]', '[666666333872105688457971216122591637119119944118391735342629/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]']] * ['[-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [99999999999979233962930868091940128211543554057334545171383/50000000000000000000000000000000000000000000000000000000000, 1000000000000456853777509559983691085280853744988599191674289/500000000000000000000000000000000000000000000000000000000000] ]
+[ [499999999999543146222490440016308914719146255011400808325711/500000000000000000000000000000000000000000000000000000000000, 50000000000020766037069131908059871788456445942665454828617/50000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [99999999999979233962930868091940128211543554057334545171383/50000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 50000000000020766037069131908059871788456445942665454828617/50000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x + y
+Variable order: x, y
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+2. Midpoint vector m = mid(X):
+[ 9/5 ]
+[ 6/5 ]
+3. Function result matrix g(m):
+[ [3, 3] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x, y
+1. Initial interval vector X_0:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [8/5, 2] ]
+[ [1, 7/5] ]
+2. Midpoint vector m = mid(X):
+[ 9/5 ]
+[ 6/5 ]
+3. Function result matrix F(m):
+[ [-8/25, -8/25] ]
+[ [4/25, 4/25]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [16/5, 4]  [2, 14/5] ]
+[ [1, 7/5]   [8/5, 2]  ]
+5. Matrix inverse enclosure V(X):
+[ [4/15, 5/3]   [-7/3, -1/3] ]
+[ [-7/6, -1/6]  [8/15, 10/3] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [16/5, 4]  [2, 14/5] ]
+[ [1, 7/5]   [8/5, 2]  ]
+-F(m) =
+[ [8/25, 8/25]   ]
+[ [-4/25, -4/25] ]
+m =
+[ 9/5 ]
+[ 6/5 ]
+With values: N(X) = ['9/5', '6/5'] - [['[4/15, 5/3]', '[-7/3, -1/3]'], ['[-7/6, -1/6]', '[8/15, 10/3]']] * ['[-8/25, -8/25]', '[4/25, 4/25]']
+Matrix product V(X) F(m):
+[ [-68/75, -52/375] ]
+[ [52/375, 68/75]   ]
+Enclosed correction s:
+[ [52/375, 68/75]   ]
+[ [-68/75, -52/375] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2706666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000] ]
+[ [293333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000 ]
+[ 1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [969333333333333333333333333333333333333333333333333333333333/250000000000000000000000000000000000000000000000000000000000, 4]  [2, 530666666666666666666666666666666666666666666666666666666667/250000000000000000000000000000000000000000000000000000000000] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [323111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000, 250000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]  [-58962962962962962962962962962962962962962962962962962962963/146222222222222222222222222222222222222222222222222222222222, -1/3]                                                                                                                      ]
+[ [-58962962962962962962962962962962962962962962962962962962963/292444444444444444444444444444444444444444444444444444444444, -1/6]                                                                                                                        [323111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [969333333333333333333333333333333333333333333333333333333333/250000000000000000000000000000000000000000000000000000000000, 4]  [2, 530666666666666666666666666666666666666666666666666666666667/250000000000000000000000000000000000000000000000000000000000] ]
+[ [1, 530666666666666666666666666666666666666666666666666666666667/500000000000000000000000000000000000000000000000000000000000]  [969333333333333333333333333333333333333333333333333333333333/500000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]     ]
+[ [-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000 ]
+[ 1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['1969333333333333333333333333333333333333333333333333333333333/1000000000000000000000000000000000000000000000000000000000000', '1030666666666666666666666666666666666666666666666666666666667/1000000000000000000000000000000000000000000000000000000000000'] - [['[323111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000, 250000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]', '[-58962962962962962962962962962962962962962962962962962962963/146222222222222222222222222222222222222222222222222222222222, -1/3]'], ['[-58962962962962962962962962962962962962962962962962962962963/292444444444444444444444444444444444444444444444444444444444, -1/6]', '[323111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/657999999999999999999999999999999999999999999999999999999999]']] * ['[-29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 29726222222222222222222222222222222222222222222222222222222535111111111111111111111111111111111111111111111111111111111/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-15166979160493827160493827160493827160493827160493827160493990106271604938271604938271604938271604938271604938271604938249679012345679012345679012345679012345679012345679012345679/438666666666666666666666666666666666666666666666666666666666000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -14559243061728395061728395061728395061728395061728395061728545004839506172839506172839506172839506172839506172839506172750320987654320987654320987654320987654320987654320987654321/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 1001954256895193065405831363278171788810086682427107959022853/500000000000000000000000000000000000000000000000000000000000] ]
+[ [498045743104806934594168636721828211189913317572892040977147/500000000000000000000000000000000000000000000000000000000000, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000 ]
+[ 200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [199845181945679012345679012345679012345679012345679012345679/50000000000000000000000000000000000000000000000000000000000, 4]   [2, 100154818054320987654320987654320987654320987654320987654321/50000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [199845181945679012345679012345679012345679012345679012345679/600000000000000000000000000000000000000000000000000000000000, 50000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]  [-100154818054320987654320987654320987654320987654320987654321/299071091674074074074074074074074074074074074074074074074074, -1/3]                                                                                                                     ]
+[ [-100154818054320987654320987654320987654320987654320987654321/598142183348148148148148148148148148148148148148148148148148, -1/6]                                                                                                                     [199845181945679012345679012345679012345679012345679012345679/300000000000000000000000000000000000000000000000000000000000, 100000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [199845181945679012345679012345679012345679012345679012345679/50000000000000000000000000000000000000000000000000000000000, 4]   [2, 100154818054320987654320987654320987654320987654320987654321/50000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 100154818054320987654320987654320987654320987654320987654321/100000000000000000000000000000000000000000000000000000000000]  [199845181945679012345679012345679012345679012345679012345679/100000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000 ]
+[ 200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['399845181945679012345679012345679012345679012345679012345679/200000000000000000000000000000000000000000000000000000000000', '200154818054320987654320987654320987654320987654320987654321/200000000000000000000000000000000000000000000000000000000000'] - [['[199845181945679012345679012345679012345679012345679012345679/600000000000000000000000000000000000000000000000000000000000, 50000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]', '[-100154818054320987654320987654320987654320987654320987654321/299071091674074074074074074074074074074074074074074074074074, -1/3]'], ['[-100154818054320987654320987654320987654320987654320987654321/598142183348148148148148148148148148148148148148148148148148, -1/6]', '[199845181945679012345679012345679012345679012345679012345679/300000000000000000000000000000000000000000000000000000000000, 100000000000000000000000000000000000000000000000000000000000/149535545837037037037037037037037037037037037037037037037037]']] * ['[-30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 30939642234253794580094497789971040999847584209724127419603135942611675049535131839658588629782045419905502210028959/40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-9286682685488233001833659001424429052331303004472744857849494970045545181529913424067770458056491689576077118626526745192528200144136414013973329118378145457350863030891481839/11962843666962962962962962962962962962962962962962962962962960000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -9277102655064043746223039672558195547577247521361731593912386595521459848191165679727382719812735562367224207390848654807471799855863585986026670881621854542649136969108518161/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2000002203638440436947970071147550475377457184022587559334721/1000000000000000000000000000000000000000000000000000000000000] ]
+[ [999997796361559563052029928852449524622542815977412440665279/1000000000000000000000000000000000000000000000000000000000000, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.
+
+--- Iteration 4 ---
+Current interval vector X:
+[ [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000 ]
+[ 2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix F(m):
+[ [-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [1999999001616317065373913648367774911357359832355175206027887/500000000000000000000000000000000000000000000000000000000000, 4]   [2, 1000000998383682934626086351632225088642640167644824793972113/500000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+5. Matrix inverse enclosure V(X):
+[ [666666333872105688457971216122591637119119944118391735342629/2000000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]  [-111111222042631437180676261292469454293626685293869421552457/333332667744211376915942432245183274238239888236783470685258, -1/3]                                                                                                                        ]
+[ [-111111222042631437180676261292469454293626685293869421552457/666665335488422753831884864490366548476479776473566941370516, -1/6]                                                                                                                        [666666333872105688457971216122591637119119944118391735342629/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661] ]
+5. Substituted calculation: N(X) = m - V(X) F(m).
+J(X) =
+[ [1999999001616317065373913648367774911357359832355175206027887/500000000000000000000000000000000000000000000000000000000000, 4]   [2, 1000000998383682934626086351632225088642640167644824793972113/500000000000000000000000000000000000000000000000000000000000]  ]
+[ [1, 1000000998383682934626086351632225088642640167644824793972113/1000000000000000000000000000000000000000000000000000000000000]  [1999999001616317065373913648367774911357359832355175206027887/1000000000000000000000000000000000000000000000000000000000000, 2] ]
+-F(m) =
+[ [1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+m =
+[ 3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000 ]
+[ 2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000 ]
+With values: N(X) = ['3999999001616317065373913648367774911357359832355175206027887/2000000000000000000000000000000000000000000000000000000000000', '2000000998383682934626086351632225088642640167644824793972113/2000000000000000000000000000000000000000000000000000000000000'] - [['[666666333872105688457971216122591637119119944118391735342629/2000000000000000000000000000000000000000000000000000000000000, 500000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]', '[-111111222042631437180676261292469454293626685293869421552457/333332667744211376915942432245183274238239888236783470685258, -1/3]'], ['[-111111222042631437180676261292469454293626685293869421552457/666665335488422753831884864490366548476479776473566941370516, -1/6]', '[666666333872105688457971216122591637119119944118391735342629/1000000000000000000000000000000000000000000000000000000000000, 1000000000000000000000000000000000000000000000000000000000000/1499997004848951196121740945103324734072079497065525618083661]']] * ['[-1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]', '[1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996766369099273822595272806666308803662962088255899947924085372883880107350842903462074354401753080022059778315231/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]']
+Matrix product V(X) F(m):
+[ [-1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+[ [1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+Enclosed correction s:
+[ [1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]   ]
+[ [-1996767033612261003039925952898408842666047763310145029304188697931127771068601317017061042634523603564948638185912698245784693041661500192591941959566517449602105199845717701/3999992012930536522991309186942199290858878658841401648223096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -1996765704586286642150619660434208764659876413201654866543982047836632443633084489907087666168982556479170918444549301754215306958338499807408058040433482550397894800154282299/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+5. Final Newton interval vector N(X) = m - V(X) F(m):
+[ [99999999999979233962930868091940128211543554057334545171383/50000000000000000000000000000000000000000000000000000000000, 1000000000000456853777509559983691085280853744988599191674289/500000000000000000000000000000000000000000000000000000000000] ]
+[ [499999999999543146222490440016308914719146255011400808325711/500000000000000000000000000000000000000000000000000000000000, 50000000000020766037069131908059871788456445942665454828617/50000000000000000000000000000000000000000000000000000000000]  ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [99999999999979233962930868091940128211543554057334545171383/50000000000000000000000000000000000000000000000000000000000, 2] ]
+[ [1, 50000000000020766037069131908059871788456445942665454828617/50000000000000000000000000000000000000000000000000000000000] ]
+Root existence proved: EXACT_PROJECTED_ROOT; uniqueness follows from verified Jacobian regularity.

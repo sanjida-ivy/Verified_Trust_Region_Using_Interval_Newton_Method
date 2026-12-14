@@ -1,0 +1,180 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+
+\subsubsection{Multilayer Perceptron Classifier}
+\label{sec:mlp_simulation_case}
+
+This case study considers a feed-forward multilayer perceptron (MLP) with four
+inputs, two ReLU hidden layers of sizes six and five, and a three-class softmax
+output.  Unlike the recurrent examples, it has no loop to unroll: one forward
+pass already forms a DAG.  The program returns the largest class probability,
+not the integer class label.
+
+\paragraph{Model and nominal evaluation.}
+With fixed weights and biases stored directly in the Python expressions, the
+network can be written compactly as
+\begin{align}
+ \mathbf z^{(1)}&=W_1\mathbf x+\mathbf b_1,
+ &\mathbf h^{(1)}&=\max(0,\mathbf z^{(1)}),\\
+ \mathbf z^{(2)}&=W_2\mathbf h^{(1)}+\mathbf b_2,
+ &\mathbf h^{(2)}&=\max(0,\mathbf z^{(2)}),\\
+ \mathbf s&=W_3\mathbf h^{(2)}+\mathbf b_3,
+ &p_i&=\frac{\exp(s_i)}{\sum_{j=1}^{3}\exp(s_j)}.
+ \label{eq:mlp_model}
+\end{align}
+The nested comparisons return
+\begin{equation}
+ y=\max(p_1,p_2,p_3).
+ \label{eq:mlp_return}
+\end{equation}
+For the nominal input
+\begin{equation}
+ \mathbf x^ast=(0.65,0.55,0.70,0.40),
+\end{equation}
+the two preactivation vectors are
+\begin{align}
+ \mathbf z^{(1)}&=(0.900,0.030,0.860,0.415,0.260,0.435),\\
+ \mathbf z^{(2)}&=(1.4565,-0.1150,0.0550,0.6175,0.7310).
+\end{align}
+The output scores and probabilities are
+\begin{align}
+ \mathbf s&=(1.91435,-0.65990,1.46935),\\
+ \mathbf p&=(0.582399230519,0.044385204222,0.373215565259).
+\end{align}
+Both nominal comparisons select $p_1$, and therefore
+\begin{equation}
+ y^ast=p_1=0.582399230518967.
+ \label{eq:mlp_nominal_output}
+\end{equation}
+
+\paragraph{Forward-pass DAG.}
+The controlled interpreter converted the program exactly and reproduced the
+Python output within the semantic comparison tolerance.  The resulting graph
+contains 206 nodes.  Figure~\ref{fig:mlp_forward_dag} groups repeated affine
+operations into layer-level nodes while retaining the operations that matter
+for certification.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+ >=Latex,
+ box/.style={draw,rounded corners,align=center,minimum height=8mm,
+             minimum width=17mm,inner sep=3pt,font=\small},
+ critical/.style={box,double},
+ decision/.style={draw,diamond,aspect=2.0,align=center,inner sep=1.5pt,
+                  font=\small},
+ flow/.style={->,thick,shorten >=1pt}
+]
+\node[box] (x) at (0,0) {$\mathbf x\in\mathbb R^4$};
+\node[box] (a1) at (2.1,0) {$W_1\mathbf x+\mathbf b_1$};
+\node[critical] (r1) at (4.5,0) {six ReLUs\\$\mathbf h^{(1)}$};
+\node[box] (a2) at (6.9,0) {$W_2\mathbf h^{(1)}+\mathbf b_2$};
+\node[critical] (r2) at (9.4,0) {five ReLUs\\$\mathbf h^{(2)}$};
+\node[box] (score) at (11.8,0) {three scores\\$\mathbf s$};
+\node[box] (exp) at (11.8,-1.45) {$e^{s_1},e^{s_2},e^{s_3}$};
+\node[box] (den) at (9.4,-1.45) {$D=\sum_i e^{s_i}$};
+\node[critical] (prob) at (6.9,-1.45) {$p_i=e^{s_i}/D$};
+\node[decision] (cmp) at (4.3,-1.45) {$p_1\ge p_2$\\$p_1\ge p_3$};
+\node[box] (out) at (1.5,-1.45) {$y=p_1$};
+\draw[flow] (x) -- (a1);
+\draw[flow] (a1) -- (r1);
+\draw[flow] (r1) -- (a2);
+\draw[flow] (a2) -- (r2);
+\draw[flow] (r2) -- (score);
+\draw[flow] (score) -- (exp);
+\draw[flow] (exp) -- (den);
+\draw[flow] (den) -- (prob);
+\draw[flow] (prob) -- (cmp);
+\draw[flow] (cmp) -- (out);
+\end{tikzpicture}
+}
+\caption{Layer-level DAG of the MLP forward pass.  Double borders identify
+the ReLU selector surfaces and softmax divisions that contribute explicit
+certification constraints.}
+\label{fig:mlp_forward_dag}
+\end{figure}
+
+\paragraph{Critical operations and path constraints.}
+The eleven source expressions $\max(0,z)$ are ReLU operations.  Although each
+is defined for all real $z$, it is nondifferentiable at $z=0$.  The verifier
+therefore requires every preactivation interval to remain on its nominal side
+of zero.  The exponential nodes have no finite-real domain boundary.  The
+three softmax divisions each record the rule $0\notin D(X(\rho))$; here
+$D=\sum_i\exp(s_i)$ is positive at the nominal point and remains explicitly
+checked during interval propagation.  Finally, preservation of the selected
+class requires
+\begin{equation}
+ \inf(P_1-P_2)\ge0,
+ \qquad
+ \inf(P_1-P_3)\ge0.
+ \label{eq:mlp_branch_constraints}
+\end{equation}
+Together with the configured output target
+\begin{equation}
+ Y=[0.291199615259,0.873598845778],
+\end{equation}
+these rules produce 17 tracked constraints: eleven ReLU boundaries, three
+division-domain rules, two branch surfaces, and one output constraint.
+
+\paragraph{Certified trust region.}
+The limiting record is \texttt{max\_9 lower}.  In source terms, this is the
+second-layer unit
+\begin{equation}
+ h_{23}=\max(0,z_{23}),
+ \qquad z_{23}^\ast=0.055,
+\end{equation}
+whose preactivation is the closest active ReLU surface under the coupled input
+box.  Since the interval derivative of the nonsmooth boundary contains zero,
+the implementation cannot apply an ordinary Newton division; subdivision
+instead localises the candidate enclosure
+\begin{equation}
+ \rho_{\mathrm{boundary}}
+ \in[0.008275985718,0.008277893066].
+\end{equation}
+Complete interval-forward verification accepts
+\begin{equation}
+ \boxed{\rho_{\mathrm{safe}}=0.00827598571777}.
+ \label{eq:mlp_safe_radius}
+\end{equation}
+The certified equal-radius box is
+\begin{equation}
+\begin{aligned}
+ x_1&\in[0.641724014282,0.658275985718],\\
+ x_2&\in[0.541724014282,0.558275985718],\\
+ x_3&\in[0.691724014282,0.708275985718],\\
+ x_4&\in[0.391724014282,0.408275985718].
+\end{aligned}
+\end{equation}
+Output containment, division domains, both class comparisons, and the complete
+closed-box check all pass.  The result therefore certifies that the network
+continues to select the first probability throughout this box while avoiding
+every recorded ReLU kink.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Case-study item} & \textbf{Verified result}\\
+\midrule
+Nominal input & $(0.65,0.55,0.70,0.40)$\\
+Nominal probabilities & $(0.5823992,0.0443852,0.3732156)$\\
+Returned value & $0.582399230518967$\\
+Runtime graph & 206 nodes; exact conversion\\
+Tracked constraints & 17\\
+Critical operations & 11 ReLUs and 3 softmax divisions\\
+Recorded class path & $p_1\ge p_2$ and $p_1\ge p_3$\\
+Candidate boundary & $[0.008275985718,0.008277893066]$\\
+Limiting record & \texttt{max\_9 lower} ($z_{23}=0$)\\
+Certified radius & $0.00827598571777$\\
+Whole-box verification & PASS\\
+\bottomrule
+\end{tabular}
+\caption{Exact trace and verified trust region for the MLP classifier.}
+\label{tab:mlp_case_result}
+\end{table}
+
+\end{document}

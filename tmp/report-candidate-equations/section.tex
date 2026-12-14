@@ -1,0 +1,115 @@
+\subsubsection{Find Verified Input Interval}
+\label{subsubsec:verified_input_interval}
+
+After the boundary-root search, \emph{Form Candidate Input Intervals}
+leaves a positive margin around every completed critical or switching
+boundary enclosure. The subsequent \emph{Verify} module accepts only
+candidate boxes with defined outputs, C1 smoothness, and the nominal
+execution path. These two steps are calculated as follows.
+
+\paragraph{1. Retain the intervals on either side of a root enclosure.}
+For one input with domain $D=[D_{\min},D_{\max}]$, boundary enclosure
+$R=[\underline r,\overline r]\subseteq D$, and margin $\varepsilon>0$,
+the remaining pieces are
+\begin{equation}
+ \boxed{I^-=[D_{\min},\underline r-\varepsilon],\qquad
+ I^+=[\overline r+\varepsilon,D_{\max}].}
+ \label{eq:candidate-root-margin}
+\end{equation}
+Intersect both pieces with $D$ and discard an interval if its lower
+endpoint exceeds its upper endpoint. Candidate faces at exactly the
+margin are retained. For example,
+\[
+ D=[-2,2],\qquad R=[0,0],\qquad\varepsilon=0.1
+\]
+gives
+\[
+ \boxed{I^-=[-2,-0.1],\qquad I^+=[0.1,2].}
+\]
+For several root enclosures, apply the same exclusion successively to
+every remaining interval; do not keep only the outermost two pieces.
+
+\paragraph{2. Write the result as interval matrices for several inputs.}
+Let the domain and a boundary-enclosure box be
+\[
+ D=\begin{pmatrix}[d_{1,\min},d_{1,\max}]\\\vdots\\{}
+ [d_{n,\min},d_{n,\max}]\end{pmatrix},\qquad
+ R=\begin{pmatrix}[\underline r_1,\overline r_1]\\\vdots\\{}
+ [\underline r_n,\overline r_n]\end{pmatrix}.
+\]
+The coordinatewise form of Equation~\ref{eq:candidate-root-margin} is
+\[
+ I_i^-=[d_{i,\min},\underline r_i-\varepsilon],\qquad
+ I_i^+=[\overline r_i+\varepsilon,d_{i,\max}].
+\]
+Selecting one nonempty piece for every coordinate gives an interval
+column vector, for example
+\[
+ C=\begin{pmatrix}I_1^-\\I_2^+\end{pmatrix}
+ =\begin{pmatrix}
+ [d_{1,\min},\underline r_1-\varepsilon]\\{}
+ [\overline r_2+\varepsilon,d_{2,\max}]
+ \end{pmatrix}.
+\]
+This coordinatewise selection excludes the expanded projection in every
+coordinate and can be more conservative than necessary. The application's
+joint-box subtraction requires separation in at least one coordinate,
+preserving other coordinates whenever possible. For one boundary box,
+expand and clip it to $D$:
+\[
+ E=D\cap\prod_{i=1}^{n}
+ [\underline r_i-\varepsilon,\overline r_i+\varepsilon].
+\]
+To implement the subtraction, initialize a core $K=D$. In input order,
+emit the nonempty lower and upper slabs of $K$ on either side of the
+overlap with $E$, then restrict that coordinate of $K$ to the overlap
+before processing the next coordinate. Discard the final core. Retain
+faces at the selected margin. Repeat for every boundary box and every
+remaining candidate. This returns a union of interval matrices, without
+filling the excluded gaps between them.
+
+For the conditional-sine case,
+\[
+ D=\begin{pmatrix}[1.5,2.5]\\{}[0,1.5]\end{pmatrix},\quad
+ R=\begin{pmatrix}[1.5,2.5]\\{}[\sigma,1]\end{pmatrix},\quad
+ \varepsilon=0.05,
+\]
+where $\sigma$ is the stored lower boundary bound defined in
+Section~\ref{sec:case_componentwise_newton}. The expanded exclusion spans
+the entire $x$ domain, so separation in $p$ gives exactly
+\[
+ \boxed{C_1=\begin{pmatrix}[1.5,2.5]\\{}[0,\sigma-0.05]\end{pmatrix},\qquad
+ C_2=\begin{pmatrix}[1.5,2.5]\\{}[1+0.05,1.5]\end{pmatrix}.}
+\]
+Here $\sigma-0.05\approx0.548472144103956494$ and $1+0.05=1.05$.
+An empty $x$-side interval does not eliminate these boxes, because the
+joint subtraction separates them from the boundary in the $p$ coordinate.
+
+\paragraph{3. Verify and report the input region.}
+Require complete boundary coverage before automatic candidate formation.
+Incomplete extraction or search produces unresolved coverage and no
+automatic candidates. Reuse the stored root enclosures; do not rerun Newton
+in this step. Ordinary program-output zeros are not critical exclusions;
+an optional root-excluding selection, such as the worked selection in
+Section~\ref{sec:case_matrix_newton}, must be identified separately and
+verified in its own right.
+
+Independently replay each candidate $C_j$ using enclosing arithmetic.
+Accept it only if all three properties hold throughout the entire box:
+\[
+ \text{defined outputs},\qquad\text{C1 operations},\qquad
+ \text{nominal branch and loop execution}.
+\]
+The final verified trust region is
+\begin{equation}
+ \boxed{\mathcal V=\bigcup_{j:\,C_j\text{ passes Verify}}C_j.}
+ \label{eq:verified-candidate-union}
+\end{equation}
+For conditional sine only $C_1$ follows the nominal branch, so
+\[
+ \mathcal V=C_1=\begin{pmatrix}[1.5,2.5]\\{}[0,\sigma-0.05]\end{pmatrix}.
+\]
+Keep failed or unfinished checks with their reasons. Root enclosures are
+displayed outwards and verified input subboxes inwards. A margin-separated
+candidate becomes a verified region only after the whole-box checks succeed.
+

@@ -1,0 +1,211 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Formula Symbols and Indices}{xiii}{chapter*.6}%
+\contentsline {chapter}{List of Abbreviations and Definitions}{xv}{chapter*.10}%
+\contentsline {chapter}{\numberline {1}Report}{1}{chapter.13}%
+\contentsline {section}{\numberline {1.1}Motivation and Introduction}{1}{section.14}%
+\contentsline {subsection}{\numberline {1.1.1}Motivation}{1}{subsection.15}%
+\contentsline {subsection}{\numberline {1.1.2}Problem Formulation and Thesis Objective}{2}{subsection.21}%
+\contentsline {subsection}{\numberline {1.1.3}Approach of This Thesis}{4}{subsection.37}%
+\contentsline {section}{\numberline {1.2}Background and Related Work}{6}{section.42}%
+\contentsline {subsection}{\numberline {1.2.1}Verified Numerical Computation}{6}{subsection.43}%
+\contentsline {subsection}{\numberline {1.2.2}Interval Arithmetic}{8}{subsection.48}%
+\contentsline {subsubsection}{\numberline {1.2.2.1}Basic Interval Operations and Rounding}{8}{subsubsection.49}%
+\contentsline {subsubsection}{\numberline {1.2.2.2}Interval Extensions and Inclusion Functions}{8}{subsubsection.50}%
+\contentsline {subsubsection}{\numberline {1.2.2.3}Dependency Problem and Overestimation}{9}{subsubsection.51}%
+\contentsline {subsubsection}{\numberline {1.2.2.4}Affine Arithmetic and Other Mitigations}{10}{subsubsection.57}%
+\contentsline {subsection}{\numberline {1.2.3}Verified Solution of Nonlinear Equations}{10}{subsection.59}%
+\contentsline {subsubsection}{\numberline {1.2.3.1}Classical Newton Method }{10}{subsubsection.60}%
+\contentsline {subsubsection}{\numberline {1.2.3.2}Interval Existence Tests}{10}{subsubsection.61}%
+\contentsline {subsection}{\numberline {1.2.4}Interval Newton Method}{11}{subsection.62}%
+\contentsline {subsubsection}{\numberline {1.2.4.1}Interval Newton Operator}{11}{subsubsection.63}%
+\contentsline {subsubsection}{\numberline {1.2.4.2}Existence, Uniqueness, and Exclusion Tests}{11}{subsubsection.68}%
+\contentsline {subsubsection}{\numberline {1.2.4.3}Contraction and Iteration Strategies}{12}{subsubsection.71}%
+\contentsline {subsection}{\numberline {1.2.5}Bounded Uncertainty in Numerical Simulations}{12}{subsection.75}%
+\contentsline {subsubsection}{\numberline {1.2.5.1}Modeling Input Uncertainty as Intervals}{13}{subsubsection.76}%
+\contentsline {subsubsection}{\numberline {1.2.5.2}Interval Forward Propagation in Simulation Code}{13}{subsubsection.80}%
+\contentsline {subsubsection}{\numberline {1.2.5.3}Verified Output Enclosures under Constraints}{14}{subsubsection.85}%
+\contentsline {subsection}{\numberline {1.2.6}Trust Regions and Verified Input Regions}{14}{subsection.89}%
+\contentsline {subsubsection}{\numberline {1.2.6.1}Classical Trust-Region Concept in Optimization}{14}{subsubsection.90}%
+\contentsline {subsubsection}{\numberline {1.2.6.2}Definition of a Verified Trust Region}{15}{subsubsection.92}%
+\contentsline {subsubsection}{\numberline {1.2.6.3}Computing the Maximum Safe Radius}{15}{subsubsection.97}%
+\contentsline {subsection}{\numberline {1.2.7}Computation Graphs for Numerical Programs}{16}{subsection.103}%
+\contentsline {subsection}{\numberline {1.2.8}Forward- and Reverse-Mode Interval Algorithmic Differentiation}{17}{subsection.111}%
+\contentsline {subsubsection}{\numberline {1.2.8.1}Forward Interval AD}{18}{subsubsection.113}%
+\contentsline {subsubsection}{\numberline {1.2.8.2}Reverse-Mode Interval AD}{18}{subsubsection.116}%
+\contentsline {subsection}{\numberline {1.2.9}Branched and Piecewise Computations}{20}{subsection.120}%
+\contentsline {subsubsection}{\numberline {1.2.9.1}Branch Conditions and Partitioning}{20}{subsubsection.121}%
+\contentsline {subsubsection}{\numberline {1.2.9.2}Critical Mathematical Operations}{20}{subsubsection.126}%
+\contentsline {subsubsection}{\numberline {1.2.9.3}Input Domain and Safety Constraints}{21}{subsubsection.132}%
+\contentsline {subsection}{\numberline {1.2.10}Applications of Interval Methods in Scientific, Engineering, and Data-Driven Computation}{21}{subsection.136}%
+\contentsline {subsection}{\numberline {1.2.11}Limitations of Existing Approaches and Research Gap}{22}{subsection.137}%
+\contentsline {section}{\numberline {1.3}Proposed System for Verified Trust-Region}{24}{section.139}%
+\contentsline {subsection}{\numberline {1.3.1}System Workflow: From Source to Certificate}{24}{subsection.140}%
+\contentsline {subsubsection}{\numberline {1.3.1.1}Python file to computation graph}{24}{subsubsection.141}%
+\contentsline {subsubsection}{\numberline {1.3.1.2}Execute Nominal Path}{29}{subsubsection.203}%
+\contentsline {subsection}{\numberline {1.3.2}Identify Critical Operations}{30}{subsection.205}%
+\contentsline {subsubsection}{\numberline {1.3.2.1}Boundary Enclosures and Verified Roots by Interval Newton}{31}{subsubsection.207}%
+\contentsline {paragraph}{Problem specification and notation.}{32}{section*.208}%
+\contentsline {paragraph}{Equation extraction and arithmetic.}{32}{section*.209}%
+\contentsline {paragraph}{Selection of the local method.}{33}{section*.214}%
+\contentsline {paragraph}{Componentwise Newton for an individual boundary.}{33}{section*.216}%
+\contentsline {paragraph}{Square matrix interval Newton.}{34}{section*.220}%
+\contentsline {paragraph}{Preconditioned Krawczyk fallback.}{35}{section*.225}%
+\contentsline {paragraph}{Underdetermined output systems: $q<n$.}{35}{section*.229}%
+\contentsline {paragraph}{Overdetermined output systems: $q>n$.}{36}{section*.230}%
+\contentsline {paragraph}{Global boundary search.}{36}{section*.233}%
+\contentsline {paragraph}{Global output-root search and stopping rules.}{37}{section*.239}%
+\contentsline {paragraph}{Worked scalar calculation.}{37}{section*.240}%
+\contentsline {subsubsection}{\numberline {1.3.2.2}Find Verified Input Interval}{38}{subsubsection.245}%
+\contentsline {subsection}{\numberline {1.3.3}Requirements and Supported Structure of Input Python Simulations}{39}{subsection.249}%
+\contentsline {paragraph}{Input requirements and automatic function selection.}{39}{section*.250}%
+\contentsline {paragraph}{Supported structures and operations.}{39}{section*.256}%
+\contentsline {paragraph}{Supported calls and math access.}{40}{section*.257}%
+\contentsline {paragraph}{Execution limits and unsupported structures.}{40}{section*.259}%
+\contentsline {section}{\numberline {1.4}Validation and Case Studies}{41}{section.260}%
+\contentsline {subsection}{\numberline {1.4.1}Mathematical Unit Validation}{41}{subsection.270}%
+\contentsline {subsubsection}{\numberline {1.4.1.1}Mathematical Operation Coverage}{42}{subsubsection.271}%
+\contentsline {subsubsection}{\numberline {1.4.1.2}Critical-Operation and Boundary Validation}{42}{subsubsection.273}%
+\contentsline {paragraph}{Division.}{43}{section*.274}%
+\contentsline {paragraph}{Reciprocal.}{43}{section*.275}%
+\contentsline {paragraph}{Reciprocal product.}{43}{section*.276}%
+\contentsline {paragraph}{Logarithm.}{43}{section*.277}%
+\contentsline {paragraph}{Rational power.}{43}{section*.278}%
+\contentsline {paragraph}{Square root.}{43}{section*.279}%
+\contentsline {paragraph}{Absolute value.}{43}{section*.280}%
+\contentsline {paragraph}{Branch boundary.}{44}{section*.281}%
+\contentsline {paragraph}{ReLU.}{44}{section*.282}%
+\contentsline {paragraph}{Minimum.}{44}{section*.283}%
+\contentsline {paragraph}{Maximum.}{44}{section*.284}%
+\contentsline {subsection}{\numberline {1.4.2}Direct Analytical--System Accuracy Comparison}{44}{subsection.285}%
+\contentsline {subsection}{\numberline {1.4.3}Validation of Python-to-Computation-Graph Conversion}{44}{subsection.287}%
+\contentsline {subsubsection}{\numberline {1.4.3.1}Operator Conversion Testing}{45}{subsubsection.288}%
+\contentsline {paragraph}{Validation Criteria.}{45}{section*.290}%
+\contentsline {paragraph}{Fault-Detection Evidence.}{47}{section*.297}%
+\contentsline {paragraph}{Result and Limitation.}{47}{section*.298}%
+\contentsline {subsubsection}{\numberline {1.4.3.2}Boundary and Singularity Testing}{47}{subsubsection.299}%
+\contentsline {subsubsection}{\numberline {1.4.3.3}Branch and Execution-Path Testing}{48}{subsubsection.302}%
+\contentsline {subsubsection}{\numberline {1.4.3.4}Differential Testing}{49}{subsubsection.305}%
+\contentsline {subsubsection}{\numberline {1.4.3.5}Intermediate-Node Comparison}{50}{subsubsection.309}%
+\contentsline {paragraph}{Methodological basis.}{50}{section*.310}%
+\contentsline {paragraph}{Validation procedure.}{50}{section*.311}%
+\contentsline {paragraph}{Pass criteria.}{51}{section*.320}%
+\contentsline {paragraph}{Results.}{51}{section*.324}%
+\contentsline {subsubsection}{\numberline {1.4.3.6}Loop and Control-Flow Testing}{52}{subsubsection.325}%
+\contentsline {subsubsection}{\numberline {1.4.3.7}Metamorphic and Equivalent-Program Testing}{53}{subsubsection.328}%
+\contentsline {paragraph}{Validation Method.}{53}{section*.329}%
+\contentsline {subsection}{\numberline {1.4.4}Validation of Interval-Based Trust-Region Certification}{54}{subsection.330}%
+\contentsline {subsubsection}{\numberline {1.4.4.1}Interval Arithmetic and Enclosure Testing}{54}{subsubsection.331}%
+\contentsline {subsubsection}{\numberline {1.4.4.2}Randomised Interval Containment Testing}{54}{subsubsection.333}%
+\contentsline {subsubsection}{\numberline {1.4.4.3}Numerical Precision and Outward-Rounding Testing}{55}{subsubsection.335}%
+\contentsline {subsubsection}{\numberline {1.4.4.4}Interval-AD Derivative Validation}{55}{subsubsection.337}%
+\contentsline {subsubsection}{\numberline {1.4.4.5}Interval Newton Contraction and Inclusion Testing}{56}{subsubsection.338}%
+\contentsline {subsubsection}{\numberline {1.4.4.6}Certification Consistency under Input Perturbation}{57}{subsubsection.342}%
+\contentsline {subsubsection}{\numberline {1.4.4.7}Critical-Operation and Domain-Safety Testing}{57}{subsubsection.345}%
+\contentsline {subsubsection}{\numberline {1.4.4.8}Branch-Aware Certification Testing}{58}{subsubsection.346}%
+\contentsline {subsubsection}{\numberline {1.4.4.9}Subdivision and Refinement Consistency Testing}{58}{subsubsection.349}%
+\contentsline {subsubsection}{\numberline {1.4.4.10}Dependency and Interval-Overestimation Testing}{59}{subsubsection.350}%
+\contentsline {subsubsection}{\numberline {1.4.4.11}Failure-Case and Non-Certification Testing}{59}{subsubsection.351}%
+\contentsline {subsection}{\numberline {1.4.5}System-Level Robustness and Reproducibility Validation}{59}{subsection.360}%
+\contentsline {subsubsection}{\numberline {1.4.5.1}Determinism and Reproducibility Testing}{60}{subsubsection.361}%
+\contentsline {subsubsection}{\numberline {1.4.5.2}Regression Testing}{60}{subsubsection.362}%
+\contentsline {subsubsection}{\numberline {1.4.5.3}Functional Stress Testing}{60}{subsubsection.363}%
+\contentsline {subsubsection}{\numberline {1.4.5.4}Adversarial Edge-Case Testing}{61}{subsubsection.364}%
+\contentsline {subsection}{\numberline {1.4.6}Exact End-to-End Validation Runs}{61}{subsection.365}%
+\contentsline {subsection}{\numberline {1.4.7}Numerical Simulation Case Studies}{61}{subsection.366}%
+\contentsline {paragraph}{Common graph-to-certificate procedure.}{61}{section*.367}%
+\contentsline {subsubsection}{\numberline {1.4.7.1}Reciprocal Branch}{62}{subsubsection.370}%
+\contentsline {paragraph}{Primal program and nominal execution.}{62}{section*.371}%
+\contentsline {paragraph}{Computational graph and active path.}{63}{section*.396}%
+\contentsline {paragraph}{Critical nodes and safe-radius construction.}{63}{section*.399}%
+\contentsline {paragraph}{Interval model and verification constraints.}{63}{section*.400}%
+\contentsline {paragraph}{Boundary localisation.}{64}{section*.406}%
+\contentsline {paragraph}{Verified certificate.}{64}{section*.413}%
+\contentsline {paragraph}{Interpretation.}{65}{section*.419}%
+\contentsline {subsubsection}{\numberline {1.4.7.2}\nolinkurl {reciprocal_branch_loop.py}}{65}{subsubsection.420}%
+\contentsline {paragraph}{Recurrence and nominal execution.}{65}{section*.421}%
+\contentsline {paragraph}{Unrolled computation graph.}{65}{section*.425}%
+\contentsline {paragraph}{Critical nodes and safe-radius construction.}{66}{section*.427}%
+\contentsline {paragraph}{Whole-box result.}{66}{section*.428}%
+\contentsline {subsubsection}{\numberline {1.4.7.3}Branched Feedback-Loop Simulation}{67}{subsubsection.432}%
+\contentsline {paragraph}{Primal program and nominal execution.}{67}{section*.433}%
+\contentsline {subparagraph}{Nominal execution.}{67}{section*.439}%
+\contentsline {paragraph}{Computational graph and active path.}{68}{section*.440}%
+\contentsline {paragraph}{Interval model and verification constraints.}{68}{section*.442}%
+\contentsline {subparagraph}{Critical operations, branches, and termination.}{69}{section*.446}%
+\contentsline {paragraph}{Boundary localisation.}{70}{section*.449}%
+\contentsline {paragraph}{Verified certificate.}{70}{section*.452}%
+\contentsline {subparagraph}{Validation-suite result.}{70}{section*.456}%
+\contentsline {paragraph}{Interpretation.}{70}{section*.457}%
+\contentsline {subsubsection}{\numberline {1.4.7.4}Basic RNN Simulation}{71}{subsubsection.458}%
+\contentsline {paragraph}{Primal program and nominal execution.}{71}{section*.459}%
+\contentsline {paragraph}{Computational graph and active path.}{72}{section*.486}%
+\contentsline {paragraph}{Critical nodes and safe-radius construction.}{72}{section*.489}%
+\contentsline {paragraph}{Interval model and verification constraints.}{73}{section*.490}%
+\contentsline {paragraph}{Boundary localisation.}{73}{section*.494}%
+\contentsline {paragraph}{Verified certificate.}{73}{section*.496}%
+\contentsline {paragraph}{Interpretation.}{73}{section*.500}%
+\contentsline {subsubsection}{\numberline {1.4.7.5}Multilayer Perceptron Classifier}{73}{subsubsection.501}%
+\contentsline {paragraph}{Model and nominal evaluation.}{74}{section*.502}%
+\contentsline {paragraph}{Forward-pass DAG.}{74}{section*.513}%
+\contentsline {paragraph}{Critical operations and path constraints.}{75}{section*.515}%
+\contentsline {paragraph}{Certified trust region.}{75}{section*.518}%
+\contentsline {subsubsection}{\numberline {1.4.7.6}Single-Particle Battery Simulation}{76}{subsubsection.524}%
+\contentsline {paragraph}{Compact model.}{76}{section*.525}%
+\contentsline {paragraph}{Nominal trace and graph.}{77}{section*.533}%
+\contentsline {paragraph}{Critical-operation constraints.}{77}{section*.538}%
+\contentsline {paragraph}{Observed certification result.}{78}{section*.540}%
+\contentsline {subsection}{\numberline {1.4.8}Discussion}{78}{subsection.544}%
+\contentsline {subsection}{\numberline {1.4.9}Validation Summary}{79}{subsection.545}%
+\contentsline {section}{\numberline {1.5}Conclusion and Outlook}{80}{section.546}%
+\contentsline {chapter}{\numberline {A}Supporting Material and Verification Evidence}{83}{appendix.547}%
+\contentsline {section}{\numberline {A.1}System Evidence Chain}{83}{section.548}%
+\contentsline {paragraph}{Complete recorded example: division.}{83}{section*.551}%
+\contentsline {section}{\numberline {A.2}Constraint Catalogue Used by the Certifier}{84}{section.552}%
+\contentsline {paragraph}{Implemented inequalities and margins.}{85}{section*.554}%
+\contentsline {section}{\numberline {A.3}Robust Stopping-Index Derivation}{85}{section.555}%
+\contentsline {paragraph}{Two-update stopping calculation.}{86}{section*.558}%
+\contentsline {section}{\numberline {A.4}Detailed Exact-Run Evidence}{86}{section.559}%
+\contentsline {paragraph}{Analytical comparison and record limitations.}{87}{section*.560}%
+\contentsline {section}{\numberline {A.5}Certificate Record Interpretation}{88}{section.561}%
+\contentsline {paragraph}{Actual JSON projection.}{88}{section*.562}%
+\contentsline {section}{\numberline {A.6}Failure and Non-Certification Matrix}{89}{section.568}%
+\contentsline {paragraph}{Actual unsuccessful records.}{89}{section*.570}%
+\contentsline {section}{\numberline {A.7}Reproduction Protocol and Artefact Map}{91}{section.572}%
+\contentsline {paragraph}{Executable current evidence capture.}{91}{section*.573}%
+\contentsline {paragraph}{Expected outputs and verification scope.}{91}{section*.574}%
+\contentsline {section}{\numberline {A.8}Detailed Graph Artefacts}{92}{section.575}%
+\contentsline {section}{\numberline {A.9}Forward versus Reverse Interval AD Validation}{93}{section.577}%
+\contentsline {section}{\numberline {A.10}Independent Benchmark Evidence and Provenance}{93}{section.579}%
+\contentsline {section}{\numberline {A.11}Interval Newton Worked Examples}{94}{section.581}%
+\contentsline {paragraph}{Affine boundary with a valid derivative.}{94}{section*.582}%
+\contentsline {paragraph}{Bisection fallback.}{94}{section*.583}%
+\contentsline {section}{\numberline {A.12}Numerical Reliability and Reproducibility Limits}{95}{section.584}%
+\contentsline {chapter}{\numberline {B}Software Documentation}{97}{appendix.585}%
+\contentsline {section}{\numberline {B.1}User Guide}{97}{section.586}%
+\contentsline {subsection}{\numberline {B.1.1}Finding the Software}{97}{subsection.587}%
+\contentsline {subsection}{\numberline {B.1.2}Building and Installing the Software}{97}{subsection.588}%
+\contentsline {subsection}{\numberline {B.1.3}Installing the Packaged Windows Release}{98}{subsection.589}%
+\contentsline {subsection}{\numberline {B.1.4}Running the Software}{98}{subsection.592}%
+\contentsline {subsection}{\numberline {B.1.5}Navigating the Application}{99}{subsection.603}%
+\contentsline {subsubsection}{\numberline {B.1.5.1}Step 1: Start Page}{99}{subsubsection.604}%
+\contentsline {subsubsection}{\numberline {B.1.5.2}Step 2: Select or Upload a Python Program}{99}{subsubsection.606}%
+\contentsline {subsubsection}{\numberline {B.1.5.3}Step 3: Configure Runtime Inputs}{100}{subsubsection.608}%
+\contentsline {subsubsection}{\numberline {B.1.5.4}Step 4: Inspect the Computation Graph}{100}{subsubsection.610}%
+\contentsline {subsubsection}{\numberline {B.1.5.5}Step 5: Run the Safe-Region Analysis}{100}{subsubsection.612}%
+\contentsline {subsubsection}{\numberline {B.1.5.6}Step 6: Use Node-Level Diagnostics}{101}{subsubsection.614}%
+\contentsline {subsubsection}{\numberline {B.1.5.7}Navigation Overview}{101}{subsubsection.615}%
+\contentsline {subsection}{\numberline {B.1.6}Sample Session}{101}{subsection.616}%
+\contentsline {subsection}{\numberline {B.1.7}Validating the Software}{102}{subsection.617}%
+\contentsline {subsection}{\numberline {B.1.8}Limitations and Pitfalls}{102}{subsection.619}%
+\contentsline {section}{\numberline {B.2}Developer Guide}{103}{section.620}%
+\contentsline {subsection}{\numberline {B.2.1}Understanding the Source Code}{103}{subsection.621}%
+\contentsline {subsection}{\numberline {B.2.2}Internal Analysis Pipeline}{104}{subsection.623}%
+\contentsline {subsection}{\numberline {B.2.3}Improving or Extending the Software}{105}{subsection.636}%
+\contentsline {subsection}{\numberline {B.2.4}Developer Validation}{105}{subsection.643}%
+\contentsline {chapter}{\numberline {C}Supplementary Figures}{107}{appendix.644}%
+\contentsline {section}{\numberline {C.1}Reciprocal Branch Graph}{107}{section.645}%
+\contentsline {section}{\numberline {C.2}Feedback Loop Graph Overview}{107}{section.647}%
+\contentsline {chapter}{\numberline {D}Interval Automatic Differentiation Flowcharts}{109}{appendix.649}%
+\contentsline {section}{\numberline {D.1}Forward Interval AD}{109}{section.650}%
+\contentsline {section}{\numberline {D.2}Reverse Interval AD}{111}{section.652}%
+\contentsline {paragraph}{Interpretation of the implemented rules.}{113}{section*.654}%

@@ -1,0 +1,32 @@
+\subsubsection{Find Verified Input Interval}
+\label{subsubsec:verified_input_interval}
+
+Candidate formation uses the completed critical and branch boundary coverage
+from Section~\ref{subsubsec:boundary_interval_newton}. Every input varies
+jointly. Let $\mathcal B$ contain all final boundary coverage boxes and
+choose a margin $\varepsilon>0$. For $B=\prod_j[\underline b_j,\overline b_j]$,
+define its clipped expansion by
+\[
+ B^{+\varepsilon}=D\cap\prod_{j=1}^n
+ [\underline b_j-\varepsilon,\overline b_j+\varepsilon].
+\]
+The system proceeds as follows:
+\begin{enumerate}
+ \item Require complete boundary coverage. If extraction or root search
+ remains incomplete, report the unresolved coverage and produce no
+ candidates from this action. Otherwise subtract
+ $\bigcup_{B\in\mathcal B}B^{+\varepsilon}$ from $D$, using box
+ subtraction and inward endpoint rounding to retain closed candidates
+ strictly outside the excluded neighbourhoods. Reuse the stored coverage;
+ do not run the root search again. Program output zeros are not excluded
+ merely because they are zeros.
+ \item Independently verify that every output is defined, every required
+ operation is continuously differentiable, and every occurrence-specific
+ branch or loop guard agrees with the recorded nominal path throughout
+ each candidate box. A candidate is not yet a certificate.
+ \item Return only boxes satisfying all three checks as verified input
+ regions. Retain failed or unfinished checks with their reasons. These
+ certificates apply to simultaneous input changes throughout each accepted
+ box, rather than to coordinate slices with the other inputs fixed.
+\end{enumerate}
+

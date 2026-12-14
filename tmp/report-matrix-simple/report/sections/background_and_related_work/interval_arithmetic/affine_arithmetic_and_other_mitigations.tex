@@ -1,0 +1,50 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Affine Arithmetic and Other Mitigations}
+\label{sec:affine_arithmetic}
+
+Several techniques have been developed to reduce the overestimation produced
+by standard interval arithmetic~\cite{moore2009,jaulin2001}.
+One such technique is \emph{affine arithmetic}, in which an uncertain quantity
+is represented in the form
+\begin{equation}
+    \hat{x}
+    =
+    x_0
+    +
+    \sum_{i=1}^{k} x_i \varepsilon_i,
+    \qquad
+    \varepsilon_i \in [-1,1],
+\end{equation}
+where the shared noise symbols \(\varepsilon_i\) retain part of the dependency
+between related quantities~\cite{stolfi2003,deFigueiredoStolfi2004}.
+This representation can therefore provide tighter enclosures than ordinary
+interval arithmetic when correlations between variables are important
+\cite{stolfi2003,deFigueiredoStolfi2004}.
+However, nonlinear operations generally require additional approximation terms,
+so affine arithmetic reduces but does not eliminate interval
+overestimation~\cite{deFigueiredoStolfi2004}.
+
+Other approaches include \emph{mean-value forms}, which use derivative
+information to improve range enclosures, and \emph{Taylor models}, which
+combine a polynomial approximation with a rigorous interval remainder
+\cite{moore2009,makino2003}.
+Taylor models can achieve higher-order enclosures for sufficiently smooth
+functions and are specifically designed to reduce dependency-related
+overestimation~\cite{makino2003}.
+
+Overestimation can also be reduced by subdividing the input domain into smaller
+boxes, since interval evaluations over narrower domains are generally tighter
+\cite{moore2009,jaulin2001}.
+In constrained problems, interval contractors can additionally remove parts of
+a box that cannot satisfy the specified constraints while preserving all
+feasible solutions~\cite{jaulin2001,chabert2009}.
+
+These techniques illustrate a general trade-off between tighter rigorous
+enclosures and additional computational effort~\cite{moore2009,makino2003}.
+In the present work, dependency-aware propagation and interval contraction are
+used to reduce unnecessary widening before the subsequent verified boundary
+analysis.
+\end{document}

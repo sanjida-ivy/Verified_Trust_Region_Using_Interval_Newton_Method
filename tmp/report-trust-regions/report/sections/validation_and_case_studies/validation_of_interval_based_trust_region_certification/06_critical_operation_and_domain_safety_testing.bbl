@@ -1,0 +1,30 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Benet et~al.(2024)Benet, Ferranti, and Revol]{benet2024}
+Luis Benet, Luca Ferranti, and Nathalie Revol.
+\newblock A framework to test interval arithmetic libraries and their ieee
+  1788-2015 compliance.
+\newblock \emph{Concurrency and Computation: Practice and Experience},
+  36\penalty0 (1):\penalty0 e7856, 2024.
+\newblock \doi{10.1002/cpe.7856}.
+
+\bibitem[{IEEE Computer Society}(2015)]{ieee1788}
+{IEEE Computer Society}.
+\newblock {IEEE Standard for Interval Arithmetic}.
+\newblock Technical Report IEEE Std 1788-2015, IEEE, 2015.
+\newblock URL \url{https://standards.ieee.org/ieee/1788/4431/}.
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2009.
+\newblock ISBN 978-0-89871-669-6.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\end{thebibliography}

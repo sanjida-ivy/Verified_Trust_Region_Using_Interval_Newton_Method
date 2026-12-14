@@ -1,0 +1,8 @@
+{
+  "sections/03_Contribution_revised.tex": "a636659b3b67915b5dd69b8129f97dc67d2baf1391b62ee536e39b88268f5cc6",
+  "sections/04_validation_and_case_studies.tex": "6178347137764e2b842be4fccbf0f9d4cee9ab15beed5ffb248200826d7744f7",
+  "sections/case_studies/01_componentwise_interval_newton.tex": "59b1cb248927b72b252c146c9a73663f77f8a18f13aae5862c29eac142ad3175",
+  "sections/case_studies/02_matrix_interval_newton.tex": "5a398e99e2ac66736d8e0eee9f7f877ba17962ca7a30eba6d5b02de36ca6063d",
+  "sections/case_studies/03_selected_square_block_interval_newton.tex": "0fbc4977fe20f6ff4cd3dff281e4b2dc1c70dcc94525a10194ffd15f68c464b6",
+  "sections/case_studies/04_preconditioned_krawczyk_fallback.tex": "6053bd32378ec6a7fd322c7fe79dbac239ceda04d8b00e1bd08a2a3d41ae64bf"
+}

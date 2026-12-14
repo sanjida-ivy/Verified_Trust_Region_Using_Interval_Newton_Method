@@ -1,0 +1,44 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\appendix}
+\begin{document}
+\chapter{Whole-System Flowchart}
+\label{app:interval-ad-flowcharts}
+\label{app:whole-system-flowchart}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+ font=\small,node distance=5mm,
+ box/.style={draw,rounded corners,align=center,text width=4cm,
+             minimum height=8mm,inner sep=4pt},
+ side/.style={box,text width=3.1cm},
+ decision/.style={draw,diamond,aspect=2.7,align=center,inner sep=2pt},
+ arrow/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (input) {Python code\\Nominal inputs + $D$};
+\node[box,below=of input] (graph) {Graph + nominal run};
+\node[box,below=of graph] (equations) {Extract equations\\Boundary + output};
+\node[box,below=of equations] (newton) {Apply Interval Newton Method};
+\node[side,right=18mm of newton] (ad) {Symbolic\\Forward AD\\Reverse AD};
+\node[box,below=of newton] (boundaries) {Boundary enclosures};
+\node[side,below=of ad] (outputs) {Output-root results};
+\node[box,below=of boundaries] (candidates) {Candidate intervals\\($\varepsilon$ margin)};
+\node[side,below=of outputs] (unresolved) {Unresolved};
+\node[box,below=of candidates] (verify) {Verify\\Defined $\cdot$ C1 $\cdot$ same path};
+\node[decision,below=of verify] (pass) {All pass?};
+\node[box,below=of pass] (region) {Verified trust region};
+\node[side,right=18mm of region] (unknown) {Not verified};
+
+\foreach \a/\b in {input/graph,graph/equations,equations/newton,
+                    newton/boundaries,candidates/verify,verify/pass}
+ \draw[arrow] (\a) -- (\b);
+\draw[arrow,dashed] (ad.west) -- (newton.east);
+\draw[arrow] (newton.south east) -- (outputs.west);
+\draw[arrow] (boundaries) -- node[left,font=\scriptsize]{Complete} (candidates);
+\draw[arrow,dashed] (boundaries.east) -- node[above,sloped,font=\scriptsize]{Incomplete} (unresolved.west);
+\draw[arrow] (pass) -- node[left,font=\scriptsize]{Yes} (region);
+\draw[arrow] (pass.east) -| node[above,pos=0.25,font=\scriptsize]{No} (unknown.north);
+\end{tikzpicture}
+\caption{Whole-system workflow.}
+\label{fig:whole-system-flowchart}
+\end{figure}
+\end{document}

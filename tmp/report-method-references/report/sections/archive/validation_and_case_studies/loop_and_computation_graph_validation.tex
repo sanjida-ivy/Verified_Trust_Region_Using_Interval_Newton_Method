@@ -1,0 +1,113 @@
+\subsection{Loop and Computation-Graph Validation}
+\label{sec:loop_computation_graph_validation}
+
+The fourth validation level considers programs containing repeated
+computations. These tests evaluate whether bounded loops are represented
+correctly in the computation graph and whether interval information is
+propagated consistently through successive loop iterations.
+
+The selected loop programs are summarized in
+Table~\ref{tab:loop_validation_tests}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+
+\caption{Loop-based tests used for computation-graph and repeated-propagation
+validation.}
+\label{tab:loop_validation_tests}
+
+\begin{tabularx}{\textwidth}{
+    >{\centering\arraybackslash}p{0.8cm}
+    >{\raggedright\arraybackslash}p{4.1cm}
+    >{\raggedright\arraybackslash}p{3.0cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{ID}
+&
+\textbf{Python file}
+&
+\textbf{Entry function}
+&
+\textbf{Validation focus}
+\\
+\midrule
+
+49 &
+\texttt{49\_loop\_test.py}
+&
+\texttt{loop\_test}
+&
+Basic bounded-loop graph construction
+\\
+
+50 &
+\texttt{50\_reciprocal\_loop.py}
+&
+\texttt{reciprocal\_loop}
+&
+Repeated reciprocal-domain constraints
+\\
+
+51 &
+\texttt{51\_reciprocal\_product\_loop.py}
+&
+\texttt{reciprocal\_product\_loop}
+&
+Repeated product and reciprocal operations
+\\
+
+52 &
+\texttt{52\_reciprocal\_square.py}
+&
+\texttt{reciprocal\_square}
+&
+Interaction between reciprocal and square operations
+\\
+
+53 &
+\texttt{53\_square\_loop.py}
+&
+\texttt{square\_loop}
+&
+Repeated nonlinear square operation
+\\
+
+54 &
+\texttt{54\_square\_root\_loop.py}
+&
+\texttt{square\_root\_loop}
+&
+Repeated square-root domain verification
+\\
+
+55 &
+\texttt{55\_logarithm\_loop.py}
+&
+\texttt{logarithm\_loop}
+&
+Repeated logarithm-domain verification
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For a bounded loop with iterations
+\begin{equation}
+    k=0,1,\ldots,N-1,
+\end{equation}
+the generated graph represents the relevant repeated operations as a finite
+sequence of data dependencies. The validation compares the nominal Python
+execution with the graph-based execution and subsequently checks whether the
+safe-region analysis remains consistent across the unrolled iterations.
+
+A loop test is considered successful when the generated graph reproduces the
+nominal execution, the repeated critical operations are retained in the graph,
+and the final candidate region satisfies every tracked constraint over all
+represented iterations.
+
+
+% ============================================================

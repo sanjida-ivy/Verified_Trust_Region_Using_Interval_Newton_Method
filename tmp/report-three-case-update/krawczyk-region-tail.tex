@@ -1,0 +1,66 @@
+\paragraph{Verified Trust Region.}
+Replaying the report listing returned the same five iterations: one
+Krawczyk contraction followed by four interval Newton updates. The
+root-search status was \texttt{VERIFIED\_ROOT}, with zero subdivisions
+and no unresolved output-root boxes. Write the outward-displayed root
+enclosure as
+\[
+ R=\begin{pmatrix}[a,b]\end{pmatrix},\qquad
+ a=1.414213562338,\quad b=1.414213562412.
+\]
+Automatic boundary-based candidate formation returns $D=[0,2]$, because
+this polynomial has no critical or switching boundaries. As in the
+coordinatewise selection in Section~\ref{sec:case_matrix_newton}, now
+deliberately select intervals excluding a margin $\varepsilon=0.05$
+around the output-root enclosure and pass them to \emph{Verify}:
+\begin{align*}
+ I_L&=[D_{\min},a-\varepsilon]
+     =[0,1.414213562338-0.05]=[0,1.364213562338],\\
+ I_R&=[b+\varepsilon,D_{\max}]
+     =[1.414213562412+0.05,2]=[1.464213562412,2].
+\end{align*}
+Both pieces are nonempty. For this single input they form two separate
+$1\times1$ candidate matrices:
+\[
+ C_L=\begin{pmatrix}[0,1.364213562338]\end{pmatrix},\qquad
+ C_R=\begin{pmatrix}[1.464213562412,2]\end{pmatrix}.
+\]
+The independent interval evaluations are
+\[
+ [F](C_L)=[-2,(a-\varepsilon)^2-2],\qquad
+ [F](C_R)=[(b+\varepsilon)^2-2,2].
+\]
+Both are finite; $F'(x)=2x$ is continuous, and the source has no branch
+or loop decisions. The replay confirmed
+\begin{table}[H]
+\centering\small
+\caption{Independent verification of the selected root-margin intervals.}
+\label{tab:case-krawczyk-selected-verification}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Candidate & Defined & C1 & Nominal path & Contains $1.5$ & Region status \\
+\midrule
+$C_L$ & YES & YES & YES & NO & CERTIFIED \\
+$C_R$ & YES & YES & YES & YES & CERTIFIED \\
+\bottomrule
+\end{tabular}
+\end{table}
+Hence this selected, independently verified region is
+\[
+ \boxed{\mathcal V=[0,1.364213562338]\ \cup\ [1.464213562412,2],
+ \qquad\texttt{CERTIFIED}.}
+\]
+It is a union of one-dimensional intervals, not a two-dimensional box.
+Its component containing the nominal input $x^\circ=1.5$ is
+\[
+ \boxed{\mathcal V_{\rm nom}=
+ \begin{pmatrix}[1.464213562412,2]\end{pmatrix}.}
+\]
+The centred inscribed radius in that component is
+\[
+ \rho=\min\{1.5-1.464213562412,2-1.5\}=0.035786437588.
+\]
+The margin calculation deliberately returns a smaller verified selection
+than the automatically verified domain $[0,2]$; it does not mean that
+the discarded output-root neighbourhood is unsafe.
+\end{document}

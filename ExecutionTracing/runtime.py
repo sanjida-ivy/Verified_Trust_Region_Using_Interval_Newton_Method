@@ -12,6 +12,7 @@ import time
 from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_CEILING
 from fractions import Fraction
 from math import factorial
+from functools import lru_cache
 from .analysis_limits import ANALYSIS_SECONDS
 
 
@@ -200,6 +201,7 @@ def _atan_small_point(x):
     return Interval(total-error, total+error)
 
 
+@lru_cache(maxsize=1)
 def pi_interval():
     return (Interval.point(16) * _atan_small_point(Fraction(1, 5))
             - Interval.point(4) * _atan_small_point(Fraction(1, 239)))
@@ -214,14 +216,19 @@ def _outward_grid(interval, digits=70):
 
 def _trig_endpoint(name, point):
     terms = 40
+    # Outward-rounded Horner evaluation bounds intermediate denominators.
+    # Direct powers of high-precision rational arguments otherwise make
+    # repeated AD evaluations spend minutes on integer arithmetic.
+    squared = Interval.point(point*point)
+    total = Interval.point(0)
+    for k in reversed(range(terms)):
+        exponent = 2*k+1 if name == 'sin' else 2*k
+        coefficient = Interval.point(Fraction((-1)**k, factorial(exponent)))
+        total = _outward_grid(total*squared + coefficient, digits=80)
     if name == 'sin':
-        total = sum(((-1)**k * point**(2*k+1) / factorial(2*k+1)
-                     for k in range(terms)), Fraction(0))
-    else:
-        total = sum(((-1)**k * point**(2*k) / factorial(2*k)
-                     for k in range(terms)), Fraction(0))
+        total = _outward_grid(total*Interval.point(point), digits=80)
     error = abs(point)**80 / factorial(80)
-    return Interval(max(Fraction(-1), total-error), min(Fraction(1), total+error))
+    return Interval(max(Fraction(-1), total.lo-error), min(Fraction(1), total.hi+error))
 
 
 def trigonometric(name, x):

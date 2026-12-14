@@ -1,0 +1,49 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Verified Output Enclosures under Constraints}
+\label{sec:verified_output_enclosures}
+
+Let \(Y_{\mathrm{adm}}\subseteq\mathbb{R}^{p}\) denote an admissible output
+region.
+If \(F(X)\) is a valid interval enclosure of the simulation output and
+\begin{equation}
+    F(X)\subseteq Y_{\mathrm{adm}},
+    \label{eq:verified_output_containment}
+\end{equation}
+then
+\begin{equation}
+    f(x)\in Y_{\mathrm{adm}}
+    \qquad
+    \text{for every }x\in X,
+    \label{eq:verified_all_inputs}
+\end{equation}
+follows directly from the inclusion property of interval evaluation
+\cite{moore2009,jaulin2001}.
+The resulting statement is therefore a guarantee over the complete input set,
+not merely an observation obtained from a finite number of numerical
+experiments~\cite{rump2010,moore2009}.
+
+The same set-containment principle can be applied to constrained intermediate
+quantities.
+If \(c_j(x)\) is an intermediate simulation quantity, \(C_j(X)\) is a valid
+interval enclosure of its range, and \(S_j\) is its admissible set, then
+\begin{equation}
+    C_j(X)\subseteq S_j
+    \label{eq:intermediate_constraint}
+\end{equation}
+is sufficient to verify that the corresponding constraint is satisfied for all
+inputs represented by \(X\)~\cite{moore2009,jaulin2001}.
+Such set-based feasibility conditions are closely related to bounded-error and
+set-inversion formulations, in which interval methods are used to characterize
+sets of parameters consistent with prescribed output constraints
+\cite{jaulin1993,jaulin2001}.
+
+This viewpoint is particularly important for the present problem because a
+certified input neighbourhood must satisfy prescribed numerical constraints for
+every represented input.
+The subsequent sections therefore build on interval enclosure and
+set-containment principles to determine how far such an admissible input region
+can extend before a limiting numerical or control-flow boundary is reached.
+\end{document}

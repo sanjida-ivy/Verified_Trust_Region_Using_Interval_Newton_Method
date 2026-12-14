@@ -1,0 +1,42 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Comparison of forward and reverse interval AD. The accumulation principles follow \cite {griewank2008,naumann2011}; interval enclosure properties follow \cite {moore2009,neumaier1990}, with interval adjoints studied in \cite {Deussen2019Discrete}.}}{19}{table.caption.119}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Supported Mathematical Functions}}{27}{table.caption.188}%
+\contentsline {table}{\numberline {1.3}{\ignorespaces Internal mathematical representations of selected supported functions.}}{27}{table.1.3}%
+\contentsline {table}{\numberline {1.4}{\ignorespaces Complete registry of potential critical operations and symbolic rules.}}{30}{table.1.4}%
+\contentsline {table}{\numberline {1.5}{\ignorespaces Local method selection for boundary and output-root searches.}}{33}{table.caption.215}%
+\contentsline {table}{\numberline {1.6}{\ignorespaces Midpoint interval Newton for $g(x)=x^2-2$ on $[1,2]$.}}{38}{table.caption.244}%
+\contentsline {table}{\numberline {1.7}{\ignorespaces Exact supported Python structures and operations in the current graph converter.}}{39}{table.1.7}%
+\contentsline {table}{\numberline {1.8}{\ignorespaces Complete list of supported callable names.}}{40}{table.caption.258}%
+\contentsline {table}{\numberline {1.9}{\ignorespaces Overview of mathematical operations in the unit-validation suite, including representative expressions and key conditions for interval-based analysis.}}{42}{table.caption.272}%
+\contentsline {table}{\numberline {1.10}{\ignorespaces Representative direct analytical--system comparisons for critical mathematical operations.}}{45}{table.caption.286}%
+\contentsline {table}{\numberline {1.11}{\ignorespaces Structural validation criteria for operator conversion.}}{46}{table.caption.296}%
+\contentsline {table}{\numberline {1.12}{\ignorespaces Boundary and singularity testing results}}{48}{table.caption.301}%
+\contentsline {table}{\numberline {1.13}{\ignorespaces Evidence evaluated during branch and execution-path testing}}{48}{table.caption.304}%
+\contentsline {table}{\numberline {1.14}{\ignorespaces Differential-testing validation criteria}}{50}{table.caption.308}%
+\contentsline {table}{\numberline {1.15}{\ignorespaces Intermediate-node comparison coverage and results.}}{52}{table.caption.323}%
+\contentsline {table}{\numberline {1.16}{\ignorespaces Validation criteria for loop and control-flow testing.}}{53}{table.caption.327}%
+\contentsline {table}{\numberline {1.17}{\ignorespaces Verified certificate for the reciprocal-branch simulation.}}{65}{table.caption.418}%
+\contentsline {table}{\numberline {1.18}{\ignorespaces Exact-run certificate for \nolinkurl {reciprocal_branch_loop.py}.}}{66}{table.caption.431}%
+\contentsline {table}{\numberline {1.19}{\ignorespaces Verified certificate for the branched feedback-loop simulation.}}{71}{table.caption.455}%
+\contentsline {table}{\numberline {1.20}{\ignorespaces Historical certificate record for the basic-RNN simulation; the source was not available for the final rerun.}}{74}{table.caption.499}%
+\contentsline {table}{\numberline {1.21}{\ignorespaces Exact trace and verified trust region for the MLP classifier.}}{76}{table.caption.523}%
+\contentsline {table}{\numberline {1.22}{\ignorespaces Trace and certification result for the compact SPM simulation.}}{78}{table.caption.543}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Minimum evidence required to audit a reported safe radius.}}{84}{table.caption.550}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Constraint categories and their whole-box acceptance conditions.}}{85}{table.caption.553}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Exact-run configurations transcribed from the stored JSON.}}{86}{table.A.3}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Full-precision radius fields from the 13 exact validation runs.}}{87}{table.A.4}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Audit metadata for the exact validation runs.}}{87}{table.A.5}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces Search-capped analytical references and absolute differences from stored radii.}}{88}{table.A.6}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Interpretation of unsuccessful or limited analysis outcomes.}}{90}{table.caption.569}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Selected unsuccessful records from the stored failure campaign.}}{90}{table.caption.571}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Current-checkout replay of the saved graphs; all use verified bisection.}}{92}{table.A.9}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Node-level extract from the retained division runtime graph.}}{92}{table.caption.576}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Recorded AD comparison: median milliseconds and peak traced Python KiB.}}{93}{table.caption.578}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Simulation evidence inventory; missing configurations remain explicit.}}{94}{table.caption.580}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Representative validation cases for the software prototype.}}{103}{table.caption.618}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Main source files of the software prototype.}}{104}{table.caption.622}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

@@ -1,0 +1,380 @@
+\subsection{Mathematical Unit Validation}
+\label{sec:mathematical_unit_validation}
+
+The first validation level considers elementary numerical functions for which
+the limiting trust-region boundary can be determined independently by hand.
+The purpose is to verify the numerical trust-region calculation itself rather
+than merely checking that the Python function returns the correct nominal
+value.
+
+The selected tests cover linear arithmetic, nonlinear arithmetic,
+singular operations, restricted mathematical domains, smooth nonlinear
+functions, composite polynomial behaviour, and an explicit branch-switching
+surface. Together, they provide representative coverage of the mathematical
+mechanisms subsequently encountered in larger numerical programs.
+
+Table~\ref{tab:mathematical_unit_validation} summarizes the selected unit-test
+files.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+
+\caption{Python files selected for mathematical unit validation of the
+equal-radius trust-region calculation.}
+\label{tab:mathematical_unit_validation}
+
+\begin{tabularx}{\textwidth}{
+    >{\centering\arraybackslash}p{0.8cm}
+    >{\raggedright\arraybackslash}p{4.0cm}
+    >{\raggedright\arraybackslash}p{2.7cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{ID}
+&
+\textbf{Uploaded Python file}
+&
+\textbf{Entry function}
+&
+\textbf{Validation objective}
+\\
+\midrule
+
+01 &
+\texttt{01\_addition.py} &
+\texttt{addition} &
+Linear interval propagation and output-boundary localization
+\\
+
+02 &
+\texttt{02\_subtraction.py} &
+\texttt{subtraction} &
+Linear propagation with opposite input sensitivities
+\\
+
+03 &
+\texttt{03\_multiplication.py} &
+\texttt{multiplication} &
+Nonlinear product enclosure and radius-boundary calculation
+\\
+
+04 &
+\texttt{04\_division.py} &
+\texttt{division} &
+Division together with denominator-domain safety
+\\
+
+05 &
+\texttt{05\_reciprocal.py} &
+\texttt{reciprocal} &
+Reciprocal singularity and output-boundary localization
+\\
+
+06 &
+\texttt{06\_reciprocal\_product.py} &
+\texttt{reciprocal\_product} &
+Combined multiplication and reciprocal operation
+\\
+
+07 &
+\texttt{07\_square.py} &
+\texttt{square} &
+Nonlinear polynomial dependence on the input radius
+\\
+
+09 &
+\texttt{09\_logarithm.py} &
+\texttt{logarithm} &
+Logarithm output constraint and domain requirement $x>0$
+\\
+
+10 &
+\texttt{10\_square\_root.py} &
+\texttt{square\_root} &
+Square-root output constraint and domain requirement $x\geq0$
+\\
+
+14 &
+\texttt{14\_exponential.py} &
+\texttt{exponential} &
+Smooth nonlinear transcendental function
+\\
+
+35 &
+\texttt{35\_polynomial.py} &
+\texttt{polynomial} &
+Combination of several elementary arithmetic operations
+\\
+
+39 &
+\texttt{39\_branch\_boundary.py} &
+\texttt{branch\_boundary} &
+Explicit switching-surface detection and branch preservation
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the elementary cases for which an analytical solution is available, the
+system result is compared directly with the independently derived
+$\rho^{*}$. Representative derivations include the following.
+
+For addition,
+\begin{equation}
+    f(x_0,x_1)=x_0+x_1,
+    \qquad
+    m=(1,2),
+    \qquad
+    Y=[2.5,3.5].
+\end{equation}
+
+Since
+\begin{equation}
+    F(X(\rho))
+    =
+    [3-2\rho,\,3+2\rho],
+\end{equation}
+the limiting radius is
+\begin{equation}
+    \rho^{*}=0.25.
+\end{equation}
+
+For multiplication,
+\begin{equation}
+    f(x_0,x_1)=x_0x_1,
+    \qquad
+    m=(2,3),
+    \qquad
+    Y=[5.5,6.5].
+\end{equation}
+
+Within the positive input region,
+\begin{equation}
+    F(X(\rho))
+    =
+    [(2-\rho)(3-\rho),\,
+     (2+\rho)(3+\rho)].
+\end{equation}
+
+The upper boundary is limiting,
+\begin{equation}
+    (2+\rho)(3+\rho)=6.5,
+\end{equation}
+and therefore
+\begin{equation}
+    \rho^{*}
+    =
+    \frac{\sqrt{27}-5}{2}
+    \approx
+    0.098076.
+\end{equation}
+
+For division,
+\begin{equation}
+    f(x_0,x_1)
+    =
+    \frac{x_0}{x_1},
+    \qquad
+    m=(2,4),
+    \qquad
+    Y=[0.4,0.6],
+\end{equation}
+the limiting upper-output condition gives
+\begin{equation}
+    \frac{2+\rho}{4-\rho}=0.6,
+\end{equation}
+so that
+\begin{equation}
+    \rho^{*}=0.25.
+\end{equation}
+
+For the reciprocal test,
+\begin{equation}
+    f(x)=\frac{1}{x},
+    \qquad
+    m=2,
+    \qquad
+    Y=[0.45,0.55],
+\end{equation}
+the upper boundary satisfies
+\begin{equation}
+    \frac{1}{2-\rho}=0.55,
+\end{equation}
+yielding
+\begin{equation}
+    \rho^{*}
+    =
+    \frac{2}{11}
+    \approx0.181818.
+\end{equation}
+
+The logarithm, square-root, reciprocal-product, polynomial, exponential, and
+branch-boundary examples are evaluated in the same manner: an analytical
+boundary is obtained independently and then compared with the radius returned
+by the implemented Interval Newton workflow.
+
+The numerical comparison should be reported in
+Table~\ref{tab:unit_validation_results}. This table is intended to contain the
+actual measured values produced by the final software implementation.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+
+\caption{Comparison of analytically derived and system-computed trust-region
+radii for the mathematical unit tests.}
+\label{tab:unit_validation_results}
+
+\begin{tabularx}{\textwidth}{
+    >{\centering\arraybackslash}p{0.65cm}
+    >{\raggedright\arraybackslash}p{2.5cm}
+    >{\centering\arraybackslash}p{1.9cm}
+    >{\centering\arraybackslash}p{2.0cm}
+    >{\centering\arraybackslash}p{1.8cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{ID}
+&
+\textbf{Test}
+&
+\textbf{Analytical $\rho^{*}$}
+&
+\textbf{System $\rho_{\mathrm{safe}}$}
+&
+\textbf{$e_{\rho}$}
+&
+\textbf{Result / limiting condition}
+\\
+\midrule
+
+01 & Addition
+& $0.250000$
+& \textit{insert measured value}
+& \textit{calculate}
+& Output boundary
+\\
+
+02 & Subtraction
+& \textit{from analytical case}
+& \textit{insert measured value}
+& \textit{calculate}
+& Output boundary
+\\
+
+03 & Multiplication
+& $0.098076$
+& \textit{insert measured value}
+& \textit{calculate}
+& Upper output boundary
+\\
+
+04 & Division
+& $0.250000$
+& \textit{insert measured value}
+& \textit{calculate}
+& Output boundary; denominator remains admissible
+\\
+
+05 & Reciprocal
+& $0.181818$
+& \textit{insert measured value}
+& \textit{calculate}
+& Upper output boundary
+\\
+
+06 & Reciprocal Product
+& $0.183503$
+& \textit{insert measured value}
+& \textit{calculate}
+& Product/reciprocal output boundary
+\\
+
+07 & Square
+& \textit{from analytical case}
+& \textit{insert measured value}
+& \textit{calculate}
+& Nonlinear output boundary
+\\
+
+09 & Logarithm
+& $0.095163$
+& \textit{insert measured value}
+& \textit{calculate}
+& Output/domain boundary
+\\
+
+10 & Square Root
+& $0.390000$
+& \textit{insert measured value}
+& \textit{calculate}
+& Output/domain boundary
+\\
+
+14 & Exponential
+& \textit{from analytical case}
+& \textit{insert measured value}
+& \textit{calculate}
+& Smooth nonlinear output boundary
+\\
+
+35 & Polynomial
+& \textit{from analytical case}
+& \textit{insert measured value}
+& \textit{calculate}
+& Polynomial output boundary
+\\
+
+39 & Branch Boundary
+& $0.100000^{\dagger}$
+& \textit{insert measured value}
+& \textit{boundary comparison}
+& Switching surface
+\\
+
+\bottomrule
+\end{tabularx}
+
+\vspace{1mm}
+
+\begin{minipage}{0.96\textwidth}
+\footnotesize
+$\dagger$ For a strict branch condition, the analytical value denotes the
+location of the switching surface. A closed certified region preserving the
+strict inequality must remain on the admissible side of this boundary.
+\end{minipage}
+
+\end{table}
+
+When the measured values have been inserted, a unit test is classified as
+\emph{passed} when the implemented framework reproduces the independently
+derived limiting boundary to the stated numerical tolerance and the final
+whole-graph verification confirms the corresponding input box.
+
+The purpose of this validation is therefore not merely to demonstrate correct
+evaluation of the Python functions. It tests the sequence
+\begin{equation}
+\begin{aligned}
+    \text{Python function}
+    &\longrightarrow
+    \text{computation graph}
+    \longrightarrow
+    \text{interval propagation}
+    \\
+    &\longrightarrow
+    \text{boundary formulation}
+    \longrightarrow
+    \text{Interval Newton localization}
+    \longrightarrow
+    \text{verified trust region}.
+\end{aligned}
+\end{equation}
+
+
+% ============================================================

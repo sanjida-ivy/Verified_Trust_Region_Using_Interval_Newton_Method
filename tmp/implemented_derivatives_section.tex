@@ -1,0 +1,131 @@
+\subsection*{Implemented Symbolic Differentiation and Interval AD}
+
+Every Newton calculation needs derivative bounds over the whole current
+input box. The user selects \emph{Symbolic Differentiation}, \emph{Forward
+Mode AD}, or \emph{Reverse Mode AD}. Each choice supplies the same interface:
+\[
+\texttt{interval\_jacobian}(F,x,X,\text{method})\longrightarrow J(X),
+\qquad
+\frac{\partial f_i}{\partial x_j}(x)\in J_{ij}(X)\quad(x\in X).
+\]
+The operator then uses these bounds for boundary contraction, matrix
+Newton, selected square blocks, or Krawczyk. The derivative choice does
+not change which equations are simultaneous or which boundaries are
+searched separately. Forward and reverse accumulation follow the chain
+rule described by Griewank and Walther~\cite[Chapter~3]{griewank2008} and
+Naumann~\cite[Chapter~2]{naumann2011}. Interval evaluation supplies enclosing
+derivatives for the verification tests~\cite{rump2010}.
+
+\paragraph{1. Resolve the expression and retain all input intervals.}
+The executed graph is expanded into a scalar SymPy expression for each
+boundary or output. For example, $g(x,p)=x^2-p$ is evaluated with
+$x\in X_x$ and $p\in X_p$. Selecting the derivative with respect to $x$
+does not replace $p$ by its nominal value. The nominal graph fixes the
+represented execution path and loop occurrences; its input symbols still
+stand for intervals during differentiation.
+
+\paragraph{2. Symbolic differentiation.}
+The symbolic backend first constructs the derivative expression using
+\texttt{sympy.diff}, then evaluates that expression with interval arithmetic:
+\[
+d_{ij}(x)=\frac{\partial f_i}{\partial x_j}(x),\qquad
+J_{ij}(X)=[d_{ij}](X).
+\]
+Thus symbolic algebra determines the formula, while interval evaluation
+bounds its values. A derivative evaluated only at the midpoint would not
+provide the required whole-box Jacobian enclosure.
+
+\paragraph{3. Build the AD tape.}
+The AD backends use \texttt{build\_tape} to visit the resolved expression
+in dependency order. A tape entry stores the expression node, its interval
+value, references to its operands, and interval local partial derivatives.
+Shared subexpressions use the same tape entry. Input symbols and constants
+are leaves. The local rules include
+\[
+\begin{array}{c|c}
+v=\phi(a,b)&\text{local partial derivatives}\\\hline
+a+b&(1,1)\\
+ab&(b,a)\\
+a^k&ka^{k-1}\quad(k\text{ constant})\\
+\sin a&\cos a\\
+\log a&1/a
+\end{array}
+\]
+All quantities in these rules are evaluated on operand intervals. Constant
+exponents have zero derivative with respect to the exponent operand.
+Division is represented using multiplication and a negative power.
+Local partials and derivative accumulations are rounded outwards to a
+decimal grid with $60$ fractional digits.
+
+\paragraph{4. Forward Mode AD: propagate one input seed.}
+For $\partial f_i/\partial x_j$, seed the input tangents by
+$\dot x_j=1$, $\dot x_\ell=0$ for $\ell\ne j$, and seed constants by zero.
+For each operation $v=\phi(u_1,\ldots,u_s)$ in tape order, calculate
+\[
+\dot v=\sum_{a=1}^{s}
+\left[\frac{\partial\phi}{\partial u_a}\right]\dot u_a.
+\]
+The output tangent encloses the requested derivative. The code implements
+this recurrence in \texttt{derivative\_interval} in the
+\texttt{forward\_ad} module.
+
+\paragraph{5. Reverse Mode AD: accumulate from the output.}
+First calculate the primal interval values and local partials. Set every
+adjoint to zero, then seed the selected output by $\bar f_i=1$.
+Visit the tape backwards. For every operand $u_a$ of $v$, accumulate
+\[
+\bar u_a\leftarrow\bar u_a+
+\bar v\left[\frac{\partial\phi}{\partial u_a}\right].
+\]
+The addition is essential when an operand influences the output through
+more than one route. The adjoint of $x_j$ encloses
+$\partial f_i/\partial x_j$. This recurrence is implemented in
+\texttt{derivative\_interval} in the \texttt{reverse\_ad} module.
+
+\paragraph{6. Assemble the Jacobian and enforce the domain conditions.}
+The current implementation computes each Jacobian entry separately, looping
+over equations and input variables. For each pair it invokes the selected
+scalar derivative backend. In reverse mode the tape traversal accumulates
+all input adjoints, but this interface returns the requested input entry
+and repeats the call for the next pair. It does not yet reuse one reverse
+sweep for an entire Jacobian row. Neither AD backend calls
+\texttt{sympy.diff} to obtain the derivative, and neither uses finite
+differences. Symbolic expression construction is shared preparation,
+not symbolic differentiation inside AD.
+
+The tape accepts a Piecewise selection only when its condition is proved
+fixed on the box. Derivative rules require their mathematical domains:
+division denominators must exclude zero, logarithm arguments must be
+positive, and an absolute-value argument must exclude zero. Unsupported
+or switching operations give an inconclusive local calculation, followed
+by subdivision or an unresolved result. The system differentiates the
+recorded arithmetic, not Boolean comparisons or a changing loop count.
+The later independent verifier checks the original program's definedness,
+C1 smoothness and agreement with the nominal execution path.
+
+\paragraph{A complete small derivative calculation.}
+Let $g=x^2-p$, $X_x=[1,2]$, and $X_p=[0,5]$. Symbolic differentiation gives
+$\partial g/\partial x=2x$ and $\partial g/\partial p=-1$. For forward
+mode, group the arithmetic as $v_1=x^2$, $v_2=-p$, $g=v_1+v_2$:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Node & Interval value & Seed $(\dot x,\dot p)=(1,0)$ & Seed $(0,1)$\\
+\midrule
+$v_1=x^2$ & $[1,4]$ & $2X_x=[2,4]$ & $[0,0]$\\
+$v_2=-p$ & $[-5,0]$ & $[0,0]$ & $[-1,-1]$\\
+$g=v_1+v_2$ & $[-4,4]$ & $[2,4]$ & $[-1,-1]$\\
+\bottomrule\end{tabular}\end{center}
+For reverse mode, the complete accumulation is
+\[
+\bar g=1\ \Longrightarrow\ \bar v_1=1,\ \bar v_2=1
+\ \Longrightarrow\ \bar x=2X_x=[2,4],\ \bar p=-1.
+\]
+All three methods therefore return
+\[
+\boxed{J_g(X)=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix}.}
+\]
+In general, algebraic simplification and interval dependency can produce
+different enclosure widths for the three backends; equality of their
+displayed intervals is not required for validity. The additional case
+studies run the actual solver under each derivative selection.
+

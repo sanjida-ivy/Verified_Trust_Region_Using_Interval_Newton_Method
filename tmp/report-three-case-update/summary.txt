@@ -1,0 +1,19 @@
+
+CASE selected_block
+boundary {'status': None, 'incomplete': False, 'search_complete': None, 'subdivisions': 0} checks 0 unresolved 0
+output_roots {'status': 'VERIFIED_PATCH', 'incomplete': None, 'search_complete': True, 'subdivisions': 0} checks 1 unresolved 0
+roots [({'x': ['1', '2'], 'p': ['1', '4']}, {'kind': 'PARAMETRIC_NEWTON_INCLUSION', 'box': {'x': ['1', '2'], 'p': ['1', '4']}, 'newton_box': {'p': ['1', '4']}})]
+verified [({'x': ['1', '2'], 'p': ['0', '5']}, 'CERTIFIED', 'YES')]
+
+CASE krawczyk
+boundary {'status': None, 'incomplete': False, 'search_complete': None, 'subdivisions': 0} checks 0 unresolved 0
+output_roots {'status': 'VERIFIED_ROOT', 'incomplete': None, 'search_complete': True, 'subdivisions': 0} checks 1 unresolved 0
+roots [({'x': ['707106781169450664358559725574705117192086846409852600352823/500000000000000000000000000000000000000000000000000000000000', '1414213562411221191033929498414432992726172723267878387836543/1000000000000000000000000000000000000000000000000000000000000']}, {'kind': 'NEWTON_INCLUSION', 'box': {'x': ['1/2', '2']}, 'newton_box': {'x': ['87/64', '27/16']}})]
+verified [({'x': ['0', '2']}, 'CERTIFIED', 'YES')]
+selected [({'x': ['0', '682106781169/500000000000']}, 'CERTIFIED', False), ({'x': ['366053390603/250000000000', '2']}, 'CERTIFIED', True)]
+
+CASE loop
+boundary {'status': None, 'incomplete': False, 'search_complete': None, 'subdivisions': 0} checks 4 unresolved 0
+output_roots {'status': 'UNRESOLVED', 'incomplete': None, 'search_complete': False, 'subdivisions': 32} checks 65 unresolved 26
+roots []
+verified [({'x': ['1/2', '19/20']}, 'UNKNOWN', 'NO'), ({'x': ['21/20', '39/20']}, 'CERTIFIED', 'YES'), ({'x': ['41/20', '5/2']}, 'UNKNOWN', 'NO')]

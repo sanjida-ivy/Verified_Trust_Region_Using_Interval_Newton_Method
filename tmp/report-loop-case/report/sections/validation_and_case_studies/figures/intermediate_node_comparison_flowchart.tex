@@ -1,0 +1,45 @@
+% Rendering of the supplied intermediate-node comparison workflow.
+\clearpage
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+p/.style={draw,rounded corners=1.5pt,fill=black!3,text width=6cm,align=center,inner sep=5pt,minimum height=.7cm,font=\small},
+s/.style={p,text width=3.5cm},
+d/.style={draw,diamond,aspect=3,fill=black!7,text width=4.2cm,align=center,inner sep=2pt,font=\small},
+f/.style={-{Stealth[length=1.7mm]},line width=.45pt},
+l/.style={fill=white,inner sep=2pt,font=\scriptsize}]
+\node[p] (A) at (0,0) {Python program + test input};
+\node[p] (B) at (0,-1.2) {Execute instrumented Python\\Record intermediate values};
+\node[p] (C) at (0,-2.4) {Execute unmodified Python};
+\node[d] (D) at (0,-3.9) {Do Python outputs agree?};
+\node[s] (E) at (6,-3.9) {FAIL: instrumentation change\\or nondeterminism};
+\node[p] (F) at (0,-5.5) {Convert Python to computation graph};
+\node[p] (G) at (0,-6.9) {Execute graph nodes\\including unused computations};
+\node[p] (H) at (0,-8.3) {Match Python expressions to nodes\\by source location + execution occurrence};
+\node[d] (I) at (0,-10) {Correspondence available?};
+\node[s] (J) at (6,-10) {FAIL: missing correspondence};
+\node[p] (K) at (0,-11.8) {Compare each intermediate value\\using absolute / relative tolerance};
+\node[d] (L) at (0,-13.5) {All comparisons pass?};
+\node[s] (M) at (-1.3,-15.4) {PASS for this test input};
+\node[s] (N) at (4.5,-15.4) {Report first mismatching node\\Operator $\cdot$ Python value\\Graph value $\cdot$ Error};
+\node[p] (O) at (1.6,-17.4) {Export comparison table / JSON};
+\draw[f] (A) -- (B);
+\draw[f] (B) -- (C);
+\draw[f] (C) -- (D);
+\draw[f] (D) -- node[l] {No} (E);
+\draw[f] (D) -- node[l] {Yes} (F);
+\draw[f] (F) -- (G);
+\draw[f] (G) -- (H);
+\draw[f] (H) -- (I);
+\draw[f] (I) -- node[l] {No} (J);
+\draw[f] (I) -- node[l] {Yes} (K);
+\draw[f] (K) -- (L);
+\draw[f] (L.south) -- (0,-14.5) -| node[l,pos=.7] {Yes} (M.north);
+\draw[f] (L.east) -| node[l,pos=.65] {No} (N.north);
+\draw[f] (M.south) -- (-1.3,-16.6) -| (O.north);
+\draw[f] (N.south) -- (4.5,-16.6) -| (O.north);
+\end{tikzpicture}
+\caption{Intermediate-node comparison workflow for a Python program and its computation graph.}
+\label{fig:intermediate-node-comparison-workflow}
+\end{figure}
+\clearpage

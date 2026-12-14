@@ -1,0 +1,26 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Validation of Python-to-Computation-Graph Conversion}
+
+The interval analysis operates on the generated computation graph, not directly
+on the Python source. The conversion must therefore preserve operators, data
+dependencies, branches, loops, intermediate values, and the executed path. This
+is an instance of \emph{translation validation}: the generated representation
+is checked against the source program before it is used for certification
+\cite{Pnueli1998TranslationValidation,Necula2000TranslationValidation}.
+
+The following tests cover operator conversion, boundaries and singularities,
+branch paths, differential agreement, intermediate-node values, loop control,
+and metamorphic equivalence. Together they provide evidence that the graph
+supplied to the interval and interval-Newton routines represents the supported
+Python program faithfully \cite{moore2009}.
+\subfile{validation_of_python_to_computation_graph_conversion/01_operator_conversion_testing.tex}%
+\subfile{validation_of_python_to_computation_graph_conversion/02_boundary_and_singularity_testing.tex}%
+\subfile{validation_of_python_to_computation_graph_conversion/03_branch_execution_path_testing.tex}%
+\subfile{validation_of_python_to_computation_graph_conversion/04_differential_testing.tex}%
+\subfile{validation_of_python_to_computation_graph_conversion/05_Intermediate_Node_Comparison.tex}%
+\subfile{validation_of_python_to_computation_graph_conversion/06_Loop_and_Control_Flow_Testing.tex}%
+\subfile{validation_of_python_to_computation_graph_conversion/07_Metamorphic_Testing.tex}%
+\end{document}

@@ -1,0 +1,46 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\appendix}
+\begin{document}
+\chapter{Supplementary Figures}
+\label{app:supplementary_figures}
+
+This appendix collects existing runtime-graph exports for inspecting larger
+dependency structures alongside the simplified diagrams in the main text.
+The exports are explanatory artefacts: their appearance does not establish
+interval containment, and the exact-run records in
+Appendix~\ref{ch:supporting_materials} remain the numerical evidence.
+Application screenshots are retained in the software documentation,
+Appendix~\ref{app:software-documentation}.
+
+\section{Reciprocal Branch Graph}
+
+Figure~\ref{fig:appendix_reciprocal_graph} preserves an exported graph view
+of a reciprocal branch example from the archived simulation material.
+Its operation dependencies illustrate why branch and domain constraints
+must be checked by the verification pipeline. It is separate from the
+four worked Newton cases in Section~\ref{sec:newton_case_studies}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{../figures/software/reciprocal_branch_runtime_trace_graph.png}
+\caption{Supplementary runtime-graph export for the reciprocal branch example.}
+\label{fig:appendix_reciprocal_graph}
+\end{figure}
+\section{Feedback Loop Graph Overview}
+
+The archived feedback simulation contains repeated operation occurrences.
+Figure~\ref{fig:appendix_feedback_graph} retains its graph overview for
+orientation. The overview illustrates how repeated iterations increase
+the size of the represented graph. Its node labels are too dense for
+reading individual operations at overview scale; this view shows only
+the overall dependency structure. The archived numerical configuration
+is retained in Appendix~\ref{app:independent-benchmarks}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=.78\textheight,keepaspectratio]{../figures/software/feedback_graph_overview.png}
+\caption{Supplementary overview of the feedback-loop computation graph.}
+\label{fig:appendix_feedback_graph}
+\end{figure}
+\clearpage
+\end{document}

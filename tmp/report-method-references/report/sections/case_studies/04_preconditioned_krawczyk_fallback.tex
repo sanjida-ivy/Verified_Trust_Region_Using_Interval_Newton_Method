@@ -1,0 +1,104 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Preconditioned Krawczyk Fallback: Reciprocal Boundary}
+\label{sec:case_krawczyk_fallback}
+
+\noindent\textbf{Methods used.} The application boundary search uses
+componentwise Newton with subdivision. The auxiliary square denominator
+solver uses a Krawczyk contraction when inverse enclosure fails, then returns
+to interval Newton; its certificate locates a pole of the reciprocal output.
+
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python]
+def f(x):
+    a = 1 / (x*x - 2)
+    return a
+\end{lstlisting}
+\end{minipage}
+The listing was replayed through the application's public boundary-search,
+candidate-formation, and independent verification functions, using symbolic
+differentiation, $50$ local sweeps, $64$ boundary subdivisions, $30$ seconds
+per search, and margin $\varepsilon=0.05$. Boundary equations are searched
+separately. The displayed decimal root bounds are rounded outwards; verified
+input subboxes are rounded inwards. Full-precision stored bounds are used
+for all calculations.
+
+\paragraph{1. Extract the boundary and initialize.}
+\[
+ D=[0,2],\quad x^\circ=1.5,\quad f(x^\circ)=4,\quad g(x)=x^2-2=0.
+\]
+Division by $g$ is critical. The smooth equation $g=0$ identifies poles,
+not zeros of $f$. The application searches it componentwise. On $[0,2]$,
+$[g']=[0,4]$ contains zero, so that contractor retains the box and splits
+at $1$. The child $[0,1]$ is excluded because $[g]=[-2,-1]$; the child
+$[1,2]$ contracts by the scalar midpoint Newton update
+\[
+ N_k=m_k-\frac{m_k^2-2}{2X_k},\qquad X_{k+1}=X_k\cap N_k.
+\]
+The completed replay has one split and no unresolved boundary boxes.
+
+\paragraph{2. Auxiliary Krawczyk calculation on the denominator equation.}
+For the fallback illustration, separately pass $g=0$ on $[0,2]$ to the
+square solver. The initial inverse enclosure fails because $0\in[0,4]$.
+The exact midpoint preconditioner and remainder are
+\[
+ m_0=1,\quad g(m_0)=-1,\quad C=1/2,\quad E=1-C[0,4]=[-1,1].
+\]
+Hence
+\[
+ K_0=1-\tfrac12(-1)+[-1,1]([-1,1])=[0.5,2.5],
+ \quad X_1=[0,2]\cap K_0=[0.5,2].
+\]
+The norm bound is $1$, not less than $1$, so this step contracts but
+does not certify existence. Retry interval Newton on the smaller box:
+\[
+ m_1=1.25,\quad g(m_1)=-7/16,\quad J_1=[1,4],\quad V_1=[1/4,1],
+\]
+\[
+ N_1=1.25-[1/4,1](-7/16)=[87/64,27/16]\subseteq[0.5,2].
+\]
+This proves a unique denominator root, and subsequent updates refine it.
+It does not certify the reciprocal program at that root. The following
+table gives every update in the auxiliary square call.
+\begin{table}[H]\centering\small
+\caption{Auxiliary denominator-root calculation; the first operator is Krawczyk.}
+\begin{tabular}{@{}cll@{}}\toprule
+$k$ & Operator & Retained interval \\\midrule
+0 & Krawczyk & $[0.5,2]$ \\
+1 & Interval Newton & $[1.359375,1.6875]$ \\
+2 & Interval Newton & $[1.405419360632,1.428367332176]$ \\
+3 & Interval Newton & $[1.414194239185,1.414237602706]$ \\
+4 & Interval Newton & $[1.414213562338,1.414213562412]$ \\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Verified Trust Region.}
+For each returned boundary box $B_j$, expand every coordinate by
+$\varepsilon=0.05$, clip to $D$, and subtract the joint box by slab
+decomposition:
+\[
+ E_j=D\cap\prod_i[\underline b_{ji}-0.05,\overline b_{ji}+0.05],
+ \qquad\mathcal C=\operatorname{BoxSubtract}(D,\{E_j\}).
+\]
+\[B_{1}=\begin{pmatrix}[1.414213562373,1.414213562374]\end{pmatrix}.\]
+The returned candidate boxes are shown below as inward-rounded subboxes.
+\[C_{1}\supseteq\widehat C_{1}=\begin{pmatrix}[0,1.364213562373]\end{pmatrix}.\]
+\[C_{2}\supseteq\widehat C_{2}=\begin{pmatrix}[1.464213562374,2]\end{pmatrix}.\]
+Independent verification confirmed defined outputs, C1 operations,
+and the nominal straight-line execution path on every exact candidate box.
+In particular, each denominator interval excludes zero. There are no
+additional admissible-output constraints. Consequently,
+\[
+ \boxed{\mathcal V=\bigcup_j C_j,\qquad\texttt{CERTIFIED}.}
+\]
+The displayed inward-rounded boxes also inherit that certificate. Excluded
+boundary neighbourhoods are not certified by this calculation.
+For the actual componentwise boundary result let $B=[\ell,u]$.
+The exact returned candidates are $[0,\ell-0.05]$ and $[u+0.05,2]$.
+Both reciprocal denominator intervals exclude zero, so both candidates
+passed independent verification. The right-hand interval contains $1.5$.
+The root is enclosed near $1.414213562373095$; the nominal component
+starts near $1.464213562373095$. Its centred inscribed radius is
+$1.5-(u+0.05)$. This uses the application's boundary enclosure rather
+than the wider final enclosure from the auxiliary fallback calculation.
+\end{document}

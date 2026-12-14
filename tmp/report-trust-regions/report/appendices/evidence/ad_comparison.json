@@ -1,0 +1,897 @@
+{
+  "repeats": 9,
+  "warmups": 1,
+  "smooth_box": {
+    "x": [
+      0.9,
+      1.1
+    ],
+    "y": [
+      1.8,
+      2.2
+    ]
+  },
+  "smooth_function": "x*y + sin(x)",
+  "affine_function": "x + 2*y",
+  "records": [
+    {
+      "requested": "forward",
+      "smooth_selected": "forward",
+      "gradient": {
+        "x": [
+          2.253596121425576,
+          2.8216099682706663
+        ],
+        "y": [
+          0.8999999999999997,
+          1.1000000000000008
+        ]
+      },
+      "sampled_oracle_pass": true,
+      "derivative_median_ms": 0.0204,
+      "derivative_peak_python_kib": 4.59375,
+      "affine_total_median_ms": 0.5091,
+      "affine_peak_python_kib": 23.197265625,
+      "safe_radius": 0.33333333333333287,
+      "verification": {
+        "rho": 0.33333333333333287,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "f",
+            "label": "f",
+            "origin": "final output target constraint",
+            "interval": [
+              -1.0,
+              1.0
+            ],
+            "checked": [
+              -0.9999999999999991,
+              0.9999999999999991
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "f": {
+            "checked": [
+              -0.9999999999999991,
+              0.9999999999999991
+            ],
+            "target": [
+              -1.0,
+              1.0
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "interval_newton_ran": true,
+        "status": "verified",
+        "rho_safe": 0.33333333333333287,
+        "rho_boundary": [
+          0.33333333333333287,
+          0.33333333333333326
+        ],
+        "newton_candidate": 0.33333333333333287
+      },
+      "summary": {
+        "constraint_node_id": "f",
+        "constraint_label": "f",
+        "side": "lower",
+        "boundary": -1.0,
+        "final_enclosure": [
+          0.33333333333333287,
+          0.33333333333333326
+        ],
+        "midpoint": 0.33333333333333304,
+        "safe_rho": 0.33333333333333287,
+        "candidate_rho": 0.33333333333333287,
+        "status": "interval_newton_contracted",
+        "classification": "valid limiting boundary",
+        "dependency": "input-dependent",
+        "limiting": true,
+        "derivative_method_requested": "forward",
+        "derivative_method_used": "forward",
+        "initial_interval": [
+          0.0,
+          1.0
+        ],
+        "success": true,
+        "boundary_results": [
+          {
+            "constraint_node_id": "f",
+            "constraint_label": "f",
+            "side": "lower",
+            "boundary": -1.0,
+            "final_enclosure": [
+              0.33333333333333287,
+              0.33333333333333326
+            ],
+            "midpoint": 0.33333333333333304,
+            "safe_rho": 0.33333333333333287,
+            "candidate_rho": 0.33333333333333287,
+            "status": "interval_newton_contracted",
+            "classification": "valid limiting boundary",
+            "dependency": "input-dependent",
+            "limiting": true,
+            "derivative_method_requested": "forward",
+            "derivative_method_used": "forward",
+            "constraint_origin": "final output target constraint",
+            "constraint_current_value": 0.0,
+            "constraint_interval": [
+              -1.0,
+              1.0
+            ],
+            "canonical_surface": "f",
+            "active_side": "",
+            "active_condition_at_nominal": "",
+            "boundary_equation": "g(rho) = (-1) - lower((x + two_y) over X(rho))"
+          },
+          {
+            "constraint_node_id": "f",
+            "constraint_label": "f",
+            "side": "upper",
+            "boundary": 1.0,
+            "final_enclosure": [
+              0.33333333333333287,
+              0.33333333333333326
+            ],
+            "midpoint": 0.33333333333333304,
+            "safe_rho": 0.33333333333333287,
+            "candidate_rho": 0.33333333333333287,
+            "status": "interval_newton_contracted",
+            "classification": "valid limiting boundary",
+            "dependency": "input-dependent",
+            "limiting": true,
+            "derivative_method_requested": "forward",
+            "derivative_method_used": "forward",
+            "constraint_origin": "final output target constraint",
+            "constraint_current_value": 0.0,
+            "constraint_interval": [
+              -1.0,
+              1.0
+            ],
+            "canonical_surface": "f",
+            "active_side": "",
+            "active_condition_at_nominal": "",
+            "boundary_equation": "g(rho) = upper((x + two_y) over X(rho)) - (1)"
+          }
+        ],
+        "limiting_constraint": "f lower",
+        "constraint_origin": "final output target constraint",
+        "constraint_current_value": 0.0,
+        "constraint_interval": [
+          -1.0,
+          1.0
+        ],
+        "canonical_surface": "f",
+        "active_side": "",
+        "active_condition_at_nominal": "",
+        "boundary_equation": "g(rho) = (-1) - lower((x + two_y) over X(rho))",
+        "boundary_radius": 0.33333333333333287,
+        "rho_boundary": [
+          0.33333333333333287,
+          0.33333333333333326
+        ],
+        "root_enclosure": [
+          0.33333333333333287,
+          0.33333333333333326
+        ],
+        "rho_safe": 0.33333333333333287,
+        "final_verification_result": {
+          "rho": 0.33333333333333287,
+          "passed": true,
+          "output_targets": "passed",
+          "domain_constraints": "passed",
+          "nonsmooth_constraints": "passed",
+          "branch_constraints": "passed",
+          "constraint_results": [
+            {
+              "constraint": "f",
+              "label": "f",
+              "origin": "final output target constraint",
+              "interval": [
+                -1.0,
+                1.0
+              ],
+              "checked": [
+                -0.9999999999999991,
+                0.9999999999999991
+              ],
+              "passed": true
+            }
+          ],
+          "limiting_branch_preserved": "",
+          "output_details": {
+            "f": {
+              "checked": [
+                -0.9999999999999991,
+                0.9999999999999991
+              ],
+              "target": [
+                -1.0,
+                1.0
+              ],
+              "passed": true
+            }
+          },
+          "user_constraints": "passed",
+          "interval_newton_ran": true,
+          "status": "verified",
+          "rho_boundary": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "newton_candidate": 0.33333333333333287,
+          "rho_safe": 0.33333333333333287
+        },
+        "gradient_evaluations": 1,
+        "newton_eligible": true,
+        "checked_interval": [
+          -0.9999999999999991,
+          0.9999999999999991
+        ]
+      },
+      "iterations": [
+        {
+          "iteration": 0,
+          "x_k": [
+            0.0,
+            1.0
+          ],
+          "g_x_k": [
+            -1.0,
+            2.0000000000000018
+          ],
+          "g_mid_x_k": [
+            0.5000000000000009,
+            0.5000000000000009
+          ],
+          "g_prime_x_k": [
+            2.9999999999999987,
+            3.000000000000002
+          ],
+          "newton_image": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "x_new": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "stop_reason": "",
+          "constraint_node_id": "f",
+          "constraint_label": "f",
+          "side": "lower",
+          "boundary": -1.0,
+          "subdivision_depth": 0
+        },
+        {
+          "iteration": 0,
+          "x_k": [
+            0.0,
+            1.0
+          ],
+          "g_x_k": [
+            -1.0,
+            2.0000000000000018
+          ],
+          "g_mid_x_k": [
+            0.5000000000000009,
+            0.5000000000000009
+          ],
+          "g_prime_x_k": [
+            2.9999999999999987,
+            3.000000000000002
+          ],
+          "newton_image": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "x_new": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "stop_reason": "",
+          "constraint_node_id": "f",
+          "constraint_label": "f",
+          "side": "upper",
+          "boundary": 1.0,
+          "subdivision_depth": 0
+        }
+      ]
+    },
+    {
+      "requested": "reverse",
+      "smooth_selected": "reverse",
+      "gradient": {
+        "x": [
+          2.2535961214255757,
+          2.8216099682706677
+        ],
+        "y": [
+          0.8999999999999995,
+          1.1000000000000012
+        ]
+      },
+      "sampled_oracle_pass": true,
+      "derivative_median_ms": 0.0189,
+      "derivative_peak_python_kib": 2.1328125,
+      "affine_total_median_ms": 0.4841,
+      "affine_peak_python_kib": 18.369140625,
+      "safe_radius": 0.33333333333333276,
+      "verification": {
+        "rho": 0.33333333333333276,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "f",
+            "label": "f",
+            "origin": "final output target constraint",
+            "interval": [
+              -1.0,
+              1.0
+            ],
+            "checked": [
+              -0.9999999999999987,
+              0.9999999999999987
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "f": {
+            "checked": [
+              -0.9999999999999987,
+              0.9999999999999987
+            ],
+            "target": [
+              -1.0,
+              1.0
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "interval_newton_ran": true,
+        "status": "verified",
+        "rho_safe": 0.33333333333333276,
+        "rho_boundary": [
+          0.33333333333333276,
+          0.3333333333333333
+        ],
+        "newton_candidate": 0.33333333333333276
+      },
+      "summary": {
+        "constraint_node_id": "f",
+        "constraint_label": "f",
+        "side": "lower",
+        "boundary": -1.0,
+        "final_enclosure": [
+          0.33333333333333276,
+          0.3333333333333333
+        ],
+        "midpoint": 0.33333333333333304,
+        "safe_rho": 0.33333333333333276,
+        "candidate_rho": 0.33333333333333276,
+        "status": "interval_newton_contracted",
+        "classification": "valid limiting boundary",
+        "dependency": "input-dependent",
+        "limiting": true,
+        "derivative_method_requested": "reverse",
+        "derivative_method_used": "reverse",
+        "initial_interval": [
+          0.0,
+          1.0
+        ],
+        "success": true,
+        "boundary_results": [
+          {
+            "constraint_node_id": "f",
+            "constraint_label": "f",
+            "side": "lower",
+            "boundary": -1.0,
+            "final_enclosure": [
+              0.33333333333333276,
+              0.3333333333333333
+            ],
+            "midpoint": 0.33333333333333304,
+            "safe_rho": 0.33333333333333276,
+            "candidate_rho": 0.33333333333333276,
+            "status": "interval_newton_contracted",
+            "classification": "valid limiting boundary",
+            "dependency": "input-dependent",
+            "limiting": true,
+            "derivative_method_requested": "reverse",
+            "derivative_method_used": "reverse",
+            "constraint_origin": "final output target constraint",
+            "constraint_current_value": 0.0,
+            "constraint_interval": [
+              -1.0,
+              1.0
+            ],
+            "canonical_surface": "f",
+            "active_side": "",
+            "active_condition_at_nominal": "",
+            "boundary_equation": "g(rho) = (-1) - lower((x + two_y) over X(rho))"
+          },
+          {
+            "constraint_node_id": "f",
+            "constraint_label": "f",
+            "side": "upper",
+            "boundary": 1.0,
+            "final_enclosure": [
+              0.33333333333333276,
+              0.3333333333333333
+            ],
+            "midpoint": 0.33333333333333304,
+            "safe_rho": 0.33333333333333276,
+            "candidate_rho": 0.33333333333333276,
+            "status": "interval_newton_contracted",
+            "classification": "valid limiting boundary",
+            "dependency": "input-dependent",
+            "limiting": true,
+            "derivative_method_requested": "reverse",
+            "derivative_method_used": "reverse",
+            "constraint_origin": "final output target constraint",
+            "constraint_current_value": 0.0,
+            "constraint_interval": [
+              -1.0,
+              1.0
+            ],
+            "canonical_surface": "f",
+            "active_side": "",
+            "active_condition_at_nominal": "",
+            "boundary_equation": "g(rho) = upper((x + two_y) over X(rho)) - (1)"
+          }
+        ],
+        "limiting_constraint": "f lower",
+        "constraint_origin": "final output target constraint",
+        "constraint_current_value": 0.0,
+        "constraint_interval": [
+          -1.0,
+          1.0
+        ],
+        "canonical_surface": "f",
+        "active_side": "",
+        "active_condition_at_nominal": "",
+        "boundary_equation": "g(rho) = (-1) - lower((x + two_y) over X(rho))",
+        "boundary_radius": 0.33333333333333276,
+        "rho_boundary": [
+          0.33333333333333276,
+          0.3333333333333333
+        ],
+        "root_enclosure": [
+          0.33333333333333276,
+          0.3333333333333333
+        ],
+        "rho_safe": 0.33333333333333276,
+        "final_verification_result": {
+          "rho": 0.33333333333333276,
+          "passed": true,
+          "output_targets": "passed",
+          "domain_constraints": "passed",
+          "nonsmooth_constraints": "passed",
+          "branch_constraints": "passed",
+          "constraint_results": [
+            {
+              "constraint": "f",
+              "label": "f",
+              "origin": "final output target constraint",
+              "interval": [
+                -1.0,
+                1.0
+              ],
+              "checked": [
+                -0.9999999999999987,
+                0.9999999999999987
+              ],
+              "passed": true
+            }
+          ],
+          "limiting_branch_preserved": "",
+          "output_details": {
+            "f": {
+              "checked": [
+                -0.9999999999999987,
+                0.9999999999999987
+              ],
+              "target": [
+                -1.0,
+                1.0
+              ],
+              "passed": true
+            }
+          },
+          "user_constraints": "passed",
+          "interval_newton_ran": true,
+          "status": "verified",
+          "rho_boundary": [
+            0.33333333333333276,
+            0.3333333333333333
+          ],
+          "newton_candidate": 0.33333333333333276,
+          "rho_safe": 0.33333333333333276
+        },
+        "gradient_evaluations": 1,
+        "newton_eligible": true,
+        "checked_interval": [
+          -0.9999999999999987,
+          0.9999999999999987
+        ]
+      },
+      "iterations": [
+        {
+          "iteration": 0,
+          "x_k": [
+            0.0,
+            1.0
+          ],
+          "g_x_k": [
+            -1.0,
+            2.0000000000000018
+          ],
+          "g_mid_x_k": [
+            0.5000000000000009,
+            0.5000000000000009
+          ],
+          "g_prime_x_k": [
+            2.999999999999998,
+            3.0000000000000036
+          ],
+          "newton_image": [
+            0.33333333333333276,
+            0.3333333333333333
+          ],
+          "x_new": [
+            0.33333333333333276,
+            0.3333333333333333
+          ],
+          "stop_reason": "",
+          "constraint_node_id": "f",
+          "constraint_label": "f",
+          "side": "lower",
+          "boundary": -1.0,
+          "subdivision_depth": 0
+        },
+        {
+          "iteration": 0,
+          "x_k": [
+            0.0,
+            1.0
+          ],
+          "g_x_k": [
+            -1.0,
+            2.0000000000000018
+          ],
+          "g_mid_x_k": [
+            0.5000000000000009,
+            0.5000000000000009
+          ],
+          "g_prime_x_k": [
+            2.999999999999998,
+            3.0000000000000036
+          ],
+          "newton_image": [
+            0.33333333333333276,
+            0.3333333333333333
+          ],
+          "x_new": [
+            0.33333333333333276,
+            0.3333333333333333
+          ],
+          "stop_reason": "",
+          "constraint_node_id": "f",
+          "constraint_label": "f",
+          "side": "upper",
+          "boundary": 1.0,
+          "subdivision_depth": 0
+        }
+      ]
+    },
+    {
+      "requested": "auto",
+      "smooth_selected": "forward",
+      "gradient": {
+        "x": [
+          2.253596121425576,
+          2.8216099682706663
+        ],
+        "y": [
+          0.8999999999999997,
+          1.1000000000000008
+        ]
+      },
+      "sampled_oracle_pass": true,
+      "derivative_median_ms": 0.0172,
+      "derivative_peak_python_kib": 3.0390625,
+      "affine_total_median_ms": 0.4971,
+      "affine_peak_python_kib": 15.822265625,
+      "safe_radius": 0.33333333333333287,
+      "verification": {
+        "rho": 0.33333333333333287,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "f",
+            "label": "f",
+            "origin": "final output target constraint",
+            "interval": [
+              -1.0,
+              1.0
+            ],
+            "checked": [
+              -0.9999999999999991,
+              0.9999999999999991
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "f": {
+            "checked": [
+              -0.9999999999999991,
+              0.9999999999999991
+            ],
+            "target": [
+              -1.0,
+              1.0
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "interval_newton_ran": true,
+        "status": "verified",
+        "rho_safe": 0.33333333333333287,
+        "rho_boundary": [
+          0.33333333333333287,
+          0.33333333333333326
+        ],
+        "newton_candidate": 0.33333333333333287
+      },
+      "summary": {
+        "constraint_node_id": "f",
+        "constraint_label": "f",
+        "side": "lower",
+        "boundary": -1.0,
+        "final_enclosure": [
+          0.33333333333333287,
+          0.33333333333333326
+        ],
+        "midpoint": 0.33333333333333304,
+        "safe_rho": 0.33333333333333287,
+        "candidate_rho": 0.33333333333333287,
+        "status": "interval_newton_contracted",
+        "classification": "valid limiting boundary",
+        "dependency": "input-dependent",
+        "limiting": true,
+        "derivative_method_requested": "auto",
+        "derivative_method_used": "forward",
+        "initial_interval": [
+          0.0,
+          1.0
+        ],
+        "success": true,
+        "boundary_results": [
+          {
+            "constraint_node_id": "f",
+            "constraint_label": "f",
+            "side": "lower",
+            "boundary": -1.0,
+            "final_enclosure": [
+              0.33333333333333287,
+              0.33333333333333326
+            ],
+            "midpoint": 0.33333333333333304,
+            "safe_rho": 0.33333333333333287,
+            "candidate_rho": 0.33333333333333287,
+            "status": "interval_newton_contracted",
+            "classification": "valid limiting boundary",
+            "dependency": "input-dependent",
+            "limiting": true,
+            "derivative_method_requested": "auto",
+            "derivative_method_used": "forward",
+            "constraint_origin": "final output target constraint",
+            "constraint_current_value": 0.0,
+            "constraint_interval": [
+              -1.0,
+              1.0
+            ],
+            "canonical_surface": "f",
+            "active_side": "",
+            "active_condition_at_nominal": "",
+            "boundary_equation": "g(rho) = (-1) - lower((x + two_y) over X(rho))"
+          },
+          {
+            "constraint_node_id": "f",
+            "constraint_label": "f",
+            "side": "upper",
+            "boundary": 1.0,
+            "final_enclosure": [
+              0.33333333333333287,
+              0.33333333333333326
+            ],
+            "midpoint": 0.33333333333333304,
+            "safe_rho": 0.33333333333333287,
+            "candidate_rho": 0.33333333333333287,
+            "status": "interval_newton_contracted",
+            "classification": "valid limiting boundary",
+            "dependency": "input-dependent",
+            "limiting": true,
+            "derivative_method_requested": "auto",
+            "derivative_method_used": "forward",
+            "constraint_origin": "final output target constraint",
+            "constraint_current_value": 0.0,
+            "constraint_interval": [
+              -1.0,
+              1.0
+            ],
+            "canonical_surface": "f",
+            "active_side": "",
+            "active_condition_at_nominal": "",
+            "boundary_equation": "g(rho) = upper((x + two_y) over X(rho)) - (1)"
+          }
+        ],
+        "limiting_constraint": "f lower",
+        "constraint_origin": "final output target constraint",
+        "constraint_current_value": 0.0,
+        "constraint_interval": [
+          -1.0,
+          1.0
+        ],
+        "canonical_surface": "f",
+        "active_side": "",
+        "active_condition_at_nominal": "",
+        "boundary_equation": "g(rho) = (-1) - lower((x + two_y) over X(rho))",
+        "boundary_radius": 0.33333333333333287,
+        "rho_boundary": [
+          0.33333333333333287,
+          0.33333333333333326
+        ],
+        "root_enclosure": [
+          0.33333333333333287,
+          0.33333333333333326
+        ],
+        "rho_safe": 0.33333333333333287,
+        "final_verification_result": {
+          "rho": 0.33333333333333287,
+          "passed": true,
+          "output_targets": "passed",
+          "domain_constraints": "passed",
+          "nonsmooth_constraints": "passed",
+          "branch_constraints": "passed",
+          "constraint_results": [
+            {
+              "constraint": "f",
+              "label": "f",
+              "origin": "final output target constraint",
+              "interval": [
+                -1.0,
+                1.0
+              ],
+              "checked": [
+                -0.9999999999999991,
+                0.9999999999999991
+              ],
+              "passed": true
+            }
+          ],
+          "limiting_branch_preserved": "",
+          "output_details": {
+            "f": {
+              "checked": [
+                -0.9999999999999991,
+                0.9999999999999991
+              ],
+              "target": [
+                -1.0,
+                1.0
+              ],
+              "passed": true
+            }
+          },
+          "user_constraints": "passed",
+          "interval_newton_ran": true,
+          "status": "verified",
+          "rho_boundary": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "newton_candidate": 0.33333333333333287,
+          "rho_safe": 0.33333333333333287
+        },
+        "gradient_evaluations": 1,
+        "newton_eligible": true,
+        "checked_interval": [
+          -0.9999999999999991,
+          0.9999999999999991
+        ]
+      },
+      "iterations": [
+        {
+          "iteration": 0,
+          "x_k": [
+            0.0,
+            1.0
+          ],
+          "g_x_k": [
+            -1.0,
+            2.0000000000000018
+          ],
+          "g_mid_x_k": [
+            0.5000000000000009,
+            0.5000000000000009
+          ],
+          "g_prime_x_k": [
+            2.9999999999999987,
+            3.000000000000002
+          ],
+          "newton_image": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "x_new": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "stop_reason": "",
+          "constraint_node_id": "f",
+          "constraint_label": "f",
+          "side": "lower",
+          "boundary": -1.0,
+          "subdivision_depth": 0
+        },
+        {
+          "iteration": 0,
+          "x_k": [
+            0.0,
+            1.0
+          ],
+          "g_x_k": [
+            -1.0,
+            2.0000000000000018
+          ],
+          "g_mid_x_k": [
+            0.5000000000000009,
+            0.5000000000000009
+          ],
+          "g_prime_x_k": [
+            2.9999999999999987,
+            3.000000000000002
+          ],
+          "newton_image": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "x_new": [
+            0.33333333333333287,
+            0.33333333333333326
+          ],
+          "stop_reason": "",
+          "constraint_node_id": "f",
+          "constraint_label": "f",
+          "side": "upper",
+          "boundary": 1.0,
+          "subdivision_depth": 0
+        }
+      ]
+    }
+  ]
+}

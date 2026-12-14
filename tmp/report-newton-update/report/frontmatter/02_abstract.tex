@@ -1,0 +1,63 @@
+\documentclass[../report.tex]{subfiles}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+% ---------------------------------------------------------------------------- %
+% This file is part of the template for reports of seminars, labs, B.Sc./M.Sc.
+% theses, etc. to be submitted to the institute for Software and Tools for
+% Computational Engineering (STCE).
+%
+% Copyright (C) 2025 STCE
+% ---------------------------------------------------------------------------- %
+
+% ---------------------------------------------------------------------------- %
+% ABSTRACT (max. 1 page)
+% ---------------------------------------------------------------------------- %
+\chapter*{Abstract}
+\label{ch:abstract}
+
+Numerical simulations often contain operations whose validity changes at a
+domain boundary, as well as branches whose execution depends on intermediate
+floating-point values. A point evaluation at a nominal input does not show
+whether these properties remain valid under bounded input perturbations. This
+thesis develops a program-level framework for computing conservative input
+neighbourhoods in which selected output, domain, and control-flow requirements
+remain satisfied.
+
+The framework traces a supported execution of a numerical Python program and
+represents the executed path as a scalar computation graph. Interval values
+are propagated through this graph to enclose intermediate and final results.
+Implemented forward- and reverse-mode interval algorithmic differentiation
+provide interchangeable backends for first-derivative enclosures. Forward mode
+propagates tangents from inputs; reverse mode accumulates interval adjoints
+backward from each scalar constraint. These derivative enclosures support a
+scalar Interval Newton search for candidate boundaries of an equal-radius
+input box. Because this boundary model is not a classical differentiable
+function on every branched or nonsmooth region, the Newton step is used as a
+contractor only where its assumptions are met and otherwise as a search aid
+combined with subdivision. A candidate radius is accepted only after an
+independent whole-box interval evaluation confirms every tracked output,
+operation-domain, and branch condition. The whole-box verification and
+certification standard remain unchanged by the derivative-backend choice.
+
+The verified object is the real-valued semantics of the supported,
+path-specialised computation graph, conditional on faithful source-to-graph
+translation, complete constraint extraction, and enclosing interval
+primitives. It is not a proof of arbitrary Python behaviour or bit-exact
+floating-point execution, and non-certification denotes absence of a proof
+rather than evidence that the program is unsafe.
+
+Validation is organised in layers: elementary interval operations, derivative
+propagation, source-to-graph agreement, branch and loop handling, Interval
+Newton contraction, and end-to-end case studies. The experiments show that
+the method can identify the operation or switching surface that limits a
+neighbourhood while retaining a conservative final check. They also expose
+the practical limits of the current implementation. Repeated variables can
+widen interval enclosures, nonsmooth or path-unstable regions require
+subdivision or rejection, and the platform's transcendental library is
+audited rather than assumed to provide a platform-independent formal rounding
+guarantee. The result is therefore a transparent verification workflow whose
+certificate is the final interval containment test, not the boundary estimate
+alone.
+
+% ---------------------------------------------------------------------------- %
+\end{document}

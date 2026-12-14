@@ -1,0 +1,59 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Dependency Problem and Overestimation}
+\label{sec:dependency_problem}
+
+A fundamental limitation of natural interval evaluation is the
+\emph{dependency problem}: repeated occurrences of the same variable are
+evaluated independently, although they represent the same underlying
+quantity~\cite{moore2009,neumaier1990}.
+This loss of dependency information can produce interval enclosures that are
+considerably wider than the exact range~\cite{moore2009}.
+
+For example, let
+\begin{equation}
+    g(x)=x-x, \qquad x\in[0,1].
+\end{equation}
+The exact range is
+\begin{equation}
+    g([0,1])=\{0\},
+\end{equation}
+whereas direct interval evaluation gives
+\begin{equation}
+    [0,1]-[0,1]=[-1,1].
+\end{equation}
+The additional width arises because the two occurrences of \(x\) are not
+recognized as identical during ordinary interval evaluation
+\cite{moore2009,neumaier1990}.
+
+A related example is \(g(x)=x^2\). For \(x\in[-1,1]\), the exact range is
+\begin{equation}
+    g([-1,1])=[0,1],
+\end{equation}
+while evaluating the algebraically equivalent expression \(x\cdot x\) using
+ordinary interval multiplication gives
+\begin{equation}
+    [-1,1]\cdot[-1,1]=[-1,1].
+\end{equation}
+Thus, different algebraic representations of the same real-valued function
+may yield interval extensions with different widths
+\cite{moore2009,neumaier1990}.
+
+Another related source of overestimation is the \emph{wrapping effect}, which
+occurs when a transformed multidimensional set is repeatedly replaced by an
+axis-aligned interval box~\cite{neumaier1993}.
+Because the true image of a set is generally not box-shaped, each replacement
+can introduce additional enclosure width, which may accumulate during repeated
+operations such as the propagation of dynamical systems
+\cite{neumaier1993}.
+
+These effects do not invalidate the interval enclosure: the computed interval
+remains conservative, but it may be substantially wider than the exact range
+\cite{moore2009}.
+Excessive overestimation is important in verified numerical analysis because a
+wide enclosure may intersect a singularity, admissibility boundary, or
+switching surface even when the exact range does not
+\cite{moore2009,neumaier1990}.
+\end{document}

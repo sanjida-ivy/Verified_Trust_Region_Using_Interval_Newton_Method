@@ -87,7 +87,22 @@ def _graph_resolver(graph, symbols, *, internal_arithmetic=False):
             if node['kind'] == 'input':
                 result = symbols[node['label']]
             elif node['kind'] == 'constant':
-                result = sp.Rational(str(node['value']))
+                # Resolve the same constant used by interval execution. A
+                # display float is never an exact replacement for its bounds.
+                source = node.get('expression', node.get('label', ''))
+                named = {'math.pi': sp.pi, 'pi': sp.pi, 'math.e': sp.E,
+                         'e': sp.E, 'E': sp.E, 'math.tau': 2*sp.pi, 'tau': 2*sp.pi}
+                if source in named:
+                    result = named[source]
+                else:
+                    bounds = node.get('nominal_bounds')
+                    if bounds is not None:
+                        lower, upper = map(sp.Rational, bounds)
+                        if lower != upper:
+                            raise ValueError('A non-point graph constant has no exact symbolic representation.')
+                        result = lower
+                    else:
+                        result = sp.Rational(node['value'])
             elif node['kind'] in ('assignment', 'output') and len(references) == 1:
                 result = resolve(references[0])
             elif (internal_arithmetic and node.get('operation') in ('abs', 'fabs')

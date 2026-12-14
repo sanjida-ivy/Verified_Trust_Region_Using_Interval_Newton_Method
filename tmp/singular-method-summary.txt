@@ -1,0 +1,6 @@
+10 Symbolic Differentiation
+{"id": "10", "method": "Symbolic Differentiation", "route": "Matrix Interval Newton", "operators": ["KRAWCZYK"], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 5, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+10 Forward Mode AD
+{"id": "10", "method": "Forward Mode AD", "route": "Matrix Interval Newton", "operators": ["KRAWCZYK"], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 5, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}
+10 Reverse Mode AD
+{"id": "10", "method": "Reverse Mode AD", "route": "Matrix Interval Newton", "operators": ["KRAWCZYK"], "output_status": "UNRESOLVED", "output_roots": 0, "output_checks": 5, "boundary_complete": true, "boundary_boxes": 0, "verified": {"CERTIFIED": 1, "UNSAFE": 0, "UNKNOWN": 0}}

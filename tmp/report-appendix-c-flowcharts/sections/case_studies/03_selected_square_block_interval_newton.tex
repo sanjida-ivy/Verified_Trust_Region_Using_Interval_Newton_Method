@@ -1,0 +1,100 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Componentwise Interval Newton: Parameterized Reciprocal Boundary}
+\label{sec:case_selected_block_newton}
+
+\noindent\textbf{Method used.} The generalized framework searches every
+critical or branch equation separately with componentwise interval Newton,
+then subdivides inconclusive boxes. The retained boxes enclose a union of
+boundary zero sets, not simultaneous zeros of all boundaries.
+\begin{lstlisting}[language=Python]
+def f(x, p):
+    a = 1 / (x*x - p)
+    return a
+\end{lstlisting}
+\paragraph{1. Extract the equation and initialize.}
+\[
+D=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix},\quad
+x^\circ=\begin{pmatrix}1.5\\0.5\end{pmatrix},\quad
+g(x,p)=x^2-p=0,\quad\varepsilon=0.05.
+\]
+The nominal denominator is $1.75$ and the nominal output is $4/7$.
+The initial value enclosure is $[1,4]-[0,5]=[-4,4]$, so zero is possible.
+There is one boundary equation in two inputs. The application's boundary
+routine uses a componentwise contractor, not a square inverse of its row
+Jacobian. The output equation $1/(x^2-p)=0$ is a separate problem.
+
+\paragraph{2. Calculate both coordinates in the first sweep.}
+\[
+c_0=\begin{pmatrix}1.5\\2.5\end{pmatrix},\quad
+g(c_0)=-0.25,\quad G=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix}.
+\]
+For $x$, the mean-value and partial-midpoint residuals both give
+$R_x=[-2.75,2.25]$. Hence
+\[
+N_x=1.5-[-2.75,2.25]/[2,4]=[0.375,2.875],\quad
+X_x^+=[1,2]\cap N_x=[1,2].
+\]
+For $p$, keep all $x\in[1,2]$:
+\begin{align*}
+R_p&=\bigl(-0.25+[2,4]([-0.5,0.5])\bigr)
+       \cap([1,4]-2.5)\\
+   &=[-2.25,1.75]\cap[-1.5,1.5]=[-1.5,1.5],\\
+N_p&=2.5-[-1.5,1.5]/[-1,-1]=[1,4],\\
+X_p^+&=[0,5]\cap[1,4]=[1,4].
+\end{align*}
+
+\paragraph{3. Repeat and stop.}
+Now $X_1=([1,2],[1,4])^T$, whose midpoint remains $(1.5,2.5)^T$.
+For $x$, $R_x=[-1.75,1.25]$ gives $N_x=[0.875,2.375]$ and again
+$X_x^+=[1,2]$. For $p$, the same calculation gives $N_p=[1,4]$.
+Thus $X_2=X_1$: stop because the exact enclosure is unchanged.
+\begin{center}\begin{tabular}{@{}clll@{}}\toprule
+$k$ & $N_x$ & $N_p$ & $X_{k+1}$ \\
+\midrule
+0 & $[0.375,2.875]$ & $[1,4]$ & $([1,2],[1,4])^T$ \\
+1 & $[0.875,2.375]$ & $[1,4]$ & $([1,2],[1,4])^T$ \\
+\bottomrule\end{tabular}\end{center}
+\[
+\boxed{B=\begin{pmatrix}[1,2]\\{}[1,4]\end{pmatrix},\qquad
+\mathcal U=\varnothing.}
+\]
+This matrix encloses the curve $p=x^2$; it is not a rectangle of zeros.
+The boundary phase returned 1 distinct enclosure(s), 0 subdivision(s), and no unresolved boundary boxes. Its labels are conservative boundary coverage, with \texttt{root\_verified=false}; no isolated-root certificate is claimed.
+
+The separate program-output search returned \texttt{UNRESOLVED}: 64 subdivisions, 129 local checks, 38 excluded boxes, and 27 unresolved boxes. It returned 0 certified output roots. These output-search results do not replace the completed boundary coverage.
+
+\paragraph{4. Form candidates and verify the trust regions.}
+Expand $B$ by $\varepsilon=0.05$ and clip to $D$:
+\[
+E=D\cap\begin{pmatrix}[0.95,2.05]\\{}[0.95,4.05]\end{pmatrix}
+=\begin{pmatrix}[1,2]\\{}[0.95,4.05]\end{pmatrix}.
+\]
+Joint box subtraction returns exactly
+\[
+C_1=\begin{pmatrix}[1,2]\\{}[0,0.95]\end{pmatrix},\qquad
+C_2=\begin{pmatrix}[1,2]\\{}[4.05,5]\end{pmatrix}.
+\]
+Evaluate the critical denominator and output on each:
+\begin{align*}
+[g](C_1)&=[1,4]-[0,0.95]=[0.05,4],&[f](C_1)&=[0.25,20],\\
+[g](C_2)&=[1,4]-[4.05,5]=[-4,-0.05],&[f](C_2)&=[-20,-0.25].
+\end{align*}
+Both denominator intervals exclude zero. The derivatives
+$\partial f/\partial x=-2x/g^2$ and $\partial f/\partial p=1/g^2$
+are continuous on both boxes. With no branches, both follow the nominal
+straight-line path. The verifier returned YES for definedness, C1 and path
+agreement on both candidates, so
+\[
+\boxed{\mathcal V=C_1\cup C_2,\qquad\texttt{CERTIFIED}.}
+\]
+The component $C_1$ contains the nominal input. Its centred inscribed
+radius is
+\[
+\rho=\min(0.5,0.5,0.5,0.45)=0.45.
+\]
+This is a radius within the
+returned component, not a globally maximal safe radius.
+\end{document}

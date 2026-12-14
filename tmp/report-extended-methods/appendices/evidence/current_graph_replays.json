@@ -1,0 +1,3459 @@
+[
+  {
+    "file": "division.py",
+    "graph": "results\\generated_graphs\\division_runtime_trace_graph.json",
+    "graph_sha256": "670c505d6dd02b1c3d45313b13ff1bec39bea3881e54fbbe80ed65c13362650c",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.05,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.05,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.04999999999999999,
+    "verification": {
+      "rho": 0.04999999999999999,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            0.5,
+            0.85
+          ],
+          "checked": [
+            0.5384615384615384,
+            0.8181818181818183
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_1",
+          "label": "x2",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.059999999999999984,
+            Infinity
+          ],
+          "checked": [
+            0.55,
+            0.6499999999999999
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            0.5384615384615384,
+            0.8181818181818183
+          ],
+          "target": [
+            0.5,
+            0.85
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed"
+    },
+    "summary": {
+      "status": "verified_search_bound",
+      "method": "forward_verified_bisection",
+      "safe_rho": 0.04999999999999999,
+      "rho_safe": 0.04999999999999999,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.04999999999999999,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              0.5,
+              0.85
+            ],
+            "checked": [
+              0.5384615384615384,
+              0.8181818181818183
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_1",
+            "label": "x2",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.059999999999999984,
+              Infinity
+            ],
+            "checked": [
+              0.55,
+              0.6499999999999999
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              0.5384615384615384,
+              0.8181818181818183
+            ],
+            "target": [
+              0.5,
+              0.85
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.04999999999999999
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 2,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "reciprocal.py",
+    "graph": "results\\generated_graphs\\reciprocal_runtime_trace_graph.json",
+    "graph_sha256": "8594ce3c9fcabaa841b75cb24c0b0f8f8b02b48da5e0af1e5bbee93d62a8db8d",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.25,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.25,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.18181818176526576,
+    "verification": {
+      "rho": 0.18181818176526576,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            0.45,
+            0.55
+          ],
+          "checked": [
+            0.45833333334444926,
+            0.5499999999839931
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_1",
+          "label": "x",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.19999999999999996,
+            Infinity
+          ],
+          "checked": [
+            1.8181818182347342,
+            2.1818181817652658
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            0.45833333334444926,
+            0.5499999999839931
+          ],
+          "target": [
+            0.45,
+            0.55
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed",
+      "interval_newton_ran": false,
+      "verification_method": "forward_verified_bisection",
+      "status": "verified",
+      "rho_safe": 0.18181818176526576,
+      "rho_boundary": [
+        0.18181818176526576,
+        0.18181818182347342
+      ]
+    },
+    "summary": {
+      "status": "verified_bisection_boundary",
+      "method": "forward_verified_bisection",
+      "boundary_radius": 0.18181818182347342,
+      "rho_boundary": [
+        0.18181818176526576,
+        0.18181818182347342
+      ],
+      "root_enclosure": null,
+      "verification_transition": [
+        0.18181818176526576,
+        0.18181818182347342
+      ],
+      "safe_rho": 0.18181818176526576,
+      "rho_safe": 0.18181818176526576,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.18181818176526576,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              0.45,
+              0.55
+            ],
+            "checked": [
+              0.45833333334444926,
+              0.5499999999839931
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_1",
+            "label": "x",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.19999999999999996,
+              Infinity
+            ],
+            "checked": [
+              1.8181818182347342,
+              2.1818181817652658
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              0.45833333334444926,
+              0.5499999999839931
+            ],
+            "target": [
+              0.45,
+              0.55
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.18181818176526576
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 2,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "reciprocal_product.py",
+    "graph": "results\\generated_graphs\\reciprocal_product_runtime_trace_graph.json",
+    "graph_sha256": "3ef63b1aec31d1131167ef90f91c35323430f8c530382c5782fe90e8c34bf97b",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.5,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.5,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.4833885215339251,
+    "verification": {
+      "rho": 0.4833885215339251,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            0.0625,
+            0.1875
+          ],
+          "checked": [
+            0.08981501669738613,
+            0.1874999999924812
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_1",
+          "label": "trace_1",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.7999999999999998,
+            Infinity
+          ],
+          "checked": [
+            5.333333333547203,
+            11.133995591954307
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            0.08981501669738613,
+            0.1874999999924812
+          ],
+          "target": [
+            0.0625,
+            0.1875
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed",
+      "interval_newton_ran": false,
+      "verification_method": "forward_verified_bisection",
+      "status": "verified",
+      "rho_safe": 0.4833885215339251,
+      "rho_boundary": [
+        0.4833885215339251,
+        0.48338852159213275
+      ]
+    },
+    "summary": {
+      "status": "verified_bisection_boundary",
+      "method": "forward_verified_bisection",
+      "boundary_radius": 0.48338852159213275,
+      "rho_boundary": [
+        0.4833885215339251,
+        0.48338852159213275
+      ],
+      "root_enclosure": null,
+      "verification_transition": [
+        0.4833885215339251,
+        0.48338852159213275
+      ],
+      "safe_rho": 0.4833885215339251,
+      "rho_safe": 0.4833885215339251,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.4833885215339251,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              0.0625,
+              0.1875
+            ],
+            "checked": [
+              0.08981501669738613,
+              0.1874999999924812
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_1",
+            "label": "trace_1",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.7999999999999998,
+              Infinity
+            ],
+            "checked": [
+              5.333333333547203,
+              11.133995591954307
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              0.08981501669738613,
+              0.1874999999924812
+            ],
+            "target": [
+              0.0625,
+              0.1875
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.4833885215339251
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 2,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "branch_boundary.py",
+    "graph": "results\\generated_graphs\\branch_boundary_runtime_trace_graph.json",
+    "graph_sha256": "5c3027d619528742eb4a23298a46c410bc16ee69dc435345a1672bd4b3776ccc",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.5,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.5,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.49999999994179234,
+    "verification": {
+      "rho": 0.49999999994179234,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            1.5,
+            2.5
+          ],
+          "checked": [
+            1.5000000000582077,
+            2.4999999999417923
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_1",
+          "label": "sub_2 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            1.1641487773772493e-10,
+            1.9999999998835858
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            1.5000000000582077,
+            2.4999999999417923
+          ],
+          "target": [
+            1.5,
+            2.5
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed",
+      "interval_newton_ran": false,
+      "verification_method": "forward_verified_bisection",
+      "status": "verified",
+      "rho_safe": 0.49999999994179234,
+      "rho_boundary": [
+        0.49999999994179234,
+        0.5
+      ]
+    },
+    "summary": {
+      "status": "verified_bisection_boundary",
+      "method": "forward_verified_bisection",
+      "boundary_radius": 0.5,
+      "rho_boundary": [
+        0.49999999994179234,
+        0.5
+      ],
+      "root_enclosure": null,
+      "verification_transition": [
+        0.49999999994179234,
+        0.5
+      ],
+      "safe_rho": 0.49999999994179234,
+      "rho_safe": 0.49999999994179234,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.49999999994179234,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              1.5,
+              2.5
+            ],
+            "checked": [
+              1.5000000000582077,
+              2.4999999999417923
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_1",
+            "label": "sub_2 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              1.1641487773772493e-10,
+              1.9999999998835858
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              1.5000000000582077,
+              2.4999999999417923
+            ],
+            "target": [
+              1.5,
+              2.5
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.49999999994179234
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 2,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "branch_boundary_v2.py",
+    "graph": "results\\generated_graphs\\branch_boundary_v2_runtime_trace_graph.json",
+    "graph_sha256": "51fdfbc9abb7d90362f00973f5e1b19746a2f7c0703352906e54eaed3917bc3d",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.1,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.1,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.09999999999999998,
+    "verification": {
+      "rho": 0.09999999999999998,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            0.8,
+            1.2
+          ],
+          "checked": [
+            0.9090909090909087,
+            1.1111111111111118
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_1",
+          "label": "sub_1 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            0.7999999999999995,
+            1.2000000000000008
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_1",
+          "label": "T",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.09999999999999998,
+            Infinity
+          ],
+          "checked": [
+            0.9,
+            1.1
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "max_1",
+          "label": "0.0 - div_1",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            -1.9,
+            -0.09999999999999998
+          ],
+          "checked": [
+            -1.1111111111111118,
+            -0.9090909090909087
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            0.9090909090909087,
+            1.1111111111111118
+          ],
+          "target": [
+            0.8,
+            1.2
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed"
+    },
+    "summary": {
+      "status": "verified_search_bound",
+      "method": "forward_verified_bisection",
+      "safe_rho": 0.09999999999999998,
+      "rho_safe": 0.09999999999999998,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.09999999999999998,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              0.8,
+              1.2
+            ],
+            "checked": [
+              0.9090909090909087,
+              1.1111111111111118
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_1",
+            "label": "sub_1 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              0.7999999999999995,
+              1.2000000000000008
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_1",
+            "label": "T",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.09999999999999998,
+              Infinity
+            ],
+            "checked": [
+              0.9,
+              1.1
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "max_1",
+            "label": "0.0 - div_1",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              -1.9,
+              -0.09999999999999998
+            ],
+            "checked": [
+              -1.1111111111111118,
+              -0.9090909090909087
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              0.9090909090909087,
+              1.1111111111111118
+            ],
+            "target": [
+              0.8,
+              1.2
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.09999999999999998
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 4,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "branch_boundary_loop.py",
+    "graph": "results\\generated_graphs\\branch_boundary_loop_runtime_trace_graph.json",
+    "graph_sha256": "9e820f5ecc6e615eb93ee7a41606f4a9d4e0e98e8610cec06bacf3e01e9d2ac9",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.1,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.1,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.09999999999999998,
+    "verification": {
+      "rho": 0.09999999999999998,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            -0.6,
+            -0.4
+          ],
+          "checked": [
+            -0.5000000000000003,
+            -0.4999999999999998
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_1",
+          "label": "sub_1 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -3.1000000000000014,
+            -2.8999999999999986
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "le_1",
+          "label": "sub_2 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -2.0000000000000013,
+            -1.9999999999999993
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_2",
+          "label": "sub_3 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -3.1000000000000014,
+            -2.8999999999999986
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_3",
+          "label": "sub_4 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -3.1000000000000014,
+            -2.8999999999999986
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_3",
+          "label": "None",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            -2.0,
+            -2.0
+          ],
+          "checked": [
+            -2.0,
+            -2.0
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            -0.5000000000000003,
+            -0.4999999999999998
+          ],
+          "target": [
+            -0.6,
+            -0.4
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed"
+    },
+    "summary": {
+      "status": "verified_search_bound",
+      "method": "forward_verified_bisection",
+      "safe_rho": 0.09999999999999998,
+      "rho_safe": 0.09999999999999998,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.09999999999999998,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              -0.6,
+              -0.4
+            ],
+            "checked": [
+              -0.5000000000000003,
+              -0.4999999999999998
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_1",
+            "label": "sub_1 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -3.1000000000000014,
+              -2.8999999999999986
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "le_1",
+            "label": "sub_2 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -2.0000000000000013,
+              -1.9999999999999993
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_2",
+            "label": "sub_3 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -3.1000000000000014,
+              -2.8999999999999986
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_3",
+            "label": "sub_4 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -3.1000000000000014,
+              -2.8999999999999986
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_3",
+            "label": "None",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              -2.0,
+              -2.0
+            ],
+            "checked": [
+              -2.0,
+              -2.0
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              -0.5000000000000003,
+              -0.4999999999999998
+            ],
+            "target": [
+              -0.6,
+              -0.4
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.09999999999999998
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 6,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "logarithm.py",
+    "graph": "results\\generated_graphs\\logarithm_runtime_trace_graph.json",
+    "graph_sha256": "5d34f23ccb890bce81e2dbdfa3e4cfafbfae47cb92bf20b8a3994f9adf3150d8",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.1,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.1,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.0951625819317996,
+    "verification": {
+      "rho": 0.0951625819317996,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            -0.1,
+            0.1
+          ],
+          "checked": [
+            -0.0999999999643684,
+            0.09090282889694261
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "log_1",
+          "label": "x",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.09999999999999998,
+            Infinity
+          ],
+          "checked": [
+            0.9048374180682004,
+            1.0951625819317996
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            -0.0999999999643684,
+            0.09090282889694261
+          ],
+          "target": [
+            -0.1,
+            0.1
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed",
+      "interval_newton_ran": false,
+      "verification_method": "forward_verified_bisection",
+      "status": "verified",
+      "rho_safe": 0.0951625819317996,
+      "rho_boundary": [
+        0.0951625819317996,
+        0.09516258202493186
+      ]
+    },
+    "summary": {
+      "status": "verified_bisection_boundary",
+      "method": "forward_verified_bisection",
+      "boundary_radius": 0.09516258202493186,
+      "rho_boundary": [
+        0.0951625819317996,
+        0.09516258202493186
+      ],
+      "root_enclosure": null,
+      "verification_transition": [
+        0.0951625819317996,
+        0.09516258202493186
+      ],
+      "safe_rho": 0.0951625819317996,
+      "rho_safe": 0.0951625819317996,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.0951625819317996,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              -0.1,
+              0.1
+            ],
+            "checked": [
+              -0.0999999999643684,
+              0.09090282889694261
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "log_1",
+            "label": "x",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.09999999999999998,
+              Infinity
+            ],
+            "checked": [
+              0.9048374180682004,
+              1.0951625819317996
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              -0.0999999999643684,
+              0.09090282889694261
+            ],
+            "target": [
+              -0.1,
+              0.1
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.0951625819317996
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 2,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "ReLU.py",
+    "graph": "results\\generated_graphs\\ReLU_runtime_trace_graph.json",
+    "graph_sha256": "9bb8b713709bac6dc752c0ed04368100e687547bcc8f4f258669aca389e427a8",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.4,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.4,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.35999999991618103,
+    "verification": {
+      "rho": 0.35999999991618103,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            0.0,
+            0.8
+          ],
+          "checked": [
+            0.04000000008381898,
+            0.7599999999161812
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "max_1",
+          "label": "0.0 - m",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            -0.76,
+            -0.03999999999999998
+          ],
+          "checked": [
+            -0.7599999999161812,
+            -0.04000000008381898
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            0.04000000008381898,
+            0.7599999999161812
+          ],
+          "target": [
+            0.0,
+            0.8
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed",
+      "interval_newton_ran": false,
+      "verification_method": "forward_verified_bisection",
+      "status": "verified",
+      "rho_safe": 0.35999999991618103,
+      "rho_boundary": [
+        0.35999999991618103,
+        0.36000000000000004
+      ]
+    },
+    "summary": {
+      "status": "verified_bisection_boundary",
+      "method": "forward_verified_bisection",
+      "boundary_radius": 0.36000000000000004,
+      "rho_boundary": [
+        0.35999999991618103,
+        0.36000000000000004
+      ],
+      "root_enclosure": null,
+      "verification_transition": [
+        0.35999999991618103,
+        0.36000000000000004
+      ],
+      "safe_rho": 0.35999999991618103,
+      "rho_safe": 0.35999999991618103,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.35999999991618103,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              0.0,
+              0.8
+            ],
+            "checked": [
+              0.04000000008381898,
+              0.7599999999161812
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "max_1",
+            "label": "0.0 - m",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              -0.76,
+              -0.03999999999999998
+            ],
+            "checked": [
+              -0.7599999999161812,
+              -0.04000000008381898
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              0.04000000008381898,
+              0.7599999999161812
+            ],
+            "target": [
+              0.0,
+              0.8
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.35999999991618103
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 2,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "minimum.py",
+    "graph": "results\\generated_graphs\\minimum_runtime_trace_graph.json",
+    "graph_sha256": "59403c55e3fa9160a28f568015575e199ad41c4b950aa50ebe5d58a676498ecd",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.4,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.4,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.3999999999999999,
+    "verification": {
+      "rho": 0.3999999999999999,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            1.5,
+            2.5
+          ],
+          "checked": [
+            1.5999999999999999,
+            2.4000000000000004
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "min_1",
+          "label": "x0 - x1",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            -1.9,
+            -0.09999999999999998
+          ],
+          "checked": [
+            -1.8,
+            -0.20000000000000015
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            1.5999999999999999,
+            2.4000000000000004
+          ],
+          "target": [
+            1.5,
+            2.5
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed"
+    },
+    "summary": {
+      "status": "verified_search_bound",
+      "method": "forward_verified_bisection",
+      "safe_rho": 0.3999999999999999,
+      "rho_safe": 0.3999999999999999,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.3999999999999999,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              1.5,
+              2.5
+            ],
+            "checked": [
+              1.5999999999999999,
+              2.4000000000000004
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "min_1",
+            "label": "x0 - x1",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              -1.9,
+              -0.09999999999999998
+            ],
+            "checked": [
+              -1.8,
+              -0.20000000000000015
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              1.5999999999999999,
+              2.4000000000000004
+            ],
+            "target": [
+              1.5,
+              2.5
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.3999999999999999
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 2,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "maximum.py",
+    "graph": "results\\generated_graphs\\maximum_runtime_trace_graph.json",
+    "graph_sha256": "e3a084692d2cd9144a7bb15cda28b43d32722dbdf5f8883323296dafe28c8b5a",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.4,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.4,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.3999999999999999,
+    "verification": {
+      "rho": 0.3999999999999999,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            2.5,
+            3.5
+          ],
+          "checked": [
+            2.5999999999999996,
+            3.4000000000000004
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "max_1",
+          "label": "x0 - x1",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            -1.9,
+            -0.09999999999999998
+          ],
+          "checked": [
+            -1.8,
+            -0.20000000000000015
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            2.5999999999999996,
+            3.4000000000000004
+          ],
+          "target": [
+            2.5,
+            3.5
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed"
+    },
+    "summary": {
+      "status": "verified_search_bound",
+      "method": "forward_verified_bisection",
+      "safe_rho": 0.3999999999999999,
+      "rho_safe": 0.3999999999999999,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.3999999999999999,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              2.5,
+              3.5
+            ],
+            "checked": [
+              2.5999999999999996,
+              3.4000000000000004
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "max_1",
+            "label": "x0 - x1",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              -1.9,
+              -0.09999999999999998
+            ],
+            "checked": [
+              -1.8,
+              -0.20000000000000015
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              2.5999999999999996,
+              3.4000000000000004
+            ],
+            "target": [
+              2.5,
+              3.5
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.3999999999999999
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 2,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "reciprocal_branch.py",
+    "graph": "results\\generated_graphs\\reciprocal_branch_runtime_trace_graph.json",
+    "graph_sha256": "3e932be787ce0d434b279168bef53e800efdd477a9ef28dee350cba2831ee8b2",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.1,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.1,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.09999999999999964,
+    "verification": {
+      "rho": 0.09999999999999964,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            0.05,
+            0.2
+          ],
+          "checked": [
+            0.11614401858304295,
+            0.13495276653171392
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_1",
+          "label": "sub_2 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            6.309999999999999,
+            7.710000000000002
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_1",
+          "label": "trace_1",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.7999999999999998,
+            Infinity
+          ],
+          "checked": [
+            7.410000000000001,
+            8.61
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            0.11614401858304295,
+            0.13495276653171392
+          ],
+          "target": [
+            0.05,
+            0.2
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed"
+    },
+    "summary": {
+      "status": "verified_search_bound",
+      "method": "forward_verified_bisection",
+      "safe_rho": 0.09999999999999964,
+      "rho_safe": 0.09999999999999964,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.09999999999999964,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              0.05,
+              0.2
+            ],
+            "checked": [
+              0.11614401858304295,
+              0.13495276653171392
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_1",
+            "label": "sub_2 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              6.309999999999999,
+              7.710000000000002
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_1",
+            "label": "trace_1",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.7999999999999998,
+              Infinity
+            ],
+            "checked": [
+              7.410000000000001,
+              8.61
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              0.11614401858304295,
+              0.13495276653171392
+            ],
+            "target": [
+              0.05,
+              0.2
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.09999999999999964
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 3,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "reciprocal_branch_loop.py",
+    "graph": "results\\generated_graphs\\reciprocal_branch_loop_runtime_trace_graph.json",
+    "graph_sha256": "bf98edd1203e0b0d5ca837687b5b26b4488fb72380a37922d1513b88b07e3373",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.1,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.1,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.09999999999999964,
+    "verification": {
+      "rho": 0.09999999999999964,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            0.1,
+            0.3
+          ],
+          "checked": [
+            0.11614401858304295,
+            0.13495276653171392
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_1",
+          "label": "sub_2 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            4.309999999999999,
+            5.710000000000002
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_2",
+          "label": "sub_4 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            4.309999999999999,
+            5.710000000000002
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_2",
+          "label": "trace_9",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.7999999999999998,
+            Infinity
+          ],
+          "checked": [
+            7.410000000000001,
+            8.61
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            0.11614401858304295,
+            0.13495276653171392
+          ],
+          "target": [
+            0.1,
+            0.3
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed"
+    },
+    "summary": {
+      "status": "verified_search_bound",
+      "method": "forward_verified_bisection",
+      "safe_rho": 0.09999999999999964,
+      "rho_safe": 0.09999999999999964,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.09999999999999964,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              0.1,
+              0.3
+            ],
+            "checked": [
+              0.11614401858304295,
+              0.13495276653171392
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_1",
+            "label": "sub_2 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              4.309999999999999,
+              5.710000000000002
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_2",
+            "label": "sub_4 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              4.309999999999999,
+              5.710000000000002
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_2",
+            "label": "trace_9",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.7999999999999998,
+              Infinity
+            ],
+            "checked": [
+              7.410000000000001,
+              8.61
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              0.11614401858304295,
+              0.13495276653171392
+            ],
+            "target": [
+              0.1,
+              0.3
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.09999999999999964
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 4,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  },
+  {
+    "file": "1d_differentiable_signal_clipper_with_feedback_loop.py",
+    "graph": "results\\generated_graphs\\1d_differentiable_signal_clipper_with_feedback_loop_runtime_trace_graph.json",
+    "graph_sha256": "6306df311f93fa32980b7a1cf00cabaddeb9229697c37eca4743feea7427b7ff",
+    "settings": {
+      "safety_factor": 0.9,
+      "branch_margin": 1e-10,
+      "max_radius": 0.01,
+      "rho_search_lower": 0.0,
+      "rho_search_upper": 0.01,
+      "contraction_iterations": 25,
+      "newton_iterations": 50,
+      "derivative_method": "forward",
+      "rho_subdivision_depth": 18,
+      "plot_samples": 301
+    },
+    "safe_radius": 0.0009536423534154887,
+    "verification": {
+      "rho": 0.0009536423534154887,
+      "passed": true,
+      "output_targets": "passed",
+      "domain_constraints": "passed",
+      "nonsmooth_constraints": "passed",
+      "branch_constraints": "passed",
+      "constraint_results": [
+        {
+          "constraint": "output",
+          "label": "output",
+          "origin": "final output target constraint",
+          "interval": [
+            0.0,
+            10.0
+          ],
+          "checked": [
+            5.806227390134078,
+            5.860487433992901
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_1",
+          "label": "sub_1 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -0.26190728470683117,
+            -0.25809271529316885
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_1",
+          "label": "trace_1",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.07899999999999999,
+            Infinity
+          ],
+          "checked": [
+            0.7890463576465846,
+            0.7909536423534155
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_2",
+          "label": "add_1",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.12899999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.289046357646584,
+            1.290953642353416
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "log_1",
+          "label": "trace_1",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.07899999999999999,
+            Infinity
+          ],
+          "checked": [
+            0.7890463576465846,
+            0.7909536423534155
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "sqrt_1",
+          "label": "trace_1",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.07899999999999999,
+            Infinity
+          ],
+          "checked": [
+            0.7890463576465846,
+            0.7909536423534155
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_3",
+          "label": "trace_1",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.07899999999999999,
+            Infinity
+          ],
+          "checked": [
+            0.7890463576465846,
+            0.7909536423534155
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "abs_1",
+          "label": "sub_2",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            0.007999999999999995,
+            Infinity
+          ],
+          "checked": [
+            0.07713907293975328,
+            0.08286092706024664
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "le_1",
+          "label": "sub_3 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            0.06118543058633776,
+            0.06881456941366218
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_2",
+          "label": "sub_4 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -0.1828609270602469,
+            -0.1771390729397532
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_4",
+          "label": "trace_8",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.08699999999999998,
+            Infinity
+          ],
+          "checked": [
+            0.8680927152931688,
+            0.8719072847068312
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_5",
+          "label": "add_9",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.13699999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.3680927152931683,
+            1.3719072847068319
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "log_2",
+          "label": "trace_8",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.08699999999999998,
+            Infinity
+          ],
+          "checked": [
+            0.8680927152931688,
+            0.8719072847068312
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "sqrt_2",
+          "label": "trace_8",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.08699999999999998,
+            Infinity
+          ],
+          "checked": [
+            0.8680927152931688,
+            0.8719072847068312
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_6",
+          "label": "trace_8",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.08699999999999998,
+            Infinity
+          ],
+          "checked": [
+            0.8680927152931688,
+            0.8719072847068312
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "abs_2",
+          "label": "sub_5",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            0.007999999999999995,
+            Infinity
+          ],
+          "checked": [
+            0.07523178823292173,
+            0.08476821176707819
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "le_2",
+          "label": "sub_6 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            0.059278145879506215,
+            0.07072185412049373
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_3",
+          "label": "sub_7 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -0.10381456941366267,
+            -0.09618543058633751
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_7",
+          "label": "trace_16",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.09499999999999997,
+            Infinity
+          ],
+          "checked": [
+            0.947139072939753,
+            0.9528609270602469
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_8",
+          "label": "add_17",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.14499999999999996,
+            Infinity
+          ],
+          "checked": [
+            1.4471390729397524,
+            1.4528609270602475
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "log_3",
+          "label": "trace_16",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.09499999999999997,
+            Infinity
+          ],
+          "checked": [
+            0.947139072939753,
+            0.9528609270602469
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "sqrt_3",
+          "label": "trace_16",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.09499999999999997,
+            Infinity
+          ],
+          "checked": [
+            0.947139072939753,
+            0.9528609270602469
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_9",
+          "label": "trace_16",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.09499999999999997,
+            Infinity
+          ],
+          "checked": [
+            0.947139072939753,
+            0.9528609270602469
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "abs_3",
+          "label": "sub_8",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            0.008000000000000005,
+            Infinity
+          ],
+          "checked": [
+            0.07332450352609018,
+            0.08667549647390996
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "le_3",
+          "label": "sub_9 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            0.05737086117267467,
+            0.0726291388273255
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_4",
+          "label": "sub_10 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -0.02476821176707845,
+            -0.01523178823292159
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_10",
+          "label": "trace_24",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.10299999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.0261854305863372,
+            1.033814569413663
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_11",
+          "label": "add_25",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.15299999999999997,
+            Infinity
+          ],
+          "checked": [
+            1.5261854305863367,
+            1.5338145694136633
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "log_4",
+          "label": "trace_24",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.10299999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.0261854305863372,
+            1.033814569413663
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "sqrt_4",
+          "label": "trace_24",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.10299999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.0261854305863372,
+            1.033814569413663
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_12",
+          "label": "trace_24",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.10299999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.0261854305863372,
+            1.033814569413663
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "abs_4",
+          "label": "sub_11",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            0.008000000000000005,
+            Infinity
+          ],
+          "checked": [
+            0.0714172188192583,
+            0.08858278118074184
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "le_4",
+          "label": "sub_12 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            0.05546357646584279,
+            0.07453642353415738
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_5",
+          "label": "sub_13 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            0.054278145879505614,
+            0.06572185412049451
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_13",
+          "label": "trace_32",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.11099999999999999,
+            Infinity
+          ],
+          "checked": [
+            1.1052317882329212,
+            1.114768211767079
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_14",
+          "label": "add_34",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.16099999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.6052317882329208,
+            1.6147682117670794
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "log_5",
+          "label": "trace_32",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.11099999999999999,
+            Infinity
+          ],
+          "checked": [
+            1.1052317882329212,
+            1.114768211767079
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "sqrt_5",
+          "label": "trace_32",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.11099999999999999,
+            Infinity
+          ],
+          "checked": [
+            1.1052317882329212,
+            1.114768211767079
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_15",
+          "label": "trace_32",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.11099999999999999,
+            Infinity
+          ],
+          "checked": [
+            1.1052317882329212,
+            1.114768211767079
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "abs_5",
+          "label": "sub_15",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            0.0032000000000000023,
+            Infinity
+          ],
+          "checked": [
+            0.02418013270199037,
+            0.039819867298009695
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "le_5",
+          "label": "sub_16 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            0.008226490348574873,
+            0.0257735096514252
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "gt_6",
+          "label": "sub_17 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            1e-10,
+            Infinity
+          ],
+          "checked": [
+            0.0879947021156537,
+            0.09600529788434646
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_16",
+          "label": "trace_41",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.11419999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.1389483444690693,
+            1.145051655530931
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_17",
+          "label": "add_43",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.16419999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.638948344469069,
+            1.6450516555309314
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "log_6",
+          "label": "trace_41",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.11419999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.1389483444690693,
+            1.145051655530931
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "sqrt_6",
+          "label": "trace_41",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.11419999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.1389483444690693,
+            1.145051655530931
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "div_18",
+          "label": "trace_41",
+          "origin": "local operation-domain safety rule",
+          "interval": [
+            0.11419999999999998,
+            Infinity
+          ],
+          "checked": [
+            1.1389483444690693,
+            1.145051655530931
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "abs_6",
+          "label": "sub_19",
+          "origin": "nonsmooth operation-boundary constraint",
+          "interval": [
+            0.0006399999999999959,
+            Infinity
+          ],
+          "checked": [
+            0.0006400001853679169,
+            0.012159999814632009
+          ],
+          "passed": true
+        },
+        {
+          "constraint": "le_6",
+          "label": "sub_20 - 0.0",
+          "origin": "branch switching-surface constraint",
+          "interval": [
+            -Infinity,
+            -1e-10
+          ],
+          "checked": [
+            -0.015313642168047575,
+            -0.0018863578319524995
+          ],
+          "passed": true
+        }
+      ],
+      "limiting_branch_preserved": "",
+      "output_details": {
+        "output": {
+          "checked": [
+            5.806227390134078,
+            5.860487433992901
+          ],
+          "target": [
+            0.0,
+            10.0
+          ],
+          "passed": true
+        }
+      },
+      "user_constraints": "passed",
+      "interval_newton_ran": false,
+      "verification_method": "forward_verified_bisection",
+      "status": "verified",
+      "rho_safe": 0.0009536423534154887,
+      "rho_boundary": [
+        0.0009536423534154887,
+        0.0009536424279212947
+      ]
+    },
+    "summary": {
+      "status": "verified_bisection_boundary",
+      "method": "forward_verified_bisection",
+      "boundary_radius": 0.0009536424279212947,
+      "rho_boundary": [
+        0.0009536423534154887,
+        0.0009536424279212947
+      ],
+      "root_enclosure": null,
+      "verification_transition": [
+        0.0009536423534154887,
+        0.0009536424279212947
+      ],
+      "safe_rho": 0.0009536423534154887,
+      "rho_safe": 0.0009536423534154887,
+      "success": true,
+      "final_verification_result": {
+        "rho": 0.0009536423534154887,
+        "passed": true,
+        "output_targets": "passed",
+        "domain_constraints": "passed",
+        "nonsmooth_constraints": "passed",
+        "branch_constraints": "passed",
+        "constraint_results": [
+          {
+            "constraint": "output",
+            "label": "output",
+            "origin": "final output target constraint",
+            "interval": [
+              0.0,
+              10.0
+            ],
+            "checked": [
+              5.806227390134078,
+              5.860487433992901
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_1",
+            "label": "sub_1 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -0.26190728470683117,
+              -0.25809271529316885
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_1",
+            "label": "trace_1",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.07899999999999999,
+              Infinity
+            ],
+            "checked": [
+              0.7890463576465846,
+              0.7909536423534155
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_2",
+            "label": "add_1",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.12899999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.289046357646584,
+              1.290953642353416
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "log_1",
+            "label": "trace_1",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.07899999999999999,
+              Infinity
+            ],
+            "checked": [
+              0.7890463576465846,
+              0.7909536423534155
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "sqrt_1",
+            "label": "trace_1",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.07899999999999999,
+              Infinity
+            ],
+            "checked": [
+              0.7890463576465846,
+              0.7909536423534155
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_3",
+            "label": "trace_1",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.07899999999999999,
+              Infinity
+            ],
+            "checked": [
+              0.7890463576465846,
+              0.7909536423534155
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "abs_1",
+            "label": "sub_2",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              0.007999999999999995,
+              Infinity
+            ],
+            "checked": [
+              0.07713907293975328,
+              0.08286092706024664
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "le_1",
+            "label": "sub_3 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              0.06118543058633776,
+              0.06881456941366218
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_2",
+            "label": "sub_4 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -0.1828609270602469,
+              -0.1771390729397532
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_4",
+            "label": "trace_8",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.08699999999999998,
+              Infinity
+            ],
+            "checked": [
+              0.8680927152931688,
+              0.8719072847068312
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_5",
+            "label": "add_9",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.13699999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.3680927152931683,
+              1.3719072847068319
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "log_2",
+            "label": "trace_8",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.08699999999999998,
+              Infinity
+            ],
+            "checked": [
+              0.8680927152931688,
+              0.8719072847068312
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "sqrt_2",
+            "label": "trace_8",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.08699999999999998,
+              Infinity
+            ],
+            "checked": [
+              0.8680927152931688,
+              0.8719072847068312
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_6",
+            "label": "trace_8",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.08699999999999998,
+              Infinity
+            ],
+            "checked": [
+              0.8680927152931688,
+              0.8719072847068312
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "abs_2",
+            "label": "sub_5",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              0.007999999999999995,
+              Infinity
+            ],
+            "checked": [
+              0.07523178823292173,
+              0.08476821176707819
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "le_2",
+            "label": "sub_6 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              0.059278145879506215,
+              0.07072185412049373
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_3",
+            "label": "sub_7 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -0.10381456941366267,
+              -0.09618543058633751
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_7",
+            "label": "trace_16",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.09499999999999997,
+              Infinity
+            ],
+            "checked": [
+              0.947139072939753,
+              0.9528609270602469
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_8",
+            "label": "add_17",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.14499999999999996,
+              Infinity
+            ],
+            "checked": [
+              1.4471390729397524,
+              1.4528609270602475
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "log_3",
+            "label": "trace_16",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.09499999999999997,
+              Infinity
+            ],
+            "checked": [
+              0.947139072939753,
+              0.9528609270602469
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "sqrt_3",
+            "label": "trace_16",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.09499999999999997,
+              Infinity
+            ],
+            "checked": [
+              0.947139072939753,
+              0.9528609270602469
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_9",
+            "label": "trace_16",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.09499999999999997,
+              Infinity
+            ],
+            "checked": [
+              0.947139072939753,
+              0.9528609270602469
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "abs_3",
+            "label": "sub_8",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              0.008000000000000005,
+              Infinity
+            ],
+            "checked": [
+              0.07332450352609018,
+              0.08667549647390996
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "le_3",
+            "label": "sub_9 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              0.05737086117267467,
+              0.0726291388273255
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_4",
+            "label": "sub_10 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -0.02476821176707845,
+              -0.01523178823292159
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_10",
+            "label": "trace_24",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.10299999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.0261854305863372,
+              1.033814569413663
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_11",
+            "label": "add_25",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.15299999999999997,
+              Infinity
+            ],
+            "checked": [
+              1.5261854305863367,
+              1.5338145694136633
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "log_4",
+            "label": "trace_24",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.10299999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.0261854305863372,
+              1.033814569413663
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "sqrt_4",
+            "label": "trace_24",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.10299999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.0261854305863372,
+              1.033814569413663
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_12",
+            "label": "trace_24",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.10299999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.0261854305863372,
+              1.033814569413663
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "abs_4",
+            "label": "sub_11",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              0.008000000000000005,
+              Infinity
+            ],
+            "checked": [
+              0.0714172188192583,
+              0.08858278118074184
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "le_4",
+            "label": "sub_12 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              0.05546357646584279,
+              0.07453642353415738
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_5",
+            "label": "sub_13 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              0.054278145879505614,
+              0.06572185412049451
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_13",
+            "label": "trace_32",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.11099999999999999,
+              Infinity
+            ],
+            "checked": [
+              1.1052317882329212,
+              1.114768211767079
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_14",
+            "label": "add_34",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.16099999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.6052317882329208,
+              1.6147682117670794
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "log_5",
+            "label": "trace_32",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.11099999999999999,
+              Infinity
+            ],
+            "checked": [
+              1.1052317882329212,
+              1.114768211767079
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "sqrt_5",
+            "label": "trace_32",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.11099999999999999,
+              Infinity
+            ],
+            "checked": [
+              1.1052317882329212,
+              1.114768211767079
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_15",
+            "label": "trace_32",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.11099999999999999,
+              Infinity
+            ],
+            "checked": [
+              1.1052317882329212,
+              1.114768211767079
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "abs_5",
+            "label": "sub_15",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              0.0032000000000000023,
+              Infinity
+            ],
+            "checked": [
+              0.02418013270199037,
+              0.039819867298009695
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "le_5",
+            "label": "sub_16 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              0.008226490348574873,
+              0.0257735096514252
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "gt_6",
+            "label": "sub_17 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              1e-10,
+              Infinity
+            ],
+            "checked": [
+              0.0879947021156537,
+              0.09600529788434646
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_16",
+            "label": "trace_41",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.11419999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.1389483444690693,
+              1.145051655530931
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_17",
+            "label": "add_43",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.16419999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.638948344469069,
+              1.6450516555309314
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "log_6",
+            "label": "trace_41",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.11419999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.1389483444690693,
+              1.145051655530931
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "sqrt_6",
+            "label": "trace_41",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.11419999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.1389483444690693,
+              1.145051655530931
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "div_18",
+            "label": "trace_41",
+            "origin": "local operation-domain safety rule",
+            "interval": [
+              0.11419999999999998,
+              Infinity
+            ],
+            "checked": [
+              1.1389483444690693,
+              1.145051655530931
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "abs_6",
+            "label": "sub_19",
+            "origin": "nonsmooth operation-boundary constraint",
+            "interval": [
+              0.0006399999999999959,
+              Infinity
+            ],
+            "checked": [
+              0.0006400001853679169,
+              0.012159999814632009
+            ],
+            "passed": true
+          },
+          {
+            "constraint": "le_6",
+            "label": "sub_20 - 0.0",
+            "origin": "branch switching-surface constraint",
+            "interval": [
+              -Infinity,
+              -1e-10
+            ],
+            "checked": [
+              -0.015313642168047575,
+              -0.0018863578319524995
+            ],
+            "passed": true
+          }
+        ],
+        "limiting_branch_preserved": "",
+        "output_details": {
+          "output": {
+            "checked": [
+              5.806227390134078,
+              5.860487433992901
+            ],
+            "target": [
+              0.0,
+              10.0
+            ],
+            "passed": true
+          }
+        },
+        "user_constraints": "passed",
+        "rho_safe": 0.0009536423534154887
+      },
+      "derivative_method_requested": "forward",
+      "derivative_method_used": "forward",
+      "gradient_evaluations": 31,
+      "newton_eligible": false,
+      "fallback": "Boundary derivative not certified for interval Newton; whole-box verified bisection."
+    }
+  }
+]

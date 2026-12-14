@@ -1,0 +1,195 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Problem Formulation and Thesis Objective}
+\label{subsec:problem_formulation_intro}
+
+Let the numerical simulation be represented by a function
+
+\begin{equation}
+    F:\mathbb{R}^{n}\rightarrow\mathbb{R}^{p},
+\end{equation}
+
+and let
+
+\begin{equation}
+    \mathbf{m}
+    =
+    (m_{1},m_{2},\ldots,m_{n})^{T}
+    \in\mathbb{R}^{n}
+\end{equation}
+
+denote the nominal input of the simulation.
+
+The central problem considered in this thesis is to determine how far the
+inputs may simultaneously deviate from $\mathbf{m}$ while all selected
+numerical, domain, output, and control-flow conditions remain satisfied
+\cite{moore2009,jaulin2001,hansen2004}.
+
+An equal-radius input box is defined as
+
+\begin{equation}
+    X(\rho)
+    =
+    \prod_{i=1}^{n}
+    [m_{i}-\rho,\;m_{i}+\rho],
+    \qquad
+    \rho\geq 0.
+    \label{eq:equal_radius_box_intro}
+\end{equation}
+
+Equivalently,
+
+\begin{equation}
+    \mathbf{x}\in X(\rho)
+    \quad\Longleftrightarrow\quad
+    \|\mathbf{x}-\mathbf{m}\|_{\infty}\leq\rho.
+\end{equation}
+
+Thus, increasing $\rho$ expands a multidimensional neighbourhood around the
+nominal input
+\cite{moore2009,jaulin2001,hansen2004}.
+
+Suppose that the simulation output is required to remain in a prescribed
+target box
+
+\begin{equation}
+    Y\subseteq\mathbb{R}^{p}.
+\end{equation}
+
+A basic output requirement is
+
+\begin{equation}
+    F(X(\rho))
+    \subseteq
+    Y.
+    \label{eq:output_certification_intro}
+\end{equation}
+
+The use of interval-set containment to verify a complete input box follows the
+standard inclusion principle of interval analysis
+\cite{moore2009,neumaier1990,tucker2011}.
+
+However, output containment alone is insufficient for the objective of this
+thesis. A simulation may produce an apparently acceptable output while an
+intermediate denominator crosses zero, a logarithm leaves its admissible
+domain, or a branch predicate changes sign. Therefore, the analysis also
+introduces constraints on relevant intermediate quantities
+\cite{moore2009,kearfott1996,griewank2008,goubault2006}.
+
+Let
+
+\begin{equation}
+    C_{j}(X(\rho))
+\end{equation}
+
+denote the interval enclosure of the $j$th tracked intermediate quantity, and
+let $S_{j}$ denote its admissible set. The complete safety requirement can be
+expressed conceptually as
+
+\begin{equation}
+    C_{j}(X(\rho))
+    \subseteq
+    S_{j},
+    \qquad
+    j=1,\ldots,q.
+    \label{eq:all_constraints_intro}
+\end{equation}
+
+Set-based constraint formulations of this type are standard in interval
+constraint solving and validated numerical computation
+\cite{benhamou1999,jaulin2001,moore2009}.
+
+The desired radius is therefore associated with the largest neighbourhood for
+which every tracked condition remains satisfied. Conceptually, this can be
+written as
+
+\begin{equation}
+    \rho_{\mathrm{safe}}
+    =
+    \sup
+    \left\{
+        \rho\geq0
+        \;:\;
+        C_{j}(X(\rho))
+        \subseteq
+        S_{j}
+        \text{ for all } j
+    \right\}.
+    \label{eq:safe_radius_concept}
+\end{equation}
+
+Equation~\eqref{eq:safe_radius_concept} defines the mathematical objective.
+It does not imply that the implementation always proves global maximality.
+The distinction between proving that a particular radius is safe and proving
+that no larger radius can be safe is important in verified numerical
+computation
+\cite{kearfott1996,rump2010,hansen2004,tucker2011}.
+In this thesis,
+the principal certificate is therefore the satisfaction of all tracked
+conditions at the reported radius, whereas Interval Newton is employed to
+localise potential limiting boundaries efficiently.
+
+For an upper safety bound
+
+\begin{equation}
+    C(X(\rho))
+    \leq U,
+\end{equation}
+
+a scalar boundary function may be defined as
+
+\begin{equation}
+    g_{U}(\rho)
+    =
+    \sup C(X(\rho))-U.
+    \label{eq:upper_boundary_intro}
+\end{equation}
+
+Similarly, for a lower safety bound
+
+\begin{equation}
+    C(X(\rho))
+    \geq L,
+\end{equation}
+
+the corresponding function is
+
+\begin{equation}
+    g_{L}(\rho)
+    =
+    L-\inf C(X(\rho)).
+    \label{eq:lower_boundary_intro}
+\end{equation}
+
+The use of interval infima and suprema to verify lower and upper constraints
+follows directly from interval range enclosure
+\cite{moore2009,neumaier1990,jaulin2001}.
+
+As long as the constraint is satisfied,
+
+\begin{equation}
+    g(\rho)\leq0.
+\end{equation}
+
+A limiting value of the radius is consequently associated with a root of the
+boundary equation
+
+\begin{equation}
+    g(\rho)=0.
+    \label{eq:rho_boundary_root_intro}
+\end{equation}
+
+Reformulating contact with an inequality boundary as a root problem permits
+validated nonlinear zero-finding methods to be applied
+\cite{moore2009,neumaier1990,kearfott1996,alefeld1983}.
+
+This scalar formulation provides the connection between the safe-region
+problem and the Interval Newton method. Classical Interval Newton algorithms
+construct interval enclosures of roots rather than merely floating-point
+approximations
+\cite{moore2009,neumaier1990,kearfott1996,alefeld1983,tucker2011}.
+The detailed derivation and mathematical conditions of the method are
+presented in Section~\ref{sec:interval_newton}.
+\end{document}

@@ -1,0 +1,204 @@
+\subsubsection{Apply Interval Newton Method}
+\label{subsubsec:boundary_interval_newton}
+
+This button searches the user-supplied input domain for two kinds of zeros:
+critical or branch boundaries, and zeros of the program outputs. It uses
+one search procedure with different local Newton operators. An interval is
+a range of possible values; a box is one interval for each input. Shrinking
+a box is called \emph{contraction}. Splitting it into two smaller boxes is
+called \emph{subdivision}. The interval Newton and Krawczyk tests follow
+standard verified numerical analysis~\cite{moore2009,neumaier1990}.
+
+\paragraph{Step 1: Read the domain and extract the equations.}
+For $n$ inputs, write the domain and a current search box as column matrices:
+\[
+ D=\begin{bmatrix}[\underline d_1,\overline d_1]\\\vdots\\
+ \left[\underline d_n,\overline d_n\right]\end{bmatrix},\qquad
+ X=\begin{bmatrix}X_1\\\vdots\\X_n\end{bmatrix}\subseteq D.
+\]
+Initially $X=D$. All inputs remain interval-valued; the other inputs are
+not fixed at their nominal values. The recorded computation graph supplies:
+\begin{itemize}
+ \item Each critical or branch equation $g_i(x)=0$, such as a division
+ denominator equal to zero or the difference of two compared expressions.
+ Search these boundaries \emph{separately}. For $1/x+1/(x-1)$, search both
+ $x=0$ and $x-1=0$; they need not hold together.
+ \item The output equations
+ $F(x)=(f_1(x),\ldots,f_q(x))^T=0$. These must \emph{all} hold at the
+ same input. An output zero is not automatically an unsafe input.
+\end{itemize}
+Expressions and constants come from the executed graph. Unsupported
+expressions remain unresolved. Output-root certificates apply to the
+recorded execution path, including its recorded loop iterations; the
+solver checks definedness, smoothness and path agreement before acceptance.
+For a rational boundary $g=a/b$, the search can use $a=0$, but retaining
+regular coverage also requires proving that the original $g$ is defined.
+
+\paragraph{Step 2: Calculate interval values and derivatives.}
+For the current box, calculate
+\[
+ c_j=\frac{\underline x_j+\overline x_j}{2},\qquad
+ c=\operatorname{mid}(X),\qquad
+ J_{ij}(X)=\left[\frac{\partial f_i}{\partial x_j}\right](X).
+\]
+The notation $[f](X)$ means an interval containing every value of $f$ on
+$X$. If any required equation has $0\notin[f_i](X)$, there is no common
+root in that box: discard it. Otherwise try the appropriate operator in
+Table~\ref{tab:newton-method-selection}. The selected derivative backend
+is symbolic differentiation, forward interval AD, or reverse interval AD.
+Arithmetic and displayed endpoints are rounded outwards so that retained
+intervals contain the exact calculated values.
+
+METHOD_TABLE
+
+\paragraph{Step 3: Contract each boundary separately.}
+For one boundary $g=0$, calculate its interval gradient
+$G_j=[\partial g/\partial x_j](X)$. For every coordinate satisfying
+$0\notin G_j$, calculate
+\begin{align}
+ R_j^{\rm mv}&=[g](c)+\sum_{\ell\ne j}G_\ell(X_\ell-c_\ell),
+ \label{eq:boundary-newton-residual}\\
+ R_j&=R_j^{\rm mv}\cap[g](X_1,\ldots,\{c_j\},\ldots,X_n),\\
+ N_j&=c_j-R_j/G_j,\qquad X_j^+=X_j\cap N_j.
+ \label{eq:boundary-coordinate-newton}
+\end{align}
+In one input this reduces to $N=c-[g](c)/[g'](X)$.
+Process coordinates in input order, using earlier contractions in later
+residuals. Keep $c$ and $G$ fixed within a sweep; recompute them for the
+next sweep. Skip division when $0\in G_j$. An empty intersection excludes
+the boundary; an invalid calculation remains unresolved. Componentwise
+contraction and subdivision are established tools for enclosing solution
+sets~\cite{kubica2011}.
+
+A smooth retained box with at least one nonzero gradient component is
+stored as conservative boundary coverage. It is not labelled as a verified
+isolated root: the routine does not prove that a zero exists inside it.
+If such a box still contains the nominal input, but point evaluation proves
+the nominal input is off the boundary, subdivide to refine this coverage.
+An identically zero boundary is non-isolated and remains unresolved.
+
+\paragraph{Step 4: Contract the simultaneous output equations.}
+The output operator depends on the number of equations $q$ and inputs $n$.
+\begin{enumerate}
+ \item \textbf{Square system, $q=n$.} Find a verified inverse enclosure $V$:
+ every matrix $A\in J(X)$ must be nonsingular and have $A^{-1}\in V$.
+ Then calculate
+ \begin{equation}
+ N(X)=c-V[F](c),\qquad X^+=X\cap N(X).
+ \label{eq:implemented-matrix-newton}
+ \end{equation}
+ The implementation uses interval reciprocals in one dimension, the
+ determinant--adjugate formula in two dimensions, and verified interval
+ elimination in larger dimensions. A numerical midpoint inverse alone
+ is insufficient. If $N(X)\subseteq X$ with the verified regular
+ Jacobian, a unique root is proved. An exactly evaluated point root
+ together with this regularity is another accepted certificate.
+
+ \item \textbf{Fewer equations, $q<n$.} Select $q$ dependent input
+ coordinates $Y$ and retain the other coordinates as interval parameters
+ $P$. The implementation prefers Jacobian columns with fewer
+ zero-containing entries, then smaller interval widths, and chooses
+ independent columns using exact midpoint elimination. Set
+ \[
+ J_Y=\left[\frac{\partial F}{\partial Y}\right](Y,P),\qquad
+ N_Y=c_Y-V_Y[F](c_Y,P),\qquad Y^+=Y\cap N_Y.
+ \]
+ Here $V_Y$ is a verified inverse enclosure for $J_Y$ and
+ $c_Y=\operatorname{mid}(Y)$. Regularity and $N_Y\subseteq Y$ uniformly
+ over $P$ prove one dependent-variable root for each fixed $p\in P$.
+ Report a \texttt{VERIFIED\_PATCH}; the entire box is not a set of zeros
+ and there is no unique full input vector~\cite{kubica2011,kubica2015}.
+
+ \item \textbf{More equations, $q>n$.} Choose $n$ independent equation
+ rows using the midpoint Jacobian and contract that square subsystem.
+ Keep every original equation in the exclusion and acceptance tests.
+ A common-root certificate requires regularity of the selected block
+ and either an exact common midpoint root, or subsystem inclusion plus
+ exact identities for every omitted equation:
+ \[
+ f_i(x)\equiv\sum_{s\in S}h_{is}(x)f_s(x).
+ \]
+ The implementation checks constant-coefficient identities symbolically
+ and, for polynomial expressions, can also use division with zero
+ remainder. A failed identity test leaves the result unresolved; it does
+ not prove inconsistency. Subsystem certification alone cannot establish
+ a root of the full system~\cite{duff2022}.
+\end{enumerate}
+Rectangular systems first receive a componentwise sweep of all equations.
+A failed rank test causes subdivision or an unresolved result.
+
+\paragraph{Step 5: Try Krawczyk when verified inversion fails.}
+For a square system or selected square block, if a verified inverse
+enclosure is unavailable, try the point preconditioner
+$C=\operatorname{mid}(J)^{-1}$ and calculate
+\begin{align}
+ E&=I-CJ(X),\\
+ K(X)&=c-C[F](c)+E(X-c),\qquad X^+=X\cap K(X),
+ \label{eq:implemented-krawczyk}\\
+ \eta&=\max_i\sum_j\max(|\underline E_{ij}|,|\overline E_{ij}|).
+\end{align}
+An empty intersection excludes roots. The tests $K(X)\subseteq X$ and
+$\eta<1$ prove existence and uniqueness for the square problem
+\cite{moore2009,neumaier1990}. For a parameter patch, keep parameters
+interval-valued and require these tests uniformly. For an overdetermined
+system, full-system compatibility is still required. If midpoint inversion
+also fails, subdivide or retain the box as unresolved.
+
+\paragraph{Step 6: Repeat, subdivide, or stop.}
+Each phase starts with a queue containing $D$. Take the oldest box, apply
+the local tests, and record its iterations. Discard excluded boxes; store
+accepted boundary coverage or certified output roots/patches. For an
+undecided box, bisect the widest eligible coordinate at its midpoint and
+put both closed children at the end of the queue. Boundary searches split
+only coordinates appearing in that boundary; output searches consider all
+inputs. This is branch-and-prune: split the search domain and remove pieces
+proved to contain no roots~\cite{kubica2015}.
+\[
+ w(X)=\max_j(\overline x_j-\underline x_j),\qquad
+ \tau=10^{-8}\quad\text{by default}.
+\]
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.33\linewidth}X@{}}
+\toprule
+Condition & Action \\
+\midrule
+Empty value/Newton/Krawczyk test & Exclude the box. \\
+Certificate obtained & Retain it. The square solver can continue narrowing it. \\
+No contraction or local iteration limit & Retain a valid certificate; otherwise subdivide if permitted. \\
+Undecided box reaches width $\tau$ & Retain it as unresolved rather than subdividing. \\
+Subdivision or time limit & Retain unfinished boxes as unresolved. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Small width alone never proves root existence. Conversely, an accepted
+certificate or conservative boundary enclosure can be wider than $\tau$.
+For parameterized systems, free parameter intervals need not become narrow.
+
+The current UI defaults are $1000$ Newton iterations per local box,
+$10000$ subdivisions per phase, and $T=3600$ seconds for the whole button
+action. Each phase receives $T/2$ and its own subdivision cap. These values
+are adjustable. Workers enforce the deadlines, including preprocessing.
+If a worker times out without returning its results, the original phase
+domain is reported unresolved. No unreturned certificate is assumed.
+
+\paragraph{Step 7: Display the final interval matrices.}
+The UI first shows the retained and unresolved matrices, three per page:
+\[
+ X_{\rm final}=\begin{bmatrix}
+ [\underline x_1^{\rm final},\overline x_1^{\rm final}]\\
+ \vdots\\\left[\underline x_n^{\rm final},\overline x_n^{\rm final}\right]
+ \end{bmatrix}.
+\]
+For a selected box, the iteration table shows $X_k$, its midpoint, function
+values, derivative bounds, the Newton/Krawczyk image, and $X_{k+1}$.
+Substituted equations and the stopping reason explain the calculation.
+Excluded boxes show $X_{\rm final}=\varnothing$; subdivided parents are
+marked intermediate. Detailed search data load only when requested.
+
+For example, the system $F(x)=(x,x-1)^T$ cannot have a common root because
+$f_1-f_2=1$. The exact inconsistency test excludes it. In general, singular
+or inconclusive systems can remain unresolved: the algorithm does not
+promise a certificate for every nonlinear system. Forming candidate input
+intervals and verifying a trust region are the subsequent actions described
+in the next subsection.
+

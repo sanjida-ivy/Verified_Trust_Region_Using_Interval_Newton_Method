@@ -1,0 +1,131 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Computation Graphs for Numerical Programs}
+\label{sec:computation_graphs}
+
+Numerical programs usually evaluate a mathematical function through a sequence
+of elementary operations and intermediate variables rather than as one
+indivisible expression~\cite{griewank2008,naumann2011}.
+Algorithmic differentiation formalizes such computations through an
+\emph{evaluation procedure}, in which a function is decomposed into elementary
+operations whose data dependencies can be represented explicitly
+\cite{griewank2008}.
+
+Let
+\begin{equation}
+    f:\mathbb{R}^{n}\rightarrow\mathbb{R}^{p}
+\end{equation}
+denote a numerical mapping.
+An evaluation procedure may introduce intermediate quantities
+\(v_1,\ldots,v_l\), where each non-input variable is computed from quantities
+available earlier in the procedure,
+\begin{equation}
+    v_i
+    =
+    \phi_i
+    \left(
+        v_{j_1},\ldots,v_{j_r}
+    \right),
+    \qquad
+    j_1,\ldots,j_r<i ,
+    \label{eq:evaluation_procedure}
+\end{equation}
+and \(\phi_i\) denotes an elementary numerical operation
+\cite{griewank2008,naumann2011}.
+
+The corresponding computation can be represented by a directed graph
+\begin{equation}
+    G=(V,E),
+    \label{eq:computation_graph}
+\end{equation}
+where vertices represent inputs, intermediate quantities, elementary
+operations, or outputs, and directed edges represent data dependencies between
+these quantities~\cite{griewank2008,naumann2011}.
+Such computational graphs are fundamental in algorithmic differentiation
+because local derivative information can be propagated through the same
+dependency structure used by the original numerical evaluation
+\cite{griewank2008}.
+
+For example, the computation
+\begin{equation}
+    v_1=x_1x_2,
+    \qquad
+    v_2=\frac{1}{v_1},
+    \qquad
+    y=\log(v_2)
+\end{equation}
+has the dependency structure
+\begin{equation}
+    (x_1,x_2)
+    \longrightarrow
+    v_1
+    \longrightarrow
+    v_2
+    \longrightarrow
+    y .
+    \label{eq:example_computation_graph}
+\end{equation}
+Representing the computation at this level exposes intermediate quantities such
+as the denominator \(v_1\) and logarithm argument \(v_2\), whose mathematical
+domains may be relevant even when only the final mapping
+\((x_1,x_2)\mapsto y\) is considered externally
+\cite{griewank2008,naumann2011}.
+
+The same representation is suitable for interval evaluation.
+If an intermediate operation is
+\begin{equation}
+    v_i=\phi_i(v_{j_1},\ldots,v_{j_r}),
+\end{equation}
+its interval counterpart can be written as
+\begin{equation}
+    V_i
+    =
+    \Phi_i
+    \left(
+        V_{j_1},\ldots,V_{j_r}
+    \right),
+    \label{eq:interval_computation_graph}
+\end{equation}
+where \(\Phi_i\) is an inclusion-preserving interval extension of
+\(\phi_i\)~\cite{moore2009}.
+Consequently, interval values can be propagated through the computational
+dependency structure to obtain enclosures of both intermediate and final
+quantities~\cite{moore2009,deussen2023}.
+
+Program-level numerical analysis provides related evidence that reasoning about
+internal program variables can reveal properties that are not visible from a
+black-box input--output description alone.
+Abstract-interpretation-based methods, for example, compute sound
+over-approximations of ranges and numerical errors for program variables across
+numerical computations~\cite{goubault2006,goubault2011}.
+The Daisy framework similarly performs sound range and floating-point error
+analysis directly on numerical programs~\cite{darulova2018}.
+These approaches have objectives different from the present work, but they
+demonstrate the usefulness of program-level numerical representations for
+reasoning about intermediate computations.
+
+Control flow requires an additional distinction.
+A straight-line computation graph naturally represents a fixed evaluation
+procedure, whereas conditionals and loops may cause the sequence of executed
+operations to depend on runtime values~\cite{griewank2008}.
+For a fixed execution, the selected control flow can be represented by the
+corresponding sequence of executed operations, while analysis of alternative
+branches requires explicit treatment of the predicates that determine the
+execution path~\cite{griewank2008,naumann2021}.
+Numerical program analyses have also shown that small perturbations near
+conditional tests can produce different execution paths and therefore require
+special consideration when numerical robustness is analysed
+\cite{goubault2013}.
+
+Computation graphs therefore provide an appropriate structural interface
+between source-level numerical programs and set-based numerical analysis:
+inputs can be related to intermediate operations and outputs through explicit
+data dependencies, while interval enclosures can be associated with individual
+graph quantities~\cite{griewank2008,moore2009,deussen2023}.
+The specific construction of such a graph from a bounded Python execution,
+including branch recording and loop unrolling, is part of the methodology of
+the present work and is described separately in the corresponding method
+section.
+\end{document}

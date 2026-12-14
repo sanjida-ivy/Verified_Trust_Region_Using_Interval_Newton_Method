@@ -1,0 +1,34 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Griewank and Walther(2008)]{griewank2008}
+Andreas Griewank and Andrea Walther.
+\newblock \emph{Evaluating Derivatives: Principles and Techniques of
+  Algorithmic Differentiation}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA, 2
+  edition, 2008.
+\newblock ISBN 978-0-89871-659-7.
+\newblock \doi{10.1137/1.9780898717761}.
+
+\bibitem[Naumann(2011)]{naumann2011}
+Uwe Naumann.
+\newblock \emph{The Art of Differentiating Computer Programs: An Introduction
+  to Algorithmic Differentiation}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2011.
+\newblock ISBN 978-1-61197-206-1.
+\newblock \doi{10.1137/1.9781611972078}.
+
+\bibitem[Naumann et~al.(2015)Naumann, Lotz, Leppkes, and Towara]{naumann2015ad}
+Uwe Naumann, Jochen Lotz, Klaus Leppkes, and Martin Towara.
+\newblock Algorithmic differentiation of numerical methods: Tangent and adjoint
+  solvers for parameterized systems of nonlinear equations.
+\newblock \emph{ACM Transactions on Mathematical Software}, 41\penalty0
+  (4):\penalty0 26:1--26:26, 2015.
+\newblock \doi{10.1145/2700820}.
+
+\end{thebibliography}

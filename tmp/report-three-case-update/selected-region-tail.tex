@@ -1,0 +1,41 @@
+\paragraph{Verified Trust Region.}
+The replay returned one \texttt{VERIFIED\_PATCH} after one square-block
+iteration, with zero subdivisions and no unresolved output-root boxes.
+The parameter interval $[1,2]$ stays in the root-enclosure matrix because
+the result represents the whole curve $p=x^2$.
+
+A coordinatewise exclusion of this entire patch would remove every
+parameter value. For example, with $\varepsilon=0.05$, its $x$ row would give
+\[
+ [1,1-0.05]=\varnothing,\qquad[2+0.05,2]=\varnothing.
+\]
+That optional coordinatewise selection therefore supplies no nonempty joint
+box here. The system's boundary-based candidate formation instead uses the
+critical-boundary list, which is empty for this polynomial program. Its
+actual candidate is
+\[
+ C=D=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix}.
+\]
+The root-patch interval $[1,4]$ does not replace the original $p$ domain.
+Independent verification on $C$ gives
+\[
+ [F](C)=[1,4]-[0,5]=[-4,4],\qquad
+ J(C)=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix}.
+\]
+The output is defined and C1 throughout the candidate, and there are no
+branch or loop decisions to change. With no additional output-range
+constraint, the actual verification results are
+\[
+ \text{defined outputs: YES},\quad\text{C1: YES},\quad\text{nominal path: YES}.
+\]
+Thus the final verified region is unchanged by the replay:
+\[
+ \boxed{\mathcal V=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix},\qquad
+ \texttt{CERTIFIED}.}
+\]
+It contains $(x^\circ,p^\circ)=(1.5,2.5)$. The centred inscribed radius
+is $0.5$, giving
+\[
+ X(0.5)=\begin{pmatrix}[1,2]\\{}[2,3]\end{pmatrix}\subseteq\mathcal V.
+\]
+\end{document}

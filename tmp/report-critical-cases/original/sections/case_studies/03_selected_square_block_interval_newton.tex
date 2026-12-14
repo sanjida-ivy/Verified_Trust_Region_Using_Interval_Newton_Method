@@ -1,0 +1,182 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Selected Square-Block Interval Newton: A Parameterized Root Patch}
+\label{sec:case_selected_block_newton}
+
+\noindent\textbf{1. Source, output equation, and method selection.}\par\smallskip
+\begin{lstlisting}[language=Python]
+def f(x, p):
+    return x*x - p
+\end{lstlisting}
+Take $(x^\circ,p^\circ)=(3/2,5/2)$ and
+\[
+ \boxed{X^{(0)}=D=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix},\qquad
+ m^{(0)}=\begin{pmatrix}(1+2)/2\\(0+5)/2\end{pmatrix}
+ =\begin{pmatrix}1.5\\2.5\end{pmatrix}.}
+\]
+Expanding the graph $a=x\cdot x$, $f=a-p$ gives
+\[
+ \boxed{F(x,p)=x^2-p=0.}
+\]
+There are no critical-operation or branch boundaries. One output equation
+and two inputs give an underdetermined system: its roots may form a curve.
+The application selects a regular square block, keeping the other input as
+an interval parameter. A componentwise row contraction prepares the box;
+the subsequent square-block inclusion test certifies the root patch.
+The report listing was replayed through the public functions used by the
+application, using the settings stated at the start of Section~\ref{sec:newton_case_studies}.
+
+\paragraph{2. Preliminary componentwise row contraction.}
+First calculate the scalar equation's value and gradient on the full domain:
+\[
+ [F](D)=[1,4]-[0,5]=[-4,4],\qquad
+ J(D)=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix}.
+\]
+Both partial derivatives exclude zero. At $c=(3/2,5/2)$,
+$F(c)=9/4-5/2=-1/4$. The $x$ residual is
+\begin{align*}
+ R_x^{\rm mv}&=-1/4+[-1,-1]([0,5]-5/2)=[-11/4,9/4],\\
+ R_x^{\rm dir}&=9/4-[0,5]=[-11/4,9/4],\\
+ R_x&=[-11/4,9/4],\qquad
+ R_x/[2,4]=[-11/8,9/8],\\
+ N_x&=3/2-[-11/8,9/8]=[3/8,23/8],\\
+ X_x^+&=[1,2]\cap[3/8,23/8]=[1,2].
+\end{align*}
+For $p$, retain the same midpoint and use the current $x$ interval:
+\begin{align*}
+ R_p^{\rm mv}&=-1/4+[2,4]([1,2]-3/2)=[-9/4,7/4],\\
+ R_p^{\rm dir}&=[1,4]-5/2=[-3/2,3/2],\\
+ R_p&=[-9/4,7/4]\cap[-3/2,3/2]=[-3/2,3/2],\\
+ N_p&=5/2-\frac{[-3/2,3/2]}{[-1,-1]}
+     =5/2-[-3/2,3/2]=[1,4],\\
+ X_p^+&=[0,5]\cap[1,4]=[1,4].
+\end{align*}
+The preparatory sweep therefore leaves
+\[
+ \boxed{\widetilde X=\begin{pmatrix}[1,2]\\{}[1,4]\end{pmatrix}.}
+\]
+This is a contraction only; no existence
+claim has yet been made.
+
+\paragraph{3. Select the square block and its interval parameter.}
+On $\widetilde X$, the Jacobian and its midpoint are
+\[
+ J=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix},\qquad
+ M=\begin{pmatrix}3&-1\end{pmatrix}.
+\]
+For the implemented column-selection rule, both columns have zero
+zero-containing entries. The $p$ column has width $0$, whereas the $x$
+column has width $2$. Order the columns as $(p,x)$ and row-reduce
+\[
+ M_{(p,x)}=\begin{pmatrix}-1&3\end{pmatrix}
+ \longrightarrow\begin{pmatrix}1&-3\end{pmatrix}.
+\]
+Its pivot selects $p$ as the dependent variable:
+\[
+ Y=X_p=[1,4],\qquad P=X_x=[1,2],\qquad
+ J_Y=[-1,-1],\qquad V_Y=1/J_Y=[-1,-1].
+\]
+This verified reciprocal proves regularity of the selected $1\times1$
+block. The parameter $x$ retains its entire interval $P$.
+
+\paragraph{4. Evaluate the parameterized residual and Newton image.}
+Midpoint only the dependent variable:
+\[
+ c_Y=\operatorname{mid}([1,4])=5/2,
+\]
+\[
+ r_P=[F](P,c_Y)=[1,2]^2-5/2=[-3/2,3/2].
+\]
+Now perform the square-block calculation:
+\begin{align*}
+ V_Yr_P&=[-1,-1][-3/2,3/2]=[-3/2,3/2],\\
+ N_Y&=5/2-[-3/2,3/2]=[1,4],\\
+ Y^+&=[1,4]\cap[1,4]=[1,4].
+\end{align*}
+Although the final intersection does not shrink $Y$, its inclusion test succeeds:
+\[
+ \boxed{N_Y=[1,4]\subseteq Y=[1,4],\qquad0\notin J_Y.}
+\]
+Closed inclusion is sufficient here. An existence proof need not produce
+a strict contraction in the displayed parameter-dependent bounding rectangle.
+
+\begin{table}[H]
+ \centering\small
+ \caption{Complete selected-block calculation, including its preparatory sweep.}
+ \label{tab:case-selected-block-history}
+ \begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}XXX@{}}
+ \toprule
+ Stage & Input intervals & Newton image & Retained intervals \\
+ \midrule
+ Row sweep: $x$ & $[1,2]$ & $[3/8,23/8]$ & $[1,2]$ \\
+ Row sweep: $p$ & $[0,5]$ & $[1,4]$ & $[1,4]$ \\
+ Block iteration $0$: $p$ & $Y=[1,4]$, $P=[1,2]$ & $N_Y=[1,4]$ & $Y^+=[1,4]$, $P=[1,2]$ \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\paragraph{5. Final patch certificate and stopping condition.}
+The regular selected block and uniform inclusion establish
+\[
+ \forall x\in[1,2]\quad\exists!\,p\in[1,4]:x^2-p=0.
+\]
+The returned root-enclosure matrix is
+\[
+ \boxed{R=\begin{pmatrix}[1,2]\\{}[1,4]\end{pmatrix}.}
+\]
+The exact solution graph is $p=x^2$, hence
+\[
+ \boxed{Z_F=\{(x,x^2):x\in[1,2]\}\subset[1,2]\times[1,4].}
+\]
+The search returns \texttt{VERIFIED\_PATCH} with certificate
+\texttt{PARAMETRIC\_NEWTON\_INCLUSION}. It stops after the first
+square-block iteration, with no subdivisions or unresolved boxes.
+The parameter interval is deliberately not narrowed to $\tau$: the result
+represents a whole curve. Uniqueness means one dependent-variable root for
+each fixed parameter, not one root in the full two-dimensional domain.
+For instance, $(1,4)$ lies in the enclosing rectangle but
+$F(1,4)=-3\ne0$.
+
+\paragraph{Verified Trust Region.}
+The replay returned one \texttt{VERIFIED\_PATCH} after one square-block
+iteration, with zero subdivisions and no unresolved output-root boxes.
+The parameter interval $[1,2]$ stays in the root-enclosure matrix because
+the result represents the whole curve $p=x^2$.
+
+A coordinatewise exclusion of this entire patch would remove every
+parameter value. For example, with $\varepsilon=0.05$, its $x$ row would give
+\[
+ [1,1-0.05]=\varnothing,\qquad[2+0.05,2]=\varnothing.
+\]
+That optional coordinatewise selection therefore supplies no nonempty joint
+box here. The system's boundary-based candidate formation instead uses the
+critical-boundary list, which is empty for this polynomial program. Its
+actual candidate is
+\[
+ C=D=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix}.
+\]
+The root-patch interval $[1,4]$ does not replace the original $p$ domain.
+Independent verification on $C$ gives
+\[
+ [F](C)=[1,4]-[0,5]=[-4,4],\qquad
+ J(C)=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix}.
+\]
+The output is defined and C1 throughout the candidate, and there are no
+branch or loop decisions to change. With no additional output-range
+constraint, the actual verification results are
+\[
+ \text{defined outputs: YES},\quad\text{C1: YES},\quad\text{nominal path: YES}.
+\]
+Thus the final verified region is unchanged by the replay:
+\[
+ \boxed{\mathcal V=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix},\qquad
+ \texttt{CERTIFIED}.}
+\]
+It contains $(x^\circ,p^\circ)=(1.5,2.5)$. The centred inscribed radius
+is $0.5$, giving
+\[
+ X(0.5)=\begin{pmatrix}[1,2]\\{}[2,3]\end{pmatrix}\subseteq\mathcal V.
+\]
+\end{document}

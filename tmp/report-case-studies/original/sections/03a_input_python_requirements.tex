@@ -1,0 +1,130 @@
+\documentclass[../report.tex]{subfiles}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+
+\subsection{Requirements and Supported Structure of Input Python Simulations}
+\label{sec:input_python_requirements}
+
+The current Python-to-computation-graph converter accepts syntactically valid
+Python source containing finite scalar computations. Source is parsed and
+interpreted by \path{PythonToComputationGraph/graph_builder.py}; it is not
+imported or executed with \texttt{eval} or \texttt{exec}. The graph records
+only the operations, branches, and loop iterations visited at the nominal
+inputs $m$. Graph construction alone does not certify a safe input region.
+
+\paragraph{Input requirements and automatic function selection.}
+The interface accepts a Python file or pasted source. Every parameter of the
+analysed function requires a finite numeric nominal value; numeric literal
+defaults are prefilled, while missing or nonnumeric defaults require user
+entry. The verification parameters satisfy $\rho_0\geq0$ and
+$\Delta\rho>0$ and are retained for subsequent workflow stages.
+Function selection is automatic, in this order:
+\begin{enumerate}
+    \item select a function named \texttt{main};
+    \item otherwise, select the only function in the file;
+    \item otherwise, select the unique top-level function not called by another
+          top-level function;
+    \item if no functions exist, use script mode;
+    \item if several candidate functions remain, report an ambiguity error.
+\end{enumerate}
+Automatic selection does not enable calls to user-defined helper functions.
+In script mode, selected top-level numeric literal assignments, including
+signed literals, supply the nominal input variables.
+
+\paragraph{Supported structures and operations.}
+Table~\ref{tab:input_python_feature_summary} lists the implemented subset.
+All assignment targets must be individual variable names. Function returns
+must contain one finite scalar expression.
+
+{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.67\textwidth}}
+\caption{Exact supported Python structures and operations in the current graph converter.}
+\label{tab:input_python_feature_summary}\\
+\toprule
+Category & Supported syntax or values \\
+\midrule
+\endfirsthead
+\multicolumn{2}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Category & Supported syntax or values \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Scalar values & Finite \texttt{int}, \texttt{float}, and \texttt{bool} values; the interface accepts numeric nominal inputs. \\
+Assignment & \texttt{x = expression}, \texttt{x: float = expression}, and \texttt{x = y = expression}. \\
+Augmented assignment & \texttt{+=}, \texttt{-=}, \texttt{*=}, \texttt{/=}, \texttt{//=}, \texttt{\%=}, and \texttt{**=}. \\
+Binary arithmetic & \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{//}, \texttt{\%}, and \texttt{**}. \\
+Unary operations & \texttt{+x}, \texttt{-x}, and \texttt{not x}. \\
+Comparisons & \texttt{<}, \texttt{<=}, \texttt{>}, \texttt{>=}, \texttt{==}, and \texttt{!=}; chained comparisons. \\
+Boolean operations & \texttt{and} and \texttt{or}, with short-circuit evaluation. \\
+Conditional statements & \texttt{if}, \texttt{elif}, and \texttt{else}; nested conditions and scalar truth tests. \\
+Conditional expressions & \texttt{a if condition else b}. \\
+Loops & \texttt{while} and \texttt{for variable in range(...)}; nested loops. The ellipsis denotes the one-, two-, or three-argument form of \texttt{range}. \\
+Loop control & \texttt{break}, \texttt{continue}, and loop \texttt{else}. \\
+Other statements & \texttt{assert}, \texttt{pass}, and standalone supported expressions. \\
+Function parameters & Positional-only, ordinary positional, and keyword-only parameters; every parameter requires a nominal value. \\
+Function result & One scalar expression returned through \texttt{return}; an early return is permitted. \\
+Script inputs & Selected top-level numeric literal assignments, including signed literals. \\
+Ignored content & Comments, standalone string literals, and function definitions not selected for analysis. \\
+\end{longtable}
+}
+
+\paragraph{Supported calls and math access.}
+The callable names are exactly those in
+Table~\ref{tab:input_python_supported_calls}. Calls accept positional arguments
+only, and the argument count and values must be valid for the underlying
+function. Module imports are restricted to \texttt{math}; module aliases and
+aliases of supported imported functions are recognised. For example,
+\texttt{import math as mt} permits \texttt{mt.sqrt(x)}, and
+\texttt{from math import sqrt as root} permits \texttt{root(x)}.
+Wildcard imports are unsupported. The recognised module constants are
+\texttt{math.pi}, \texttt{math.e}, and \texttt{math.tau}, including through a
+module alias; importing these constants with \texttt{from math import}
+is unsupported.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\caption{Complete list of supported callable names.}
+\label{tab:input_python_supported_calls}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.27\textwidth}X}
+\toprule
+Category & Callable names \\
+\midrule
+Built-ins & \texttt{abs}, \texttt{min}, \texttt{max}, \texttt{pow} \\
+Roots, logarithms, exponential & \texttt{sqrt}, \texttt{log}, \texttt{log10}, \texttt{exp} \\
+Trigonometric & \texttt{sin}, \texttt{cos}, \texttt{tan} \\
+Inverse trigonometric & \texttt{asin}, \texttt{acos}, \texttt{atan} \\
+Hyperbolic & \texttt{sinh}, \texttt{cosh}, \texttt{tanh} \\
+Absolute value and rounding & \texttt{fabs}, \texttt{floor}, \texttt{ceil}, \texttt{trunc} \\
+Custom activation & \texttt{relu}, \texttt{ReLU} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Execution limits and unsupported structures.}\mbox{}\par
+\textbf{Execution limits}
+\begin{itemize}[nosep]
+    \item At most 10,000 statement/expression evaluation steps and 2,000 graph nodes by default.
+    \item Exponent magnitude at most 1,024 for \texttt{**}, \texttt{**=}, and \texttt{pow}.
+    \item Integral numeric bounds for \texttt{range}.
+    \item Finite real scalar values throughout; invalid nominal domains, including division by zero, cause an error.
+    \item Loops unrolled into a directed acyclic graph for the nominal run only.
+\end{itemize}
+
+\noindent\textbf{Unsupported structures}
+\begin{itemize}[nosep]
+    \item \textbf{Functions and calls:} user-defined helper calls, recursion, function globals, decorators, \texttt{*args}, \texttt{**kwargs}, and keyword arguments in calls.
+    \item \textbf{Data structures:} arrays, NumPy computations, lists, tuples, dictionaries, sets, indexing, unpacking, and comprehensions.
+    \item \textbf{Language constructs:} classes, lambdas, asynchronous constructs, \texttt{yield}, exception handling, and context managers.
+    \item \textbf{External operations:} file operations, network operations, reflection, and non-math imports.
+    \item \textbf{Results:} multiple scalar return values and container-valued results.
+\end{itemize}
+These restrictions describe the current converter; all constructs outside the
+stated supported subset are unsupported.
+
+\end{document}

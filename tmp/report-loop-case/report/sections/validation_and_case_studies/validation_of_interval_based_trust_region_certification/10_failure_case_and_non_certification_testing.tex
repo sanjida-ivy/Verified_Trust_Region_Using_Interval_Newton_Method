@@ -1,0 +1,43 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Failure-Case and Non-Certification Testing}
+% ------------------------------------------------------------
+
+A verified system must also fail closed and explain why no claim was issued.
+The following failure classes are explicitly tested:
+\begin{enumerate}
+    \item nominal output already outside the admissible target,
+    \item nominal point violating an operation domain,
+    \item search interval containing no certifiable radius,
+    \item unresolved branch crossing,
+    \item non-contracting or undefined Interval Newton step, and
+    \item unsupported or numerically invalid operation,
+    \item stale trace inputs or source--graph disagreement, and
+    \item final whole-box containment failure after a plausible boundary was
+          located.
+\end{enumerate}
+
+A returned zero value must be distinguished from a valid point certificate
+whenever the nominal point is itself infeasible. The oracle therefore checks
+the categorical status as well as the numeric radius. It also checks that a
+search failure never reuses a candidate boundary as
+$\rho_{\mathrm{safe}}$, that a visualisation-only graph is never accepted by
+the certification path, and that positive containment tolerances cannot be
+reported as strict verification.
+
+For each rejected case, the expected diagnostic identifies the failing stage
+(trace, fidelity, constraint construction, boundary search, or final
+verification), the relevant node or source location when available, the
+required interval, and the computed enclosure or solver condition. A
+zero-containing derivative or exhausted subdivision is classified as
+\textsc{Unknown}, not \textsc{Unsafe}; an interval enclosure crossing a limit
+is likewise insufficient to exhibit a concrete counterexample. Conversely, a
+nominal value outside a required domain or target is recorded as nominal
+infeasibility. This distinction tests the intended three-valued reasoning:
+\textsc{Verified}, \textsc{Not Certified/Unknown}, and explicitly violated at
+the nominal point.
+
+% ============================================================
+\end{document}

@@ -1,0 +1,23 @@
+\begin{thebibliography}{2}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Benet et~al.(2024)Benet, Ferranti, and Revol]{benet2024}
+Luis Benet, Luca Ferranti, and Nathalie Revol.
+\newblock A framework to test interval arithmetic libraries and their ieee
+  1788-2015 compliance.
+\newblock \emph{Concurrency and Computation: Practice and Experience},
+  36\penalty0 (1):\penalty0 e7856, 2024.
+\newblock \doi{10.1002/cpe.7856}.
+
+\bibitem[Goldberg(1991)]{goldberg1991}
+David Goldberg.
+\newblock What every computer scientist should know about floating-point
+  arithmetic.
+\newblock \emph{ACM Computing Surveys}, 23\penalty0 (1):\penalty0 5--48, 1991.
+\newblock \doi{10.1145/103162.103163}.
+
+\end{thebibliography}

@@ -1,0 +1,116 @@
+The benchmark suite exposes 58 Python programs, ranging from elementary
+arithmetic to branches, loops, critical operations, and a small feedback
+simulation.  For every exposed scalar argument, the certification search used
+the common interval \(R_0=[0,0.25]\).  The target intervals \(Y\) are
+outward-rounded enclosures of the corresponding output over the tested box;
+the inverse-trigonometric iterations and the fractional-power failure cases
+were checked directly by analytical enclosure.  Nominal points on a domain or
+branch boundary were moved to stable interior points.
+
+Table~\ref{tab:python-benchmark-certification} reports the complete benchmark.
+The phrase ``upper bound'' means that the entire requested search interval was
+certified; it does not assert that \(0.25\) is the global maximal radius.  The
+two trust regions need not be listed separately because each is recovered from
+the reported radius as
+
+\begin{equation}
+  X(\rho)=\prod_{i=1}^{n}[m_i-\rho,m_i+\rho].
+  \label{eq:benchmark_certified_box}
+\end{equation}
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}c p{4.65cm} p{2.75cm} p{1.55cm} c c p{1.35cm}@{}}
+\caption[Certification results for the complete Python benchmark suite.]{Certification results for the complete Python benchmark suite.  All tests use \(R_0=[0,0.25]\); ``UB'' denotes that the tested upper bound was reached.}
+\label{tab:python-benchmark-certification}\\
+\toprule
+ID & Mathematical function & Nominal input \(m\) & Target \(Y\) &
+\(\rho_{\mathrm{ana}}\) & \(\rho_{\mathrm{sys}}\) & Outcome \\
+\midrule
+\endfirsthead
+
+\multicolumn{7}{c}{\tablename\ \thetable{} continued}\\
+\toprule
+ID & Mathematical function & Nominal input \(m\) & Target \(Y\) &
+\(\rho_{\mathrm{ana}}\) & \(\rho_{\mathrm{sys}}\) & Outcome \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{7}{r}{Continued on the next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+01 & \(f(x_0,x_1)=x_0+x_1\) & \(x_0=1,\ x_1=1\) & \([1.4,2.6]\) & 0.25 & 0.25 & UB \\
+02 & \(f(x_0,x_1)=x_0-x_1\) & \(x_0=5,\ x_1=2\) & \([2.4,3.6]\) & 0.25 & 0.25 & UB \\
+03 & \(f(x_0,x_1)=x_0x_1\) & \(x_0=2,\ x_1=3\) & \([4.6,7.5]\) & 0.25 & 0.25 & UB \\
+04 & \(f(x_0,x_1)=x_0/x_1\) & \(x_0=6,\ x_1=2\) & \([2.5,3.7]\) & 0.25 & 0.25 & UB \\
+05 & \(f(x)=1/x\) & \(x=2\) & \([0.4,0.6]\) & 0.25 & 0.25 & UB \\
+06 & \(f(x_0,x_1)=1/(x_0x_1)\) & \(x_0=2,\ x_1=4\) & \([0,0.2]\) & 0.25 & 0.25 & UB \\
+07 & \(f(x)=x^2\) & \(x=3\) & \([7.4,10.8]\) & 0.25 & 0.25 & UB \\
+08 & \(f(x)=x^3\) & \(x=2\) & \([5,11.7]\) & 0.25 & 0.25 & UB \\
+09 & \(f(x)=\ln x\) & \(x=1\) & \([-0.4,0.3]\) & 0.25 & 0.25 & UB \\
+10 & \(f(x)=\sqrt{x}\) & \(x=4\) & \([1.9,2.1]\) & 0.25 & 0.25 & UB \\
+11 & \(f(x)=|x|\) & \(x=-2\) & \([1.7,2.3]\) & 0.25 & 0.25 & UB \\
+12 & \(f(x)=\sin x\) & \(x=\pi/2\) & \([0.9,1.1]\) & 0.25 & 0.25 & UB \\
+13 & \(f(x)=\cos x\) & \(x=0\) & \([0.9,1.1]\) & 0.25 & 0.25 & UB \\
+14 & \(f(x)=\exp x\) & \(x=1\) & \([2,3.6]\) & 0.25 & 0.25 & UB \\
+15 & \(f(x)=\sin x/\cos x\) & \(x=0\) & \([-0.3,0.3]\) & 0.25 & 0.25 & UB \\
+16 & \(f(x)=1/\cos x\) & \(x=0\) & \([0.9,1.1]\) & 0.25 & 0.25 & UB \\
+17 & \(f(x)=1/\sin x\) & \(x=\pi/2\) & \([0.9,1.1]\) & 0.25 & 0.25 & UB \\
+18 & \(f(x)=\max(0,x)\) & \(x=-2\) & \([-0.1,0.1]\) & 0.25 & 0.25 & UB \\
+19 & \(f(x)=\max(0,x)\) & \(x=-1\) & \([-0.1,0.1]\) & 0.25 & 0.25 & UB \\
+S1 & \(\displaystyle \begin{gathered}s_0=x,\\p_k=\begin{cases}t+0.2(s_k-t),&s_k>t,\\s_k,&s_k\le t,\end{cases}\\s_{k+1}=p_k+g,\quad f=\sum_{k=0}^{2}p_k^2\end{gathered}\) & \(x=0.5,\ t=2,\ g=0.1\) & \([-0.2,4.1]\) & 0.21 & 0.21 & Pass \\
+20 & \(f(x,l,u)=\min(\max(x,l),u)\) & \(x=5,\ l=0,\ u=3\) & \([2.7,3.3]\) & 0.25 & 0.25 & UB \\
+21 & \(f(x_0,x_1)=\min(x_0,x_1)\) & \(x_0=2,\ x_1=3\) & \([1.7,2.3]\) & 0.25 & 0.25 & UB \\
+22 & \(f(x_0,x_1)=\max(x_0,x_1)\) & \(x_0=2,\ x_1=3\) & \([2.7,3.3]\) & 0.25 & 0.25 & UB \\
+23 & \(\displaystyle f(x)=\begin{cases}1,&x>0,\\-1,&x<0,\\0,&x=0\end{cases}\) & \(x=-4\) & \([-1.1,-0.9]\) & 0.25 & 0.25 & UB \\
+24 & \(\displaystyle \begin{gathered}e_0=0.5,\\e_{k+1}=e_k-\frac{\sin e_k-x}{\cos e_k},\quad f=e_5\end{gathered}\) & \(x=0.5\) & \([0.2,0.9]\) & 0.25 & 0.008526 & Pass \\
+25 & \(\displaystyle \begin{gathered}e_0=1,\\e_{k+1}=e_k+\frac{\cos e_k-x}{\sin e_k},\quad f=e_5\end{gathered}\) & \(x=0.5\) & \([0.7,1.4]\) & 0.25 & 0.008541 & Pass \\
+26 & \(f(x)=x^{1/3}\) & \(x=8\) & \([1.9,2.1]\) & 0.25 & --- & Error \\
+27 & \(f(x)=-(-x)^{1/3}\) & \(x=-8\) & \([-2.1,-1.9]\) & 0.25 & --- & Error \\
+28 & \(f(x)=x^{1/4}\) & \(x=16\) & \([1.9,2.1]\) & 0.25 & --- & Error \\
+29 & \(f(x)=x^{1/5}\) & \(x=32\) & \([1.9,2.1]\) & 0.25 & --- & Error \\
+30 & \(f(x)=(x^{1/3})^2=x^{2/3}\) & \(x=8\) & \([3.8,4.2]\) & 0.25 & --- & Error \\
+31 & \(f(x)=x^{3/2}\) & \(x=4\) & \([7.1,8.9]\) & 0.25 & 0.25 & UB \\
+32 & \(f(x)=x^{-1/2}\) & \(x=4\) & \([0.4,0.6]\) & 0.25 & --- & Error \\
+33 & \(f(x)=(x^{1/3})^{-1}=x^{-1/3}\) & \(x=8\) & \([0.4,0.6]\) & 0.25 & --- & Error \\
+34 & \(f(x)=x^{5/2}\) & \(x=4\) & \([26.7,37.8]\) & 0.25 & 0.25 & UB \\
+35 & \(f(x)=x^2+2x+1=(x+1)^2\) & \(x=2\) & \([7.4,10.8]\) & 0.25 & 0.25 & UB \\
+36 & \(f(x)=\sqrt{x}+1/x\) & \(x=4\) & \([2.1,2.4]\) & 0.25 & 0.25 & UB \\
+37 & \(f(x)=\ln x+1/x\) & \(x=2\) & \([0.9,1.5]\) & 0.25 & 0.25 & UB \\
+38 & \(f(x)=\sin x+\cos x\) & \(x=0\) & \([0.6,1.3]\) & 0.25 & 0.25 & UB \\
+39 & \(f(x,t)=|x-t|\) & \(x=2,\ t=1\) & \([0.4,1.6]\) & 0.25 & 0.25 & UB \\
+40 & \(f(x,t)=\max(x,t)\) & \(x=2,\ t=1\) & \([1.7,2.3]\) & 0.25 & 0.25 & UB \\
+41 & \(\displaystyle f(x,t)=\begin{cases}t+0.2(x-t),&x>t,\\x,&x\le t\end{cases}\) & \(x=2,\ t=1\) & \([0.8,1.6]\) & 0.25 & 0.25 & UB \\
+42 & \(\displaystyle f(x,t)=\begin{cases}\ln x,&x>t,\\1/(x+1),&x\le t\end{cases}\) & \(x=2,\ t=1\) & \([0.5,0.9]\) & 0.25 & 0.25 & UB \\
+43 & \(\displaystyle f(x_0,x_1)=\begin{cases}0,&x_1=0,\\x_0/x_1,&x_1\ne0\end{cases}\) & \(x_0=1,\ x_1=1\) & \([0.5,1.8]\) & 0.25 & 0.25 & UB \\
+44 & \(\displaystyle f(x)=\begin{cases}0,&x\le0,\\\ln x,&x>0\end{cases}\) & \(x=1\) & \([-0.4,0.3]\) & 0.25 & 0.25 & UB \\
+45 & \(\displaystyle f(x)=\begin{cases}0,&x<0,\\\sqrt{x},&x\ge0\end{cases}\) & \(x=1\) & \([0.8,1.2]\) & 0.25 & 0.25 & UB \\
+46 & \(\displaystyle \begin{gathered}c=\cos x,\\f=\begin{cases}0,&|c|<\tau,\\1/c,&|c|\ge\tau\end{cases}\end{gathered}\) & \(x=0,\ \tau=10^{-12}\) & \([0.9,1.1]\) & 0.25 & 0.25 & UB \\
+47 & \(\displaystyle \begin{gathered}s=\sin x,\\f=\begin{cases}0,&|s|<\tau,\\1/s,&|s|\ge\tau\end{cases}\end{gathered}\) & \(x=\pi/2,\ \tau=10^{-12}\) & \([0.9,1.1]\) & 0.25 & 0.25 & UB \\
+48 & \(\displaystyle \begin{gathered}c=\cos x,\\f=\begin{cases}0,&|c|<\tau,\\\sin x/c,&|c|\ge\tau\end{cases}\end{gathered}\) & \(x=0,\ \tau=10^{-12}\) & \([-0.3,0.3]\) & 0.25 & 0.25 & UB \\
+49 & \(\displaystyle \begin{gathered}z_0=x_0,\\z_{k+1}=\begin{cases}1+0.2(z_k-1),&z_k>1,\\z_k+0.1,&z_k\le1,\end{cases}\\f=z_{\mathrm{steps}}\end{gathered}\) & \(x_0=0.5,\ k=3\) & \([0.5,1.1]\) & 0.25 & 0.25 & UB \\
+50 & \(f(x)=\sum_{k=1}^{2}x^{-k}=x^{-1}+x^{-2}\) & \(x=2\) & \([0.6,1]\) & 0.25 & 0.25 & UB \\
+51 & \(f(x_0,x_1)=2/(x_0x_1)\) & \(x_0=2,\ x_1=4\) & \([0.1,0.4]\) & 0.25 & 0.25 & UB \\
+52 & \(f(x)=x^{-2}\) & \(x=2\) & \([0.1,0.4]\) & 0.25 & 0.25 & UB \\
+53 & \(f(x)=\sum_{k=1}^{2}x^2=2x^2\) & \(x=2\) & \([5.9,10.4]\) & 0.25 & 0.25 & UB \\
+54 & \(f(x)=\sum_{k=1}^{2}\sqrt{x}=2\sqrt{x}\) & \(x=4\) & \([3.8,4.2]\) & 0.25 & 0.25 & UB \\
+55 & \(f(x)=\sum_{k=1}^{2}\ln x=2\ln x\) & \(x=2\) & \([1,1.7]\) & 0.25 & 0.25 & UB \\
+56 & \(\displaystyle f(x)=\begin{cases}x^2,&x<0,\\x,&x\ge0\end{cases}\) & \(x=-2\) & \([2.9,5.2]\) & 0.25 & 0.25 & UB \\
+57 & \(\displaystyle f(x)=\begin{cases}2x+1,&x\ge0,\\x,&x<0\end{cases}\) & \(x=2\) & \([4.4,5.6]\) & 0.25 & 0.25 & UB \\
+\end{longtable}
+\endgroup
+
+Of the 58 programs, 48 reach the requested upper bound and the feedback-loop
+case matches its analytical safety-margin boundary at \(0.21\).  The two
+iterative inverse-trigonometric programs are certified conservatively at about
+\(8.5\times10^{-3}\).  The remaining six fractional-root programs and the
+negative-half-power program expose an implementation defect: interval
+construction returns reversed endpoints and aborts instead of producing a
+certificate.  These seven rows are therefore recorded as solver errors, not
+as failed mathematical certificates.

@@ -1,0 +1,45 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Higham(2002)]{higham2002}
+Nicholas~J. Higham.
+\newblock \emph{Accuracy and Stability of Numerical Algorithms}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  USA, 2 edition, 2002.
+\newblock ISBN 978-0-89871-521-7.
+\newblock \doi{10.1137/1.9780898718027}.
+\newblock URL \url{https://doi.org/10.1137/1.9780898718027}.
+
+\bibitem[{IEEE Computer Society}(2019)]{ieee754}
+{IEEE Computer Society}.
+\newblock {IEEE Standard for Floating-Point Arithmetic}.
+\newblock Technical Report IEEE Std 754-2019, IEEE, 2019.
+\newblock URL \url{https://doi.org/10.1109/IEEESTD.2019.8766229}.
+
+\bibitem[McKeeman(1998)]{McKeeman1998Differential}
+William~M. McKeeman.
+\newblock Differential testing for software.
+\newblock \emph{Digital Technical Journal}, 10\penalty0 (1):\penalty0 100--107,
+  1998.
+
+\bibitem[Pnueli et~al.(1998)Pnueli, Siegel, and
+  Singerman]{Pnueli1998TranslationValidation}
+Amir Pnueli, Michael Siegel, and Eli Singerman.
+\newblock Translation validation.
+\newblock In \emph{Tools and Algorithms for the Construction and Analysis of
+  Systems}, volume 1384 of \emph{Lecture Notes in Computer Science}, pages
+  151--166. Springer, 1998.
+\newblock \doi{10.1007/BFb0054170}.
+
+\bibitem[Yang et~al.(2011)Yang, Chen, Eide, and Regehr]{Yang2011Csmith}
+Xuejun Yang, Yang Chen, Eric Eide, and John Regehr.
+\newblock Finding and understanding bugs in c compilers.
+\newblock In \emph{Proceedings of the 32nd ACM SIGPLAN Conference on
+  Programming Language Design and Implementation}, pages 283--294. ACM, 2011.
+\newblock \doi{10.1145/1993498.1993532}.
+
+\end{thebibliography}

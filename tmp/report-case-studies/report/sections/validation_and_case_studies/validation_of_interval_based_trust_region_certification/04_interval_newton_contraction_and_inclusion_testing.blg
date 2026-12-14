@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: 04_interval_newton_contraction_and_inclusion_testing.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 20 items.
+Database file #1: ../../../references.bib
+You've used 2 entries,
+            2773 wiz_defined-function locations,
+            609 strings with 5408 characters,
+and the built_in function-call counts, 1009 in all, are:
+= -- 88
+> -- 60
+< -- 0
++ -- 20
+- -- 18
+* -- 92
+:= -- 165
+add.period$ -- 9
+call.type$ -- 2
+change.case$ -- 11
+chr.to.int$ -- 2
+cite$ -- 4
+duplicate$ -- 42
+empty$ -- 77
+format.name$ -- 20
+if$ -- 202
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 3
+newline$ -- 21
+num.names$ -- 8
+pop$ -- 21
+preamble$ -- 1
+purify$ -- 10
+quote$ -- 0
+skip$ -- 30
+stack$ -- 0
+substring$ -- 35
+swap$ -- 2
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 17
+warning$ -- 0
+while$ -- 8
+width$ -- 0
+write$ -- 39

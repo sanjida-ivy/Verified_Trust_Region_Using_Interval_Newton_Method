@@ -1,0 +1,1132 @@
+{
+  "representation": "static_program",
+  "source": "def f(x):\n    if x > 0:\n        g = x*x - 2\n        return g, g + 1\n    return x, x + 1",
+  "entry_point": "f",
+  "input_names": [
+    "x"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "constant",
+      "label": "0",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        11,
+        2,
+        12,
+        "constant",
+        "0"
+      ],
+      "expression": "0",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s2",
+      "kind": "comparison",
+      "label": ">",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        7,
+        2,
+        12,
+        "comparison",
+        ">"
+      ],
+      "expression": "x > 0",
+      "comparison_index": 0,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "operation",
+      "label": "*",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        12,
+        3,
+        15,
+        "operation",
+        "*"
+      ],
+      "expression": "x*x",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "constant",
+      "label": "2",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        18,
+        3,
+        19,
+        "constant",
+        "2"
+      ],
+      "expression": "2",
+      "data_input_dependencies": [],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        12,
+        3,
+        19,
+        "operation",
+        "-"
+      ],
+      "expression": "x*x - 2",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "assignment",
+      "label": "g",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        8,
+        3,
+        19,
+        "assignment",
+        "g"
+      ],
+      "expression": "g = x*x - 2",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        22,
+        4,
+        23,
+        "constant",
+        "1"
+      ],
+      "expression": "1",
+      "data_input_dependencies": [],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        18,
+        4,
+        23,
+        "operation",
+        "+"
+      ],
+      "expression": "g + 1",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s9",
+      "kind": "output",
+      "label": "return[0]",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        8,
+        4,
+        23,
+        "output",
+        "return[0]"
+      ],
+      "expression": "return g, g + 1",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s10",
+      "kind": "output",
+      "label": "return[1]",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        8,
+        4,
+        23,
+        "output",
+        "return[1]"
+      ],
+      "expression": "return g, g + 1",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        18,
+        5,
+        19,
+        "constant",
+        "1"
+      ],
+      "expression": "1",
+      "data_input_dependencies": [],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        14,
+        5,
+        19,
+        "operation",
+        "+"
+      ],
+      "expression": "x + 1",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "output",
+      "label": "return[0]",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        4,
+        5,
+        19,
+        "output",
+        "return[0]"
+      ],
+      "expression": "return x, x + 1",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "output",
+      "label": "return[1]",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        4,
+        5,
+        19,
+        "output",
+        "return[1]"
+      ],
+      "expression": "return x, x + 1",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s0",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s0",
+      "target": "s3",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s3",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s2",
+      "target": "s4",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s3",
+      "target": "s5",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s5",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s5",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s5",
+      "target": "s6",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s6",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s2",
+      "target": "s7",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s6",
+      "target": "s8",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s7",
+      "target": "s8",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s8",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s6",
+      "target": "s9",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s9",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s8",
+      "target": "s10",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s10",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s2",
+      "target": "s11",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s0",
+      "target": "s12",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s11",
+      "target": "s12",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s12",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s0",
+      "target": "s13",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s13",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s12",
+      "target": "s14",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s14",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    }
+  ],
+  "outputs": [
+    "s9",
+    "s10",
+    "s13",
+    "s14"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s9",
+        "s10"
+      ],
+      "shape": [
+        2,
+        1
+      ],
+      "is_square": false,
+      "components": [
+        {
+          "index": 0,
+          "output": "s9",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        },
+        {
+          "index": 1,
+          "output": "s10",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s13",
+        "s14"
+      ],
+      "shape": [
+        2,
+        1
+      ],
+      "is_square": false,
+      "components": [
+        {
+          "index": 0,
+          "output": "s13",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        },
+        {
+          "index": 1,
+          "output": "s14",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {}
+}
+Graph construction completed. Graph has 11 nodes and 19 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def f(x):\n'
+           '    if x > 0:\n'
+           '        g = x*x - 2\n'
+           '        return g, g + 1\n'
+           '    return x, x + 1',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 1.5,
+            'nominal_bounds': ['3/2', '3/2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'constant',
+            'label': '0',
+            'value': 0,
+            'nominal_bounds': ['0', '0'],
+            'line': 2,
+            'expression': '0',
+            'source_key': [2, 11, 2, 12, 'constant', '0'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n2',
+            'kind': 'comparison',
+            'label': '>',
+            'value': True,
+            'nominal_bounds': ['1', '1'],
+            'line': 2,
+            'expression': 'x > 0',
+            'source_key': [2, 7, 2, 12, 'comparison', '>'],
+            'comparison_index': 0,
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n3',
+            'kind': 'operation',
+            'label': '*',
+            'value': 2.25,
+            'nominal_bounds': ['9/4', '9/4'],
+            'line': 3,
+            'expression': 'x*x',
+            'source_key': [3, 12, 3, 15, 'operation', '*'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n4',
+            'kind': 'constant',
+            'label': '2',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 3,
+            'expression': '2',
+            'source_key': [3, 18, 3, 19, 'constant', '2'],
+            'data_input_dependencies': [],
+            'input_dependencies': ['x']},
+           {'id': 'n5',
+            'kind': 'operation',
+            'label': '-',
+            'value': 0.25,
+            'nominal_bounds': ['1/4', '1/4'],
+            'line': 3,
+            'expression': 'x*x - 2',
+            'source_key': [3, 12, 3, 19, 'operation', '-'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n6',
+            'kind': 'assignment',
+            'label': 'g',
+            'value': 0.25,
+            'nominal_bounds': ['1/4', '1/4'],
+            'line': 3,
+            'expression': 'g = x*x - 2',
+            'source_key': [3, 8, 3, 19, 'assignment', 'g'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n7',
+            'kind': 'constant',
+            'label': '1',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 4,
+            'expression': '1',
+            'source_key': [4, 22, 4, 23, 'constant', '1'],
+            'data_input_dependencies': [],
+            'input_dependencies': ['x']},
+           {'id': 'n8',
+            'kind': 'operation',
+            'label': '+',
+            'value': 1.25,
+            'nominal_bounds': ['5/4', '5/4'],
+            'line': 4,
+            'expression': 'g + 1',
+            'source_key': [4, 18, 4, 23, 'operation', '+'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n9',
+            'kind': 'output',
+            'label': 'return[0]',
+            'value': 0.25,
+            'nominal_bounds': ['1/4', '1/4'],
+            'line': 4,
+            'expression': 'return g, g + 1',
+            'source_key': [4, 8, 4, 23, 'output', 'return[0]'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n10',
+            'kind': 'output',
+            'label': 'return[1]',
+            'value': 1.25,
+            'nominal_bounds': ['5/4', '5/4'],
+            'line': 4,
+            'expression': 'return g, g + 1',
+            'source_key': [4, 8, 4, 23, 'output', 'return[1]'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']}],
+ 'edges': [{'source': 'n0', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n2', 'kind': 'data', 'operand': 2},
+           {'source': 'n0', 'target': 'n3', 'kind': 'data', 'operand': 1},
+           {'source': 'n0', 'target': 'n3', 'kind': 'data', 'operand': 2},
+           {'source': 'n2', 'target': 'n3', 'kind': 'control', 'operand': None},
+           {'source': 'n2', 'target': 'n4', 'kind': 'control', 'operand': None},
+           {'source': 'n3', 'target': 'n5', 'kind': 'data', 'operand': 1},
+           {'source': 'n4', 'target': 'n5', 'kind': 'data', 'operand': 2},
+           {'source': 'n2', 'target': 'n5', 'kind': 'control', 'operand': None},
+           {'source': 'n5', 'target': 'n6', 'kind': 'data', 'operand': 1},
+           {'source': 'n2', 'target': 'n6', 'kind': 'control', 'operand': None},
+           {'source': 'n2', 'target': 'n7', 'kind': 'control', 'operand': None},
+           {'source': 'n6', 'target': 'n8', 'kind': 'data', 'operand': 1},
+           {'source': 'n7', 'target': 'n8', 'kind': 'data', 'operand': 2},
+           {'source': 'n2', 'target': 'n8', 'kind': 'control', 'operand': None},
+           {'source': 'n6', 'target': 'n9', 'kind': 'data', 'operand': 1},
+           {'source': 'n2', 'target': 'n9', 'kind': 'control', 'operand': None},
+           {'source': 'n8', 'target': 'n10', 'kind': 'data', 'operand': 1},
+           {'source': 'n2',
+            'target': 'n10',
+            'kind': 'control',
+            'operand': None}],
+ 'outputs': ['n9', 'n10'],
+ 'execution_path': [{'line': 2,
+                     'kind': 'if',
+                     'taken': True,
+                     'condition': 'n2',
+                     'branches': {'true': ['g = x * x - 2',
+                                           'return (g, g + 1)'],
+                                  'false': []},
+                     'branch_syntax': {'true': ["Assign(targets=[Name(id='g', "
+                                                'ctx=Store(), lineno=3, '
+                                                'col_offset=8, end_lineno=3, '
+                                                'end_col_offset=9)], '
+                                                "value=BinOp(left=BinOp(left=Name(id='x', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=12, end_lineno=3, '
+                                                'end_col_offset=13), '
+                                                "op=Mult(), right=Name(id='x', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=14, end_lineno=3, '
+                                                'end_col_offset=15), lineno=3, '
+                                                'col_offset=12, end_lineno=3, '
+                                                'end_col_offset=15), op=Sub(), '
+                                                'right=Constant(value=2, '
+                                                'lineno=3, col_offset=18, '
+                                                'end_lineno=3, '
+                                                'end_col_offset=19), lineno=3, '
+                                                'col_offset=12, end_lineno=3, '
+                                                'end_col_offset=19), lineno=3, '
+                                                'col_offset=8, end_lineno=3, '
+                                                'end_col_offset=19)',
+                                                "Return(value=Tuple(elts=[Name(id='g', "
+                                                'ctx=Load(), lineno=4, '
+                                                'col_offset=15, end_lineno=4, '
+                                                'end_col_offset=16), '
+                                                "BinOp(left=Name(id='g', "
+                                                'ctx=Load(), lineno=4, '
+                                                'col_offset=18, end_lineno=4, '
+                                                'end_col_offset=19), op=Add(), '
+                                                'right=Constant(value=1, '
+                                                'lineno=4, col_offset=22, '
+                                                'end_lineno=4, '
+                                                'end_col_offset=23), lineno=4, '
+                                                'col_offset=18, end_lineno=4, '
+                                                'end_col_offset=23)], '
+                                                'ctx=Load(), lineno=4, '
+                                                'col_offset=15, end_lineno=4, '
+                                                'end_col_offset=23), lineno=4, '
+                                                'col_offset=8, end_lineno=4, '
+                                                'end_col_offset=23)'],
+                                       'false': []}}],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 1.5,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['3/2', '3/2'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'constant',
+                      'node_id': 'n1',
+                      'label': '0',
+                      'value': 0,
+                      'line': 2,
+                      'expression': '0',
+                      'nominal_bounds': ['0', '0'],
+                      'operands': []},
+                     {'sequence': 2,
+                      'event': 'comparison',
+                      'node_id': 'n2',
+                      'label': '>',
+                      'value': True,
+                      'line': 2,
+                      'expression': 'x > 0',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n0', 'n1']},
+                     {'sequence': 3,
+                      'event': 'branch',
+                      'condition_id': 'n2',
+                      'taken': True,
+                      'line': 2,
+                      'branch_type': 'if'},
+                     {'sequence': 4,
+                      'event': 'operation',
+                      'node_id': 'n3',
+                      'label': '*',
+                      'value': 2.25,
+                      'line': 3,
+                      'expression': 'x*x',
+                      'nominal_bounds': ['9/4', '9/4'],
+                      'operands': ['n0', 'n0']},
+                     {'sequence': 5,
+                      'event': 'constant',
+                      'node_id': 'n4',
+                      'label': '2',
+                      'value': 2,
+                      'line': 3,
+                      'expression': '2',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 6,
+                      'event': 'operation',
+                      'node_id': 'n5',
+                      'label': '-',
+                      'value': 0.25,
+                      'line': 3,
+                      'expression': 'x*x - 2',
+                      'nominal_bounds': ['1/4', '1/4'],
+                      'operands': ['n3', 'n4']},
+                     {'sequence': 7,
+                      'event': 'assignment',
+                      'node_id': 'n6',
+                      'label': 'g',
+                      'value': 0.25,
+                      'line': 3,
+                      'expression': 'g = x*x - 2',
+                      'nominal_bounds': ['1/4', '1/4'],
+                      'operands': ['n5']},
+                     {'sequence': 8,
+                      'event': 'constant',
+                      'node_id': 'n7',
+                      'label': '1',
+                      'value': 1,
+                      'line': 4,
+                      'expression': '1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': []},
+                     {'sequence': 9,
+                      'event': 'operation',
+                      'node_id': 'n8',
+                      'label': '+',
+                      'value': 1.25,
+                      'line': 4,
+                      'expression': 'g + 1',
+                      'nominal_bounds': ['5/4', '5/4'],
+                      'operands': ['n6', 'n7']},
+                     {'sequence': 10,
+                      'event': 'output',
+                      'node_id': 'n9',
+                      'label': 'return[0]',
+                      'value': 0.25,
+                      'line': 4,
+                      'expression': 'return g, g + 1',
+                      'nominal_bounds': ['1/4', '1/4'],
+                      'operands': ['n6']},
+                     {'sequence': 11,
+                      'event': 'output',
+                      'node_id': 'n10',
+                      'label': 'return[1]',
+                      'value': 1.25,
+                      'line': 4,
+                      'expression': 'return g, g + 1',
+                      'nominal_bounds': ['5/4', '5/4'],
+                      'operands': ['n8']}],
+ 'execution_steps': 15,
+ 'nominal_inputs': {'x': 1.5},
+ 'entry_point': 'f',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x'],
+                       'outputs': ['n9', 'n10'],
+                       'shape': [2, 1],
+                       'is_square': False,
+                       'components': [{'index': 0,
+                                       'output': 'n9',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']},
+                                      {'index': 1,
+                                       'output': 'n10',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-2',
+  'node_id': 'n2',
+  'operation': '>',
+  'operation_type': 'Branch',
+  'operation_expression': 'x > 0',
+  'b_i': 'x - 0',
+  'V_i': 'sgn(x(X) - (0)(X)) = sgn(x(m) - (0)(m))',
+  'C_i': ('x > 0',
+          'Branch',
+          'x - 0',
+          'sgn(x(X) - (0)(X)) = sgn(x(m) - (0)(m))'),
+  'line': 2,
+  'operand_node_ids': ['n0', 'n1'],
+  'boundaries': [{'expression': 'n0 - n1',
+                  'operand_node_ids': ['n0', 'n1'],
+                  'relation': '= 0',
+                  'note': 'Candidate selector/comparison surface.',
+                  'boundary_function': 'x',
+                  'boundary_equation': 'x = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x',
+                  'arithmetic_boundary_equation': 'x = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The truth/comparison test is away from its '
+                          'switching surface.',
+  'boundary_functions': ['x'],
+  'boundary_equations': ['x = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [3/2, 3/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([1/4, 1/4]) / ([2, 4])
+N_x(X) = [11/8, 23/16]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [11/8, 23/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [11/8, 23/16] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 1
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [11/8, 23/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 23/16] ]
+2. Midpoint vector m = mid(X):
+[ 45/32 ]
+3. Function result matrix g(m):
+[ [1001/1024, 1001/1024] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [11/4, 23/8] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [3/2, 3/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([1/4, 1/4]) / ([2, 4])
+N_x(X) = [11/8, 23/16]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [11/8, 23/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [11/8, 23/16] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 1
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [11/8, 23/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 23/16] ]
+2. Midpoint vector m = mid(X):
+[ 45/32 ]
+3. Function result matrix g(m):
+[ [1001/1024, 1001/1024] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [11/4, 23/8] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [3/2, 3/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([1/4, 1/4]) / ([2, 4])
+N_x(X) = [11/8, 23/16]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [11/8, 23/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [11/8, 23/16] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 1
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [11/8, 23/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 23/16] ]
+2. Midpoint vector m = mid(X):
+[ 45/32 ]
+3. Function result matrix g(m):
+[ [1001/1024, 1001/1024] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [11/4, 23/8] ]
+Stopped: g(X) excludes zero; no boundary in this box.

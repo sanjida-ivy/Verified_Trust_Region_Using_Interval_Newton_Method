@@ -1,0 +1,247 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Matrix Interval Newton: A Two-Equation Worked Calculation}
+\label{sec:case_matrix_newton}
+
+\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python]
+def f(x1, x2):
+    a = 1 / (x1**2 + x2**2 - 5)
+    b = 1 / (2*x1*x2 - 2)
+
+    return a, b
+\end{lstlisting}
+\end{minipage}
+\textit{Listing note:} the supplied code uses the second denominator
+$2x_1x_2-2$. The calculation below is retained from the preceding worked
+example, whose second equation is $x_1x_2-2=0$; it is not a recalculation
+of the changed listing.
+The retained worked system is
+\[
+ F(x)=\begin{pmatrix}f_1(x)\\f_2(x)\end{pmatrix}
+ =\begin{pmatrix}x_1^2+x_2^2-5\\x_1x_2-2\end{pmatrix}=0.
+\]
+Choose the exact nominal input $(9/5,6/5)=(1.8,1.2)$. The following calculation uses the
+same matrix order throughout: first row for $x_1$, second row for $x_2$.
+
+\paragraph{1. Initialize the interval vector.}
+\[
+ \boxed{X^{(0)}=D=
+ \begin{pmatrix}X_1\\X_2\end{pmatrix}
+ =\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix}.}
+\]
+The decimal endpoints are entered as exact decimal bounds. Both function
+enclosures contain zero, so value evaluation does not exclude this box:
+\[
+ [F](D)=\begin{pmatrix}[2.56,4]+[1,1.96]-5\\{}[1.6,2.8]-2\end{pmatrix}
+ =\begin{pmatrix}[-1.44,0.96]\\{}[-0.4,0.8]\end{pmatrix}.
+\]
+
+\paragraph{2. Compute the midpoint vector.}
+\[
+ c^{(0)}=\operatorname{mid}(X^{(0)})
+ =\begin{pmatrix}(1.6+2)/2\\(1+1.4)/2\end{pmatrix}
+ =\boxed{\begin{pmatrix}1.8\\1.2\end{pmatrix}}.
+\]
+
+\paragraph{3. Evaluate the function vector at the midpoint.}
+\[
+ F(c^{(0)})=
+ \begin{pmatrix}1.8^2+1.2^2-5\\1.8(1.2)-2\end{pmatrix}
+ =\begin{pmatrix}3.24+1.44-5\\2.16-2\end{pmatrix}
+ =\boxed{\begin{pmatrix}-0.32\\0.16\end{pmatrix}}.
+\]
+
+\paragraph{4. Compute the interval Jacobian matrix.}
+\[
+ F'(x)=\begin{pmatrix}
+ \partial f_1/\partial x_1&\partial f_1/\partial x_2\\
+ \partial f_2/\partial x_1&\partial f_2/\partial x_2
+ \end{pmatrix}
+ =\begin{pmatrix}2x_1&2x_2\\x_2&x_1\end{pmatrix}.
+\]
+Substitute the full intervals, not just their midpoints:
+\[
+ J_0=\begin{pmatrix}2[1.6,2]&2[1,1.4]\\{}[1,1.4]&[1.6,2]\end{pmatrix}
+ =\boxed{\begin{pmatrix}[3.2,4]&[2,2.8]\\{}[1,1.4]&[1.6,2]\end{pmatrix}}.
+\]
+
+\paragraph{5. Compute the interval Newton operator.}
+\noindent\textbf{(i) Enclose the inverse.}
+For $J_0=\begin{pmatrix}A&B\\C&D_0\end{pmatrix}$, calculate the interval determinant:
+\begin{align*}
+ \Delta_0&=AD_0-BC\\
+ &=[3.2,4][1.6,2]-[2,2.8][1,1.4]\\
+ &=[5.12,8]-[2,3.92]=[1.2,6].
+\end{align*}
+Since $0\notin\Delta_0$, every point matrix in $J_0$ is nonsingular. An inverse enclosure is
+\[
+ V_0=\frac1{[1.2,6]}
+ \begin{pmatrix}[1.6,2]&[-2.8,-2]\\{}[-1.4,-1]&[3.2,4]\end{pmatrix}.
+\]
+Use $1/[1.2,6]=[1/6,5/6]$ entry by entry:
+\[
+ \boxed{V_0=
+ \begin{pmatrix}[4/15,5/3]&[-7/3,-1/3]\\{}[-7/6,-1/6]&[8/15,10/3]\end{pmatrix}.}
+\]
+This matrix encloses all relevant inverses; it is not merely the inverse
+of the midpoint Jacobian.
+
+\medskip\noindent\textbf{(ii) Multiply by the function vector.}
+\[
+ s_0=V_0F(c^{(0)})
+ =\begin{pmatrix}
+ [4/15,5/3](-8/25)+[-7/3,-1/3](4/25)\\{}
+ [-7/6,-1/6](-8/25)+[8/15,10/3](4/25)
+ \end{pmatrix}.
+\]
+Calculate each row:
+\begin{align*}
+ (s_0)_1&=[-8/15,-32/375]+[-28/75,-4/75]
+          =[-68/75,-52/375],\\
+ (s_0)_2&=[4/75,28/75]+[32/375,8/15]
+          =[52/375,68/75].
+\end{align*}
+Thus, displayed outwards,
+\[
+ \boxed{s_0\subseteq
+ \begin{pmatrix}[-0.906666666667,-0.138666666666]\\{}
+ [0.138666666666,0.906666666667]\end{pmatrix}.}
+\]
+
+\medskip\noindent\textbf{(iii) Subtract the correction from the midpoint.}
+\begin{align*}
+ N_0&=c^{(0)}-s_0\\
+ &=\begin{pmatrix}9/5-[-68/75,-52/375]\\6/5-[52/375,68/75]\end{pmatrix}\\
+ &=\begin{pmatrix}[727/375,203/75]\\{}[22/75,398/375]\end{pmatrix}.
+\end{align*}
+\[
+ \boxed{N_0\subseteq
+ \begin{pmatrix}[1.938666666666,2.706666666667]\\{}
+ [0.293333333333,1.061333333334]\end{pmatrix}.}
+\]
+
+\paragraph{6. Update the interval vector and repeat.}
+Intersect coordinate by coordinate:
+\begin{align*}
+ X^{(1)}&=X^{(0)}\cap N_0\\
+ &=\begin{pmatrix}
+ [1.6,2]\cap[727/375,203/75]\\{}
+ [1,1.4]\cap[22/75,398/375]
+ \end{pmatrix}\\
+ &=\boxed{\begin{pmatrix}[727/375,2]\\{}[1,398/375]\end{pmatrix}}.
+\end{align*}
+The first updated box is therefore approximately
+$[1.938666666667,2]\times[1,1.061333333333]$.
+Repeat steps 2--6 with this new box, recomputing the midpoint, function
+vector, Jacobian, inverse enclosure, and Newton image each time.
+
+Each new box is substituted into the same six steps. Tables below show
+every midpoint, residual, Newton image, and intersection from the stored
+calculation. Midpoints and residuals are approximate displays; interval
+endpoints are rounded outwards. The next update uses the full stored
+intervals, never the rounded displays.
+\begin{table}[H]
+\centering\small
+\caption{Midpoints and function values for every matrix Newton iteration.}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$k$ & $c_1^{(k)}$ & $c_2^{(k)}$ & $f_1(c^{(k)})$ & $f_2(c^{(k)})$ \\
+\midrule
+$0$ & $1.8$ & $1.2$ & $-0.32$ & $0.16$ \\
+$1$ & $1.969333333333$ & $1.030666666667$ & $-0.059452444444$ & $0.029726222222$ \\
+$2$ & $1.999225909728$ & $1.000774090272$ & $-0.001546982112$ & $7.7349105586\,10^{-4}$ \\
+$3$ & $1.999999500808$ & $1.000000499192$ & $-9.9838318455\,10^{-7}$ & $4.9919159227\,10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering\small
+\caption{Both coordinates of each Newton image $N_k=c^{(k)}-V_kF(c^{(k)})$.}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$k$ & $(N_k)_1$ & $(N_k)_2$ \\
+\midrule
+$0$ & $[1.938666666666,2.706666666667]$ & $[0.293333333333,1.061333333334]$ \\
+$1$ & $[1.998451819456,2.003908513791]$ & $[0.996091486209,1.001548180544]$ \\
+$2$ & $[1.999999001616,2.000002203639]$ & $[0.999997796361,1.000000998384]$ \\
+$3$ & $[1.999999999999,2.000000000001]$ & $[0.999999999999,1.000000000001]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering\small
+\caption{Root enclosures after every intersection $X^{(k+1)}=X^{(k)}\cap N_k$.}
+\label{tab:case-matrix-history}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$k$ & Retained $x_1$ interval & Retained $x_2$ interval \\
+\midrule
+$0$ & $[1.938666666666,2]$ & $[1,1.061333333334]$ \\
+$1$ & $[1.998451819456,2]$ & $[1,1.001548180544]$ \\
+$2$ & $[1.999999001616,2]$ & $[1,1.000000998384]$ \\
+$3$ & $[1.999999999999,2]$ & $[1,1.000000000001]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{7. Stop and record the root-enclosure matrix.}
+After four updates, the stored maximum coordinate width is approximately
+$4.153\,10^{-13}<10^{-8}$. The final outward-displayed root enclosure is
+\[
+ \boxed{\begin{pmatrix}x_1^*\\x_2^*\end{pmatrix}\in R=
+ \begin{pmatrix}[1.999999999999,2]\\{}[1,1.000000000001]\end{pmatrix}.}
+\]
+The first Newton image was not contained in the initial box. Instead, the
+implementation certifies the exact projected point $(2,1)$:
+\[
+ z=\operatorname{proj}_{D}\bigl(\operatorname{mid}(N_0)\bigr)
+ =\begin{pmatrix}2\\1\end{pmatrix},\qquad
+ F(z)=\begin{pmatrix}4+1-5\\2(1)-2\end{pmatrix}
+ =\begin{pmatrix}0\\0\end{pmatrix}.
+\]
+Together with regularity of $J_0$, this proves the unique root in $D$.
+The returned status is \texttt{VERIFIED\_ROOT}, with certificate
+\texttt{EXACT\_PROJECTED\_ROOT}. No subdivision is needed.
+
+\paragraph{Verified Trust Region.}
+For this worked calculation, choose a conservative coordinatewise subregion
+by leaving a margin $\varepsilon=0.05$ around the root enclosures. For each
+coordinate retain
+\[
+ I_i^-=[D_{i,\min},\underline r_i-\varepsilon],\qquad
+ I_i^+=[\overline r_i+\varepsilon,D_{i,\max}].
+\]
+Substitute the domain and root-enclosure matrices:
+\[
+ D=\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix},\qquad
+ R=\begin{pmatrix}[1.999999999999,2]\\{}[1,1.000000000001]\end{pmatrix}.
+\]
+The remaining coordinate intervals are
+\begin{align*}
+ I_1^-&=[1.6,1.999999999999-0.05]=[1.6,1.949999999999],\\
+ I_1^+&=[2+0.05,2]=[2.05,2]=\varnothing,\\
+ I_2^-&=[1,1-0.05]=[1,0.95]=\varnothing,\\
+ I_2^+&=[1.000000000001+0.05,1.4]=[1.050000000001,1.4].
+\end{align*}
+An interval with lower endpoint greater than its upper endpoint is empty.
+Discard the two empty pieces and form the joint candidate matrix:
+\[
+ C=\begin{pmatrix}I_1^-\cup I_1^+\\I_2^-\cup I_2^+\end{pmatrix}
+ =\begin{pmatrix}[1.6,1.949999999999]\\{}[1.050000000001,1.4]\end{pmatrix}.
+\]
+The nominal input $(1.8,1.2)$ lies in $C$. Both outputs are polynomials,
+and the program has no branches or loops. Independent interval verification
+on this selected box confirms defined outputs, C1 smoothness, and the nominal
+execution path. Therefore
+\[
+ \boxed{\mathcal V=
+ \begin{pmatrix}[1.6,1.949999999999]\\{}[1.050000000001,1.4]\end{pmatrix},
+ \qquad\texttt{CERTIFIED}.}
+\]
+This calculation deliberately selects a smaller verified subregion of $D$
+by excluding both root-coordinate neighbourhoods; it does not claim that
+the discarded inputs are unsafe or that this region is maximal.
+\end{document}

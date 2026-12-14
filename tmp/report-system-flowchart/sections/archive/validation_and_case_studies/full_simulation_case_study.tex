@@ -1,0 +1,108 @@
+\subsection{Full Simulation Case Study}
+\label{sec:full_simulation_case_study}
+
+The final validation stage applies the complete framework to the feedback-loop
+simulation
+
+\begin{center}
+\texttt{1d\_differentiable\_signal\_clipper\_with\_feedback\_loop.py}.
+\end{center}
+
+The analysed entry function is
+\begin{center}
+\texttt{clipper\_loop\_loss}.
+\end{center}
+
+Unlike the elementary unit tests, this example contains a bounded loop,
+intermediate state updates, explicit control-flow decisions, nonlinear
+operations, and reciprocal-domain constraints. It therefore serves as a
+system-level demonstration of how several individually validated components are
+combined within one computation graph.
+
+A representative implementation contains the branch margin
+\begin{equation}
+    g_k
+    =
+    x_k-T,
+    \label{eq:case_study_branch_margin}
+\end{equation}
+with the positive branch selected when
+\begin{equation}
+    g_k>0.
+\end{equation}
+
+The processed state may contain combinations of reciprocal, logarithmic,
+square-root, and arithmetic operations, after which the result is fed back into
+the next iteration. The resulting computation graph therefore contains several
+potential limiting boundaries.
+
+For the simpler three-step feedback benchmark, the program structure includes
+\begin{equation}
+    g_k=x_k-T,
+\end{equation}
+followed by
+\begin{equation}
+    p_k=
+    \begin{cases}
+        T+0.2g_k, & g_k>0,\\
+        x_k, & g_k\leq0,
+    \end{cases}
+\end{equation}
+and the update
+\begin{equation}
+    x_{k+1}=p_k+a.
+\end{equation}
+
+A reciprocal operation
+\begin{equation}
+    \frac{1}{x_k}
+\end{equation}
+provides an additional operational criticality at
+\begin{equation}
+    x_k=0.
+\end{equation}
+
+Thus, the complete verified region must simultaneously respect all relevant
+branch surfaces, operation-domain restrictions, and any prescribed final
+output interval.
+
+The case-study analysis should report:
+
+\begin{enumerate}
+    \item the nominal input values;
+    \item the nominal output;
+    \item the generated computation graph;
+    \item the nominal active branch sequence;
+    \item all automatically detected critical operations;
+    \item the scalar boundary equations constructed from those constraints;
+    \item the Interval Newton contraction result;
+    \item the limiting constraint;
+    \item the final verified radius $\rho_{\mathrm{safe}}$; and
+    \item the resulting trust input box $X(\rho_{\mathrm{safe}})$.
+\end{enumerate}
+
+This case study provides the final connection between the preceding validation
+levels. The elementary tests establish the correctness of individually
+analysable mathematical mechanisms, the boundary-detection tests verify
+automatic identification of critical operations, the composite examples test
+their interaction, and the loop tests verify repeated graph propagation. The
+full feedback-loop simulation then demonstrates these mechanisms within a
+single program-level verification workflow.
+
+The resulting validation hierarchy is therefore
+
+\begin{equation}
+\begin{aligned}
+    \text{mathematical units}
+    &\longrightarrow
+    \text{critical boundaries}
+    \longrightarrow
+    \text{composite/branched programs}
+    \\
+    &\longrightarrow
+    \text{loop computation graphs}
+    \longrightarrow
+    \text{full numerical simulation}.
+\end{aligned}
+\label{eq:validation_hierarchy}
+\end{equation}

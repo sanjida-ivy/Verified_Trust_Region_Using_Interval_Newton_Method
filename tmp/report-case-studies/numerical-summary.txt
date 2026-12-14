@@ -1,0 +1,98 @@
+
+ componentwise vector_boundary_roots splits: 0
+decision: BOUNDARY_ENCLOSURE certificate: None
+k= 0 operator= COMPONENTWISE
+box {'x': ['0', '4'], 'y': ['0', '4']}
+midpoint {'x': '2', 'y': '2'}
+f_midpoint [['1', '1']]
+gradient [['1', '1'], ['1', '1']]
+newton_box {'x': ['-1', '3'], 'y': ['0', '3']}
+intersection {'x': ['0', '3'], 'y': ['0', '3']}
+k= 1 operator= COMPONENTWISE
+box {'x': ['0', '3'], 'y': ['0', '3']}
+midpoint {'x': '3/2', 'y': '3/2'}
+f_midpoint [['0', '0']]
+gradient [['1', '1'], ['1', '1']]
+newton_box {'x': ['0', '3'], 'y': ['0', '3']}
+intersection {'x': ['0', '3'], 'y': ['0', '3']}
+
+ matrix VERIFIED_ROOT splits: 0
+decision: VERIFIED_ROOT certificate: {'kind': 'NEWTON_INCLUSION', 'box': {'x': ['1', '2'], 'y': ['1', '2']}, 'newton_box': {'x': ['11/8', '23/16'], 'y': ['11/8', '23/16']}}
+k= 0 operator= INTERVAL_NEWTON
+box {'x': ['1', '2'], 'y': ['1', '2']}
+midpoint {'x': '3/2', 'y': '3/2'}
+f_midpoint [['1/4', '1/4'], ['0', '0']]
+jacobian [[['2', '4'], ['0', '0']], [['-1', '-1'], ['1', '1']]]
+newton_box {'x': ['11/8', '23/16'], 'y': ['11/8', '23/16']}
+intersection {'x': ['11/8', '23/16'], 'y': ['11/8', '23/16']}
+contraction_norm None
+k= 1 operator= INTERVAL_NEWTON
+box {'x': ['11/8', '23/16'], 'y': ['11/8', '23/16']}
+midpoint {'x': '45/32', 'y': '45/32'}
+f_midpoint [['-23/1024', '-23/1024'], ['0', '0']]
+jacobian [[['11/4', '23/8'], ['0', '0']], [['-1', '-1'], ['1', '1']]]
+newton_box {'x': ['181/128', '1.41441761363636'], 'y': ['181/128', '1.41441761363636']}
+intersection {'x': ['181/128', '1.41441761363636'], 'y': ['181/128', '1.41441761363636']}
+contraction_norm None
+k= 2 operator= INTERVAL_NEWTON
+box {'x': ['181/128', '1.41441761363636'], 'y': ['181/128', '1.41441761363636']}
+midpoint {'x': '1.41424005681818', 'y': '1.41424005681818'}
+f_midpoint [['7.49383090941374e-05', '7.49383090941374e-05'], ['0', '0']]
+jacobian [[['181/64', '2.82883522727273'], ['0', '0']], [['-1', '-1'], ['1', '1']]]
+newton_box {'x': ['1.41421355929452', '1.41421356594718'], 'y': ['1.41421355929452', '1.41421356594718']}
+intersection {'x': ['1.41421355929452', '1.41421356594718'], 'y': ['1.41421355929452', '1.41421356594718']}
+contraction_norm None
+
+ selected_block VERIFIED_PATCH splits: 0
+decision: VERIFIED_PATCH certificate: {'kind': 'PARAMETRIC_NEWTON_INCLUSION', 'box': {'x': ['1', '2'], 'p': ['1', '4']}, 'newton_box': {'p': ['1', '4']}}
+k= 0 operator= INTERVAL_NEWTON
+box {'x': ['1', '2'], 'p': ['1', '4']}
+midpoint {'p': '5/2'}
+f_midpoint [['-3/2', '3/2']]
+jacobian [[['2', '4'], ['-1', '-1']]]
+newton_box {'p': ['1', '4']}
+intersection {'x': ['1', '2'], 'p': ['1', '4']}
+contraction_norm None
+
+ krawczyk VERIFIED_ROOT splits: 0
+decision: VERIFIED_ROOT certificate: {'kind': 'NEWTON_INCLUSION', 'box': {'x': ['1/2', '2']}, 'newton_box': {'x': ['87/64', '27/16']}}
+k= 0 operator= KRAWCZYK
+box {'x': ['0', '2']}
+midpoint {'x': '1'}
+f_midpoint [['-1', '-1']]
+jacobian [[['0', '4']]]
+newton_box {'x': ['1/2', '5/2']}
+intersection {'x': ['1/2', '2']}
+contraction_norm 1
+k= 1 operator= INTERVAL_NEWTON
+box {'x': ['1/2', '2']}
+midpoint {'x': '5/4'}
+f_midpoint [['-7/16', '-7/16']]
+jacobian [[['1', '4']]]
+newton_box {'x': ['87/64', '27/16']}
+intersection {'x': ['87/64', '27/16']}
+contraction_norm None
+k= 2 operator= INTERVAL_NEWTON
+box {'x': ['87/64', '27/16']}
+midpoint {'x': '195/128'}
+f_midpoint [['5257/16384', '5257/16384']]
+jacobian [[['87/32', '27/8']]]
+newton_box {'x': ['1.40541936063218', '1.42836733217593']}
+intersection {'x': ['1.40541936063218', '1.42836733217593']}
+contraction_norm None
+k= 3 operator= INTERVAL_NEWTON
+box {'x': ['1.40541936063218', '1.42836733217593']}
+midpoint {'x': '1.41689334640405'}
+f_midpoint [['0.00758675508408116', '0.00758675508408116']]
+jacobian [[['2.81083872126437', '2.85673466435185']]]
+newton_box {'x': ['1.41419423918503', '1.41423760270523']}
+intersection {'x': ['1.41419423918503', '1.41423760270523']}
+contraction_norm None
+k= 4 operator= INTERVAL_NEWTON
+box {'x': ['1.41419423918503', '1.41423760270523']}
+midpoint {'x': '1.41421592094513'}
+f_midpoint [['6.67105467437025e-06', '6.67105467437025e-06']]
+jacobian [[['2.82838847837006', '2.82847520541045']]]
+newton_box {'x': ['1.4142135623389', '1.41421356241122']}
+intersection {'x': ['1.4142135623389', '1.41421356241122']}
+contraction_norm None

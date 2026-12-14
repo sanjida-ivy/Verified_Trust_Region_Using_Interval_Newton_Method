@@ -1,0 +1,47 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Validation Summary}
+\label{sec:validation_summary}
+% ============================================================
+
+The evidence chain used in this work is
+\[
+\boxed{
+\begin{aligned}
+&\text{Python source}\rightarrow\text{computation graph}\\
+&\quad\rightarrow\text{nominal source--graph agreement}\\
+&\quad\rightarrow\text{interval values and forward/reverse AD}\\
+&\quad\rightarrow\text{boundary localisation}\\
+&\quad\rightarrow\rho_{\mathrm{safe}}\rightarrow\text{whole-box verification}.
+\end{aligned}
+}
+\]
+The mathematical unit tests establish coverage of the elementary operation
+set and explicitly validate critical domain and switching boundaries. Direct
+analytical--system comparison shows close numerical agreement for matching
+configurations. The Python-to-computation-graph tests verify operators,
+execution paths, loops, intermediate values, and semantic equivalence. The
+interval-certification tests separately address enclosure, precision,
+interval automatic differentiation, Interval Newton contraction, domain
+safety, branch preservation, refinement, dependency effects, and correct
+non-certification. System-level tests provide reproducibility, regression,
+functional-stress and adversarial coverage. Finally, the feedback loop
+demonstrates the complete workflow on a larger program. The Basic RNN record is
+historical because its source was unavailable for the final rerun.
+
+Taken together, these tests provide layered evidence that the framework
+converts supported Python numerical programs into executable computation
+graphs and evaluates candidate input regions conservatively. The final
+regression run completed with 467 tests and 663 subtests passing and no
+failures. This evidence covers the tested configurations; it does not by itself
+establish universal correctness or a platform-independent formal guarantee.
+
+Interval Newton localises candidate radius boundaries. Certification is
+granted only after a fresh outward-rounded interval evaluation proves that the
+complete closed box $X(\rho_{\mathrm{safe}})$ satisfies every tracked output,
+domain, nonsmooth, and branch constraint. The reported
+$\rho_{\mathrm{safe}}$ is therefore a verified radius for the tested
+configuration, not a claim of global maximality.
+\end{document}

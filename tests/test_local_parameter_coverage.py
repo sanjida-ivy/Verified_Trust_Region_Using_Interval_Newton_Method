@@ -136,27 +136,26 @@ class LocalCoverageTests(unittest.TestCase):
 
 
 class LocalCoverageUITests(unittest.TestCase):
-    def test_existing_buttons_produce_and_verify_b_candidates(self):
+    def test_boundary_ui_preserves_unresolved_integer_family(self):
         import contextlib
         import io
         from pathlib import Path
         from streamlit.testing.v1 import AppTest
-        app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'UI'/'streamlit_app.py'),default_timeout=30)
-        app.session_state['input_source']='def mod(a=-2,b=3):\n return a % b'
-        with contextlib.redirect_stdout(io.StringIO()), patch('UI.graph_viewer.render_graph'):
+        with contextlib.redirect_stdout(io.StringIO()):
+            app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'UI'/'streamlit_app.py'),default_timeout=30)
+            app.session_state['input_source']='def mod(a=-2,b=3):\n return a%b'
             app.run()
-            for field in app.text_input:
-                if field.label=='D lower': field.set_value('-10')
-                if field.label=='D upper': field.set_value('10')
             app.number_input(key='newton_seconds').set_value(5)
             app.number_input(key='newton_subdivisions').set_value(16)
-            for key in ('prepare','execute_nominal_path','identify_critical','apply_interval_newton',
-                        'find_differentiable_intervals','verify_intervals'):
+            for key in ('prepare','execute_nominal_path','identify_critical','apply_interval_newton'):
                 app.button(key=key).click().run()
-                self.assertFalse(app.exception, key)
-                self.assertFalse(app.error, key)
-        result=app.session_state['trust_region_result']
-        self.assertFalse(result['newton_results']['search_complete'])
-        self.assertTrue(result['safe_region_results']['verified_intervals']['b']['intervals'])
-        verified=result['interval_verification']['inputs']['b']['intervals']
-        self.assertTrue(any(item['contains_nominal'] and item['status']=='CERTIFIED' for item in verified))
+                self.assertFalse(app.exception,key)
+            self.assertFalse(app.error)
+            coverage = app.session_state['trust_region_result']['boundary_coverage_results']
+            self.assertTrue(coverage['incomplete'])
+            self.assertTrue(coverage['boundary_errors'])
+            self.assertTrue(app.warning)
+            outputs = app.session_state['trust_region_result']['output_root_results']
+            self.assertEqual(outputs['status'], 'UNRESOLVED')
+            self.assertTrue(outputs['unresolved_boxes'])
+            self.assertFalse(outputs['certified_boxes'])

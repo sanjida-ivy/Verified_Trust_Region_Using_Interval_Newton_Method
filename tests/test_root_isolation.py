@@ -225,6 +225,7 @@ result = conditional_sine(x, p)
             request = LeftSidePanel.render_left_side_panel('def f(alpha=1, beta=2):\n return 1/(alpha+beta)', 'example.py')[0]
         self.assertNotIn('root_variable', request)
         self.assertEqual(request['newton_seconds'], ANALYSIS_SECONDS)
+        self.assertEqual(request['differentiation_method'], 'Symbolic Differentiation')
         self.assertEqual([call.args[0] for call in ui.selectbox.call_args_list], ['Derivative method'])
 
     def test_wrapper_forwards_configured_time_limit_and_reports_it(self):

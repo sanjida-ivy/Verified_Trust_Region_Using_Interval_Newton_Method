@@ -13,6 +13,9 @@ NEWTON_BEFORE_INTERVALS = True
 NEWTON_BOUNDARIES_ONLY = True
 MINIMAL_UI_TEXT = True
 VERIFY_COORDINATE_INTERVALS = True
+VECTOR_NEWTON_UI = True
+JOINT_BOX_WORKFLOW = True
+JOINT_BOX_WORKFLOW_VERSION = 9
 
 
 def render_file_upload(on_change=None) -> str:
@@ -71,7 +74,7 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
         )
 
         st.divider()
-        st.subheader('Nominal inputs m')
+        st.subheader('Nominal inputs')
         if inferred:
             pass
         if is_script:
@@ -99,43 +102,58 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
         lower = st.text_input('D lower', value='-100', key=f'domain_lower:{scope}')
         upper = st.text_input('D upper', value='100', key=f'domain_upper:{scope}')
         input_domains = {name: (lower, upper) for name in nominal}
+        if st.checkbox('Use separate intervals for each input', key=f'separate_domains:{scope}') is True:
+            for name in nominal:
+                lo = st.text_input(f'D[{name}] lower', value=lower, key=f'domain_lower:{scope}:{name}')
+                hi = st.text_input(f'D[{name}] upper', value=upper, key=f'domain_upper:{scope}:{name}')
+                input_domains[name] = (lo, hi)
 
         st.divider()
-        st.subheader('Interval trust region')
-        differentiation_method = st.selectbox(
-            'Derivative method', ['Forward Mode AD', 'Reverse Mode AD', 'Symbolic Differentiation'],
-            key='differentiation_method')
+        st.subheader('4. Apply Interval Newton Method')
+        differentiation_method = st.selectbox('Derivative method',
+            ['Symbolic Differentiation', 'Forward Mode AD', 'Reverse Mode AD'], key='differentiation_method')
+        st.caption('Search critical and branch boundaries separately, and solve the program output equations using Interval Newton. All input intervals vary together.')
 
         newton_tolerance = 1e-8
         newton_iterations = 1000
         with st.expander('Search settings'):
-            newton_subdivisions = st.number_input('Maximum subdivisions per boundary',
+            newton_tolerance = st.number_input('Root-search tolerance', min_value=1e-15, value=1e-8,
+                format='%.12g', key='newton_tolerance',
+                help='Minimum subdivision width. Small width alone does not certify a root.')
+            newton_iterations = st.number_input('Maximum Newton iterations per box',
+                min_value=1, max_value=10000, value=1000, step=1, key='newton_iterations')
+            newton_subdivisions = st.number_input('Maximum box subdivisions',
                 min_value=0, max_value=10000, value=10000, step=64, key='newton_subdivisions',
-                help='Split unresolved search intervals to isolate multiple roots within D. Unfinished portions are reported explicitly.')
-            newton_seconds = st.number_input('Time limit per boundary (seconds)',
+                help='Each root-search phase has this subdivision cap. Region certification also uses this cap.')
+            newton_seconds = st.number_input('Total search time (seconds)',
                 min_value=1, max_value=3600, value=3600, step=10, key='newton_seconds',
-                help='Independent time limit for each input and boundary search. The first reached stopping condition applies.')
+                help='The allowance is split equally between critical/branch boundary coverage and program output roots. '
+                     'The region button uses this allowance to prove defined outputs, C1 smoothness and the nominal path.')
         newton_requested = st.button(
             'Apply Interval Newton Method', key='apply_interval_newton',
             icon=':material/functions:', width='stretch',
-            disabled=not VERIFICATION_AVAILABLE,
-            help='Use the selected derivative method to solve each critical boundary equation on X₀ = [D lower, D upper] using midpoint Interval Newton.')
+            disabled=not VERIFICATION_AVAILABLE or st.session_state.get('critical_operations') is None,
+            help='Find critical and branch boundary enclosures and program output roots together, using the selected derivative method.')
 
-        interval_epsilon = st.number_input(
-            'Boundary exclusion ε (input units)', min_value=1e-15, value=1e-6,
-            format='%.12g', key='interval_epsilon',
-            help='Margin around verified root enclosures, used when forming candidate input intervals.')
+        st.divider()
+        st.subheader('5. Form candidate input intervals')
+        st.caption('Leave an epsilon margin around each completed critical/branch boundary enclosure and retain the remaining input boxes. Verify checks the candidates.')
+        interval_epsilon = st.number_input('Boundary exclusion ε (input units)',
+            min_value=1e-12, value=0.1, format='%.12g', key='interval_epsilon',
+            help='Expand every critical/branch root enclosure by ε on both sides in each input coordinate. Program output zeros are not excluded.')
 
         intervals_requested = st.button(
-            'Find Cont. Differentiable Interval', key='find_differentiable_intervals',
+            'Form Candidate Input Intervals', key='find_differentiable_intervals',
             icon=':material/linear_scale:', width='stretch',
-            disabled=not VERIFICATION_AVAILABLE,
-            help='Use the Interval Newton roots to exclude boundary enclosures by ε, then display the remaining intervals within D.')
+            disabled=not VERIFICATION_AVAILABLE or not (st.session_state.get('trust_region_result') or {}).get('boundary_coverage_results'),
+            help='Use completed Newton boundary coverage to form candidates outside epsilon-expanded enclosures. Candidates require verification.')
 
+        st.divider()
+        st.subheader('6. Independent verification')
         verify_requested = st.button(
             'Verify', key='verify_intervals', icon=':material/check_circle:',
-            width='stretch', disabled=not VERIFICATION_AVAILABLE,
-            help='Check every candidate interval with rigorous bounds. Other inputs stay nominal; joint combinations are not certified.')
+            width='stretch', disabled=not VERIFICATION_AVAILABLE or not ((st.session_state.get('trust_region_result') or {}).get('safe_region_results') or {}).get('candidate_boxes'),
+            help='Independently recheck defined outputs, C1 smoothness and nominal-path agreement for every retained joint box.')
 
         request = {'python_file': filename,
                    'source':source, 'entry_point': None if is_script else selected,

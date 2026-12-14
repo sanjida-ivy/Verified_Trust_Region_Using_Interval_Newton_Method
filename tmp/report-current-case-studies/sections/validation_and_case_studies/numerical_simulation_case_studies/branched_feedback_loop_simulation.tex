@@ -1,0 +1,520 @@
+\documentclass[../../../report.tex]{subfiles}
+
+\AtBeginDocument{\setcounter{chapter}{1}}
+
+\AtEndDocument{
+    \bibliographystyle{plainnat}
+    \bibliography{../../../references}
+}
+
+\begin{document}
+
+\subsubsection{Branched Feedback-Loop Simulation}
+\label{sec:branched_feedback_case}
+The retained graph overview is provided in Appendix~\ref{app:supplementary_figures}.
+
+This case study applies the verified trust-region workflow to a nonlinear
+feedback simulation with state-dependent branches, domain-sensitive
+operations, and convergence-based termination. The certificate must preserve
+the nominal branch sequence and stopping index, keep every executed operation
+inside its domain, and contain the final output in its target interval. Interval
+arithmetic encloses the full input box, while Interval Newton localises scalar
+constraint boundaries \cite{moore2009,rump2010,alefeld1984}.
+
+
+% ============================================================
+\paragraph{Primal program and nominal execution.}
+% ============================================================
+
+Define
+\begin{equation}
+s_k = T + 0.2(x_k-T),
+\end{equation}
+
+and
+\begin{equation}
+\psi(x,u)
+=
+0.01\left(
+\frac{1}{x}
++
+\frac{1}{x+0.5}
++
+\ln(x)
++
+\sqrt{x}
++
+\frac{u}{x}
+\right).
+\end{equation}
+
+The feedback system is written as
+\begin{equation}
+\boxed{
+\begin{pmatrix}
+L_{k+1}\\[1mm]
+x_{k+1}
+\end{pmatrix}
+=
+\begin{cases}
+\begin{pmatrix}
+L_k+s_k^2+\psi(x_k,s_k)\\[1mm]
+s_k+a
+\end{pmatrix},
+& x_k>T,
+\\[5mm]
+\begin{pmatrix}
+L_k+x_k^2+\psi(x_k,x_k)\\[1mm]
+x_k+a
+\end{pmatrix},
+& x_k\le T.
+\end{cases}
+}
+\label{eq:branched_feedback_piecewise}
+\end{equation}
+
+The apparently redundant term $x_k/x_k$ contained in
+$\psi(x_k,x_k)$ is retained intentionally. Although it is algebraically equal
+to one when $x_k\neq0$, the implemented division remains undefined at
+$x_k=0$ and therefore constitutes a genuine domain-safety constraint.
+
+The loop terminates according to
+\begin{equation}
+K
+=
+\min\left\{
+k\ge0:
+|x_{k+1}-x_k|\le\varepsilon
+\right\},
+\qquad
+L_{\mathrm{out}}=L_{K+1}.
+\label{eq:feedback_termination}
+\end{equation}
+
+The nominal input is
+\begin{equation}
+\mathbf{m}
+=
+(x_0^\ast,T^\ast,a^\ast,\varepsilon^\ast)^{\mathsf T}
+=
+(0.79,\,1.05,\,0.08,\,0.015)^{\mathsf T},
+\end{equation}
+
+with target output
+\[
+Y=[0,10],
+\]
+
+and configured search interval
+\[
+\rho\in[0,0.01].
+\]
+
+% ============================================================
+\subparagraph{Nominal execution.}
+% ============================================================
+
+Let $B_{-}$ denote $x_k\le T$ and $B_{+}$ denote $x_k>T$.
+The nominal trajectory is
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$k$ & $x_k$ & Branch & $|x_{k+1}-x_k|$\\
+\midrule
+0 & 0.7900 & $B_{-}$ & 0.0800\\
+1 & 0.8700 & $B_{-}$ & 0.0800\\
+2 & 0.9500 & $B_{-}$ & 0.0800\\
+3 & 1.0300 & $B_{-}$ & 0.0800\\
+4 & 1.1100 & $B_{+}$ & 0.0320\\
+5 & 1.1420 & $B_{+}$ & 0.0064\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hence,
+\[
+K^\ast=5,
+\]
+
+with nominal branch sequence
+\[
+(B_{-},B_{-},B_{-},B_{-},B_{+},B_{+}),
+\]
+
+and nominal output
+\[
+L_{\mathrm{out}}^\ast=5.83332135209.
+\]
+
+The extracted verification problem contains four graph inputs,
+219 computational nodes, one output, 201 nominal values, and
+49 tracked constraints. The detected critical-operation classes include
+\texttt{abs}, \texttt{div}, \texttt{log}, and \texttt{sqrt}. Division,
+logarithm, and square root carry domain restrictions; \texttt{abs} is defined
+for every real input but is nondifferentiable at zero. The comparison nodes
+form a third class: branch switching surfaces for the executed control flow.
+
+% ============================================================
+\paragraph{Computational graph and active path.}
+% ============================================================
+
+The complete semantic graph is too wide to reproduce legibly on a report page,
+so its structure is described here. The graph begins with four uncertain input
+nodes, $x_0$, $T$, $a$, and $\varepsilon$, and unrolls the six nominal state
+updates. Each update contains a switching expression $x_k-T$, a branch node,
+the active state update, the nonlinear contribution $\psi$, an accumulator
+update for $L_k$, and the convergence expression
+$|x_{k+1}-x_k|-\varepsilon$.
+
+The first four updates follow $B_{-}$ and therefore use $x_k+a$ together with
+$L_k+x_k^2+\psi(x_k,x_k)$. The last two updates follow $B_{+}$ and use
+$s_k+a$ together with $L_k+s_k^2+\psi(x_k,s_k)$. Branch-merge nodes reconnect
+the alternatives after every conditional, and each state update transitions to
+the next unrolled iteration. Every executed iteration has distinct dynamic
+nodes, so the numerical computation graph remains acyclic. After the sixth
+update, the convergence predicate is true and the final accumulator value is
+connected to the output node.
+
+This unrolled structure explains the reported graph size of 219 computational
+nodes and the 49 tracked constraints. The constraints cover every executed
+critical operation, both outcomes of each recorded branch decision, the
+stopping condition, and containment of the final output in $[0,10]$.
+
+Figure~\ref{fig:feedback_iteration_dag} shows the dependency pattern of one
+iteration.  The branch-select node chooses $u_k=s_k$ on $B_+$ and $u_k=x_k$
+on $B_-$; the same decision selects the corresponding state and accumulator
+updates.  Each nominal iteration receives a distinct copy of this cell.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+ >=Latex,
+ box/.style={draw,rounded corners,align=center,minimum height=7mm,
+             minimum width=14mm,font=\scriptsize},
+ decision/.style={draw,diamond,aspect=2.0,align=center,inner sep=1pt,
+                  font=\scriptsize},
+ flow/.style={->,thick}
+]
+\node[box] (in) at (0,0) {$x_k,T,a,L_k,\varepsilon$};
+\node[decision] (branch) at (2.2,0) {$x_k-T>0$};
+\node[box] (select) at (4.4,0) {select $u_k$\\and $x_{k+1}$};
+\node[box] (crit) at (6.8,0) {$1/x_k$, $1/(x_k+0.5)$\\$\log x_k$, $\sqrt{x_k}$, $u_k/x_k$};
+\node[box] (acc) at (9.1,0.65) {$\psi_k$ and $L_{k+1}$};
+\node[box] (stop) at (9.1,-0.65) {$|x_{k+1}-x_k|\leq\varepsilon$};
+\node[box] (out) at (11.3,0) {$L_{k+1},x_{k+1}$};
+\draw[flow] (in) -- (branch);
+\draw[flow] (branch) -- (select);
+\draw[flow] (select) -- (crit);
+\draw[flow] (crit) -- (acc);
+\draw[flow] (select) -- (stop);
+\draw[flow] (acc) -- (out);
+\draw[flow] (stop) -- (out);
+\end{tikzpicture}
+\caption{One unrolled DAG cell of the branched feedback simulation.  Domain
+nodes are grouped in the centre; the lower path contains the nonsmooth
+absolute-value node and the stopping comparison.}
+\label{fig:feedback_iteration_dag}
+\end{figure}
+% ============================================================
+\paragraph{Interval model and verification constraints.}
+% ============================================================
+
+Because all four model parameters are treated as uncertain, the equal-radius
+input box is
+\begin{equation}
+\boxed{
+\begin{aligned}
+Z(\rho)
+={}&
+[x_0^\ast-\rho,x_0^\ast+\rho]
+\times
+[T^\ast-\rho,T^\ast+\rho]
+\\
+&\times
+[a^\ast-\rho,a^\ast+\rho]
+\times
+[\varepsilon^\ast-\rho,\varepsilon^\ast+\rho].
+\end{aligned}
+}
+\label{eq:feedback_input_box}
+\end{equation}
+
+The maximal admissible radius can conceptually be written as
+\begin{equation}
+\rho^\star
+=
+\sup\left\{
+\rho:
+\mathcal{L}(Z(\rho))\subseteq Y,\;
+\mathcal{C}_{\mathrm{dom}}
+\land
+\mathcal{C}_{\mathrm{br}}
+\land
+\mathcal{C}_{\mathrm{term}}
+\right\},
+\end{equation}
+
+where the implementation returns a verified lower bound
+\[
+\rho_{\mathrm{safe}}\le\rho^\star.
+\]
+
+Interval evaluation yields guaranteed outer enclosures rather than necessarily
+the exact range of a nonlinear expression. Repeated occurrences of uncertain
+quantities can introduce dependency-related overestimation
+\cite{moore2009,neher2007}. Therefore, failure to certify a larger box
+does not by itself prove that the corresponding real-valued region is unsafe.
+
+For this model, each executed branch contains $\ln(x_k)$ and $1/x_k$.
+Consequently,
+\begin{equation}
+\inf X_k(\rho)>0
+\label{eq:feedback_domain}
+\end{equation}
+is sufficient to preserve the domains of $\ln(x_k)$, $\sqrt{x_k}$,
+$1/x_k$, $x_k/x_k$, and $1/(x_k+0.5)$. Standard interval division is
+defined only when the denominator interval excludes zero
+\cite{moore2009}.
+
+
+% ============================================================
+\subparagraph{Critical operations, branches, and termination.}
+Each executed division, logarithm, and square-root node is checked before its
+result is propagated. For interval operands $U$, $V$, and $X$, the required
+domain conditions are
+\begin{equation}
+\mathrm{div}(U,V):\ 0\notin V,
+\qquad
+\log(X):\ \inf X>0,
+\qquad
+\sqrt{X}:\ \inf X>0.
+\label{eq:critical_operation_conditions}
+\end{equation}
+In this model, $\inf X_k(\rho)>0$ protects $1/x_k$, $1/(x_k+0.5)$,
+$\ln(x_k)$, $\sqrt{x_k}$, $s_k/x_k$, and the deliberately retained division
+$x_k/x_k$. The last expression is not simplified away because the implemented
+operation is undefined at zero.
+
+The absolute-value nodes in the convergence tests are defined everywhere but
+are nonsmooth at zero. The current run records \texttt{abs\_6 lower}, whose
+argument is \texttt{sub\_19}, as the first limiting candidate. This is a
+nonsmooth state-difference boundary associated with the stopping logic, not a
+singularity or domain failure. Since $\varepsilon$ is uncertain, the box must
+also satisfy
+$\inf E(\rho)\ge0$ for
+$E(\rho)=[\varepsilon^\ast-\rho,\varepsilon^\ast+\rho]$.
+
+For $G_k(\rho)=\mathcal I[x_k-T](Z(\rho))$, the upper branch is certified by
+$\inf G_k(\rho)>0$ and the lower branch by $\sup G_k(\rho)\le0$. If
+$0\in G_k(\rho)$, the box does not certify a unique path and must be refined or
+analysed with all feasible branches \cite{moore2009,brucker2024}.
+
+Let $\Delta_k(\rho)=\mathcal I[x_{k+1}-x_k](Z(\rho))$. Preservation of the
+nominal stopping index $K^\ast$ requires
+\begin{equation}
+\operatorname{mig}(\Delta_k)>\sup E(\rho)\quad(k<K^\ast),
+\qquad
+\operatorname{mag}(\Delta_{K^\ast})\le\inf E(\rho),
+\label{eq:feedback_termination_certificate}
+\end{equation}
+where $\operatorname{mig}$ and $\operatorname{mag}$ denote the minimum and
+maximum absolute values of an interval. The first scalar inequality proves that
+every represented execution continues before $K^\ast$; the second proves that
+every represented execution satisfies the stopping test at $K^\ast$. Neither
+$\operatorname{mig}(\Delta)$ nor $\operatorname{mag}(\Delta)$ is compared
+directly with an interval.
+
+Thus every copied iteration contributes domain, branch, absolute-value, and
+termination records to the radius search.  Interval Newton localises their
+scalar boundary equations in $\rho$; the smallest relevant candidate is then
+moved to a closed-box-safe side when strictness is required.  A final
+interval-forward pass accepts the radius only if all six copied cells, the
+recorded stopping index, and the output interval pass simultaneously.  In this
+case the first active limiter is the \texttt{abs\_6} lower boundary, producing
+the certified value reported below.
+
+\paragraph{Boundary localisation.}
+% ============================================================
+
+For an active scalar boundary equation
+\[
+\phi_j(\rho)=0,
+\]
+the scalar Interval Newton step is
+\begin{equation}
+N_j(R)
+=
+m_R
+-
+\frac{\phi_j(m_R)}
+{\Phi_j'(R)},
+\qquad
+R^{+}
+=
+R\cap N_j(R),
+\label{eq:feedback_newton}
+\end{equation}
+
+provided that
+\[
+0\notin\Phi_j'(R),
+\]
+where $\Phi_j'(R)$ encloses the derivative over $R$.
+
+If the derivative interval contains zero, ordinary interval division is not
+directly applicable and subdivision or an appropriate extended interval
+treatment is required
+\cite{moore2009,alefeld1984}.
+
+The recorded run produced 67 Newton/refinement records and reached a maximum
+radius-subdivision depth of 18.
+
+The first limiting boundary recorded by the implemented constraint system is
+the lower boundary associated with \texttt{abs\_6}. Its localised enclosure
+was
+
+\begin{equation}
+\boxed{
+R_{\mathrm{boundary}}
+=
+[0.000953420538648,\,
+0.000953420538648].
+}
+\label{eq:feedback_boundary}
+\end{equation}
+
+It is a conservative candidate boundary connected to the stopping logic; the
+final certificate is determined by the complete set of output, domain,
+nonsmooth, and branch constraints. No claim is made that \texttt{abs\_6}
+alone is algebraically equivalent to the complete predicate
+$|\Delta|-\varepsilon=0$.
+
+
+% ============================================================
+\paragraph{Verified certificate.}
+% ============================================================
+
+Complete interval-forward verification returned
+\begin{equation}
+\boxed{
+\rho_{\mathrm{safe}}
+=
+0.0009534205386483477.
+}
+\label{eq:feedback_safe_radius}
+\end{equation}
+
+The corresponding verified four-dimensional input box is
+\begin{equation}
+\boxed{
+\begin{aligned}
+x_0
+&\in
+[0.7890465794613517,\,0.7909534205386484],
+\\
+T
+&\in
+[1.0490465794613517,\,1.0509534205386484],
+\\
+a
+&\in
+[0.07904657946135166,\,0.08095342053864835],
+\\
+\varepsilon
+&\in
+[0.014046579461351651,\,0.015953420538648348].
+\end{aligned}
+}
+\label{eq:feedback_final_box}
+\end{equation}
+
+
+% ============================================================
+% CERTIFICATE TABLE
+% ============================================================
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Certificate item} & \textbf{Result}\\
+\midrule
+Nominal output
+& $5.833321352090704$\\
+
+Nominal stopping index
+& $K^\ast=5$ (six updates)\\
+
+Nominal branch path
+& $B_{-}^{4}B_{+}^{2}$\\
+
+Output target
+& $[0,10]$\\
+
+Configured radius range
+& $[0,0.01]$\\
+
+Candidate boundary enclosure
+& $[0.000953420538648,0.000953420538648]$\\
+
+Verified safe radius
+& $0.0009534205386483477$\\
+
+Limiting recorded constraint
+& \texttt{abs\_6 lower}\\
+
+Boundary source
+& \texttt{sub\_19=0}\\
+
+Newton/refinement records
+& 67\\
+
+Maximum subdivision depth
+& 18\\
+
+Structural input
+& \texttt{max\_steps} fixed outside $X(\rho)$\\
+
+Output verification
+& PASS\\
+
+Domain verification
+& PASS\\
+
+Branch verification
+& PASS\\
+
+Complete forward verification
+& PASS\\
+\bottomrule
+\end{tabular}
+
+\caption{Verified certificate for the branched feedback-loop simulation.}
+\label{tab:feedback_certificate}
+\end{table}
+
+
+% ============================================================
+\subparagraph{Validation-suite result.}
+The final command \texttt{python -m pytest -q} completed with
+\texttt{467 passed, 663 subtests passed, 0 failed}. This is evidence for the
+tested implementation configurations, not a proof of universal correctness.
+% ============================================================
+\paragraph{Interpretation.}
+% ============================================================
+
+The nominal simulation follows $B_{-}^{4}B_{+}^{2}$ and stops after six state
+updates. Over the certified four-dimensional box, complete interval-forward
+verification establishes the output, operation-domain, branch-preservation,
+and termination conditions simultaneously. The first limiting recorded
+candidate is \texttt{abs\_6 lower}; final certification still depends on all
+tracked constraints:
+\[
+\boxed{\rho_{\mathrm{safe}}=0.0009534205386483477.}
+\]
+This value is the supported certificate. A larger radius that cannot be
+certified is \emph{not verified}; it is not automatically unsafe
+\cite{moore2009,neher2007}.
+\end{document}

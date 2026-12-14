@@ -1,0 +1,22 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Validation of Interval-Based Trust-Region Certification}
+% ============================================================
+
+After source-to-graph conversion has been validated, the interval-certification stage is tested independently. The objective is to determine whether interval propagation, boundary localisation, branch handling, and final whole-box verification are mathematically sound and numerically conservative.
+
+% ------------------------------------------------------------
+\subfile{validation_of_interval_based_trust_region_certification/01_interval_arithmetic_and_enclosure_testing.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/02_randomised_interval_containment_testing.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/03_numerical_precision_and_outward_rounding_testing.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/03a_interval_ad_derivative_validation.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/04_interval_newton_contraction_and_inclusion_testing.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/05_certification_consistency_under_input_perturbation.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/06_critical_operation_and_domain_safety_testing.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/07_branch_aware_certification_testing.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/08_subdivision_and_refinement_consistency_testing.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/09_dependency_and_interval_overestimation_testing.tex}%
+\subfile{validation_of_interval_based_trust_region_certification/10_failure_case_and_non_certification_testing.tex}%
+\end{document}

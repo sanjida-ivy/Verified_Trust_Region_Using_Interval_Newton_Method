@@ -1,0 +1,22 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Branched and Piecewise Computations}
+\label{sec:branched_computations}
+
+Numerical programs frequently contain conditional statements and piecewise
+operations whose active expression depends on intermediate numerical values
+\cite{griewank2008,goubault2013}.
+Consequently, a perturbation of the program input may change not only the
+computed numerical values but also the sequence of operations executed by the
+program~\cite{goubault2013,naumann2021}.
+This is particularly relevant for verified analysis because properties
+established for one computational branch do not automatically apply after a
+switch to another branch~\cite{goubault2013}.
+
+
+\subfile{branched_and_piecewise_computations/branch_conditions_and_partitioning.tex}%
+\subfile{branched_and_piecewise_computations/critical_mathematical_operations.tex}%
+\subfile{branched_and_piecewise_computations/input_domain_and_safety_constraints.tex}%
+\end{document}

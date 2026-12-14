@@ -1,0 +1,3087 @@
+{
+  "source": "def loop_simulation(x):\n    y = x\n    while y < 3:\n        y = y + 1\n    return 1 / (y - 4)\n\nx = 1.5\nresult = loop_simulation(x)\n",
+  "nominal": {
+    "x": 1.5
+  },
+  "domains": {
+    "x": [
+      "0.5",
+      "2.5"
+    ]
+  },
+  "graph": {
+    "representation": "internal_nominal_trace",
+    "source": "def loop_simulation(x):\n    y = x\n    while y < 3:\n        y = y + 1\n    return 1 / (y - 4)\n\nx = 1.5\nresult = loop_simulation(x)\n",
+    "nodes": [
+      {
+        "id": "n0",
+        "kind": "input",
+        "label": "x",
+        "value": 1.5,
+        "nominal_bounds": [
+          "3/2",
+          "3/2"
+        ],
+        "line": null,
+        "expression": null,
+        "source_key": [
+          null,
+          null,
+          null,
+          null,
+          "input",
+          "x"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n1",
+        "kind": "assignment",
+        "label": "y",
+        "value": 1.5,
+        "nominal_bounds": [
+          "3/2",
+          "3/2"
+        ],
+        "line": 2,
+        "expression": "y = x",
+        "source_key": [
+          2,
+          4,
+          2,
+          9,
+          "assignment",
+          "y"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n2",
+        "kind": "constant",
+        "label": "3",
+        "value": 3,
+        "nominal_bounds": [
+          "3",
+          "3"
+        ],
+        "line": 3,
+        "expression": "3",
+        "source_key": [
+          3,
+          14,
+          3,
+          15,
+          "constant",
+          "3"
+        ],
+        "data_input_dependencies": [],
+        "input_dependencies": []
+      },
+      {
+        "id": "n3",
+        "kind": "comparison",
+        "label": "<",
+        "value": true,
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "line": 3,
+        "expression": "y < 3",
+        "source_key": [
+          3,
+          10,
+          3,
+          15,
+          "comparison",
+          "<"
+        ],
+        "comparison_index": 0,
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n4",
+        "kind": "constant",
+        "label": "1",
+        "value": 1,
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "line": 4,
+        "expression": "1",
+        "source_key": [
+          4,
+          16,
+          4,
+          17,
+          "constant",
+          "1"
+        ],
+        "data_input_dependencies": [],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n5",
+        "kind": "operation",
+        "label": "+",
+        "value": 2.5,
+        "nominal_bounds": [
+          "5/2",
+          "5/2"
+        ],
+        "line": 4,
+        "expression": "y + 1",
+        "source_key": [
+          4,
+          12,
+          4,
+          17,
+          "operation",
+          "+"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n6",
+        "kind": "assignment",
+        "label": "y",
+        "value": 2.5,
+        "nominal_bounds": [
+          "5/2",
+          "5/2"
+        ],
+        "line": 4,
+        "expression": "y = y + 1",
+        "source_key": [
+          4,
+          8,
+          4,
+          17,
+          "assignment",
+          "y"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n7",
+        "kind": "constant",
+        "label": "3",
+        "value": 3,
+        "nominal_bounds": [
+          "3",
+          "3"
+        ],
+        "line": 3,
+        "expression": "3",
+        "source_key": [
+          3,
+          14,
+          3,
+          15,
+          "constant",
+          "3"
+        ],
+        "data_input_dependencies": [],
+        "input_dependencies": []
+      },
+      {
+        "id": "n8",
+        "kind": "comparison",
+        "label": "<",
+        "value": true,
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "line": 3,
+        "expression": "y < 3",
+        "source_key": [
+          3,
+          10,
+          3,
+          15,
+          "comparison",
+          "<"
+        ],
+        "comparison_index": 0,
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n9",
+        "kind": "constant",
+        "label": "1",
+        "value": 1,
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "line": 4,
+        "expression": "1",
+        "source_key": [
+          4,
+          16,
+          4,
+          17,
+          "constant",
+          "1"
+        ],
+        "data_input_dependencies": [],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n10",
+        "kind": "operation",
+        "label": "+",
+        "value": 3.5,
+        "nominal_bounds": [
+          "7/2",
+          "7/2"
+        ],
+        "line": 4,
+        "expression": "y + 1",
+        "source_key": [
+          4,
+          12,
+          4,
+          17,
+          "operation",
+          "+"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n11",
+        "kind": "assignment",
+        "label": "y",
+        "value": 3.5,
+        "nominal_bounds": [
+          "7/2",
+          "7/2"
+        ],
+        "line": 4,
+        "expression": "y = y + 1",
+        "source_key": [
+          4,
+          8,
+          4,
+          17,
+          "assignment",
+          "y"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n12",
+        "kind": "constant",
+        "label": "3",
+        "value": 3,
+        "nominal_bounds": [
+          "3",
+          "3"
+        ],
+        "line": 3,
+        "expression": "3",
+        "source_key": [
+          3,
+          14,
+          3,
+          15,
+          "constant",
+          "3"
+        ],
+        "data_input_dependencies": [],
+        "input_dependencies": []
+      },
+      {
+        "id": "n13",
+        "kind": "comparison",
+        "label": "<",
+        "value": false,
+        "nominal_bounds": [
+          "0",
+          "0"
+        ],
+        "line": 3,
+        "expression": "y < 3",
+        "source_key": [
+          3,
+          10,
+          3,
+          15,
+          "comparison",
+          "<"
+        ],
+        "comparison_index": 0,
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n14",
+        "kind": "constant",
+        "label": "1",
+        "value": 1,
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "line": 5,
+        "expression": "1",
+        "source_key": [
+          5,
+          11,
+          5,
+          12,
+          "constant",
+          "1"
+        ],
+        "data_input_dependencies": [],
+        "input_dependencies": []
+      },
+      {
+        "id": "n15",
+        "kind": "constant",
+        "label": "4",
+        "value": 4,
+        "nominal_bounds": [
+          "4",
+          "4"
+        ],
+        "line": 5,
+        "expression": "4",
+        "source_key": [
+          5,
+          20,
+          5,
+          21,
+          "constant",
+          "4"
+        ],
+        "data_input_dependencies": [],
+        "input_dependencies": []
+      },
+      {
+        "id": "n16",
+        "kind": "operation",
+        "label": "-",
+        "value": -0.5,
+        "nominal_bounds": [
+          "-1/2",
+          "-1/2"
+        ],
+        "line": 5,
+        "expression": "y - 4",
+        "source_key": [
+          5,
+          16,
+          5,
+          21,
+          "operation",
+          "-"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n17",
+        "kind": "operation",
+        "label": "/",
+        "value": -2,
+        "nominal_bounds": [
+          "-2",
+          "-2"
+        ],
+        "line": 5,
+        "expression": "1 / (y - 4)",
+        "source_key": [
+          5,
+          11,
+          5,
+          22,
+          "operation",
+          "/"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      },
+      {
+        "id": "n18",
+        "kind": "output",
+        "label": "return",
+        "value": -2,
+        "nominal_bounds": [
+          "-2",
+          "-2"
+        ],
+        "line": 5,
+        "expression": "return 1 / (y - 4)",
+        "source_key": [
+          5,
+          4,
+          5,
+          22,
+          "output",
+          "return"
+        ],
+        "data_input_dependencies": [
+          "x"
+        ],
+        "input_dependencies": [
+          "x"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "n0",
+        "target": "n1",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n1",
+        "target": "n3",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n2",
+        "target": "n3",
+        "kind": "data",
+        "operand": 2
+      },
+      {
+        "source": "n3",
+        "target": "n4",
+        "kind": "control",
+        "operand": null
+      },
+      {
+        "source": "n1",
+        "target": "n5",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n4",
+        "target": "n5",
+        "kind": "data",
+        "operand": 2
+      },
+      {
+        "source": "n3",
+        "target": "n5",
+        "kind": "control",
+        "operand": null
+      },
+      {
+        "source": "n5",
+        "target": "n6",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n3",
+        "target": "n6",
+        "kind": "control",
+        "operand": null
+      },
+      {
+        "source": "n6",
+        "target": "n8",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n7",
+        "target": "n8",
+        "kind": "data",
+        "operand": 2
+      },
+      {
+        "source": "n8",
+        "target": "n9",
+        "kind": "control",
+        "operand": null
+      },
+      {
+        "source": "n6",
+        "target": "n10",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n9",
+        "target": "n10",
+        "kind": "data",
+        "operand": 2
+      },
+      {
+        "source": "n8",
+        "target": "n10",
+        "kind": "control",
+        "operand": null
+      },
+      {
+        "source": "n10",
+        "target": "n11",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n8",
+        "target": "n11",
+        "kind": "control",
+        "operand": null
+      },
+      {
+        "source": "n11",
+        "target": "n13",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n12",
+        "target": "n13",
+        "kind": "data",
+        "operand": 2
+      },
+      {
+        "source": "n11",
+        "target": "n16",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n15",
+        "target": "n16",
+        "kind": "data",
+        "operand": 2
+      },
+      {
+        "source": "n14",
+        "target": "n17",
+        "kind": "data",
+        "operand": 1
+      },
+      {
+        "source": "n16",
+        "target": "n17",
+        "kind": "data",
+        "operand": 2
+      },
+      {
+        "source": "n17",
+        "target": "n18",
+        "kind": "data",
+        "operand": 1
+      }
+    ],
+    "outputs": [
+      "n18"
+    ],
+    "execution_path": [
+      {
+        "line": 3,
+        "kind": "while",
+        "taken": true,
+        "condition": "n3"
+      },
+      {
+        "line": 3,
+        "kind": "iteration",
+        "iteration": 1
+      },
+      {
+        "line": 3,
+        "kind": "while",
+        "taken": true,
+        "condition": "n8"
+      },
+      {
+        "line": 3,
+        "kind": "iteration",
+        "iteration": 2
+      },
+      {
+        "line": 3,
+        "kind": "while",
+        "taken": false,
+        "condition": "n13"
+      }
+    ],
+    "execution_trace": [
+      {
+        "sequence": 0,
+        "event": "input",
+        "node_id": "n0",
+        "label": "x",
+        "value": 1.5,
+        "line": null,
+        "expression": null,
+        "nominal_bounds": [
+          "3/2",
+          "3/2"
+        ],
+        "operands": []
+      },
+      {
+        "sequence": 1,
+        "event": "assignment",
+        "node_id": "n1",
+        "label": "y",
+        "value": 1.5,
+        "line": 2,
+        "expression": "y = x",
+        "nominal_bounds": [
+          "3/2",
+          "3/2"
+        ],
+        "operands": [
+          "n0"
+        ]
+      },
+      {
+        "sequence": 2,
+        "event": "loop_enter",
+        "line": 3
+      },
+      {
+        "sequence": 3,
+        "event": "constant",
+        "node_id": "n2",
+        "label": "3",
+        "value": 3,
+        "line": 3,
+        "expression": "3",
+        "nominal_bounds": [
+          "3",
+          "3"
+        ],
+        "operands": []
+      },
+      {
+        "sequence": 4,
+        "event": "comparison",
+        "node_id": "n3",
+        "label": "<",
+        "value": true,
+        "line": 3,
+        "expression": "y < 3",
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "operands": [
+          "n1",
+          "n2"
+        ]
+      },
+      {
+        "sequence": 5,
+        "event": "branch",
+        "condition_id": "n3",
+        "taken": true,
+        "line": 3,
+        "branch_type": "while"
+      },
+      {
+        "sequence": 6,
+        "event": "iteration",
+        "line": 3,
+        "iteration": 1,
+        "loop_type": "while"
+      },
+      {
+        "sequence": 7,
+        "event": "constant",
+        "node_id": "n4",
+        "label": "1",
+        "value": 1,
+        "line": 4,
+        "expression": "1",
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "operands": []
+      },
+      {
+        "sequence": 8,
+        "event": "operation",
+        "node_id": "n5",
+        "label": "+",
+        "value": 2.5,
+        "line": 4,
+        "expression": "y + 1",
+        "nominal_bounds": [
+          "5/2",
+          "5/2"
+        ],
+        "operands": [
+          "n1",
+          "n4"
+        ]
+      },
+      {
+        "sequence": 9,
+        "event": "assignment",
+        "node_id": "n6",
+        "label": "y",
+        "value": 2.5,
+        "line": 4,
+        "expression": "y = y + 1",
+        "nominal_bounds": [
+          "5/2",
+          "5/2"
+        ],
+        "operands": [
+          "n5"
+        ]
+      },
+      {
+        "sequence": 10,
+        "event": "iteration_end",
+        "line": 3,
+        "iteration": 1
+      },
+      {
+        "sequence": 11,
+        "event": "constant",
+        "node_id": "n7",
+        "label": "3",
+        "value": 3,
+        "line": 3,
+        "expression": "3",
+        "nominal_bounds": [
+          "3",
+          "3"
+        ],
+        "operands": []
+      },
+      {
+        "sequence": 12,
+        "event": "comparison",
+        "node_id": "n8",
+        "label": "<",
+        "value": true,
+        "line": 3,
+        "expression": "y < 3",
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "operands": [
+          "n6",
+          "n7"
+        ]
+      },
+      {
+        "sequence": 13,
+        "event": "branch",
+        "condition_id": "n8",
+        "taken": true,
+        "line": 3,
+        "branch_type": "while"
+      },
+      {
+        "sequence": 14,
+        "event": "iteration",
+        "line": 3,
+        "iteration": 2,
+        "loop_type": "while"
+      },
+      {
+        "sequence": 15,
+        "event": "constant",
+        "node_id": "n9",
+        "label": "1",
+        "value": 1,
+        "line": 4,
+        "expression": "1",
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "operands": []
+      },
+      {
+        "sequence": 16,
+        "event": "operation",
+        "node_id": "n10",
+        "label": "+",
+        "value": 3.5,
+        "line": 4,
+        "expression": "y + 1",
+        "nominal_bounds": [
+          "7/2",
+          "7/2"
+        ],
+        "operands": [
+          "n6",
+          "n9"
+        ]
+      },
+      {
+        "sequence": 17,
+        "event": "assignment",
+        "node_id": "n11",
+        "label": "y",
+        "value": 3.5,
+        "line": 4,
+        "expression": "y = y + 1",
+        "nominal_bounds": [
+          "7/2",
+          "7/2"
+        ],
+        "operands": [
+          "n10"
+        ]
+      },
+      {
+        "sequence": 18,
+        "event": "iteration_end",
+        "line": 3,
+        "iteration": 2
+      },
+      {
+        "sequence": 19,
+        "event": "constant",
+        "node_id": "n12",
+        "label": "3",
+        "value": 3,
+        "line": 3,
+        "expression": "3",
+        "nominal_bounds": [
+          "3",
+          "3"
+        ],
+        "operands": []
+      },
+      {
+        "sequence": 20,
+        "event": "comparison",
+        "node_id": "n13",
+        "label": "<",
+        "value": false,
+        "line": 3,
+        "expression": "y < 3",
+        "nominal_bounds": [
+          "0",
+          "0"
+        ],
+        "operands": [
+          "n11",
+          "n12"
+        ]
+      },
+      {
+        "sequence": 21,
+        "event": "branch",
+        "condition_id": "n13",
+        "taken": false,
+        "line": 3,
+        "branch_type": "while"
+      },
+      {
+        "sequence": 22,
+        "event": "loop_exhausted",
+        "line": 3
+      },
+      {
+        "sequence": 23,
+        "event": "loop_exit",
+        "line": 3
+      },
+      {
+        "sequence": 24,
+        "event": "constant",
+        "node_id": "n14",
+        "label": "1",
+        "value": 1,
+        "line": 5,
+        "expression": "1",
+        "nominal_bounds": [
+          "1",
+          "1"
+        ],
+        "operands": []
+      },
+      {
+        "sequence": 25,
+        "event": "constant",
+        "node_id": "n15",
+        "label": "4",
+        "value": 4,
+        "line": 5,
+        "expression": "4",
+        "nominal_bounds": [
+          "4",
+          "4"
+        ],
+        "operands": []
+      },
+      {
+        "sequence": 26,
+        "event": "operation",
+        "node_id": "n16",
+        "label": "-",
+        "value": -0.5,
+        "line": 5,
+        "expression": "y - 4",
+        "nominal_bounds": [
+          "-1/2",
+          "-1/2"
+        ],
+        "operands": [
+          "n11",
+          "n15"
+        ]
+      },
+      {
+        "sequence": 27,
+        "event": "operation",
+        "node_id": "n17",
+        "label": "/",
+        "value": -2,
+        "line": 5,
+        "expression": "1 / (y - 4)",
+        "nominal_bounds": [
+          "-2",
+          "-2"
+        ],
+        "operands": [
+          "n14",
+          "n16"
+        ]
+      },
+      {
+        "sequence": 28,
+        "event": "output",
+        "node_id": "n18",
+        "label": "return",
+        "value": -2,
+        "line": 5,
+        "expression": "return 1 / (y - 4)",
+        "nominal_bounds": [
+          "-2",
+          "-2"
+        ],
+        "operands": [
+          "n17"
+        ]
+      }
+    ],
+    "execution_steps": 29,
+    "nominal_inputs": {
+      "x": 1.5
+    },
+    "entry_point": "loop_simulation",
+    "scope": "Nominal real-arithmetic scalar path; not a safety certificate.",
+    "arithmetic": "Exact binary-rational inputs/literals and rigorous interval elementary functions",
+    "input_names": [
+      "x"
+    ],
+    "equation_system_schema": 1,
+    "equation_systems": [
+      {
+        "input_names": [
+          "x"
+        ],
+        "outputs": [
+          "n18"
+        ],
+        "shape": [
+          1,
+          1
+        ],
+        "is_square": true,
+        "components": [
+          {
+            "index": 0,
+            "output": "n18",
+            "input_dependencies": [
+              "x"
+            ],
+            "data_input_dependencies": [
+              "x"
+            ]
+          }
+        ]
+      }
+    ],
+    "internal_graph_schema": 1,
+    "operation_internals": {}
+  },
+  "records": [
+    {
+      "occurrence_id": "event-4",
+      "node_id": "n3",
+      "operation": "<",
+      "operation_type": "Branch",
+      "operation_expression": "y < 3",
+      "b_i": "y - 3",
+      "V_i": "sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))",
+      "C_i": [
+        "y < 3",
+        "Branch",
+        "y - 3",
+        "sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))"
+      ],
+      "line": 3,
+      "operand_node_ids": [
+        "n1",
+        "n2"
+      ],
+      "boundaries": [
+        {
+          "expression": "n1 - n2",
+          "operand_node_ids": [
+            "n1",
+            "n2"
+          ],
+          "relation": "= 0",
+          "note": "Candidate selector/comparison surface.",
+          "boundary_function": "x - 3",
+          "boundary_equation": "x - 3 = 0",
+          "variables": [
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "x - 3",
+          "arithmetic_boundary_equation": "x - 3 = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The truth/comparison test is away from its switching surface.",
+      "boundary_functions": [
+        "x - 3"
+      ],
+      "boundary_equations": [
+        "x - 3 = 0"
+      ],
+      "variables": [
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    },
+    {
+      "occurrence_id": "event-12",
+      "node_id": "n8",
+      "operation": "<",
+      "operation_type": "Branch",
+      "operation_expression": "y < 3",
+      "b_i": "y - 3",
+      "V_i": "sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))",
+      "C_i": [
+        "y < 3",
+        "Branch",
+        "y - 3",
+        "sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))"
+      ],
+      "line": 3,
+      "operand_node_ids": [
+        "n6",
+        "n7"
+      ],
+      "boundaries": [
+        {
+          "expression": "n6 - n7",
+          "operand_node_ids": [
+            "n6",
+            "n7"
+          ],
+          "relation": "= 0",
+          "note": "Candidate selector/comparison surface.",
+          "boundary_function": "x - 2",
+          "boundary_equation": "x - 2 = 0",
+          "variables": [
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "x - 2",
+          "arithmetic_boundary_equation": "x - 2 = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The truth/comparison test is away from its switching surface.",
+      "boundary_functions": [
+        "x - 2"
+      ],
+      "boundary_equations": [
+        "x - 2 = 0"
+      ],
+      "variables": [
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    },
+    {
+      "occurrence_id": "event-20",
+      "node_id": "n13",
+      "operation": "<",
+      "operation_type": "Branch",
+      "operation_expression": "y < 3",
+      "b_i": "y - 3",
+      "V_i": "sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))",
+      "C_i": [
+        "y < 3",
+        "Branch",
+        "y - 3",
+        "sgn(y(X) - (3)(X)) = sgn(y(m) - (3)(m))"
+      ],
+      "line": 3,
+      "operand_node_ids": [
+        "n11",
+        "n12"
+      ],
+      "boundaries": [
+        {
+          "expression": "n11 - n12",
+          "operand_node_ids": [
+            "n11",
+            "n12"
+          ],
+          "relation": "= 0",
+          "note": "Candidate selector/comparison surface.",
+          "boundary_function": "x - 1",
+          "boundary_equation": "x - 1 = 0",
+          "variables": [
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "x - 1",
+          "arithmetic_boundary_equation": "x - 1 = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The truth/comparison test is away from its switching surface.",
+      "boundary_functions": [
+        "x - 1"
+      ],
+      "boundary_equations": [
+        "x - 1 = 0"
+      ],
+      "variables": [
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    },
+    {
+      "occurrence_id": "event-27",
+      "node_id": "n17",
+      "operation": "/",
+      "operation_type": "Domain",
+      "operation_expression": "1 / (y - 4)",
+      "b_i": "y - 4",
+      "V_i": "0 not in (y - 4)(X)",
+      "C_i": [
+        "1 / (y - 4)",
+        "Domain",
+        "y - 4",
+        "0 not in (y - 4)(X)"
+      ],
+      "line": 5,
+      "operand_node_ids": [
+        "n14",
+        "n16"
+      ],
+      "boundaries": [
+        {
+          "expression": "n16",
+          "operand_node_ids": [
+            "n16"
+          ],
+          "relation": "= 0",
+          "note": "",
+          "boundary_function": "x - 2",
+          "boundary_equation": "x - 2 = 0",
+          "variables": [
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "x - 2",
+          "arithmetic_boundary_equation": "x - 2 = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The denominator is nonzero.",
+      "boundary_functions": [
+        "x - 2"
+      ],
+      "boundary_equations": [
+        "x - 2 = 0"
+      ],
+      "variables": [
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    }
+  ],
+  "coverage": {
+    "mode": "vector_boundary_roots",
+    "variables": [
+      "x"
+    ],
+    "dimension": 1,
+    "initial_box": {
+      "x": [
+        "1/2",
+        "5/2"
+      ]
+    },
+    "root_vectors": [
+      {
+        "equation": "x - 2",
+        "box": {
+          "x": [
+            "2",
+            "2"
+          ]
+        },
+        "vector": [
+          [
+            "2",
+            "2"
+          ]
+        ],
+        "root_variables": [
+          "x"
+        ],
+        "free_variables": [],
+        "status": "BOUNDARY_ENCLOSURE",
+        "root_verified": false
+      },
+      {
+        "equation": "x - 1",
+        "box": {
+          "x": [
+            "1",
+            "1"
+          ]
+        },
+        "vector": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "root_variables": [
+          "x"
+        ],
+        "free_variables": [],
+        "status": "BOUNDARY_ENCLOSURE",
+        "root_verified": false
+      }
+    ],
+    "newton_checks": [
+      {
+        "equation": "x - 3",
+        "initial_box": {
+          "x": [
+            "1/2",
+            "5/2"
+          ]
+        },
+        "box": {
+          "x": [
+            "1/2",
+            "5/2"
+          ]
+        },
+        "status": "NO_BOUNDARY",
+        "reason": "The boundary value enclosure excludes zero.",
+        "gradient": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "value": [
+          "-5/2",
+          "-1/2"
+        ],
+        "history": [],
+        "root_verified": false,
+        "search_equation": "x - 3",
+        "denominator_condition": null,
+        "check_id": 0,
+        "disposition": "NO_BOUNDARY"
+      },
+      {
+        "equation": "x - 2",
+        "initial_box": {
+          "x": [
+            "1/2",
+            "5/2"
+          ]
+        },
+        "box": {
+          "x": [
+            "2",
+            "2"
+          ]
+        },
+        "status": "BOUNDARY_ENCLOSURE",
+        "reason": "Boundary enclosure retained; all inputs vary jointly.",
+        "gradient": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "value": [
+          "-3/2",
+          "1/2"
+        ],
+        "history": [
+          {
+            "box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "newton_box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "f_midpoint": [
+              [
+                "-1/2",
+                "-1/2"
+              ]
+            ],
+            "coordinate_steps": [
+              {
+                "variable": "x",
+                "residual": [
+                  "-1/2",
+                  "-1/2"
+                ],
+                "derivative": [
+                  "1",
+                  "1"
+                ],
+                "image": [
+                  "2",
+                  "2"
+                ],
+                "input_interval": [
+                  "1/2",
+                  "5/2"
+                ]
+              }
+            ],
+            "intersection": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "midpoint": {
+              "x": "3/2"
+            },
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "newton_box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "f_midpoint": [
+              [
+                "0",
+                "0"
+              ]
+            ],
+            "coordinate_steps": [
+              {
+                "variable": "x",
+                "residual": [
+                  "0",
+                  "0"
+                ],
+                "derivative": [
+                  "1",
+                  "1"
+                ],
+                "image": [
+                  "2",
+                  "2"
+                ],
+                "input_interval": [
+                  "2",
+                  "2"
+                ]
+              }
+            ],
+            "intersection": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "midpoint": {
+              "x": "2"
+            },
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ],
+        "root_verified": false,
+        "search_equation": "x - 2",
+        "denominator_condition": null,
+        "check_id": 0,
+        "disposition": "BOUNDARY"
+      },
+      {
+        "equation": "x - 1",
+        "initial_box": {
+          "x": [
+            "1/2",
+            "5/2"
+          ]
+        },
+        "box": {
+          "x": [
+            "1",
+            "1"
+          ]
+        },
+        "status": "BOUNDARY_ENCLOSURE",
+        "reason": "Boundary enclosure retained; all inputs vary jointly.",
+        "gradient": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "value": [
+          "-1/2",
+          "3/2"
+        ],
+        "history": [
+          {
+            "box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "newton_box": {
+              "x": [
+                "1",
+                "1"
+              ]
+            },
+            "f_midpoint": [
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "coordinate_steps": [
+              {
+                "variable": "x",
+                "residual": [
+                  "1/2",
+                  "1/2"
+                ],
+                "derivative": [
+                  "1",
+                  "1"
+                ],
+                "image": [
+                  "1",
+                  "1"
+                ],
+                "input_interval": [
+                  "1/2",
+                  "5/2"
+                ]
+              }
+            ],
+            "intersection": {
+              "x": [
+                "1",
+                "1"
+              ]
+            },
+            "midpoint": {
+              "x": "3/2"
+            },
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "box": {
+              "x": [
+                "1",
+                "1"
+              ]
+            },
+            "newton_box": {
+              "x": [
+                "1",
+                "1"
+              ]
+            },
+            "f_midpoint": [
+              [
+                "0",
+                "0"
+              ]
+            ],
+            "coordinate_steps": [
+              {
+                "variable": "x",
+                "residual": [
+                  "0",
+                  "0"
+                ],
+                "derivative": [
+                  "1",
+                  "1"
+                ],
+                "image": [
+                  "1",
+                  "1"
+                ],
+                "input_interval": [
+                  "1",
+                  "1"
+                ]
+              }
+            ],
+            "intersection": {
+              "x": [
+                "1",
+                "1"
+              ]
+            },
+            "midpoint": {
+              "x": "1"
+            },
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ],
+        "root_verified": false,
+        "search_equation": "x - 1",
+        "denominator_condition": null,
+        "check_id": 0,
+        "disposition": "BOUNDARY"
+      },
+      {
+        "equation": "x - 2",
+        "initial_box": {
+          "x": [
+            "1/2",
+            "5/2"
+          ]
+        },
+        "box": {
+          "x": [
+            "2",
+            "2"
+          ]
+        },
+        "status": "BOUNDARY_ENCLOSURE",
+        "reason": "Boundary enclosure retained; all inputs vary jointly.",
+        "gradient": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "value": [
+          "-3/2",
+          "1/2"
+        ],
+        "history": [
+          {
+            "box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "newton_box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "f_midpoint": [
+              [
+                "-1/2",
+                "-1/2"
+              ]
+            ],
+            "coordinate_steps": [
+              {
+                "variable": "x",
+                "residual": [
+                  "-1/2",
+                  "-1/2"
+                ],
+                "derivative": [
+                  "1",
+                  "1"
+                ],
+                "image": [
+                  "2",
+                  "2"
+                ],
+                "input_interval": [
+                  "1/2",
+                  "5/2"
+                ]
+              }
+            ],
+            "intersection": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "midpoint": {
+              "x": "3/2"
+            },
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "newton_box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "f_midpoint": [
+              [
+                "0",
+                "0"
+              ]
+            ],
+            "coordinate_steps": [
+              {
+                "variable": "x",
+                "residual": [
+                  "0",
+                  "0"
+                ],
+                "derivative": [
+                  "1",
+                  "1"
+                ],
+                "image": [
+                  "2",
+                  "2"
+                ],
+                "input_interval": [
+                  "2",
+                  "2"
+                ]
+              }
+            ],
+            "intersection": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "midpoint": {
+              "x": "2"
+            },
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ],
+        "root_verified": false,
+        "search_equation": "x - 2",
+        "denominator_condition": null,
+        "check_id": 0,
+        "disposition": "BOUNDARY"
+      }
+    ],
+    "boundary_errors": [],
+    "boundary_searches": [
+      {
+        "equation": "x - 3",
+        "roots": [],
+        "unresolved_boxes": [],
+        "newton_checks": [
+          {
+            "equation": "x - 3",
+            "initial_box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "status": "NO_BOUNDARY",
+            "reason": "The boundary value enclosure excludes zero.",
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "value": [
+              "-5/2",
+              "-1/2"
+            ],
+            "history": [],
+            "root_verified": false,
+            "search_equation": "x - 3",
+            "denominator_condition": null,
+            "check_id": 0,
+            "disposition": "NO_BOUNDARY"
+          }
+        ],
+        "excluded_boxes": [
+          {
+            "box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "reason": "The boundary value enclosure excludes zero."
+          }
+        ],
+        "subdivisions": 0,
+        "search_complete": true
+      },
+      {
+        "equation": "x - 2",
+        "roots": [
+          {
+            "equation": "x - 2",
+            "initial_box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "status": "BOUNDARY_ENCLOSURE",
+            "reason": "Boundary enclosure retained; all inputs vary jointly.",
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "value": [
+              "-3/2",
+              "1/2"
+            ],
+            "history": [
+              {
+                "box": {
+                  "x": [
+                    "1/2",
+                    "5/2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "-1/2",
+                    "-1/2"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "-1/2",
+                      "-1/2"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "2",
+                      "2"
+                    ],
+                    "input_interval": [
+                      "1/2",
+                      "5/2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "midpoint": {
+                  "x": "3/2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              },
+              {
+                "box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "0",
+                      "0"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "2",
+                      "2"
+                    ],
+                    "input_interval": [
+                      "2",
+                      "2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "midpoint": {
+                  "x": "2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "root_verified": false,
+            "search_equation": "x - 2",
+            "denominator_condition": null,
+            "check_id": 0,
+            "disposition": "BOUNDARY"
+          }
+        ],
+        "unresolved_boxes": [],
+        "newton_checks": [
+          {
+            "equation": "x - 2",
+            "initial_box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "status": "BOUNDARY_ENCLOSURE",
+            "reason": "Boundary enclosure retained; all inputs vary jointly.",
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "value": [
+              "-3/2",
+              "1/2"
+            ],
+            "history": [
+              {
+                "box": {
+                  "x": [
+                    "1/2",
+                    "5/2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "-1/2",
+                    "-1/2"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "-1/2",
+                      "-1/2"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "2",
+                      "2"
+                    ],
+                    "input_interval": [
+                      "1/2",
+                      "5/2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "midpoint": {
+                  "x": "3/2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              },
+              {
+                "box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "0",
+                      "0"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "2",
+                      "2"
+                    ],
+                    "input_interval": [
+                      "2",
+                      "2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "midpoint": {
+                  "x": "2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "root_verified": false,
+            "search_equation": "x - 2",
+            "denominator_condition": null,
+            "check_id": 0,
+            "disposition": "BOUNDARY"
+          }
+        ],
+        "excluded_boxes": [],
+        "subdivisions": 0,
+        "search_complete": true
+      },
+      {
+        "equation": "x - 1",
+        "roots": [
+          {
+            "equation": "x - 1",
+            "initial_box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "box": {
+              "x": [
+                "1",
+                "1"
+              ]
+            },
+            "status": "BOUNDARY_ENCLOSURE",
+            "reason": "Boundary enclosure retained; all inputs vary jointly.",
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "value": [
+              "-1/2",
+              "3/2"
+            ],
+            "history": [
+              {
+                "box": {
+                  "x": [
+                    "1/2",
+                    "5/2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "1/2",
+                    "1/2"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "1/2",
+                      "1/2"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "1",
+                      "1"
+                    ],
+                    "input_interval": [
+                      "1/2",
+                      "5/2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "midpoint": {
+                  "x": "3/2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              },
+              {
+                "box": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "0",
+                      "0"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "1",
+                      "1"
+                    ],
+                    "input_interval": [
+                      "1",
+                      "1"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "midpoint": {
+                  "x": "1"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "root_verified": false,
+            "search_equation": "x - 1",
+            "denominator_condition": null,
+            "check_id": 0,
+            "disposition": "BOUNDARY"
+          }
+        ],
+        "unresolved_boxes": [],
+        "newton_checks": [
+          {
+            "equation": "x - 1",
+            "initial_box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "box": {
+              "x": [
+                "1",
+                "1"
+              ]
+            },
+            "status": "BOUNDARY_ENCLOSURE",
+            "reason": "Boundary enclosure retained; all inputs vary jointly.",
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "value": [
+              "-1/2",
+              "3/2"
+            ],
+            "history": [
+              {
+                "box": {
+                  "x": [
+                    "1/2",
+                    "5/2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "1/2",
+                    "1/2"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "1/2",
+                      "1/2"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "1",
+                      "1"
+                    ],
+                    "input_interval": [
+                      "1/2",
+                      "5/2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "midpoint": {
+                  "x": "3/2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              },
+              {
+                "box": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "0",
+                      "0"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "1",
+                      "1"
+                    ],
+                    "input_interval": [
+                      "1",
+                      "1"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "1",
+                    "1"
+                  ]
+                },
+                "midpoint": {
+                  "x": "1"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "root_verified": false,
+            "search_equation": "x - 1",
+            "denominator_condition": null,
+            "check_id": 0,
+            "disposition": "BOUNDARY"
+          }
+        ],
+        "excluded_boxes": [],
+        "subdivisions": 0,
+        "search_complete": true
+      },
+      {
+        "equation": "x - 2",
+        "roots": [
+          {
+            "equation": "x - 2",
+            "initial_box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "status": "BOUNDARY_ENCLOSURE",
+            "reason": "Boundary enclosure retained; all inputs vary jointly.",
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "value": [
+              "-3/2",
+              "1/2"
+            ],
+            "history": [
+              {
+                "box": {
+                  "x": [
+                    "1/2",
+                    "5/2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "-1/2",
+                    "-1/2"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "-1/2",
+                      "-1/2"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "2",
+                      "2"
+                    ],
+                    "input_interval": [
+                      "1/2",
+                      "5/2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "midpoint": {
+                  "x": "3/2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              },
+              {
+                "box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "0",
+                      "0"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "2",
+                      "2"
+                    ],
+                    "input_interval": [
+                      "2",
+                      "2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "midpoint": {
+                  "x": "2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "root_verified": false,
+            "search_equation": "x - 2",
+            "denominator_condition": null,
+            "check_id": 0,
+            "disposition": "BOUNDARY"
+          }
+        ],
+        "unresolved_boxes": [],
+        "newton_checks": [
+          {
+            "equation": "x - 2",
+            "initial_box": {
+              "x": [
+                "1/2",
+                "5/2"
+              ]
+            },
+            "box": {
+              "x": [
+                "2",
+                "2"
+              ]
+            },
+            "status": "BOUNDARY_ENCLOSURE",
+            "reason": "Boundary enclosure retained; all inputs vary jointly.",
+            "gradient": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "value": [
+              "-3/2",
+              "1/2"
+            ],
+            "history": [
+              {
+                "box": {
+                  "x": [
+                    "1/2",
+                    "5/2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "-1/2",
+                    "-1/2"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "-1/2",
+                      "-1/2"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "2",
+                      "2"
+                    ],
+                    "input_interval": [
+                      "1/2",
+                      "5/2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "midpoint": {
+                  "x": "3/2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              },
+              {
+                "box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "f_midpoint": [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "coordinate_steps": [
+                  {
+                    "variable": "x",
+                    "residual": [
+                      "0",
+                      "0"
+                    ],
+                    "derivative": [
+                      "1",
+                      "1"
+                    ],
+                    "image": [
+                      "2",
+                      "2"
+                    ],
+                    "input_interval": [
+                      "2",
+                      "2"
+                    ]
+                  }
+                ],
+                "intersection": {
+                  "x": [
+                    "2",
+                    "2"
+                  ]
+                },
+                "midpoint": {
+                  "x": "2"
+                },
+                "gradient": [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "root_verified": false,
+            "search_equation": "x - 2",
+            "denominator_condition": null,
+            "check_id": 0,
+            "disposition": "BOUNDARY"
+          }
+        ],
+        "excluded_boxes": [],
+        "subdivisions": 0,
+        "search_complete": true
+      }
+    ],
+    "subdivisions": 0,
+    "incomplete": false,
+    "elapsed_seconds": 0.0,
+    "time_limit_seconds": 30,
+    "differentiation_method": "Symbolic Differentiation"
+  },
+  "candidates": {
+    "mode": "vector_interval_candidates",
+    "variables": [
+      "x"
+    ],
+    "dimension": 1,
+    "initial_box": {
+      "x": [
+        "1/2",
+        "5/2"
+      ]
+    },
+    "epsilon": "1/20",
+    "excluded_neighborhoods": [
+      {
+        "x": [
+          "39/20",
+          "41/20"
+        ]
+      },
+      {
+        "x": [
+          "19/20",
+          "21/20"
+        ]
+      }
+    ],
+    "candidate_boxes": [
+      {
+        "box": {
+          "x": [
+            "1/2",
+            "19/20"
+          ]
+        },
+        "status": "CANDIDATE"
+      },
+      {
+        "box": {
+          "x": [
+            "21/20",
+            "39/20"
+          ]
+        },
+        "status": "CANDIDATE"
+      },
+      {
+        "box": {
+          "x": [
+            "41/20",
+            "5/2"
+          ]
+        },
+        "status": "CANDIDATE"
+      }
+    ],
+    "complete": true,
+    "selection": "all_boxes",
+    "reason": "",
+    "scope": "Joint boxes after epsilon boundary exclusion. Smoothness is checked by Verify.",
+    "workflow_step": 5,
+    "task": "Form candidate input intervals",
+    "region_kind": "epsilon_candidates",
+    "c1_certified": false,
+    "trust_region_status": "NOT_VERIFIED",
+    "newton_coverage_used": true,
+    "newton_coverage_complete": true,
+    "unresolved_boxes": [],
+    "nominal_point_in_candidates": true,
+    "elapsed_seconds": 0.0,
+    "time_limit_seconds": 30
+  },
+  "verification": {
+    "mode": "vector_box_verification",
+    "variables": [
+      "x"
+    ],
+    "boxes": [
+      {
+        "interval": "{'x': ['1/2', '19/20']}",
+        "contains_nominal": false,
+        "status": "CERTIFIED",
+        "nominal_path": "NO",
+        "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+        "counterexample": null,
+        "nominal_path_reason": "An explicit branch or loop execution differs from nominal execution.",
+        "nominal_path_counterexample": {
+          "x": "29/40"
+        },
+        "samples_checked": 3,
+        "certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1/2",
+                "19/20"
+              ]
+            },
+            "output_bounds": {
+              "n23": [
+                "-20",
+                "-2"
+              ]
+            },
+            "same_nominal_path": null
+          }
+        ],
+        "unresolved_pieces": [],
+        "path_certified_pieces": [],
+        "path_unresolved_pieces": [],
+        "smoothness": "YES",
+        "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+        "smoothness_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "1/2",
+                "19/20"
+              ]
+            }
+          }
+        ],
+        "smoothness_unresolved_pieces": [],
+        "verified_region": "UNKNOWN",
+        "box": {
+          "x": [
+            "1/2",
+            "19/20"
+          ]
+        },
+        "exact_bounds": {
+          "x": [
+            "1/2",
+            "19/20"
+          ]
+        },
+        "defined_outputs": "YES"
+      },
+      {
+        "interval": "{'x': ['21/20', '39/20']}",
+        "contains_nominal": true,
+        "status": "CERTIFIED",
+        "nominal_path": "YES",
+        "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+        "counterexample": null,
+        "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+        "nominal_path_counterexample": null,
+        "samples_checked": 3,
+        "certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "21/20",
+                "39/20"
+              ]
+            },
+            "output_bounds": {
+              "n18": [
+                "-20",
+                "-20/19"
+              ]
+            },
+            "same_nominal_path": true
+          }
+        ],
+        "unresolved_pieces": [],
+        "path_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "21/20",
+                "39/20"
+              ]
+            }
+          }
+        ],
+        "path_unresolved_pieces": [],
+        "smoothness": "YES",
+        "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+        "smoothness_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "21/20",
+                "39/20"
+              ]
+            }
+          }
+        ],
+        "smoothness_unresolved_pieces": [],
+        "verified_region": "CERTIFIED",
+        "box": {
+          "x": [
+            "21/20",
+            "39/20"
+          ]
+        },
+        "exact_bounds": {
+          "x": [
+            "21/20",
+            "39/20"
+          ]
+        },
+        "defined_outputs": "YES"
+      },
+      {
+        "interval": "{'x': ['41/20', '5/2']}",
+        "contains_nominal": false,
+        "status": "CERTIFIED",
+        "nominal_path": "NO",
+        "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+        "counterexample": null,
+        "nominal_path_reason": "An explicit branch or loop execution differs from nominal execution.",
+        "nominal_path_counterexample": {
+          "x": "91/40"
+        },
+        "samples_checked": 3,
+        "certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "41/20",
+                "5/2"
+              ]
+            },
+            "output_bounds": {
+              "n13": [
+                "-2",
+                "-20/19"
+              ]
+            },
+            "same_nominal_path": null
+          }
+        ],
+        "unresolved_pieces": [],
+        "path_certified_pieces": [],
+        "path_unresolved_pieces": [],
+        "smoothness": "YES",
+        "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+        "smoothness_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "41/20",
+                "5/2"
+              ]
+            }
+          }
+        ],
+        "smoothness_unresolved_pieces": [],
+        "verified_region": "UNKNOWN",
+        "box": {
+          "x": [
+            "41/20",
+            "5/2"
+          ]
+        },
+        "exact_bounds": {
+          "x": [
+            "41/20",
+            "5/2"
+          ]
+        },
+        "defined_outputs": "YES"
+      }
+    ],
+    "scope": "All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked separately. A verified region requires all three. Certificates concern real arithmetic, not Python floating-point behavior.",
+    "verification_version": 2,
+    "totals": {
+      "CERTIFIED": 3,
+      "UNSAFE": 0,
+      "UNKNOWN": 0
+    },
+    "verified_region_totals": {
+      "CERTIFIED": 1,
+      "UNSAFE": 0,
+      "UNKNOWN": 2
+    },
+    "excluded_neighborhoods": [
+      {
+        "x": [
+          "39/20",
+          "41/20"
+        ]
+      },
+      {
+        "x": [
+          "19/20",
+          "21/20"
+        ]
+      }
+    ],
+    "epsilon": "1/20"
+  }
+}

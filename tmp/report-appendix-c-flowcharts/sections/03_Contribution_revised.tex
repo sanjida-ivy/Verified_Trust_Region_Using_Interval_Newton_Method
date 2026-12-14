@@ -1,0 +1,1146 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Proposed System for Verified Trust-Region}
+\label{sec:Contribution}
+
+The implemented system, \emph{Safe Input Region}, accepts a numerical
+Python program, nominal inputs and a joint input domain. It records the
+nominal execution, extracts critical-operation and branch equations, and
+encloses their zero sets. The same Newton action separately searches for
+simultaneous program-output zeros. Margin-separated candidate input boxes
+are then checked independently for defined outputs, continuous
+differentiability and agreement with the nominal execution path.
+The returned verified set can contain several disconnected boxes; it is
+not restricted to a single common-radius box. A centred radius can be
+inscribed afterwards in a verified component containing the nominal input.
+
+The system combines interval inclusion~\cite{moore2009,neumaier1990},
+runtime graph construction and three selectable derivative backends.
+Interval Newton uses derivative bounds to contract and classify boxes;
+the later Verify action establishes the program-region properties.
+The following implementation description explains exactly where symbolic
+differentiation and interval AD enter this workflow.
+
+\subsection*{Implemented Symbolic Differentiation and Interval AD}
+
+Every Newton calculation needs derivative bounds over the whole current
+input box. The user selects \emph{Symbolic Differentiation}, \emph{Forward
+Mode AD}, or \emph{Reverse Mode AD}. Each choice supplies the same interface:
+\[
+\texttt{interval\_jacobian}(F,x,X,\text{method})\longrightarrow J(X),
+\qquad
+\frac{\partial f_i}{\partial x_j}(x)\in J_{ij}(X)\quad(x\in X).
+\]
+The operator then uses these bounds for boundary contraction, matrix
+Newton, selected square blocks, or Krawczyk. The derivative choice does
+not change which equations are simultaneous or which boundaries are
+searched separately. Forward and reverse accumulation follow the chain
+rule described by Griewank and Walther~\cite[Chapter~3]{griewank2008} and
+Naumann~\cite[Chapter~2]{naumann2011}. Interval evaluation supplies enclosing
+derivatives for the verification tests~\cite{rump2010}.
+
+\paragraph{1. Resolve the expression and retain all input intervals.}
+The executed graph is expanded into a scalar SymPy expression for each
+boundary or output. For example, $g(x,p)=x^2-p$ is evaluated with
+$x\in X_x$ and $p\in X_p$. Selecting the derivative with respect to $x$
+does not replace $p$ by its nominal value. The nominal graph fixes the
+represented execution path and loop occurrences; its input symbols still
+stand for intervals during differentiation.
+
+\paragraph{2. Symbolic differentiation.}
+The symbolic backend first constructs the derivative expression using
+\texttt{sympy.diff}, then evaluates that expression with interval arithmetic:
+\[
+d_{ij}(x)=\frac{\partial f_i}{\partial x_j}(x),\qquad
+J_{ij}(X)=[d_{ij}](X).
+\]
+Thus symbolic algebra determines the formula, while interval evaluation
+bounds its values. A derivative evaluated only at the midpoint would not
+provide the required whole-box Jacobian enclosure.
+
+\paragraph{3. Build the AD tape.}
+The AD backends use \texttt{build\_tape} to visit the resolved expression
+in dependency order. A tape entry stores the expression node, its interval
+value, references to its operands, and interval local partial derivatives.
+Shared subexpressions use the same tape entry. Input symbols and constants
+are leaves. The local rules include
+\[
+\begin{array}{c|c}
+v=\phi(a,b)&\text{local partial derivatives}\\\hline
+a+b&(1,1)\\
+ab&(b,a)\\
+a^k&ka^{k-1}\quad(k\text{ constant})\\
+\sin a&\cos a\\
+\log a&1/a
+\end{array}
+\]
+All quantities in these rules are evaluated on operand intervals. Constant
+exponents have zero derivative with respect to the exponent operand.
+Division is represented using multiplication and a negative power.
+Local partials and derivative accumulations are rounded outwards to a
+decimal grid with $60$ fractional digits.
+
+\paragraph{4. Forward Mode AD: propagate one input seed.}
+For $\partial f_i/\partial x_j$, seed the input tangents by
+$\dot x_j=1$, $\dot x_\ell=0$ for $\ell\ne j$, and seed constants by zero.
+For each operation $v=\phi(u_1,\ldots,u_s)$ in tape order, calculate
+\[
+\dot v=\sum_{a=1}^{s}
+\left[\frac{\partial\phi}{\partial u_a}\right]\dot u_a.
+\]
+The output tangent encloses the requested derivative. The code implements
+this recurrence in \texttt{derivative\_interval} in the
+\texttt{forward\_ad} module.
+
+\paragraph{5. Reverse Mode AD: accumulate from the output.}
+First calculate the primal interval values and local partials. Set every
+adjoint to zero, then seed the selected output by $\bar f_i=1$.
+Visit the tape backwards. For every operand $u_a$ of $v$, accumulate
+\[
+\bar u_a\leftarrow\bar u_a+
+\bar v\left[\frac{\partial\phi}{\partial u_a}\right].
+\]
+The addition is essential when an operand influences the output through
+more than one route. The adjoint of $x_j$ encloses
+$\partial f_i/\partial x_j$. This recurrence is implemented in
+\texttt{derivative\_interval} in the \texttt{reverse\_ad} module.
+
+\paragraph{6. Assemble the Jacobian and enforce the domain conditions.}
+The current implementation computes each Jacobian entry separately, looping
+over equations and input variables. For each pair it invokes the selected
+scalar derivative backend. In reverse mode the tape traversal accumulates
+all input adjoints, but this interface returns the requested input entry
+and repeats the call for the next pair. It does not yet reuse one reverse
+sweep for an entire Jacobian row. Neither AD backend calls
+\texttt{sympy.diff} to obtain the derivative, and neither uses finite
+differences. Symbolic expression construction is shared preparation,
+not symbolic differentiation inside AD.
+
+The tape accepts a Piecewise selection only when its condition is proved
+fixed on the box. Derivative rules require their mathematical domains:
+division denominators must exclude zero, logarithm arguments must be
+positive, and an absolute-value argument must exclude zero. Unsupported
+or switching operations give an inconclusive local calculation, followed
+by subdivision or an unresolved result. The system differentiates the
+recorded arithmetic, not Boolean comparisons or a changing loop count.
+The later independent verifier checks the original program's definedness,
+C1 smoothness and agreement with the nominal execution path.
+
+\paragraph{A complete small derivative calculation.}
+Let $g=x^2-p$, $X_x=[1,2]$, and $X_p=[0,5]$. Symbolic differentiation gives
+$\partial g/\partial x=2x$ and $\partial g/\partial p=-1$. For forward
+mode, group the arithmetic as $v_1=x^2$, $v_2=-p$, $g=v_1+v_2$:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Node & Interval value & Seed $(\dot x,\dot p)=(1,0)$ & Seed $(0,1)$\\
+\midrule
+$v_1=x^2$ & $[1,4]$ & $2X_x=[2,4]$ & $[0,0]$\\
+$v_2=-p$ & $[-5,0]$ & $[0,0]$ & $[-1,-1]$\\
+$g=v_1+v_2$ & $[-4,4]$ & $[2,4]$ & $[-1,-1]$\\
+\bottomrule\end{tabular}\end{center}
+For reverse mode, the complete accumulation is
+\[
+\bar g=1\ \Longrightarrow\ \bar v_1=1,\ \bar v_2=1
+\ \Longrightarrow\ \bar x=2X_x=[2,4],\ \bar p=-1.
+\]
+All three methods therefore return
+\[
+\boxed{J_g(X)=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix}.}
+\]
+In general, algebraic simplification and interval dependency can produce
+different enclosure widths for the three backends; equality of their
+displayed intervals is not required for validity. The additional case
+studies run the actual solver under each derivative selection.
+
+
+\subsection{System Workflow: From Source to Certificate}
+
+
+\subsubsection{Python file to computation graph}
+\label{subsubsec:python file to computation graph}
+The Python source is parsed into an abstract syntax tree (AST) and converted
+into a static graph of scalar operations and dependencies, without numerical
+execution. The graph is stored as a Python dictionary and can be serialised
+to JSON. Consider the following function:
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\vspace{0pt}
+\begin{lstlisting}[language=Python,caption={Example Python function},label={lst:python-static-example}]
+def f(x):
+    a = x + 2
+    return 1 / a
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\vspace{0pt}
+\centering
+\textbf{Mathematical representation}
+\[
+\begin{aligned}
+a &= x+2,\\
+f(x) &= \frac{1}{a}=\frac{1}{x+2}
+\end{aligned}.
+\]
+\end{minipage}
+\par\medskip
+Figure~\ref{fig:python-static-computation-graph} shows its seven nodes and
+six data edges: the inputs to $x+2$, the assignment to $a$, and the division
+$1/a$ leading to the output. Arrows indicate dependencies; operand labels
+are hidden.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_static_computation_graph.png}}
+    \caption{Static computation graph of $f(x)=1/(x+2)$}
+    \label{fig:python-static-computation-graph}
+\end{figure}
+
+Listing~\ref{lst:static-graph-json} retains all nodes and edges while omitting
+source metadata and descriptive fields.
+\begin{lstlisting}[language={},basicstyle=\ttfamily\footnotesize,breaklines=true,caption={Static graph JSON (abridged)},label={lst:static-graph-json}]
+{
+  "representation": "static_program",
+  "entry_point": "f",
+  "input_names": ["x"],
+  "nodes": [
+    {"id": "s0", "kind": "input", "label": "x"},
+    {"id": "s1", "kind": "constant", "label": "2"},
+    {"id": "s2", "kind": "operation", "label": "+"},
+    {"id": "s3", "kind": "assignment", "label": "a"},
+    {"id": "s4", "kind": "constant", "label": "1"},
+    {"id": "s5", "kind": "operation", "label": "/"},
+    {"id": "s6", "kind": "output", "label": "return"}
+  ],
+  "edges": [
+    {"source": "s0", "target": "s2", "kind": "data", "operand": 1},
+    {"source": "s1", "target": "s2", "kind": "data", "operand": 2},
+    {"source": "s2", "target": "s3", "kind": "data", "operand": 1},
+    {"source": "s4", "target": "s5", "kind": "data", "operand": 1},
+    {"source": "s3", "target": "s5", "kind": "data", "operand": 2},
+    {"source": "s5", "target": "s6", "kind": "data", "operand": 1}
+  ],
+  "outputs": ["s6"]
+}
+\end{lstlisting}
+
+Edges connect dependencies to their consumers. The \texttt{operand} field
+specifies argument order: for division node \texttt{s5}, operands~1 and~2
+identify the numerator and denominator. These numbers are not weights.
+
+In the full JSON, static node values are \texttt{null}; constants are
+identified by their labels and expressions. Source-location fields link
+nodes to the Python code. Supported branches retain both alternatives,
+while loop-carried dependencies use cyclic merge nodes. Subsequent nominal
+execution supplies numerical values and records the executed path.
+
+For a conditional computation, the static graph retains both branches.
+The following example returns $1/a$ when $a>0$ and $a+1$ otherwise:
+
+\noindent
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}
+\begin{lstlisting}[language=Python,caption={Python function with a branch},label={lst:python-branch-example}]
+def f(x):
+    a = x + 2
+    if a > 0:
+        return 1 / a
+    else:
+        return a + 1
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\centering
+\textbf{Mathematical representation}
+\[
+a=x+2,\qquad
+f(x)=
+\begin{cases}
+    1/a, & a>0,\\
+    a+1, & a\leq 0.
+\end{cases}
+\]
+\end{minipage}
+\par\medskip
+
+Figure~\ref{fig:python-branch-computation-graph} shows the comparison node
+$a>0$ and both return paths. Solid arrows indicate data dependencies;
+dashed arrows labelled \texttt{true} or \texttt{false} indicate control
+dependencies. Nominal execution selects one path according to the input.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_branch_computation_graph.png}}
+    \caption{Static computation graph with a branch}
+    \label{fig:python-branch-computation-graph}
+\end{figure}
+
+Loops are represented by cyclic dependencies rather than by duplicating
+operations for each iteration. Listing~\ref{lst:python-loop-example}
+illustrates a \texttt{while} loop with an early exit.
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\vspace{0pt}
+\begin{lstlisting}[language=Python,caption={Python loop with break},label={lst:python-loop-example}]
+def f(x, b):
+    a = x + 2
+    while a < b:
+        a = a + 1
+        if a == b:
+            break
+    return 1 / a
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\vspace{0pt}
+\centering
+\textbf{Mathematical representation}
+\[
+\begin{aligned}
+a_0 &= x+2,\\
+a_{k+1} &= a_k+1 \quad (a_k<b),\\
+f(x,b) &= \frac{1}{a_{\mathrm{final}}}.
+\end{aligned}
+\]
+\[
+a_{\mathrm{final}}=
+\begin{cases}
+a_k, & a_k\geq b,\\
+a_{k+1}, & a_{k+1}=b\; (\texttt{break}).
+\end{cases}
+\]
+\end{minipage}
+\par\medskip
+
+Figure~\ref{fig:python-loop-computation-graph} separates data dependencies
+(solid arrows) from control paths (dashed arrows). The loop merge selects
+$a_0$ on entry and the updated value on repetition. Diamond nodes represent
+the tests $a<b$ and $a=b$. If the second test is false, control returns to
+the loop merge before the next condition evaluation; the solid feedback
+edge carries the updated value.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_loop_computation_graph.png}}
+    \caption{Computation graph with a loop and break}
+    \label{fig:python-loop-computation-graph}
+\end{figure}
+
+The final merge selects the current loop value when $a<b$ is false, or the
+updated value when \texttt{break} is taken. Its incoming values are
+alternatives selected by the exit path. Division then uses this final
+value and requires $a_{\mathrm{final}}\ne 0$.
+
+A \texttt{continue} statement, although absent from this example, skips the
+remaining loop body and carries the current variable values to the next
+iteration. Updates made before \texttt{continue} are retained. A
+\texttt{while} loop re-evaluates its condition; a \texttt{for} loop advances
+to the next range value. In contrast, \texttt{break} exits the innermost
+loop immediately. A loop's \texttt{else} block executes only on normal
+completion, including zero iterations, and is skipped after \texttt{break}.\\[5pt]
+
+Table~\ref{tab:math-functions} lists the mathematical built-in and \texttt{math}-module
+functions supported by the scalar interpreter, together with the custom
+ReLU activation aliases.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Supported Mathematical Functions}
+\label{tab:math-functions}
+\begin{tabular}{lll}
+\toprule
+\texttt{abs(x)} & \texttt{min(a, b, ...)} & \texttt{max(a, b, ...)} \\
+\texttt{pow(a, b)} & \texttt{math.sqrt(x)} & \texttt{math.log(x)} \\
+\texttt{math.log(x, b)} & \texttt{math.log10(x)} & \texttt{math.exp(x)} \\
+\texttt{math.sin(x)} & \texttt{math.cos(x)} & \texttt{math.tan(x)} \\
+\texttt{math.asin(x)} & \texttt{math.acos(x)} & \texttt{math.atan(x)} \\
+\texttt{math.sinh(x)} & \texttt{math.cosh(x)} & \texttt{math.tanh(x)} \\
+\texttt{math.fabs(x)} & \texttt{math.floor(x)} & \texttt{math.ceil(x)} \\
+\texttt{math.trunc(x)} & \texttt{math.pow(a, b)} & \texttt{relu(x)} \\
+\texttt{ReLU(x)} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trigonometric arguments and inverse-trigonometric results are in radians.
+The scalar \texttt{min} and \texttt{max} calls do not accept an iterable, and
+\texttt{pow(a,b,m)} is unsupported. All calls remain subject to real-domain,
+nominal-enclosure resolution, and resource limits; support for graph
+construction does not guarantee certification of every input region.
+The arithmetic operators \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/},
+\texttt{//}, \texttt{\%}, and \texttt{**} are listed separately in the supported
+language structures and are not function calls.
+
+
+
+Table~\ref{tab:internal_math_equations} gives the piecewise mathematical
+representations of selected functions for the internal computation graph.
+These representations expose arithmetic, selection, and domain conditions;
+a domain restriction or branch condition alone does not establish
+nondifferentiability of the complete program output.
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\caption{Internal mathematical representations of selected supported functions.}
+\label{tab:internal_math_equations}\\
+\toprule
+\textbf{Function} & \textbf{Mathematical representation} & \textbf{Not differentiable at} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename~\thetable{} (continued)}\\
+\toprule
+\textbf{Function} & \textbf{Mathematical representation} & \textbf{Not differentiable at} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{abs(x)} &
+$\displaystyle \begin{cases}-x, & x<0,\\ x, & x\geq0.\end{cases}$ & $x=0$. \\[10pt]
+\texttt{min(a, b)} &
+$\displaystyle \begin{cases}a, & a\leq b,\\ b, & a>b.\end{cases}$ & $a=b$ (as a function of independent $a,b$). \\[10pt]
+\texttt{max(a, b)} &
+$\displaystyle \begin{cases}a, & a\geq b,\\ b, & a<b.\end{cases}$ & $a=b$ (as a function of independent $a,b$). \\[10pt]
+\texttt{math.log(x)} &
+$\displaystyle \begin{cases}\ln(x), & x>0,\\ \text{undefined}, & x\leq0.\end{cases}$ & None for $x>0$; undefined for $x\leq0$. \\[10pt]
+\texttt{math.sqrt(x)} &
+$\displaystyle \begin{cases}\sqrt{x}, & x>0,\\ 0, & x=0,\\ \text{undefined}, & x<0.\end{cases}$ & $x=0$; undefined for $x<0$. \\[10pt]
+\texttt{math.trunc(x)} &
+$\displaystyle \begin{cases}x-(x\mathbin{\%}1), & x\geq0,\\ x+((-x)\mathbin{\%}1), & x<0.\end{cases}$ & $x\in\mathbb{Z}\setminus\{0\}$. \\[10pt]
+\texttt{math.floor(x)} &
+$\displaystyle \begin{cases}x-(x\mathbin{\%}1), & x\geq0,\\ x-(x\mathbin{\%}1), & x<0.\end{cases}$ & $x\in\mathbb{Z}$. \\[10pt]
+\texttt{math.ceil(x)} &
+$\displaystyle \begin{cases}x+((-x)\mathbin{\%}1), & x\geq0,\\ x+((-x)\mathbin{\%}1), & x<0.\end{cases}$ & $x\in\mathbb{Z}$. \\[10pt]
+\texttt{math.log(x, b)} &
+$\displaystyle \begin{cases}\dfrac{\ln(x)}{\ln(b)}, & x>0,\ b>0,\ b\neq1,\\[4pt] \text{undefined}, & \text{otherwise}.\end{cases}$ & None in its valid domain; undefined otherwise. \\[10pt]
+\texttt{math.asin(x)} &
+$\displaystyle \begin{cases}\arcsin(x), & -1\leq x\leq1,\\ \text{undefined}, & x<-1\text{ or }x>1.\end{cases}$ & $x=-1$ or $x=1$; undefined outside $[-1,1]$. \\[10pt]
+\texttt{math.acos(x)} &
+$\displaystyle \begin{cases}\arccos(x), & -1\leq x\leq1,\\ \text{undefined}, & \text{otherwise}.\end{cases}$ & $x=-1$ or $x=1$; undefined outside $[-1,1]$. \\
+\end{longtable}
+}
+
+Here, \(\%\) denotes Python's remainder operation, and all undefined
+cases refer to real-valued arithmetic. The rounding identities are
+mathematical identities; they do not assert bit-for-bit equivalence with
+arbitrary floating-point evaluation. For multiple scalar arguments,
+\texttt{min} and \texttt{max} apply their two-argument selections repeatedly.
+The logarithm is smooth on its real domain, while square root has no finite
+derivative at zero and inverse sine and cosine have no finite derivatives
+at their domain endpoints. The last column describes the mathematical primitives with respect to their
+arguments. For composed operands, a primitive tie or kink need not make the
+complete program output nondifferentiable. Undefined cases are domain errors,
+not valid points with a missing derivative.
+
+Supported scalar mathematical functions are represented as operation nodes.
+For example, Listing~\ref{lst:python-abs-example} applies absolute value
+before division.
+
+\noindent
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}
+\begin{lstlisting}[language=Python,caption={Python function with absolute value},label={lst:python-abs-example}]
+def f(x):
+    a = x + 2
+    return 1 / abs(a)
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\centering
+\textbf{Mathematical representation}
+\[
+a=x+2,\qquad f(x)=\frac{1}{|a|},\quad x\ne -2.
+\]
+\[
+|a|=\begin{cases}
+-a, & a<0,\\
+a, & a\geq 0.
+\end{cases}
+\]
+\end{minipage}
+\par\medskip
+
+Figure~\ref{fig:python-abs-graph} shows \texttt{abs(a)} as a single operation.
+The internal view in Figure~\ref{fig:python-abs-internal} expands it into a
+sign test, negation, and value selection. For the test $a<0$, the true path
+selects $-a$ and the false path selects $a$. The selected value supplies the
+denominator; the remaining computation is unchanged.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_abs_computation_graph.png}}
+    \caption{Computation graph with absolute value}
+    \label{fig:python-abs-graph}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_abs_internal_graph.png}}
+    \caption{Internal absolute-value graph}
+    \label{fig:python-abs-internal}
+\end{figure}
+
+Multiple mathematical functions can be combined in the same graph.
+Listing~\ref{lst:python-abs-sqrt-example} combines absolute value and square
+root, with their results joined by an addition.
+
+\noindent
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}
+\begin{lstlisting}[language=Python,caption={Absolute value and square root},label={lst:python-abs-sqrt-example}]
+from math import sqrt
+
+def f(x):
+    a = x + 2
+    return 1 / abs(a) + sqrt(x)
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\centering
+\textbf{Mathematical representation}
+\[
+\begin{aligned}
+a &= x+2,\\
+f(x) &= \frac{1}{|x+2|}+\sqrt{x},\\
+x &\geq 0.
+\end{aligned}
+\]
+\end{minipage}
+\par\medskip
+
+The readable graph in Figure~\ref{fig:python-abs-sqrt-graph} retains one
+node per mathematical operation. Figure~\ref{fig:python-abs-sqrt-internal}
+expands the internal absolute-value selection and square-root checks.
+Negative square-root arguments cause a domain error. At $x=0$, the square
+root is defined and equals zero, but its derivative is not finite; this
+is a derivative limitation rather than a function-domain error.
+For $x\geq0$, the denominator $|x+2|$ is strictly positive.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_abs_sqrt_computation_graph.png}}
+    \caption{Computation graph with absolute value and square root}
+    \label{fig:python-abs-sqrt-graph}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_abs_sqrt_internal_graph.png}}
+    \caption{Internal absolute-value and square-root graph}
+    \label{fig:python-abs-sqrt-internal}
+\end{figure}
+\subsubsection{Execute Nominal Path}
+\label{subsubsec:Execute Nominal Path}
+
+After construction of the computation graph, the user provides the nominal
+input values $m$ and selects \textit{Execute Nominal Path}. The system
+executes the supported Python simulation at these values, evaluates its
+operations and branch conditions, and records the path actually taken.
+The recorded execution is then mapped onto the existing computation graph.
+Executed nodes and dependencies are highlighted in green, and the computed
+nominal values are displayed alongside the operations. Alternative branches
+remain visible to show the program structure, but they are not evaluated
+as part of the nominal execution.
+
+Figure~\ref{fig:python-abs-sqrt-nominal-path} shows the nominal execution of
+Listing~\ref{lst:python-abs-sqrt-example} for $x=2$. The assignment gives
+$a=x+2=4$, so the condition $a<0$ is false and the absolute-value selection
+returns $a=4$. The reciprocal is therefore $1/|a|=0.25$. The square-root
+check $x\leq0$ is also false, so the positive branch computes
+$\sqrt{2}\approx1.41421$. The two results are added to obtain
+\[
+    f(2)=\frac{1}{|2+2|}+\sqrt{2}\approx1.66421.
+\]
+The negative absolute-value branch, the zero square-root branch, and the
+domain-error route are not taken for this input.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_abs_sqrt_nominal_path.png}}
+    \caption{Nominal execution path for $x=2$ in the internal absolute-value and square-root graph. Green nodes and arrows identify the evaluated operations and selected dependencies.}
+    \label{fig:python-abs-sqrt-nominal-path}
+\end{figure}
+
+This action describes the execution at the selected nominal input only.
+It does not establish differentiability or safety throughout a surrounding
+input region. Potential critical operations and their boundaries are
+identified in the next stage, followed by trust-region verification.
+
+
+
+\FloatBarrier
+\subsection{Identify Critical Operations}
+\label{subsec:Identify Critical Operations}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\caption{Complete registry of potential critical operations and symbolic rules.}
+\label{tab:critical-operation-registry}\\
+\toprule
+\textbf{Operation} & \textbf{Type} & \textbf{Boundary rule} & \textbf{Boundary function(s) $b_i$} & \textbf{Validity condition $V_i$} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\tablename~\thetable{} (continued)}\\
+\toprule
+\textbf{Operation} & \textbf{Type} & \textbf{Boundary rule} & \textbf{Boundary function(s) $b_i$} & \textbf{Validity condition $V_i$} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{/} & Domain & \path{denominator_zero} & $b$ & $0\notin b(X)$ \\[3pt]
+\texttt{//} & Domain / Discontinuous & \path{floor_division} & $b$; $a-kb$, $k\in\mathbb{Z}$ & $0\notin b(X)$ and $\lfloor a(X)/b(X)\rfloor$ is constant. \\[3pt]
+\texttt{\%} & Domain / Discontinuous & \path{remainder} & $b$; $a-kb$, $k\in\mathbb{Z}$ & $0\notin b(X)$ and $\lfloor a(X)/b(X)\rfloor$ is constant. \\[3pt]
+\texttt{sqrt} & Domain & \path{argument_zero} & $a$ & $\inf a(X)\geq0$ \\[3pt]
+\texttt{log} & Domain & \path{logarithm} & $a$ & $\inf a(X)>0$ \\[3pt]
+\texttt{log10} & Domain & \path{argument_zero} & $a$ & $\inf a(X)>0$ \\[3pt]
+\texttt{abs} & Nonsmooth & \path{argument_zero} & $a$ & $0\notin a(X)$ \\[3pt]
+\texttt{fabs} & Nonsmooth & \path{argument_zero} & $a$ & $0\notin a(X)$ \\[3pt]
+\texttt{relu} & Nonsmooth & \path{argument_zero} & $a$ & $0\notin a(X)$ \\[3pt]
+\texttt{min} & Nonsmooth & \path{operand_ties} & $a-b$ & $0\notin(a(X)-b(X))$ \\[3pt]
+\texttt{max} & Nonsmooth & \path{operand_ties} & $a-b$ & $0\notin(a(X)-b(X))$ \\[3pt]
+\texttt{**} & Domain & \path{power} & $a$ & $\inf a(X)>0$ (sufficient real-domain condition). \\[3pt]
+\texttt{pow} & Domain & \path{power} & $a$ & $\inf a(X)>0$ (sufficient real-domain condition). \\[3pt]
+\texttt{asin} & Domain & \path{unit_interval} & $a-1$; $a+1$ & $a(X)\subseteq[-1,1]$ \\[3pt]
+\texttt{acos} & Domain & \path{unit_interval} & $a-1$; $a+1$ & $a(X)\subseteq[-1,1]$ \\[3pt]
+\texttt{tan} & Domain & \path{tangent_poles} & $a-(\pi/2+k\pi)$, $k\in\mathbb{Z}$ & $a(X)$ contains no $\pi/2+k\pi$, $k\in\mathbb{Z}$. \\[3pt]
+\texttt{floor} & Discontinuous & \path{integer_crossing} & $a-k$, $k\in\mathbb{Z}$ & $\operatorname{floor}(a(X))$ is constant. \\[3pt]
+\texttt{trunc} & Discontinuous & \path{trunc_integer_crossing} & $a-k$, $k\in\mathbb{Z}\setminus\{0\}$ & $\operatorname{trunc}(a(X))$ is constant. \\[3pt]
+\texttt{ceil} & Discontinuous & \path{integer_crossing} & $a-k$, $k\in\mathbb{Z}$ & $\operatorname{ceil}(a(X))$ is constant. \\[3pt]
+\texttt{<} & Branch & \path{operand_ties} & $a-b$ & $\operatorname{sgn}(a(X)-b(X))$\newline $=\operatorname{sgn}(a(m)-b(m))$ \\[3pt]
+\texttt{<=} & Branch & \path{operand_ties} & $a-b$ & $\operatorname{sgn}(a(X)-b(X))$\newline $=\operatorname{sgn}(a(m)-b(m))$ \\[3pt]
+\texttt{>} & Branch & \path{operand_ties} & $a-b$ & $\operatorname{sgn}(a(X)-b(X))$\newline $=\operatorname{sgn}(a(m)-b(m))$ \\[3pt]
+\texttt{>=} & Branch & \path{operand_ties} & $a-b$ & $\operatorname{sgn}(a(X)-b(X))$\newline $=\operatorname{sgn}(a(m)-b(m))$ \\[3pt]
+\texttt{==} & Branch & \path{operand_ties} & $a-b$ & $\operatorname{sgn}(a(X)-b(X))$\newline $=\operatorname{sgn}(a(m)-b(m))$ \\[3pt]
+\texttt{!=} & Branch & \path{operand_ties} & $a-b$ & $\operatorname{sgn}(a(X)-b(X))$\newline $=\operatorname{sgn}(a(m)-b(m))$ \\[3pt]
+\end{longtable}
+}
+
+In Table~\ref{tab:critical-operation-registry}, $a,b$ are operands,
+$X$ is an input box, and $m$ is the nominal point.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{\subfix{../figures/python_abs_sqrt_critical_operations.png}}
+    \caption{Potential critical operations highlighted in orange for $x=2$.}
+    \label{fig:python-abs-sqrt-critical-operations}
+\end{figure}
+
+For $f(x)=1/|x+2|+\sqrt{x}$, with $a=x+2$, the three orange nodes in
+Figure~\ref{fig:python-abs-sqrt-critical-operations} are potentially critical:
+\begin{itemize}[nosep]
+    \item \texttt{abs(a)} has a kink at $a=0$, corresponding to $x=-2$.
+    \item \texttt{1 / abs(a)} is undefined when $|a|=0$, also at $x=-2$.
+    \item \texttt{sqrt(x)} has no finite derivative at $x=0$ and is undefined over the reals for $x<0$.
+\end{itemize}
+At the nominal input $x=2$, all three operations are locally differentiable.
+Orange therefore indicates potential criticality, not a failure at the
+current input. These are operation-level boundaries; $x=-2$ is outside
+the real domain of the complete expression because of the square root.
+
+\subsubsection{Apply Interval Newton Method}
+\label{subsubsec:boundary_interval_newton}
+
+The main boundary-search task is to enclose the zeros of every equation
+extracted from critical operations and branch comparisons. The implemented
+\emph{generalized interval Newton framework} combines interval contraction,
+exclusion tests and subdivision. Here ``generalized'' names this shared
+software framework; it does not mean that one square-matrix inverse formula
+can solve every problem. The same button additionally searches program
+output zeros as a separate simultaneous-equation problem. An interval is
+a range of possible values; a box is one interval for each input. Shrinking
+a box is called \emph{contraction}. Splitting it into two smaller boxes is
+called \emph{subdivision}. The interval Newton and Krawczyk tests follow
+standard verified numerical analysis~\cite[Chapter~8]{moore2009}.
+Neumaier gives the corresponding nonlinear existence, iteration and
+parameter-dependent theory~\cite[Sections~5.1--5.6]{neumaier1990}.
+Kubica describes componentwise operators and branch-and-prune for solution
+sets~\cite[Sections~2--3]{kubica2011}; his later published solver study
+develops this framework further~\cite{kubica2015}. These sources support
+the numerical methods; extracting equations from Python graphs and the
+application's dispatch policy are implementation choices.
+
+Algorithm~\ref{alg:apply-interval-newton} summarises the implemented button
+action. The local operators and their proof conditions are detailed in the
+steps below~\cite{moore2009,neumaier1990,kubica2011}.
+
+\begin{algorithm}[p]
+\caption{Apply Interval Newton Method}
+\label{alg:apply-interval-newton}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Recorded graph $G$, critical/branch records, domain $D$, derivative method $d$
+\Require Tolerance $\tau$, local iteration limit $L$, subdivision cap $S$, total time $T$
+\Ensure Boundary enclosures $\mathcal B$, verified output roots/patches $\mathcal R$, unresolved sets $\mathcal U_b,\mathcal U_f$
+\State $\mathcal B,\mathcal R,\mathcal U_b,\mathcal U_f\gets\varnothing$
+\For{phase $\in\{\text{boundaries},\text{output roots}\}$}
+  \State Start a supervised phase with time allowance $T/2$; $s\gets0$
+  \If{phase is boundaries}
+    \State Extract one task $H=g_i=0$ for each recorded boundary
+  \Else
+    \State Extract one simultaneous task $H=F=(f_1,\ldots,f_q)^T=0$
+  \EndIf
+  \State Retain $D$ as unresolved for failed or interrupted extraction
+  \For{each task $H$}
+    \State $Q\gets[D]$ \Comment{Independent queue for this task}
+    \While{$Q\ne\varnothing$ and the phase time remains}
+      \State Take the next box $X$ from $Q$
+      \If{a required equation's interval value excludes zero}
+        \State Record exclusion of $X$ for this task; \textbf{continue}
+      \EndIf
+      \State Use backend $d$ for local derivatives on the joint box $X$
+      \If{phase is boundaries}
+        \State Apply up to $L$ componentwise Newton sweeps to $g_i$ on $X$
+      \Else
+        \State Check the represented domain, smoothness and nominal execution path
+        \State Apply matrix Newton if $q=n$; select a square block/subsystem otherwise
+        \State Retain interval parameters if $q<n$; verify all equations if $q>n$
+        \State If verified inversion fails, try the preconditioned Krawczyk operator
+      \EndIf
+      \State Let $Y$ be the contracted box; retain the local history and proof status
+      \If{exclusion was proved}
+        \State Record no root of this task in $X$
+      \ElsIf{phase is output roots and a full task certificate was proved}
+        \State Store $Y$ and its certificate in $\mathcal R$
+      \ElsIf{phase is boundaries and regular coverage is accepted}
+        \State Store $Y$ in $\mathcal B$ with its boundary equation
+      \ElsIf{no split coordinate exists, or $s=S$, or the eligible width is $\le\tau$}
+        \State Store $Y$ as unresolved in the corresponding $\mathcal U$
+      \Else
+        \State Bisect the widest eligible coordinate; queue both children; $s\gets s+1$
+      \EndIf
+    \EndWhile
+    \State Retain every unfinished active or queued box as unresolved
+  \EndFor
+  \State Retain $D$ for tasks not reached before the deadline
+  \State On worker failure, discard unreturned progress and retain $D$ as unresolved
+\EndFor
+\State Display final matrices, iteration tables, certificates and stopping reasons
+\State \Return $\mathcal B,\mathcal R,\mathcal U_b,\mathcal U_f$
+\end{algorithmic}
+\end{algorithm}
+
+Boundary tasks are combined by union. Accepted boundary coverage follows
+the domain, regularity and nominal-point refinement tests in Steps~1 and~3; it is not an
+existence certificate. A local failure goes to subdivision or unresolved
+status, not to exclusion. Eligible split coordinates are those occurring
+in a boundary equation, or all inputs for an output task. Local square
+iterations stop at certified target width, stagnation or $L$; a valid
+certificate survives a wider final box. Candidate formation and trust-region
+verification are subsequent actions, outside this algorithm.
+
+\paragraph{Step 1: Read the domain and extract the equations.}
+For $n$ inputs, write the domain and a current search box as column matrices:
+\[
+ D=\begin{bmatrix}[\underline d_1,\overline d_1]\\\vdots\\
+ \left[\underline d_n,\overline d_n\right]\end{bmatrix},\qquad
+ X=\begin{bmatrix}X_1\\\vdots\\X_n\end{bmatrix}\subseteq D.
+\]
+Initially $X=D$. All inputs remain interval-valued; the other inputs are
+not fixed at their nominal values. The recorded computation graph supplies:
+\begin{itemize}
+ \item Each critical or branch equation $g_i(x)=0$, such as a division
+ denominator equal to zero or the difference of two compared expressions.
+ Search these boundaries \emph{separately}. For $1/x+1/(x-1)$, search both
+ $x=0$ and $x-1=0$; they need not hold together.
+ \item The output equations
+ $F(x)=(f_1(x),\ldots,f_q(x))^T=0$. These must \emph{all} hold at the
+ same input. An output zero is not automatically an unsafe input.
+\end{itemize}
+Expressions and constants come from the executed graph. Unsupported
+expressions remain unresolved. Output-root certificates apply to the
+recorded execution path, including its recorded loop iterations; the
+solver checks definedness, smoothness and path agreement before acceptance.
+For a rational boundary $g=a/b$, the search can use $a=0$, but retaining
+regular coverage also requires proving that the original $g$ is defined.
+
+\paragraph{The generalized boundary problem.}
+Collect the extracted equations as a vector, but define the required set
+using ``at least one boundary is zero'' rather than ``all are zero'':
+\begin{align*}
+ G(x)&=(g_1(x),\ldots,g_m(x))^T,\\
+ Z_i&=\{x\in D:g_i(x)=0\text{ and }g_i\text{ is defined at }x\},\\
+ Z_{\partial}&=\bigcup_{i=1}^{m}Z_i
+ =\{x\in D:\text{at least one defined }g_i(x)=0\}.
+\end{align*}
+For example, division by $a(x)$ contributes $g_i=a$, while a comparison
+$a(x)\ge b(x)$ contributes $g_i=a-b$. The equality marks a possible
+switching boundary, irrespective of which comparison side the nominal
+execution takes. Domain inequalities, such as positivity for a logarithm,
+are checked separately in the later verification step.
+
+For each equation, use a root-preserving contractor $C_i$: a rule that
+shrinks $X$ without removing any zero of that equation,
+\[
+ Z_i\cap X\subseteq C_i(X)\subseteq X.
+\]
+The componentwise Newton update in Step~3 is the implemented boundary
+contractor. Apply it separately to every $g_i$ and combine the retained
+boxes by union. Do not apply $C_1,C_2,\ldots,C_m$ successively to the same
+box as though all boundaries had to vanish together. In particular,
+$G(x)=(x,x-1)^T=0$ has no common root, but its boundary union is $\{0,1\}$.
+
+For each $g_i$, return a list $\mathcal B_i$ of accepted conservative
+enclosures and a list $\mathcal U_i$ of unresolved boxes. The required
+containment is
+\[
+ Z_{\partial}\subseteq\bigcup_{i=1}^{m}
+ \left(\bigcup_{B\in\mathcal B_i}B\;\cup\!
+       \bigcup_{U\in\mathcal U_i}U\right).
+\]
+This guarantee is for the equations successfully extracted from the
+recorded execution. Unvisited branches, unrecorded loop iterations,
+extraction failures and incompletely enumerated boundary families cannot
+be declared covered. Such failures make the search incomplete. A full-domain
+unresolved return on worker timeout is a conservative fallback. A retained
+box is an outer enclosure of possible zeros; it need not contain a zero,
+and not every point inside it is a zero.
+
+\paragraph{Step 2: Calculate interval values and derivatives.}
+For the current box, calculate
+\[
+ c_j=\frac{\underline x_j+\overline x_j}{2},\qquad
+ c=\operatorname{mid}(X),\qquad
+ J_{ij}(X)=\left[\frac{\partial f_i}{\partial x_j}\right](X).
+\]
+The notation $[f](X)$ means an interval containing every value of $f$ on
+$X$. For a boundary, $0\notin[g_i](X)$ excludes that boundary only.
+For a simultaneous system, $0\notin[f_i](X)$ for any component excludes
+a common root. Other boundary equations still require their own searches. Otherwise try the appropriate operator in
+Table~\ref{tab:newton-method-selection}. The selected derivative backend
+is symbolic differentiation, forward interval AD, or reverse interval AD.
+Arithmetic and displayed endpoints are rounded outwards so that retained
+intervals contain the exact calculated values.
+
+\begin{table}[htbp]
+ \centering\footnotesize
+ \renewcommand{\arraystretch}{1.16}
+ \setlength{\tabcolsep}{3pt}
+ \caption{Local operators in the generalized framework: individual boundaries and the separate simultaneous-root search.}
+ \label{tab:newton-method-selection}
+ \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}
+ >{\raggedright\arraybackslash}p{0.24\linewidth}
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+ \toprule
+ Condition & Selected method & Permissible conclusion & References \\
+ \midrule
+ One boundary $g=0$ & Componentwise interval Newton &
+ Conservative zero-set enclosure or exclusion; the boundary routine does
+ not issue an existence certificate. & \cite{moore2009,kubica2011} \\
+ Square system $q=n$ & Matrix interval Newton &
+ Exclusion, or a unique root when interval regularity and Newton inclusion
+ (or an exact root test) are proved. & \cite{moore2009,hansenGreenberg1983,neumaier1990} \\
+ Underdetermined system $q<n$ & Selected square-block interval Newton;
+ $n-q$ interval parameters &
+ Verified solution patch if the selected block is regular and its Newton
+ image is included uniformly for all parameters. & \cite{kubica2011,kubica2015,neumaier1990} \\
+ Overdetermined system $q>n$ & Selected square subsystem with exact
+ full-system compatibility checks$^{*}$ &
+ Common root only after regular subsystem verification plus exact identities
+ for extra equations, or an exact common-point root test. &
+ \cite{moore2009,neumaier1990,duff2022} \\
+ Square inverse enclosure unavailable & Preconditioned Krawczyk operator &
+ Root-preserving contraction or exclusion; unique root if
+ $K(X)\subseteq X$ and $\|I-CJ(X)\|_\infty<1$. &
+ \cite{moore2009,neumaier1990} \\
+ Local tests inconclusive & Interval subdivision / branch-and-prune &
+ Retry local tests on child boxes; retain unfinished boxes as unresolved
+ when a stopping limit is reached. & \cite{kubica2011,kubica2015} \\
+ \bottomrule
+ \end{tabularx}
+ \par\smallskip
+ \begin{minipage}{\linewidth}\footnotesize
+ $^{*}$The overdetermined row is this implementation's conservative
+ adaptation of square-system verification. Duff et al. discuss the need
+ for additional information to certify roots of an overdetermined polynomial
+ system from a square subsystem; their algebraic certification algorithms
+ are not the algorithms implemented here.
+ \end{minipage}
+\end{table}
+
+\paragraph{Step 3: Contract each boundary separately.}
+For one boundary $g=0$, calculate its interval gradient
+$G_j=[\partial g/\partial x_j](X)$. For every coordinate satisfying
+$0\notin G_j$, calculate
+\begin{align}
+ R_j^{\rm mv}&=[g](c)+\sum_{\ell\ne j}G_\ell(X_\ell-c_\ell),
+ \label{eq:boundary-newton-residual}\\
+ R_j&=R_j^{\rm mv}\cap[g](X_1,\ldots,\{c_j\},\ldots,X_n),\\
+ N_j&=c_j-R_j/G_j,\qquad X_j^+=X_j\cap N_j.
+ \label{eq:boundary-coordinate-newton}
+\end{align}
+In one input this reduces to $N=c-[g](c)/[g'](X)$.
+Process coordinates in input order, using earlier contractions in later
+residuals. Keep $c$ and $G$ fixed within a sweep; recompute them for the
+next sweep. Skip division when $0\in G_j$. An empty intersection excludes
+the boundary; an invalid calculation remains unresolved. Componentwise
+contraction and subdivision are established tools for enclosing solution
+sets~\cite{kubica2011}.
+
+A smooth retained box with at least one nonzero gradient component is
+stored as conservative boundary coverage. It is not labelled as a verified
+isolated root: the routine does not prove that a zero exists inside it.
+If such a box still contains the nominal input, but point evaluation proves
+the nominal input is off the boundary, subdivide to refine this coverage.
+An identically zero boundary is non-isolated and remains unresolved.
+
+\paragraph{Step 4: Additional simultaneous-root search.}
+The following routes solve the program output equations simultaneously.
+They do not replace the separate searches needed for the boundary union.
+The operator depends on the number of equations $q$ and inputs $n$.
+\begin{enumerate}
+ \item \textbf{Square system, $q=n$.} Find a verified inverse enclosure $V$:
+ every matrix $A\in J(X)$ must be nonsingular and have $A^{-1}\in V$.
+ Then calculate
+ \begin{equation}
+ N(X)=c-V[F](c),\qquad X^+=X\cap N(X).
+ \label{eq:implemented-matrix-newton}
+ \end{equation}
+ The implementation uses interval reciprocals in one dimension, the
+ determinant--adjugate formula in two dimensions, and verified interval
+ elimination in larger dimensions. A numerical midpoint inverse alone
+ is insufficient. If $N(X)\subseteq X$ with the verified regular
+ Jacobian, a unique root is proved. An exactly evaluated point root
+ together with this regularity is another accepted certificate.
+
+ \item \textbf{Fewer equations, $q<n$.} Select $q$ dependent input
+ coordinates $Y$ and retain the other coordinates as interval parameters
+ $P$. The implementation prefers Jacobian columns with fewer
+ zero-containing entries, then smaller interval widths, and chooses
+ independent columns using exact midpoint elimination. Set
+ \[
+ J_Y=\left[\frac{\partial F}{\partial Y}\right](Y,P),\qquad
+ N_Y=c_Y-V_Y[F](c_Y,P),\qquad Y^+=Y\cap N_Y.
+ \]
+ Here $V_Y$ is a verified inverse enclosure for $J_Y$ and
+ $c_Y=\operatorname{mid}(Y)$. Regularity and $N_Y\subseteq Y$ uniformly
+ over $P$ prove one dependent-variable root for each fixed $p\in P$.
+ Report a \texttt{VERIFIED\_PATCH}; the entire box is not a set of zeros
+ and there is no unique full input vector~\cite{kubica2011,kubica2015}.
+
+ \item \textbf{More equations, $q>n$.} Choose $n$ independent equation
+ rows using the midpoint Jacobian and contract that square subsystem.
+ Keep every original equation in the exclusion and acceptance tests.
+ A common-root certificate requires regularity of the selected block
+ and either an exact common midpoint root, or subsystem inclusion plus
+ exact identities for every omitted equation:
+ \[
+ f_i(x)\equiv\sum_{s\in S}h_{is}(x)f_s(x).
+ \]
+ The implementation checks constant-coefficient identities symbolically
+ and, for polynomial expressions, can also use division with zero
+ remainder. A failed identity test leaves the result unresolved; it does
+ not prove inconsistency. Subsystem certification alone cannot establish
+ a root of the full system~\cite{duff2022}.
+\end{enumerate}
+Rectangular systems first receive a componentwise sweep of all equations.
+A failed rank test causes subdivision or an unresolved result.
+
+\paragraph{Step 5: Try Krawczyk when verified inversion fails.}
+This fallback belongs to the square/block simultaneous-root routines;
+the current individual-boundary routine skips zero-containing derivative
+division and uses subdivision instead. For a square system or selected
+square block, if a verified inverse
+enclosure is unavailable, try the point preconditioner
+$C=\operatorname{mid}(J)^{-1}$ and calculate
+\begin{align}
+ E&=I-CJ(X),\\
+ K(X)&=c-C[F](c)+E(X-c),\qquad X^+=X\cap K(X),
+ \label{eq:implemented-krawczyk}\\
+ \eta&=\max_i\sum_j\max(|\underline E_{ij}|,|\overline E_{ij}|).
+\end{align}
+An empty intersection excludes roots. The tests $K(X)\subseteq X$ and
+$\eta<1$ prove existence and uniqueness for the square problem
+\cite{moore2009,neumaier1990}. For a parameter patch, keep parameters
+interval-valued and require these tests uniformly. For an overdetermined
+system, full-system compatibility is still required. If midpoint inversion
+also fails, subdivide or retain the box as unresolved.
+
+\paragraph{Step 6: Repeat, subdivide, or stop.}
+Each phase starts with a queue containing $D$. Take the oldest box, apply
+the local tests, and record its iterations. Discard excluded boxes; store
+accepted boundary coverage or certified output roots/patches. For an
+undecided box, bisect the widest eligible coordinate at its midpoint and
+put both closed children at the end of the queue. Boundary searches split
+only coordinates appearing in that boundary; output searches consider all
+inputs. This is branch-and-prune: split the search domain and remove pieces
+proved to contain no roots~\cite{kubica2015}.
+\[
+ w(X)=\max_j(\overline x_j-\underline x_j),\qquad
+ \tau=10^{-8}\quad\text{by default}.
+\]
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.33\linewidth}X@{}}
+\toprule
+Condition & Action \\
+\midrule
+Empty value/Newton/Krawczyk test & Exclude the box. \\
+Certificate obtained & Retain it. The square solver can continue narrowing it. \\
+No contraction or local iteration limit & Retain a valid certificate; otherwise subdivide if permitted. \\
+Undecided box reaches width $\tau$ & Retain it as unresolved rather than subdividing. \\
+Subdivision or time limit & Retain unfinished boxes as unresolved. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Small width alone never proves root existence. Conversely, an accepted
+certificate or conservative boundary enclosure can be wider than $\tau$.
+For parameterized systems, free parameter intervals need not become narrow.
+
+The current UI defaults are $1000$ Newton iterations per local box,
+$10000$ subdivisions per phase, and $T=3600$ seconds for the whole button
+action. Each phase receives $T/2$ and its own subdivision cap. These values
+are adjustable. Workers enforce the deadlines, including preprocessing.
+If a worker times out without returning its results, the original phase
+domain is reported unresolved. No unreturned certificate is assumed.
+
+\paragraph{Step 7: Display the final interval matrices.}
+The UI first shows the retained and unresolved matrices, three per page:
+\[
+ X_{\rm final}=\begin{bmatrix}
+ [\underline x_1^{\rm final},\overline x_1^{\rm final}]\\
+ \vdots\\\left[\underline x_n^{\rm final},\overline x_n^{\rm final}\right]
+ \end{bmatrix}.
+\]
+For a selected box, the iteration table shows $X_k$, its midpoint, function
+values, derivative bounds, the Newton/Krawczyk image, and $X_{k+1}$.
+Substituted equations and the stopping reason explain the calculation.
+Excluded boxes show $X_{\rm final}=\varnothing$; subdivided parents are
+marked intermediate. Detailed search data load only when requested.
+
+For example, the system $F(x)=(x,x-1)^T$ cannot have a common root because
+$f_1-f_2=1$. The exact inconsistency test excludes it. In general, singular
+or inconclusive systems can remain unresolved: the algorithm does not
+promise a certificate for every nonlinear system. Forming candidate input
+intervals and verifying a trust region are the subsequent actions described
+in the next subsection.
+
+
+\subsubsection{Find Verified Input Interval}
+\label{subsubsec:verified_input_interval}
+
+After the boundary-root search, \emph{Form Candidate Input Intervals}
+leaves a positive margin around every completed critical or switching
+boundary enclosure. The subsequent \emph{Verify} module accepts only
+candidate boxes with defined outputs, C1 smoothness, and the nominal
+execution path. These two steps are calculated as follows.
+
+\paragraph{1. Retain the intervals on either side of a root enclosure.}
+For one input with domain $D=[D_{\min},D_{\max}]$, boundary enclosure
+$R=[\underline r,\overline r]\subseteq D$, and margin $\varepsilon>0$,
+the remaining pieces are
+\begin{equation}
+ \boxed{I^-=[D_{\min},\underline r-\varepsilon],\qquad
+ I^+=[\overline r+\varepsilon,D_{\max}].}
+ \label{eq:candidate-root-margin}
+\end{equation}
+Intersect both pieces with $D$ and discard an interval if its lower
+endpoint exceeds its upper endpoint. Candidate faces at exactly the
+margin are retained. For example,
+\[
+ D=[-2,2],\qquad R=[0,0],\qquad\varepsilon=0.1
+\]
+gives
+\[
+ \boxed{I^-=[-2,-0.1],\qquad I^+=[0.1,2].}
+\]
+For several root enclosures, apply the same exclusion successively to
+every remaining interval; do not keep only the outermost two pieces.
+
+\paragraph{2. Write the result as interval matrices for several inputs.}
+Let the domain and a boundary-enclosure box be
+\[
+ D=\begin{pmatrix}[d_{1,\min},d_{1,\max}]\\\vdots\\{}
+ [d_{n,\min},d_{n,\max}]\end{pmatrix},\qquad
+ R=\begin{pmatrix}[\underline r_1,\overline r_1]\\\vdots\\{}
+ [\underline r_n,\overline r_n]\end{pmatrix}.
+\]
+The coordinatewise form of Equation~\ref{eq:candidate-root-margin} is
+\[
+ I_i^-=[d_{i,\min},\underline r_i-\varepsilon],\qquad
+ I_i^+=[\overline r_i+\varepsilon,d_{i,\max}].
+\]
+Selecting one nonempty piece for every coordinate gives an interval
+column vector, for example
+\[
+ C=\begin{pmatrix}I_1^-\\I_2^+\end{pmatrix}
+ =\begin{pmatrix}
+ [d_{1,\min},\underline r_1-\varepsilon]\\{}
+ [\overline r_2+\varepsilon,d_{2,\max}]
+ \end{pmatrix}.
+\]
+This coordinatewise selection excludes the expanded projection in every
+coordinate and can be more conservative than necessary. The application's
+joint-box subtraction requires separation in at least one coordinate,
+preserving other coordinates whenever possible. For one boundary box,
+expand and clip it to $D$:
+\[
+ E=D\cap\prod_{i=1}^{n}
+ [\underline r_i-\varepsilon,\overline r_i+\varepsilon].
+\]
+To implement the subtraction, initialize a core $K=D$. In input order,
+emit the nonempty lower and upper slabs of $K$ on either side of the
+overlap with $E$, then restrict that coordinate of $K$ to the overlap
+before processing the next coordinate. Discard the final core. Retain
+faces at the selected margin. Repeat for every boundary box and every
+remaining candidate. This returns a union of interval matrices, without
+filling the excluded gaps between them.
+
+For the conditional-sine case,
+\[
+ D=\begin{pmatrix}[1.5,2.5]\\{}[0,1.5]\end{pmatrix},\quad
+ R=\begin{pmatrix}[1.5,2.5]\\{}[\sigma,1]\end{pmatrix},\quad
+ \varepsilon=0.05,
+\]
+where $\sigma$ is the stored lower boundary bound defined in
+Section~\ref{sec:case_componentwise_newton}. The expanded exclusion spans
+the entire $x$ domain, so separation in $p$ gives exactly
+\[
+ \boxed{C_1=\begin{pmatrix}[1.5,2.5]\\{}[0,\sigma-0.05]\end{pmatrix},\qquad
+ C_2=\begin{pmatrix}[1.5,2.5]\\{}[1+0.05,1.5]\end{pmatrix}.}
+\]
+Here $\sigma-0.05\approx0.548472144103956494$ and $1+0.05=1.05$.
+An empty $x$-side interval does not eliminate these boxes, because the
+joint subtraction separates them from the boundary in the $p$ coordinate.
+
+\paragraph{3. Verify and report the input region.}
+Require complete boundary coverage before automatic candidate formation.
+Incomplete extraction or search produces unresolved coverage and no
+automatic candidates. Reuse the stored root enclosures; do not rerun Newton
+in this step. Ordinary program-output zeros are not critical exclusions;
+an optional root-excluding selection, such as the worked selection in
+Section~\ref{sec:case_matrix_newton}, must be identified separately and
+verified in its own right.
+
+Independently replay each candidate $C_j$ using enclosing arithmetic.
+Accept it only if all three properties hold throughout the entire box:
+\[
+ \text{defined outputs},\qquad\text{C1 operations},\qquad
+ \text{nominal branch and loop execution}.
+\]
+The final verified trust region is
+\begin{equation}
+ \boxed{\mathcal V=\bigcup_{j:\,C_j\text{ passes Verify}}C_j.}
+ \label{eq:verified-candidate-union}
+\end{equation}
+For conditional sine only $C_1$ follows the nominal branch, so
+\[
+ \mathcal V=C_1=\begin{pmatrix}[1.5,2.5]\\{}[0,\sigma-0.05]\end{pmatrix}.
+\]
+Keep failed or unfinished checks with their reasons. Root enclosures are
+displayed outwards and verified input subboxes inwards. A margin-separated
+candidate becomes a verified region only after the whole-box checks succeed.
+
+\end{document}

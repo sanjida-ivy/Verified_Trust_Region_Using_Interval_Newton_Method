@@ -1,0 +1,148 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Mathematical Operation Coverage}
+% ------------------------------------------------------------
+
+The current validation suite contains arithmetic, nonlinear, piecewise, branch-dependent, and polynomial operations. Representative mathematical forms are listed in Table~\ref{tab:math_unit_validation}.
+
+\begin{table}[htbp]
+\centering
+\caption{Overview of mathematical operations in the unit-validation suite, including representative expressions and key conditions for interval-based analysis.}
+\label{tab:math_unit_validation}
+
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\scriptsize \setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{ @{} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}p{0.09\textwidth} >{\raggedright\arraybackslash}X @{} }
+
+\toprule
+\textbf{Operation} &
+\textbf{Representative expression} &
+\textbf{Critical?} &
+\textbf{Mathematical consideration for Interval Newton} \\
+\midrule
+
+Addition &
+$x_0+x_1$ &
+No &
+$X_0+X_1$ \\
+
+Subtraction &
+$x_0-x_1$ &
+No &
+$X_0-X_1$ \\
+
+Multiplication &
+$x_0x_1$ &
+No &
+$X_0X_1,\ \operatorname{sign}(X_i)$ \\
+
+Division &
+$\dfrac{x_0}{x_1}$ &
+Yes &
+$0\notin X_1$ \\
+
+Reciprocal &
+$\dfrac{1}{x}$ &
+Yes &
+$0\notin X$ \\
+
+Reciprocal product &
+$\dfrac{1}{x_0x_1}$ &
+Yes &
+$0\notin X_0X_1$ \\
+
+Rational power &
+$x^{p/q}$ &
+Yes &
+$X\subseteq\operatorname{dom}\!\left(x^{p/q}\right)$ \\
+
+Square root &
+$\sqrt{x}$ &
+Yes &
+$X\subseteq[0,\infty)$ \\
+
+Logarithm &
+$\log(x)$ &
+Yes &
+$X\subset(0,\infty)$ \\
+
+Absolute value &
+$|x|$ &
+Yes &
+$X\subset(-\infty,0)$ or $X\subset(0,\infty)$;
+if $0\in X$, subdivide at $x=0$ \\
+
+Sine &
+$\sin(x)$ &
+No &
+$\sin(X),\ \cos(X)$ \\
+
+Cosine &
+$\cos(x)$ &
+No &
+$\cos(X),\ -\sin(X)$ \\
+
+Exponential &
+$e^x$ &
+No &
+$e^X,\ e^X>0$ \\
+
+ReLU &
+$\displaystyle
+\operatorname{ReLU}(x)=
+\begin{cases}
+0, & x\le0,\\
+x, & x>0
+\end{cases}$ &
+Yes &
+$0\notin X$ for fixed branch \\
+
+Minimum &
+\[
+\min(x_0,x_1)=
+\begin{cases}
+x_0, & x_0 \le x_1,\\
+x_1, & x_1 < x_0.
+\end{cases}
+\] &
+Yes &
+$X_0\cap X_1=\varnothing$ for fixed active argument \\
+
+Maximum &
+\[
+\max(x_0,x_1)=
+\begin{cases}
+x_0, & x_0 \ge x_1,\\
+x_1, & x_1 > x_0.
+\end{cases}
+\] &
+Yes &
+$X_0\cap X_1=\varnothing$ for fixed active argument \\
+
+Branch predicate &
+$\displaystyle
+h(x,T)=x-T,\quad
+\begin{cases}
+h>0, & x>T,\\
+h=0, & x=T,\\
+h<0, & x<T
+\end{cases}$ &
+Yes &
+$0\notin H(X,T)$ for branch preservation \\
+
+Polynomial &
+$\displaystyle P(x)=\sum_i c_i x^{\,n-i}$ &
+No &
+$P(X),\ P'(X)$ \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These cases provide operation coverage before larger programs are considered. Smooth operations such as addition and subtraction mainly check numerical and graph consistency, whereas division, reciprocal, logarithm, rational power, ReLU, minimum, maximum, and explicit branch predicates additionally test safety boundaries.
+
+% ------------------------------------------------------------
+\end{document}

@@ -1,0 +1,168 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Operator Conversion Testing}
+\label{sec:operator_conversion_testing}
+
+The objective of operator conversion testing is to verify the
+\emph{structural correctness} of the Python-to-computation-graph
+transformation. For each operation executed on the selected input path, the
+generated graph is checked for the correct operator type, ordered operands,
+producer dependencies, operator-specific parameters, and arity. In addition,
+every executed source operation must have a corresponding graph
+representation, and every emitted graph node must have a valid source or
+generated-support correspondence. This follows the principle of translation
+validation, where a transformed representation is checked against its source
+representation \cite{Pnueli1998TranslationValidation,
+Necula2000TranslationValidation,Tristan2011ValueGraph}. Numerical equivalence
+is evaluated separately by differential testing, while control-flow
+equivalence is addressed by branch and execution-path testing.
+
+
+% ============================================================
+% Algorithm
+% ============================================================
+
+\begin{algorithm}[tbp]
+\caption{Structural Operator-Conversion Validation}
+\label{alg:operator_conversion}
+\begin{algorithmic}[1]
+
+\Require Python function $f$, input set $X$
+\Ensure PASS or FAIL with structural mismatch diagnostics
+
+\ForAll{$x \in X$}
+    \State Execute/instrument $f(x)$ to identify executed source operations
+           and their dependencies
+    \State Generate computation graph $G_x$
+
+    \ForAll{executed source operations $s$}
+        \State Locate the corresponding graph node $v \in G_x$
+        \If{no corresponding node exists}
+            \State Record a missing-operation mismatch
+        \Else
+            \State Check operator type
+            \State Check ordered operands and producer dependencies
+            \State Check operator-specific parameters and arity
+        \EndIf
+    \EndFor
+
+    \ForAll{emitted graph nodes $v \in G_x$}
+        \State Verify a valid source or generated-support correspondence
+    \EndFor
+\EndFor
+
+\If{no structural mismatches were recorded}
+    \State \Return PASS
+\Else
+    \State \Return FAIL with structural mismatch diagnostics
+\EndIf
+
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:operator_conversion} validates the graph structure produced
+for each tested execution. The principal criteria are summarized below.
+
+
+% ============================================================
+% Validation Criteria
+% ============================================================
+
+\paragraph{Validation Criteria.}
+
+Consider the following example:
+
+\begin{lstlisting}[language=Python]
+def example(x, y):
+    z = x + y
+    p = z ** 2
+    return p * y
+\end{lstlisting}
+
+For $x=2$ and $y=3$, the expected structural dependency is
+
+\[
+x,y
+\longrightarrow \texttt{add}
+\longrightarrow \texttt{pow}(\cdot,2)
+\longrightarrow \texttt{mul}(\cdot,y).
+\]
+
+The validation does not use the final numerical result as its correctness
+criterion. Instead, it checks the graph structure shown in
+Table~\ref{tab:operator_conversion_criteria}.
+
+\begin{table}[htbp]
+\centering
+\caption{Structural validation criteria for operator conversion.}
+\label{tab:operator_conversion_criteria}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash\bfseries}p{3.2cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+Criterion & Structural Check \\
+\midrule
+
+Operator type &
+Python operations are converted to the correct graph operators
+(\texttt{add}, \texttt{pow}, and \texttt{mul}). \\
+
+Operand wiring &
+Each node receives its operands in the correct order from the correct
+producer nodes. \\
+
+Source dependency &
+The graph preserves the dependency
+$z \rightarrow p \rightarrow \text{return value}$. \\
+
+Operator parameters &
+The \texttt{pow} node stores the exponent $2$ correctly. \\
+
+Operator arity &
+Each emitted operator contains the expected number of inputs. \\
+
+Node coverage &
+Every emitted graph node has a valid source or generated-support
+correspondence. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% ============================================================
+% Fault Detection
+% ============================================================
+
+\paragraph{Fault-Detection Evidence.}
+
+Fault-injection tests verify that the structural checks do not depend on
+numerical coincidence. For example, replacing \texttt{add} with \texttt{mul}
+at $x=y=2$ produces the same value, but is rejected because the operator type
+is incorrect. Similarly, changing the exponent from $2$ to $4$ at $x=1$ is
+rejected by the parameter check even though both expressions evaluate to the
+same value. Additional tests detect incorrect operand wiring, source
+dependencies, missing operations, unsupported lowerings, and incomplete node
+coverage.
+
+
+% ============================================================
+% Result and Limitation
+% ============================================================
+
+\paragraph{Result and Limitation.}
+
+The structural validation suite comprises $24$ operator-structure tests and
+$13$ validator/infrastructure tests, for a total of $37$ automated tests.
+Fault-injection tests are considered successful when the validator correctly
+rejects the deliberately corrupted graph. A \textsc{PASS} establishes
+structural correctness for the graph nodes emitted on the tested execution
+paths; it does not prove correctness for all possible inputs or unexecuted
+paths. Numerical equivalence, domain-boundary behaviour, and control-flow
+equivalence are evaluated separately in their corresponding validation
+sections.
+\end{document}

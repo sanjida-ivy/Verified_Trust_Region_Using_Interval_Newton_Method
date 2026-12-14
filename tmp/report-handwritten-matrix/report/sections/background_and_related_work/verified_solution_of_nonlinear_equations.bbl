@@ -1,0 +1,39 @@
+\begin{thebibliography}{4}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Higham(2002)]{higham2002}
+Nicholas~J. Higham.
+\newblock \emph{Accuracy and Stability of Numerical Algorithms}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  USA, 2 edition, 2002.
+\newblock ISBN 978-0-89871-521-7.
+\newblock \doi{10.1137/1.9780898718027}.
+\newblock URL \url{https://doi.org/10.1137/1.9780898718027}.
+
+\bibitem[Kelley(2003)]{kelley2003}
+C.~T. Kelley.
+\newblock \emph{Solving Nonlinear Equations with Newton's Method}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2003.
+\newblock ISBN 978-0-89871-561-5.
+\newblock \doi{10.1137/1.9780898718256}.
+
+\bibitem[Nocedal and Wright(2006)]{nocedal2006}
+J.~Nocedal and S.~J. Wright.
+\newblock \emph{Numerical Optimization}.
+\newblock Springer, New York, 2 edition, 2006.
+\newblock ISBN 978-0-387-30303-1.
+\newblock \doi{10.1007/978-0-387-40065-5}.
+
+\bibitem[Rump(2010)]{rump2010}
+Siegfried~M. Rump.
+\newblock Verification methods: Rigorous results using floating-point
+  arithmetic.
+\newblock \emph{Acta Numerica}, 19:\penalty0 287--449, 2010.
+\newblock \doi{10.1017/S096249291000005X}.
+
+\end{thebibliography}

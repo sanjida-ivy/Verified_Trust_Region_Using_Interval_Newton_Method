@@ -1,0 +1,40 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Existence, Uniqueness, and Exclusion Tests}
+\label{sec:interval_newton_tests}
+
+A principal advantage of the Interval Newton method is that the relation between
+\(N(X)\) and the original interval \(X\) provides rigorous information about
+possible roots~\cite{moore2009,neumaier1990}.
+If
+\begin{equation}
+    X\cap N(X)=\varnothing,
+    \label{eq:interval_newton_exclusion}
+\end{equation}
+then \(X\) contains no root of \(f(x)=0\), because every root in the original
+interval must also belong to the Interval Newton image
+\cite{moore2009,kearfott1996}.
+
+Under the standard differentiability and regularity assumptions of the Interval
+Newton theorem, an inclusion of the form
+\begin{equation}
+    N(X)\subseteq \operatorname{int}(X)
+    \label{eq:interval_newton_uniqueness}
+\end{equation}
+provides an existence-and-uniqueness certificate for a root in \(X\)
+\cite{moore2009,neumaier1990,kearfott1996}.
+Thus, Interval Newton can distinguish between intervals that contain no
+solution, intervals for which a unique solution is verified, and intervals for
+which the available enclosure is still inconclusive
+\cite{neumaier1990,kearfott1996}.
+
+These conclusions are stronger than the convergence of a classical Newton
+iteration, because they concern all points represented by the interval rather
+than only the computed sequence of point approximations
+\cite{rump2010,moore2009}.
+The method is therefore widely used as a verification operator in nonlinear
+root isolation and rigorous global-search algorithms
+\cite{kearfott1996,hansen2004}.
+\end{document}

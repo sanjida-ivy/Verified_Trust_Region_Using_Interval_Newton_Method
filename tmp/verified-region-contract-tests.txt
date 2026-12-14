@@ -1,0 +1,58 @@
+test_fallback_proves_square_and_parametric_inclusion (tests.test_verified_region_contract.KrawczykFallbackTests.test_fallback_proves_square_and_parametric_inclusion) ... ok
+test_krawczyk_exclusion_discards_only_root_free_box (tests.test_verified_region_contract.KrawczykFallbackTests.test_krawczyk_exclusion_discards_only_root_free_box) ... ok
+test_noncontractive_krawczyk_is_never_an_existence_certificate (tests.test_verified_region_contract.KrawczykFallbackTests.test_noncontractive_krawczyk_is_never_an_existence_certificate) ... FAIL
+test_disjoint_boundaries_are_enclosed_separately (tests.test_verified_region_contract.VerifiedRegionContractTests.test_disjoint_boundaries_are_enclosed_separately) ... ok
+test_empty_variable_range_and_loop_kink_fail_closed (tests.test_verified_region_contract.VerifiedRegionContractTests.test_empty_variable_range_and_loop_kink_fail_closed) ... ok
+test_fixed_range_and_while_traces_prove_c1_region (tests.test_verified_region_contract.VerifiedRegionContractTests.test_fixed_range_and_while_traces_prove_c1_region) ... ok
+test_independent_verification_does_not_trust_candidate_c1_flag (tests.test_verified_region_contract.VerifiedRegionContractTests.test_independent_verification_does_not_trust_candidate_c1_flag) ... ok
+test_nested_loop_constant_comparisons_and_break (tests.test_verified_region_contract.VerifiedRegionContractTests.test_nested_loop_constant_comparisons_and_break) ... ok
+test_output_zeros_require_explicit_selection (tests.test_verified_region_contract.VerifiedRegionContractTests.test_output_zeros_require_explicit_selection) ... ok
+test_positive_sqrt_has_all_three_independent_guarantees (tests.test_verified_region_contract.VerifiedRegionContractTests.test_positive_sqrt_has_all_three_independent_guarantees) ... ok
+test_safe_alternate_path_is_not_the_verified_nominal_region (tests.test_verified_region_contract.VerifiedRegionContractTests.test_safe_alternate_path_is_not_the_verified_nominal_region) ... ok
+test_smoothness_budget_retains_every_unfinished_piece (tests.test_verified_region_contract.VerifiedRegionContractTests.test_smoothness_budget_retains_every_unfinished_piece) ... ok
+test_sqrt_endpoint_is_safe_but_never_a_verified_region (tests.test_verified_region_contract.VerifiedRegionContractTests.test_sqrt_endpoint_is_safe_but_never_a_verified_region) ... ok
+test_truth_guards_are_strict_even_when_negated (tests.test_verified_region_contract.VerifiedRegionContractTests.test_truth_guards_are_strict_even_when_negated) ... ok
+test_abs_requires_zero_exclusion (tests.test_region_verification.RegionVerificationTests.test_abs_requires_zero_exclusion) ... ok
+test_affine_complete_box (tests.test_region_verification.RegionVerificationTests.test_affine_complete_box) ... ok
+test_comparison_endpoint_is_not_a_c1_certificate (tests.test_region_verification.RegionVerificationTests.test_comparison_endpoint_is_not_a_c1_certificate) ... ok
+test_coupled_cartesian_product_is_checked_jointly (tests.test_region_verification.RegionVerificationTests.test_coupled_cartesian_product_is_checked_jointly) ... ok
+test_fixed_finite_loops_are_c1_verified (tests.test_region_verification.RegionVerificationTests.test_fixed_finite_loops_are_c1_verified) ... ok
+test_integer_quotient_endpoints_are_rejected (tests.test_region_verification.RegionVerificationTests.test_integer_quotient_endpoints_are_rejected) ... ok
+test_inverse_trig_requires_open_domain (tests.test_region_verification.RegionVerificationTests.test_inverse_trig_requires_open_domain) ... ok
+test_log_and_division_require_valid_domain (tests.test_region_verification.RegionVerificationTests.test_log_and_division_require_valid_domain) ... ok
+test_nonlinear_hole_is_not_missed (tests.test_region_verification.RegionVerificationTests.test_nonlinear_hole_is_not_missed) ... ok
+test_scalar_truth_at_zero_is_not_c1 (tests.test_region_verification.RegionVerificationTests.test_scalar_truth_at_zero_is_not_c1) ... ok
+test_sqrt_requires_positive_argument_for_c1 (tests.test_region_verification.RegionVerificationTests.test_sqrt_requires_positive_argument_for_c1) ... ok
+test_unused_executed_operation_is_checked (tests.test_region_verification.RegionVerificationTests.test_unused_executed_operation_is_checked) ... ERROR
+
+======================================================================
+ERROR: test_unused_executed_operation_is_checked (tests.test_region_verification.RegionVerificationTests.test_unused_executed_operation_is_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_region_verification.py", line 42, in test_unused_executed_operation_is_checked
+    verify_execution_box(graph,{'x':(0,2)})
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\Apply_Interval_Newton_Method\verification.py", line 128, in verify_execution_box
+    return verify_execution(graph, None, None, graph['nominal_inputs'], candidate_box=box)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\Apply_Interval_Newton_Method\verification.py", line 78, in verify_execution
+    values[node_id] = evaluate_operation(operation, arguments)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\ExecutionTracing\runtime.py", line 351, in evaluate_operation
+    return a/values[1]
+           ~^~~~~~~~~~
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\ExecutionTracing\runtime.py", line 140, in __truediv__
+    raise VerificationFailure('Division denominator contains zero.')
+ExecutionTracing.runtime.VerificationFailure: Division denominator contains zero.
+
+======================================================================
+FAIL: test_noncontractive_krawczyk_is_never_an_existence_certificate (tests.test_verified_region_contract.KrawczykFallbackTests.test_noncontractive_krawczyk_is_never_an_existence_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\tests\test_verified_region_contract.py", line 175, in test_noncontractive_krawczyk_is_never_an_existence_certificate
+    self.assertFalse(result['root_verified'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.305s
+
+FAILED (failures=1, errors=1)

@@ -1,0 +1,46 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Input Domain and Safety Constraints}
+\label{sec:input_safety_constraints}
+
+The admissibility of a numerical program can be expressed through constraints
+on its inputs, outputs, and intermediate quantities
+\cite{jaulin2001,chabert2009}.
+Let \(c_j(x)\) denote a constrained numerical quantity and let \(S_j\) denote
+its admissible set.
+The corresponding requirement is
+\begin{equation}
+    c_j(x)\in S_j,
+    \qquad j=1,\ldots,q .
+    \label{eq:numerical_safety_constraint}
+\end{equation}
+Interval constraint methods represent such requirements over complete sets of
+possible inputs rather than individual sampled executions
+\cite{jaulin2001,chabert2009}.
+
+If \(C_j(X)\) is a valid enclosure of the range of \(c_j\) over an input box
+\(X\), then
+\begin{equation}
+    C_j(X)\subseteq S_j
+    \label{eq:verified_safety_constraint}
+\end{equation}
+is sufficient to establish
+\begin{equation}
+    c_j(x)\in S_j
+    \qquad \forall x\in X
+\end{equation}
+by the inclusion property of interval analysis
+\cite{moore2009,jaulin2001}.
+Interval-valued preconditions have likewise been used in numerical-program
+verification to determine input regions under which prescribed numerical
+postconditions are guaranteed~\cite{kramer2022}.
+
+Branch predicates and operation-domain restrictions can therefore be treated
+as boundaries on admissible intermediate quantities, alongside prescribed
+output constraints~\cite{jaulin2001,chabert2009}.
+This provides the background for analysing input neighborhoods in which both
+the numerical operations and the selected control-flow conditions remain
+admissible.
+\end{document}

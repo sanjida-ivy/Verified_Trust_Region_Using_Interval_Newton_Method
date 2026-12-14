@@ -1,0 +1,6 @@
+{
+  "sections/04_validation_and_case_studies.tex": "664edb6bcef0f3d4c8527be63f1b54ed36e6701e2977d7125de9e666bd8c8603",
+  "sections/case_studies/03_selected_square_block_interval_newton.tex": "9e33287fd5b72e0639864e03cac16713141a8bc7ff16f59e33fc76a662576d7c",
+  "sections/case_studies/04_preconditioned_krawczyk_fallback.tex": "42b6d6c59032c34e0953ad355c9c6ff3756944b1cef7379965bb21a5b1331831",
+  "sections/case_studies/05_loop_verified_trust_region.tex": "c38ae46707dfedcb970d8180dee8679062259a8d38526600f8667573ce63717d"
+}

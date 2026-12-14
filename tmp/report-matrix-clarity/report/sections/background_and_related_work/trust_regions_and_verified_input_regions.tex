@@ -1,0 +1,18 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Trust Regions and Verified Input Regions}
+\label{sec:trust_regions}
+
+The term \emph{trust region} has an established meaning in numerical
+optimization, where it denotes a neighborhood around the current iterate in
+which a local model of an objective function is considered sufficiently
+reliable for computing a trial step~\cite{conn2000,nocedal2006}.
+The use of the same term for a certified input neighborhood therefore requires
+a clear distinction from the classical optimization concept.
+
+\subfile{trust_regions_and_verified_input_regions/classical_trust_region_concept_in_optimization.tex}%
+\subfile{trust_regions_and_verified_input_regions/definition_of_a_verified_trust_region.tex}%
+\subfile{trust_regions_and_verified_input_regions/computing_the_maximum_safe_radius.tex}%
+\end{document}

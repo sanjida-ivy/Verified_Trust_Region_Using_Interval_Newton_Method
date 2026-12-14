@@ -1,0 +1,17 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Interval Arithmetic and Enclosure Testing}
+\label{sec:interval_enclosure_testing}
+
+Interval arithmetic and enclosure testing verifies that each interval operation used by the certification framework produces a \emph{conservative enclosure} of the corresponding real-valued range, which is fundamental to obtaining mathematically verified numerical results \cite{moore2009,rump2010}. For a real function $f$ and interval extension $F$, the principal requirement is
+\begin{equation}
+    f(X) \subseteq F(X),
+\end{equation}
+so that no attainable real value is excluded from the computed interval.
+
+In the implementation, all supported graph operators are tested against independently specified analytical ranges, including arithmetic operations, reciprocal and division, powers, logarithm, square root, exponential and trigonometric functions, comparisons, and conditional operations. Tests include positive, negative, zero-crossing, boundary, and singular cases, together with checks for inclusion isotonicity. Exact rational endpoints are retained where possible to avoid masking under-enclosures through floating-point approximation. This operation-level testing strategy is consistent with recommended practices for validating interval-arithmetic libraries \cite{benet2024}. Sampling-based checks are used only as supplementary diagnostics, since finite sampling cannot establish the enclosure property over an entire interval.
+
+Domain validity is tested separately: a conservative enclosure alone does not imply that every point of the input interval belongs to the mathematical domain of an operation. Consequently, domain safety for critical operations such as logarithm, square root, reciprocal, and division is addressed independently in the critical-operation validation stage.
+\end{document}

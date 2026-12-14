@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: 03_numerical_precision_and_outward_rounding_testing.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 20 items.
+Database file #1: ../../../references.bib
+You've used 3 entries,
+            2773 wiz_defined-function locations,
+            615 strings with 5441 characters,
+and the built_in function-call counts, 1218 in all, are:
+= -- 114
+> -- 50
+< -- 3
++ -- 18
+- -- 15
+* -- 95
+:= -- 202
+add.period$ -- 12
+call.type$ -- 3
+change.case$ -- 14
+chr.to.int$ -- 3
+cite$ -- 6
+duplicate$ -- 57
+empty$ -- 102
+format.name$ -- 18
+if$ -- 245
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 2
+newline$ -- 26
+num.names$ -- 12
+pop$ -- 20
+preamble$ -- 1
+purify$ -- 11
+quote$ -- 0
+skip$ -- 40
+stack$ -- 0
+substring$ -- 46
+swap$ -- 3
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 33
+warning$ -- 0
+while$ -- 12
+width$ -- 0
+write$ -- 52

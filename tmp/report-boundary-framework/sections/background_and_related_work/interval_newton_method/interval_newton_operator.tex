@@ -1,0 +1,51 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Interval Newton Operator}
+\label{sec:interval_newton_operator}
+
+Consider a continuously differentiable scalar function
+\begin{equation}
+    f:\mathbb{R}\rightarrow\mathbb{R},
+    \qquad
+    f(x)=0,
+\end{equation}
+and let
+\begin{equation}
+    X=[\underline{x},\overline{x}]
+\end{equation}
+be an interval containing possible solutions~\cite{moore2009,neumaier1990}.
+For a point \(m\in X\), commonly chosen as the midpoint
+\(m=\operatorname{mid}(X)\), and an interval extension \(F'(X)\) enclosing
+all derivative values \(f'(x)\) for \(x\in X\), the scalar Interval Newton
+operator is defined by
+\begin{equation}
+    N(X)
+    =
+    m-\frac{f(m)}{F'(X)},
+    \label{eq:interval_newton_operator}
+\end{equation}
+provided that the interval division is well defined
+\cite{moore2009,neumaier1990,kearfott1996}.
+
+The new search interval is obtained by intersecting the Newton image with the
+current interval,
+\begin{equation}
+    X_{\mathrm{new}}
+    =
+    X\cap N(X).
+    \label{eq:interval_newton_contraction}
+\end{equation}
+This intersection preserves every root originally contained in \(X\), while
+potentially removing portions of the interval that cannot contain a
+solution~\cite{moore2009,kearfott1996}.
+
+For systems of nonlinear equations, the same principle is formulated using an
+interval enclosure of the Jacobian and a validated solution of the resulting
+interval linear system rather than ordinary scalar division
+\cite{neumaier1990,kearfott1996}.
+Several variants and preconditioned Interval Newton operators have been
+developed to improve the numerical effectiveness of this process
+\cite{krawczyk1986,neumaier1990}.
+\end{document}

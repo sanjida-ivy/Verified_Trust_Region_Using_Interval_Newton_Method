@@ -1,0 +1,1522 @@
+{
+  "representation": "static_program",
+  "source": "def f(x):\n    if x > -2:\n        return x*x\n    return x + 4",
+  "entry_point": "f",
+  "input_names": [
+    "x"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "constant",
+      "label": "2",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        12,
+        2,
+        13,
+        "constant",
+        "2"
+      ],
+      "expression": "2",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s2",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        11,
+        2,
+        13,
+        "operation",
+        "-"
+      ],
+      "expression": "-2",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s3",
+      "kind": "comparison",
+      "label": ">",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        7,
+        2,
+        13,
+        "comparison",
+        ">"
+      ],
+      "expression": "x > -2",
+      "comparison_index": 0,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "operation",
+      "label": "*",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        15,
+        3,
+        18,
+        "operation",
+        "*"
+      ],
+      "expression": "x*x",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        8,
+        3,
+        18,
+        "output",
+        "return"
+      ],
+      "expression": "return x*x",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "constant",
+      "label": "4",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        15,
+        4,
+        16,
+        "constant",
+        "4"
+      ],
+      "expression": "4",
+      "data_input_dependencies": [],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "operation",
+      "label": "+",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        11,
+        4,
+        16,
+        "operation",
+        "+"
+      ],
+      "expression": "x + 4",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        4,
+        4,
+        16,
+        "output",
+        "return"
+      ],
+      "expression": "return x + 4",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s0",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s3",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s0",
+      "target": "s4",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s0",
+      "target": "s4",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s3",
+      "target": "s4",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s4",
+      "target": "s5",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s3",
+      "target": "s5",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s3",
+      "target": "s6",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s0",
+      "target": "s7",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s6",
+      "target": "s7",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s3",
+      "target": "s7",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s7",
+      "target": "s8",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s3",
+      "target": "s8",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    }
+  ],
+  "outputs": [
+    "s5",
+    "s8"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s5"
+      ],
+      "shape": [
+        1,
+        1
+      ],
+      "is_square": true,
+      "components": [
+        {
+          "index": 0,
+          "output": "s5",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s8"
+      ],
+      "shape": [
+        1,
+        1
+      ],
+      "is_square": true,
+      "components": [
+        {
+          "index": 0,
+          "output": "s8",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {}
+}
+Graph construction completed. Graph has 6 nodes and 8 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def f(x):\n    if x > -2:\n        return x*x\n    return x + 4',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 0.5,
+            'nominal_bounds': ['1/2', '1/2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'constant',
+            'label': '2',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 2,
+            'expression': '2',
+            'source_key': [2, 12, 2, 13, 'constant', '2'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n2',
+            'kind': 'operation',
+            'label': '-',
+            'value': -2,
+            'nominal_bounds': ['-2', '-2'],
+            'line': 2,
+            'expression': '-2',
+            'source_key': [2, 11, 2, 13, 'operation', '-'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n3',
+            'kind': 'comparison',
+            'label': '>',
+            'value': True,
+            'nominal_bounds': ['1', '1'],
+            'line': 2,
+            'expression': 'x > -2',
+            'source_key': [2, 7, 2, 13, 'comparison', '>'],
+            'comparison_index': 0,
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n4',
+            'kind': 'operation',
+            'label': '*',
+            'value': 0.25,
+            'nominal_bounds': ['1/4', '1/4'],
+            'line': 3,
+            'expression': 'x*x',
+            'source_key': [3, 15, 3, 18, 'operation', '*'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n5',
+            'kind': 'output',
+            'label': 'return',
+            'value': 0.25,
+            'nominal_bounds': ['1/4', '1/4'],
+            'line': 3,
+            'expression': 'return x*x',
+            'source_key': [3, 8, 3, 18, 'output', 'return'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']}],
+ 'edges': [{'source': 'n1', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n0', 'target': 'n3', 'kind': 'data', 'operand': 1},
+           {'source': 'n2', 'target': 'n3', 'kind': 'data', 'operand': 2},
+           {'source': 'n0', 'target': 'n4', 'kind': 'data', 'operand': 1},
+           {'source': 'n0', 'target': 'n4', 'kind': 'data', 'operand': 2},
+           {'source': 'n3', 'target': 'n4', 'kind': 'control', 'operand': None},
+           {'source': 'n4', 'target': 'n5', 'kind': 'data', 'operand': 1},
+           {'source': 'n3',
+            'target': 'n5',
+            'kind': 'control',
+            'operand': None}],
+ 'outputs': ['n5'],
+ 'execution_path': [{'line': 2,
+                     'kind': 'if',
+                     'taken': True,
+                     'condition': 'n3',
+                     'branches': {'true': ['return x * x'], 'false': []},
+                     'branch_syntax': {'true': ["Return(value=BinOp(left=Name(id='x', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=15, end_lineno=3, '
+                                                'end_col_offset=16), '
+                                                "op=Mult(), right=Name(id='x', "
+                                                'ctx=Load(), lineno=3, '
+                                                'col_offset=17, end_lineno=3, '
+                                                'end_col_offset=18), lineno=3, '
+                                                'col_offset=15, end_lineno=3, '
+                                                'end_col_offset=18), lineno=3, '
+                                                'col_offset=8, end_lineno=3, '
+                                                'end_col_offset=18)'],
+                                       'false': []}}],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 0.5,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['1/2', '1/2'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'constant',
+                      'node_id': 'n1',
+                      'label': '2',
+                      'value': 2,
+                      'line': 2,
+                      'expression': '2',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 2,
+                      'event': 'operation',
+                      'node_id': 'n2',
+                      'label': '-',
+                      'value': -2,
+                      'line': 2,
+                      'expression': '-2',
+                      'nominal_bounds': ['-2', '-2'],
+                      'operands': ['n1']},
+                     {'sequence': 3,
+                      'event': 'comparison',
+                      'node_id': 'n3',
+                      'label': '>',
+                      'value': True,
+                      'line': 2,
+                      'expression': 'x > -2',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n0', 'n2']},
+                     {'sequence': 4,
+                      'event': 'branch',
+                      'condition_id': 'n3',
+                      'taken': True,
+                      'line': 2,
+                      'branch_type': 'if'},
+                     {'sequence': 5,
+                      'event': 'operation',
+                      'node_id': 'n4',
+                      'label': '*',
+                      'value': 0.25,
+                      'line': 3,
+                      'expression': 'x*x',
+                      'nominal_bounds': ['1/4', '1/4'],
+                      'operands': ['n0', 'n0']},
+                     {'sequence': 6,
+                      'event': 'output',
+                      'node_id': 'n5',
+                      'label': 'return',
+                      'value': 0.25,
+                      'line': 3,
+                      'expression': 'return x*x',
+                      'nominal_bounds': ['1/4', '1/4'],
+                      'operands': ['n4']}],
+ 'execution_steps': 9,
+ 'nominal_inputs': {'x': 0.5},
+ 'entry_point': 'f',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x'],
+                       'outputs': ['n5'],
+                       'shape': [1, 1],
+                       'is_square': True,
+                       'components': [{'index': 0,
+                                       'output': 'n5',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-3',
+  'node_id': 'n3',
+  'operation': '>',
+  'operation_type': 'Branch',
+  'operation_expression': 'x > -2',
+  'b_i': 'x - -2',
+  'V_i': 'sgn(x(X) - (-2)(X)) = sgn(x(m) - (-2)(m))',
+  'C_i': ('x > -2',
+          'Branch',
+          'x - -2',
+          'sgn(x(X) - (-2)(X)) = sgn(x(m) - (-2)(m))'),
+  'line': 2,
+  'operand_node_ids': ['n0', 'n2'],
+  'boundaries': [{'expression': 'n0 - n2',
+                  'operand_node_ids': ['n0', 'n2'],
+                  'relation': '= 0',
+                  'note': 'Candidate selector/comparison surface.',
+                  'boundary_function': 'x + 2',
+                  'boundary_equation': 'x + 2 = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x + 2',
+                  'arithmetic_boundary_equation': 'x + 2 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The truth/comparison test is away from its '
+                          'switching surface.',
+  'boundary_functions': ['x + 2'],
+  'boundary_equations': ['x + 2 = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x + 2 ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x + 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix g(m):
+[ [2, 2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix F(m):
+[ [0, 0] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 1] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 2] ]
+5. Exact Krawczyk preconditioner C:
+[ [1, 1] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 2] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ 1/2 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [1/4, 1/4] ]
+Enclosed center correction -C F(m):
+[ [-1/4, -1/4] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-1/4, 3/4] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 3/4] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 3/4] ]
+2. Midpoint vector m = mid(X):
+[ 3/8 ]
+3. Function result matrix F(m):
+[ [9/64, 9/64] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 3/2] ]
+5. Exact Krawczyk preconditioner C:
+[ [4/3, 4/3] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 3/2] ]
+-F(m) =
+[ [-9/64, -9/64] ]
+m =
+[ 3/8 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [3/16, 3/16] ]
+Enclosed center correction -C F(m):
+[ [-3/16, -3/16] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-3/16, 9/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 9/16] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [0, 9/16] ]
+2. Midpoint vector m = mid(X):
+[ 9/32 ]
+3. Function result matrix F(m):
+[ [81/1024, 81/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 9/8] ]
+5. Exact Krawczyk preconditioner C:
+[ [16/9, 16/9] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 9/8] ]
+-F(m) =
+[ [-81/1024, -81/1024] ]
+m =
+[ 9/32 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [9/64, 9/64] ]
+Enclosed center correction -C F(m):
+[ [-9/64, -9/64] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-9/64, 27/64] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 27/64] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [-1, 0] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 0] ]
+2. Midpoint vector m = mid(X):
+[ -1/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-2, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-1, -1] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-2, 0] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ -1/2 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-1/4, -1/4] ]
+Enclosed center correction -C F(m):
+[ [1/4, 1/4] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-3/4, 1/4] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-3/4, 0] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-3/4, 0] ]
+2. Midpoint vector m = mid(X):
+[ -3/8 ]
+3. Function result matrix F(m):
+[ [9/64, 9/64] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-3/2, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-4/3, -4/3] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-3/2, 0] ]
+-F(m) =
+[ [-9/64, -9/64] ]
+m =
+[ -3/8 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-3/16, -3/16] ]
+Enclosed center correction -C F(m):
+[ [3/16, 3/16] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-9/16, 3/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-9/16, 0] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [-9/16, 0] ]
+2. Midpoint vector m = mid(X):
+[ -9/32 ]
+3. Function result matrix F(m):
+[ [81/1024, 81/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-9/8, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-16/9, -16/9] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-9/8, 0] ]
+-F(m) =
+[ [-81/1024, -81/1024] ]
+m =
+[ -9/32 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-9/64, -9/64] ]
+Enclosed center correction -C F(m):
+[ [9/64, 9/64] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-27/64, 9/64] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-27/64, 0] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [27/128, 27/64] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [27/128, 27/64] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 27/128] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 27/128] ]
+2. Midpoint vector m = mid(X):
+[ 27/256 ]
+3. Function result matrix F(m):
+[ [729/65536, 729/65536] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 27/64] ]
+5. Exact Krawczyk preconditioner C:
+[ [128/27, 128/27] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 27/64] ]
+-F(m) =
+[ [-729/65536, -729/65536] ]
+m =
+[ 27/256 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [27/512, 27/512] ]
+Enclosed center correction -C F(m):
+[ [-27/512, -27/512] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-27/512, 81/512] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 81/512] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 81/512] ]
+2. Midpoint vector m = mid(X):
+[ 81/1024 ]
+3. Function result matrix F(m):
+[ [6561/1048576, 6561/1048576] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 81/256] ]
+5. Exact Krawczyk preconditioner C:
+[ [512/81, 512/81] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 81/256] ]
+-F(m) =
+[ [-6561/1048576, -6561/1048576] ]
+m =
+[ 81/1024 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [81/2048, 81/2048] ]
+Enclosed center correction -C F(m):
+[ [-81/2048, -81/2048] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-81/2048, 243/2048] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 243/2048] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [0, 243/2048] ]
+2. Midpoint vector m = mid(X):
+[ 243/4096 ]
+3. Function result matrix F(m):
+[ [59049/16777216, 59049/16777216] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 243/1024] ]
+5. Exact Krawczyk preconditioner C:
+[ [2048/243, 2048/243] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 243/1024] ]
+-F(m) =
+[ [-59049/16777216, -59049/16777216] ]
+m =
+[ 243/4096 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [243/8192, 243/8192] ]
+Enclosed center correction -C F(m):
+[ [-243/8192, -243/8192] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-243/8192, 729/8192] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 729/8192] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x + 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix g(m):
+[ [2, 2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix F(m):
+[ [0, 0] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 1] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 2] ]
+5. Exact Krawczyk preconditioner C:
+[ [1, 1] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 2] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ 1/2 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [1/4, 1/4] ]
+Enclosed center correction -C F(m):
+[ [-1/4, -1/4] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-1/4, 3/4] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 3/4] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 3/4] ]
+2. Midpoint vector m = mid(X):
+[ 3/8 ]
+3. Function result matrix F(m):
+[ [9/64, 9/64] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 3/2] ]
+5. Exact Krawczyk preconditioner C:
+[ [4/3, 4/3] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 3/2] ]
+-F(m) =
+[ [-9/64, -9/64] ]
+m =
+[ 3/8 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [3/16, 3/16] ]
+Enclosed center correction -C F(m):
+[ [-3/16, -3/16] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-3/16, 9/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 9/16] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [0, 9/16] ]
+2. Midpoint vector m = mid(X):
+[ 9/32 ]
+3. Function result matrix F(m):
+[ [81/1024, 81/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 9/8] ]
+5. Exact Krawczyk preconditioner C:
+[ [16/9, 16/9] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 9/8] ]
+-F(m) =
+[ [-81/1024, -81/1024] ]
+m =
+[ 9/32 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [9/64, 9/64] ]
+Enclosed center correction -C F(m):
+[ [-9/64, -9/64] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-9/64, 27/64] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 27/64] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [-1, 0] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 0] ]
+2. Midpoint vector m = mid(X):
+[ -1/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-2, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-1, -1] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-2, 0] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ -1/2 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-1/4, -1/4] ]
+Enclosed center correction -C F(m):
+[ [1/4, 1/4] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-3/4, 1/4] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-3/4, 0] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-3/4, 0] ]
+2. Midpoint vector m = mid(X):
+[ -3/8 ]
+3. Function result matrix F(m):
+[ [9/64, 9/64] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-3/2, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-4/3, -4/3] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-3/2, 0] ]
+-F(m) =
+[ [-9/64, -9/64] ]
+m =
+[ -3/8 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-3/16, -3/16] ]
+Enclosed center correction -C F(m):
+[ [3/16, 3/16] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-9/16, 3/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-9/16, 0] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [-9/16, 0] ]
+2. Midpoint vector m = mid(X):
+[ -9/32 ]
+3. Function result matrix F(m):
+[ [81/1024, 81/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-9/8, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-16/9, -16/9] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-9/8, 0] ]
+-F(m) =
+[ [-81/1024, -81/1024] ]
+m =
+[ -9/32 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-9/64, -9/64] ]
+Enclosed center correction -C F(m):
+[ [9/64, 9/64] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-27/64, 9/64] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-27/64, 0] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [27/128, 27/64] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [27/128, 27/64] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 27/128] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 27/128] ]
+2. Midpoint vector m = mid(X):
+[ 27/256 ]
+3. Function result matrix F(m):
+[ [729/65536, 729/65536] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 27/64] ]
+5. Exact Krawczyk preconditioner C:
+[ [128/27, 128/27] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 27/64] ]
+-F(m) =
+[ [-729/65536, -729/65536] ]
+m =
+[ 27/256 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [27/512, 27/512] ]
+Enclosed center correction -C F(m):
+[ [-27/512, -27/512] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-27/512, 81/512] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 81/512] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 81/512] ]
+2. Midpoint vector m = mid(X):
+[ 81/1024 ]
+3. Function result matrix F(m):
+[ [6561/1048576, 6561/1048576] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 81/256] ]
+5. Exact Krawczyk preconditioner C:
+[ [512/81, 512/81] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 81/256] ]
+-F(m) =
+[ [-6561/1048576, -6561/1048576] ]
+m =
+[ 81/1024 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [81/2048, 81/2048] ]
+Enclosed center correction -C F(m):
+[ [-81/2048, -81/2048] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-81/2048, 243/2048] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 243/2048] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [0, 243/2048] ]
+2. Midpoint vector m = mid(X):
+[ 243/4096 ]
+3. Function result matrix F(m):
+[ [59049/16777216, 59049/16777216] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 243/1024] ]
+5. Exact Krawczyk preconditioner C:
+[ [2048/243, 2048/243] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 243/1024] ]
+-F(m) =
+[ [-59049/16777216, -59049/16777216] ]
+m =
+[ 243/4096 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [243/8192, 243/8192] ]
+Enclosed center correction -C F(m):
+[ [-243/8192, -243/8192] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-243/8192, 729/8192] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 729/8192] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x + 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix g(m):
+[ [2, 2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [-1, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 1] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix F(m):
+[ [0, 0] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-2, 2] ]
+Interval Newton stopped: Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 1] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 2] ]
+5. Exact Krawczyk preconditioner C:
+[ [1, 1] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 2] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ 1/2 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [1/4, 1/4] ]
+Enclosed center correction -C F(m):
+[ [-1/4, -1/4] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-1/4, 3/4] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 3/4] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 3/4] ]
+2. Midpoint vector m = mid(X):
+[ 3/8 ]
+3. Function result matrix F(m):
+[ [9/64, 9/64] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 3/2] ]
+5. Exact Krawczyk preconditioner C:
+[ [4/3, 4/3] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 3/2] ]
+-F(m) =
+[ [-9/64, -9/64] ]
+m =
+[ 3/8 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [3/16, 3/16] ]
+Enclosed center correction -C F(m):
+[ [-3/16, -3/16] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-3/16, 9/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 9/16] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [0, 9/16] ]
+2. Midpoint vector m = mid(X):
+[ 9/32 ]
+3. Function result matrix F(m):
+[ [81/1024, 81/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 9/8] ]
+5. Exact Krawczyk preconditioner C:
+[ [16/9, 16/9] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 9/8] ]
+-F(m) =
+[ [-81/1024, -81/1024] ]
+m =
+[ 9/32 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [9/64, 9/64] ]
+Enclosed center correction -C F(m):
+[ [-9/64, -9/64] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-9/64, 27/64] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 27/64] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [-1, 0] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-1, 0] ]
+2. Midpoint vector m = mid(X):
+[ -1/2 ]
+3. Function result matrix F(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-2, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-1, -1] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-2, 0] ]
+-F(m) =
+[ [-1/4, -1/4] ]
+m =
+[ -1/2 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-1/4, -1/4] ]
+Enclosed center correction -C F(m):
+[ [1/4, 1/4] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-3/4, 1/4] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-3/4, 0] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [-3/4, 0] ]
+2. Midpoint vector m = mid(X):
+[ -3/8 ]
+3. Function result matrix F(m):
+[ [9/64, 9/64] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-3/2, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-4/3, -4/3] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-3/2, 0] ]
+-F(m) =
+[ [-9/64, -9/64] ]
+m =
+[ -3/8 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-3/16, -3/16] ]
+Enclosed center correction -C F(m):
+[ [3/16, 3/16] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-9/16, 3/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-9/16, 0] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [-9/16, 0] ]
+2. Midpoint vector m = mid(X):
+[ -9/32 ]
+3. Function result matrix F(m):
+[ [81/1024, 81/1024] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [-9/8, 0] ]
+5. Exact Krawczyk preconditioner C:
+[ [-16/9, -16/9] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [-9/8, 0] ]
+-F(m) =
+[ [-81/1024, -81/1024] ]
+m =
+[ -9/32 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [-9/64, -9/64] ]
+Enclosed center correction -C F(m):
+[ [9/64, 9/64] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-27/64, 9/64] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [-27/64, 0] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [27/128, 27/64] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [27/128, 27/64] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 27/128] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 27/128] ]
+2. Midpoint vector m = mid(X):
+[ 27/256 ]
+3. Function result matrix F(m):
+[ [729/65536, 729/65536] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 27/64] ]
+5. Exact Krawczyk preconditioner C:
+[ [128/27, 128/27] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 27/64] ]
+-F(m) =
+[ [-729/65536, -729/65536] ]
+m =
+[ 27/256 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [27/512, 27/512] ]
+Enclosed center correction -C F(m):
+[ [-27/512, -27/512] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-27/512, 81/512] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 81/512] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 81/512] ]
+2. Midpoint vector m = mid(X):
+[ 81/1024 ]
+3. Function result matrix F(m):
+[ [6561/1048576, 6561/1048576] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 81/256] ]
+5. Exact Krawczyk preconditioner C:
+[ [512/81, 512/81] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 81/256] ]
+-F(m) =
+[ [-6561/1048576, -6561/1048576] ]
+m =
+[ 81/1024 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [81/2048, 81/2048] ]
+Enclosed center correction -C F(m):
+[ [-81/2048, -81/2048] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-81/2048, 243/2048] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 243/2048] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [0, 243/2048] ]
+2. Midpoint vector m = mid(X):
+[ 243/4096 ]
+3. Function result matrix F(m):
+[ [59049/16777216, 59049/16777216] ]
+4. Interval Jacobian J(X) (rows: functions; columns: variable order):
+[ [0, 243/1024] ]
+5. Exact Krawczyk preconditioner C:
+[ [2048/243, 2048/243] ]
+5. Substituted calculation: K(X) = m - C F(m) + (I-C J(X))(X-m).
+J(X) =
+[ [0, 243/1024] ]
+-F(m) =
+[ [-59049/16777216, -59049/16777216] ]
+m =
+[ 243/4096 ]
+Krawczyk includes the enclosing remainder (I-C J(X))(X-m).
+Matrix product C F(m):
+[ [243/8192, 243/8192] ]
+Enclosed center correction -C F(m):
+[ [-243/8192, -243/8192] ]
+Using the preconditioned Krawczyk image; contraction norm bound: 1
+5. Final Krawczyk interval vector K(X):
+[ [-243/8192, 729/8192] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 729/8192] ]

@@ -1,0 +1,289 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{A While-Loop Simulation: From Recorded Iterations to a Verified Trust Region}
+\label{sec:case_loop_trust_region}
+
+\begin{minipage}{\linewidth}
+\noindent\textbf{1. Source, nominal input, and search domain.}\par\smallskip
+\begin{lstlisting}[language=Python]
+def loop_simulation(x):
+    y = x
+    while y < 3:
+        y = y + 1
+    return 1 / (y - 4)
+
+x = 1.5
+result = loop_simulation(x)
+\end{lstlisting}
+\end{minipage}
+\par\smallskip
+Select \texttt{loop\_simulation} as the entry point, with
+\[
+ x^\circ=3/2,\qquad D=\begin{pmatrix}[1/2,5/2]\end{pmatrix},\qquad
+ \tau=10^{-8},\quad\varepsilon=1/20.
+\]
+The listing was replayed through the same public boundary-search,
+output-root, candidate-formation, and verification functions used by the
+application. For this single input, a displayed interval is a $1\times1$
+interval matrix; scalar interval notation is used inside the calculations.
+The loop state increases by exactly $1$ on every body execution. For every
+$x\in D$, after three additions it is at least $1/2+3=7/2>3$.
+Thus all executions on this chosen domain terminate after at most three
+body executions. The separate question is whether every input in the final
+region follows the same number of iterations as the nominal execution.
+
+\paragraph{2. Execute the nominal loop and unroll its graph.}
+Write $y_k$ for the state after $k$ additions. Starting from $y_0=3/2$,
+\begin{table}[H]
+ \centering\small
+ \caption{Every nominal guard evaluation and state update.}
+ \label{tab:loop-nominal-trace}
+ \begin{tabular}{@{}clll@{}}
+ \toprule
+ Guard occurrence & State tested & Condition $y_k<3$ & Action \\
+ \midrule
+ $0$ & $y_0=3/2$ & True & $y_1=3/2+1=5/2$ \\
+ $1$ & $y_1=5/2$ & True & $y_2=5/2+1=7/2$ \\
+ $2$ & $y_2=7/2$ & False & Exit; no third addition \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+The nominal guard signature is $(\mathrm T,\mathrm T,\mathrm F)$, with
+two body executions and three guard evaluations. After exit,
+\[
+ d=y_2-4=7/2-4=-1/2,\qquad f(x^\circ)=1/d=-2.
+\]
+The occurrence-specific graph, before substituting the nominal input, is
+\[
+ y_0=x,\qquad y_1=x+1,\qquad y_2=x+2,\qquad
+ d=x-2,\qquad f_{\rm nom}(x)=\frac1{x-2}.
+\]
+This rational output formula belongs to the recorded two-iteration path.
+It is not a formula for executions that take one or three iterations.
+
+\paragraph{3. Fetch all recorded guard and domain boundaries.}
+Each occurrence of the same source-level \texttt{while} condition has a
+different state dependency and therefore a different boundary equation.
+The final false guard is as important as the two true guards.
+\begin{table}[H]
+ \centering\small
+ \caption{Critical equations expanded to the original input.}
+ \label{tab:loop-boundary-equations}
+ \begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}XXX@{}}
+ \toprule
+ Recorded operation & Nominal requirement & Boundary equation & On $D$ \\
+ \midrule
+ Guard $0$: $y_0<3$ & $x-3<0$ & $g_0=x-3=0$ & Root $3$ is outside $D$ \\
+ Guard $1$: $y_1<3$ & $x-2<0$ & $g_1=x-2=0$ & Possible boundary $2$ \\
+ Guard $2$: $y_2<3$ & $x-1\ge0$ (false guard) & $g_2=x-1=0$ & Possible boundary $1$ \\
+ Division $1/(y_2-4)$ & $x-2\ne0$ on this path & $g_d=x-2=0$ & Same equation as $g_1$ \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+The four records give three distinct equations. Each boundary is searched
+separately by the componentwise contractor, here reduced to one input:
+\[
+ c_k=\operatorname{mid}(X_k),\qquad
+ N_k=c_k-\frac{g(c_k)}{[g'](X_k)},\qquad
+ X_{k+1}=X_k\cap N_k.
+\]
+All three boundary derivatives are exactly $[1,1]$.
+
+\paragraph{4. Calculate every boundary enclosure.}
+For $g_0=x-3$, value evaluation immediately gives
+\[
+ [g_0](D)=[1/2,5/2]-3=[-5/2,-1/2],\qquad
+ 0\notin[g_0](D).
+\]
+Therefore there is no such boundary in $D$, and no Newton iteration is needed.
+
+For $g_1=x-2$, start from the whole domain:
+\begin{align*}
+ X_0&=[1/2,5/2],\quad c_0=3/2,\quad
+ g_1(c_0)=-1/2,\quad[g_1'](X_0)=[1,1],\\
+ N_0&=3/2-\frac{-1/2}{[1,1]}=[2,2],\\
+ X_1&=[1/2,5/2]\cap[2,2]=[2,2].
+\end{align*}
+The next sweep verifies stagnation at this enclosure:
+\[
+ c_1=2,\quad g_1(c_1)=0,\quad
+ N_1=2-0/[1,1]=[2,2],\quad X_2=X_1=[2,2].
+\]
+For $g_2=x-1$, the complete calculation is
+\begin{align*}
+ X_0&=[1/2,5/2],\quad c_0=3/2,\quad
+ g_2(c_0)=1/2,\quad[g_2'](X_0)=[1,1],\\
+ N_0&=3/2-\frac{1/2}{[1,1]}=[1,1],\\
+ X_1&=[1/2,5/2]\cap[1,1]=[1,1],\\
+ c_1&=1,\quad g_2(c_1)=0,\quad
+ N_1=1-0/[1,1]=[1,1],\quad X_2=X_1=[1,1].
+\end{align*}
+The recorded denominator equation $g_d=x-2$ repeats the same two sweeps
+as $g_1$, with the same result. This duplication does not create an
+additional excluded set.
+\begin{table}[H]
+ \centering\small
+ \caption{Complete Newton history for the non-excluded loop boundaries.}
+ \label{tab:loop-newton-history}
+ \begin{tabular}{@{}clllll@{}}
+ \toprule
+ Equation & Sweep & $X_k$ & $c_k$ & $g(c_k)$ & $N_k=X_{k+1}$ \\
+ \midrule
+ $x-2$ & $0$ & $[1/2,5/2]$ & $3/2$ & $-1/2$ & $[2,2]$ \\
+ $x-2$ & $1$ & $[2,2]$ & $2$ & $0$ & $[2,2]$ \\
+ $x-1$ & $0$ & $[1/2,5/2]$ & $3/2$ & $1/2$ & $[1,1]$ \\
+ $x-1$ & $1$ & $[1,1]$ & $1$ & $0$ & $[1,1]$ \\
+ $g_d=x-2$ & $0$ & $[1/2,5/2]$ & $3/2$ & $-1/2$ & $[2,2]$ \\
+ $g_d=x-2$ & $1$ & $[2,2]$ & $2$ & $0$ & $[2,2]$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+The boundary phase is complete, with zero subdivisions and no unresolved
+boxes. Its distinct coverage enclosures are
+\[
+ \boxed{B_1=\begin{pmatrix}[1,1]\end{pmatrix},\quad
+ B_2=\begin{pmatrix}[2,2]\end{pmatrix},\quad
+ \mathcal B=\{B_1,B_2\},\quad\mathcal U=\varnothing.}
+\]
+As in the other boundary example, the routine labels these results
+\texttt{BOUNDARY\_ENCLOSURE}, with \texttt{root\_verified=false}; the
+linear equations also establish their exact roots directly by algebra.
+
+The separate recorded-path output equation $1/(x-2)=0$ has no solution
+where it is defined, since its numerator is $1$. The actual automatic
+output-root replay returned \texttt{UNRESOLVED}: $32$ subdivisions,
+$65$ box checks, $7$ excluded boxes, $26$ unresolved boxes, and no certified
+root. The boundary phase above was complete. Candidate formation uses
+that completed coverage, and the independent verifier checks the actual
+program on every candidate; unresolved output-search boxes do not turn
+into a safety certificate.
+
+\paragraph{5. Form the margin-separated candidate matrices.}
+With $\varepsilon=1/20$, expand the two point enclosures:
+\[
+ E_1=[1-1/20,1+1/20]=[19/20,21/20],\qquad
+ E_2=[2-1/20,2+1/20]=[39/20,41/20].
+\]
+The stored search order first processes the root at $2$. Slab subtraction
+retains the two closed intervals
+\[
+ [1/2,39/20],\qquad[41/20,5/2].
+\]
+Subtracting the neighbourhood of $1$ from the first of those intervals
+then gives the final geometric candidates:
+\[
+ \boxed{
+ C_L=\begin{pmatrix}[1/2,19/20]\end{pmatrix},\quad
+ C_M=\begin{pmatrix}[21/20,39/20]\end{pmatrix},\quad
+ C_R=\begin{pmatrix}[41/20,5/2]\end{pmatrix}.}
+\]
+Their faces are retained at exactly the selected margin. They have not yet
+been certified to follow the nominal loop path.
+
+\paragraph{6. Verify every guard and operation on the nominal candidate.}
+Independently replay $C_M=[21/20,39/20]=[1.05,1.95]$.
+The entire recurrence and all guard decisions are
+\begin{table}[H]
+ \centering\small
+ \caption{Interval replay proving exactly two loop iterations on $C_M$.}
+ \label{tab:loop-verified-trace}
+ \begin{tabularx}{\linewidth}{@{}lXXl@{}}
+ \toprule
+ Guard & State enclosure & Guard-function enclosure & Decision \\
+ \midrule
+ $0$ & $Y_0=[21/20,39/20]$ & $Y_0-3=[-39/20,-21/20]$ & True \\
+ $1$ & $Y_1=Y_0+1=[41/20,59/20]$ & $Y_1-3=[-19/20,-1/20]$ & True \\
+ $2$ & $Y_2=Y_1+1=[61/20,79/20]$ & $Y_2-3=[1/20,19/20]$ & False \\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+The two body updates are the affine operations $Y\mapsto Y+1$.
+The final false guard proves termination after the second update throughout
+the candidate, not merely at its midpoint. Every guard-function interval
+strictly excludes zero, and the signature is the nominal
+$(\mathrm T,\mathrm T,\mathrm F)$.
+
+After exit, the denominator and output enclosures are
+\begin{align*}
+ [d](C_M)&=Y_2-4=[61/20,79/20]-4=[-19/20,-1/20],\\
+ 0&\notin[d](C_M),\\
+ [f](C_M)&=\frac{[1,1]}{[-19/20,-1/20]}
+           =[-20,-20/19].
+\end{align*}
+Thus no division by zero or undefined output occurs. On this fixed path,
+\[
+ f(x)=\frac1{x-2},\qquad
+ f'(x)=-\frac1{(x-2)^2}\in[-400,-400/361].
+\]
+The derivatives are finite and continuous on an open neighbourhood of
+$C_M\subset(1,2)$. In particular, both the arithmetic domain boundary
+and every occurrence-specific switching boundary are excluded.
+
+\paragraph{7. Check the other candidates instead of assuming they are unsafe.}
+The independent verifier follows the actual source on each candidate.
+The left candidate has three additions:
+\[
+ [1/2,19/20]\ \longrightarrow\ [3/2,39/20]
+ \ \longrightarrow\ [5/2,59/20]
+ \ \longrightarrow\ [7/2,79/20].
+\]
+Its guard signature is $(\mathrm T,\mathrm T,\mathrm T,\mathrm F)$.
+Its final denominator is $x-1\in[-1/2,-1/20]$, so
+$f(C_L)\subseteq[-20,-2]$.
+The right candidate has one addition:
+\[
+ [41/20,5/2]\ \longrightarrow\ [61/20,7/2],
+\]
+with signature $(\mathrm T,\mathrm F)$. Its denominator is
+$x-3\in[-19/20,-1/2]$, so $f(C_R)\subseteq[-2,-20/19]$.
+Both candidates have defined, smooth outputs, but their loop counts differ
+from the nominal count. They therefore fail the nominal-path obligation.
+\begin{table}[H]
+ \centering\small
+ \caption{Independent verification of all loop candidates.}
+ \label{tab:loop-candidate-verification}
+ \begin{tabular}{@{}llllll@{}}
+ \toprule
+ Candidate & Body executions & Defined & C1 & Nominal path & Trust region \\
+ \midrule
+ $C_L$ & $3$ & YES & YES & NO & UNKNOWN \\
+ $C_M$ & $2$ & YES & YES & YES & CERTIFIED \\
+ $C_R$ & $1$ & YES & YES & NO & UNKNOWN \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+The \texttt{UNKNOWN} region status for $C_L$ and $C_R$ means that no
+nominal-path region is certified there; both differing loop paths are
+proved. These conclusions do not label either box unsafe.
+Similarly, the denominator $x-2$ belongs to the nominal unrolling: it
+must not be used to claim that the actual program is undefined at $x=2$.
+At that input the source takes only one iteration and returns $-1$.
+This is why final verification replays the source rather than treating
+every traced formula as valid on every input.
+
+\paragraph{Verified Trust Region.}
+Only $C_M$ satisfies all three required properties and contains $x^\circ$:
+\[
+ \boxed{\mathcal V=\begin{pmatrix}[1.05,1.95]\end{pmatrix},\qquad
+ \texttt{CERTIFIED}.}
+\]
+The centred inscribed radius is
+\[
+ \rho_{\mathcal V}
+ =\min\{3/2-21/20,39/20-3/2\}=9/20=0.45,
+\]
+\[
+ \boxed{X(\rho_{\mathcal V})=[1.5-0.45,1.5+0.45]=[1.05,1.95].}
+\]
+The public-system replay confirmed this same region; its endpoints did
+not change. For every real input in this closed interval, the program executes exactly
+two additions, follows all three nominal guard decisions, avoids undefined
+operations, and is continuously differentiable. Its complete output is
+enclosed by $[-20,-20/19]$. No extra admissible-output constraint is assumed.
+The open interval $(1,2)$ is the surrounding nominal smooth-path component;
+the returned closed region additionally respects the prescribed positive
+margin. The inscribed radius is not a claim of a globally maximal safe
+domain across other loop paths.
+\end{document}

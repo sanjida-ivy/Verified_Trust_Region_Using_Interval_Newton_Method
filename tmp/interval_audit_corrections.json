@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "corrected_findings": [
+    "Exact graph constants and symbolic mathematical constants",
+    "Strict C1 exclusion of quotient jumps and scalar truth switches",
+    "Whole-action worker deadlines and full Windows process-tree termination",
+    "Migration of removed-solver tests and obsolete mocked UI"
+  ],
+  "restored_functionality": [
+    "Symbolic Differentiation",
+    "Forward Mode AD",
+    "Reverse Mode AD"
+  ],
+  "derivative_scope": "square, rectangular and componentwise boundary Newton",
+  "focused_validation": "12 derivative and audit tests passed; 396 elementary checks and 180 exact sampled inverse entries without failures",
+  "full_suite_log": "tmp/audit-all-corrections-passing-suite.txt",
+  "limitations": [
+    "Hard timeouts conservatively return original domain as unresolved, discarding unreturned progress",
+    "Legacy scalar searches remain cooperative",
+    "Overdetermined certification is conservative; general RUR is not implemented",
+    "Integer boundary families unsupported by rectangular workflow remain unresolved"
+  ],
+  "full_suite": {
+    "tests": 270,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "seconds": 72.255
+  }
+}

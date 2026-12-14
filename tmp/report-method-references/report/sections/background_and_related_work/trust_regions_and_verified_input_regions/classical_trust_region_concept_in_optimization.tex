@@ -1,0 +1,31 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Classical Trust-Region Concept in Optimization}
+\label{sec:classical_trust_region}
+
+In classical trust-region optimization, an objective function \(f(x)\) is
+approximated locally by a model \(m_k(s)\) around the current iterate \(x_k\),
+and a trial step is obtained by solving a constrained subproblem of the form
+\begin{equation}
+    \min_{s} \; m_k(s)
+    \qquad
+    \text{subject to}
+    \qquad
+    \|s\| \leq \Delta_k ,
+    \label{eq:classical_trust_region}
+\end{equation}
+where \(\Delta_k>0\) is the trust-region radius
+\cite{conn2000,nocedal2006}.
+The radius is adapted according to the agreement between the model prediction
+and the actual reduction of the objective function
+\cite{conn2000,nocedal2006}.
+
+Thus, the classical trust region is primarily an algorithmic mechanism for
+controlling the reliability of a local optimization model; it is not normally
+intended as a rigorous enclosure in which a prescribed property has been
+verified for every point~\cite{conn2000}.
+This distinction is important because the input regions considered in the
+present work have a different purpose.
+\end{document}

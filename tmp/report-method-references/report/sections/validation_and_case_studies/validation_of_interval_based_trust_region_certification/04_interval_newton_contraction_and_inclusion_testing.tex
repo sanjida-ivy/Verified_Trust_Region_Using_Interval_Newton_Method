@@ -1,0 +1,62 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Interval Newton Contraction and Inclusion Testing}
+\label{sec:interval_newton_testing}
+
+Interval Newton contraction and inclusion testing verifies that the implemented
+contractor safely reduces a candidate interval while preserving possible roots,
+and correctly certifies inclusion or exclusion; this is essential because
+Interval Newton methods can provide mathematically verified existence and
+uniqueness information rather than only a numerical root approximation
+\cite{moore2009,Hickey2001}.
+
+For a scalar boundary function \(g(\rho)\) over an interval \(R\), with midpoint
+\(m=\operatorname{mid}(R)\), the Interval Newton operator is
+\begin{equation}
+    N(R)
+    =
+    m-\frac{g(m)}{g'(R)},
+    \qquad
+    R_{\mathrm{new}} = R \cap N(R),
+\end{equation}
+provided that \(0\notin g'(R)\). The implementation is validated by checking
+that \(R_{\mathrm{new}}\subseteq R\), its width does not increase, and known or
+independently computed roots remain enclosed. If
+\(N(R)\subset\operatorname{int}(R)\), the standard Interval Newton inclusion
+test provides an existence-and-uniqueness certificate under the required
+smoothness and interval-enclosure assumptions \cite{moore2009}. Conversely,
+\(R\cap N(R)=\emptyset\) excludes a root from \(R\).
+
+When \(0\in g'(R)\), ordinary interval division is not used because the Newton
+quotient is not directly well-defined in the classical interval formulation
+\cite{Hickey2001}. Such cases are therefore marked for subdivision unless the
+function enclosure already satisfies \(0\notin g(R)\), which directly excludes
+a root.
+
+For the reference feedback-loop boundary
+\begin{equation}
+    g(\rho)=3\rho-0.63,
+    \qquad R=[0,0.25],
+\end{equation}
+the midpoint is \(m=0.125\), \(g(m)=-0.255\), and \(g'(R)=[3,3]\). Hence,
+\begin{equation}
+    N(R)
+    =
+    0.125-\frac{-0.255}{[3,3]}
+    \approx [0.21,0.21],
+\end{equation}
+which lies strictly inside \(R\) and encloses the analytical root
+\(\rho=0.21\). The test suite additionally checks nonlinear boundary functions,
+zero-containing derivative intervals, root exclusion, domain-invalid cases,
+and detection of an intentionally corrupted Newton image.
+
+These classical conclusions are asserted only for continuously differentiable,
+path-stable test functions whose derivative intervals are genuine enclosures
+of $g'(R)$. If a region intersects an absolute-value kink, a min/max or ReLU
+switch, or an uncertain branch predicate, the propagated slope hull may still
+guide subdivision, but it is not used to claim existence or uniqueness by the
+classical theorem. Such cases are accepted only through the separate branch,
+domain, and final whole-box containment checks.
+\end{document}

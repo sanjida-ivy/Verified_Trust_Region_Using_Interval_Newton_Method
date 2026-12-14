@@ -1,0 +1,35 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Case Studies}
+\label{sec:validation}
+\label{sec:newton_case_studies}
+
+The following cases calculate critical-operation and switching boundaries,
+form margin-separated candidates, and independently verify definedness,
+continuous differentiability, and nominal-path agreement. All selected
+programs now contain critical operations. The reciprocal examples have no
+defined output zeros: their denominator equations locate poles instead.
+
+The application searches individual critical boundaries componentwise.
+Where a selected square-block or Krawczyk calculation is included for a
+smooth denominator equation, it is explicitly an auxiliary lower-level
+calculation, not the method automatically used by the boundary button.
+The changed second denominator in the two-input example also eliminates
+its previous common-root matrix calculation on the selected domain.
+
+The reciprocal cases use symbolic differentiation, 50 local iterations,
+64 boundary subdivisions, 30 seconds per search, and margin 0.05.
+The unchanged conditional-sine and loop settings are stated in their cases.
+Candidates pass independent interval verification before being labelled
+verified regions. Rounded root displays are outward enclosures; displayed
+verified subboxes are rounded inward. Exact stored intervals determine
+all candidate endpoints. No extra output-admissibility constraint is imposed.
+
+\subfile{case_studies/01_componentwise_interval_newton.tex}
+\subfile{case_studies/02_matrix_interval_newton.tex}
+\subfile{case_studies/03_selected_square_block_interval_newton.tex}
+\subfile{case_studies/04_preconditioned_krawczyk_fallback.tex}
+\subfile{case_studies/05_loop_verified_trust_region.tex}
+\end{document}

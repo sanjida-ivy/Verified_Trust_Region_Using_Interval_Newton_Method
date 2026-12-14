@@ -1,0 +1,23 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Static computation graph of $f(x)=1/(x+2)$}}{27}{figure.caption.154}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Static computation graph with a branch}}{28}{figure.caption.186}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces Computation graph with a loop and break}}{28}{figure.caption.195}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces Computation graph with absolute value}}{31}{figure.caption.201}%
+\contentsline {figure}{\numberline {1.5}{\ignorespaces Internal absolute-value graph}}{31}{figure.caption.202}%
+\contentsline {figure}{\numberline {1.6}{\ignorespaces Computation graph with absolute value and square root}}{31}{figure.caption.209}%
+\contentsline {figure}{\numberline {1.7}{\ignorespaces Internal absolute-value and square-root graph}}{31}{figure.caption.210}%
+\contentsline {figure}{\numberline {1.8}{\ignorespaces Nominal execution path for $x=2$ in the internal absolute-value and square-root graph. Green nodes and arrows identify the evaluated operations and selected dependencies.}}{32}{figure.caption.212}%
+\contentsline {figure}{\numberline {1.9}{\ignorespaces Potential critical operations highlighted in orange for $x=2$.}}{33}{figure.caption.214}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {B.1}{\ignorespaces Start page of the Streamlit application.}}{83}{figure.caption.448}%
+\contentsline {figure}{\numberline {B.2}{\ignorespaces Selecting or uploading a Python source file.}}{84}{figure.caption.450}%
+\contentsline {figure}{\numberline {B.3}{\ignorespaces Runtime configuration, nominal inputs, output targets, and analysis settings.}}{84}{figure.caption.452}%
+\contentsline {figure}{\numberline {B.4}{\ignorespaces Generated computation graph for the selected bounded execution.}}{85}{figure.caption.454}%
+\contentsline {figure}{\numberline {B.5}{\ignorespaces Safe-region analysis result, including certified radius and verification status.}}{85}{figure.caption.456}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {C.1}{\ignorespaces Supplementary runtime-graph export for the reciprocal branch example.}}{91}{figure.caption.489}%
+\contentsline {figure}{\numberline {C.2}{\ignorespaces Supplementary overview of the feedback-loop computation graph.}}{92}{figure.caption.491}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Whole-system workflow.}}{93}{figure.caption.493}%

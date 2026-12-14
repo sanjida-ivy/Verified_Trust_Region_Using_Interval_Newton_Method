@@ -1,0 +1,73 @@
+\begin{thebibliography}{9}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Benet et~al.(2024)Benet, Ferranti, and Revol]{benet2024}
+Luis Benet, Luca Ferranti, and Nathalie Revol.
+\newblock A framework to test interval arithmetic libraries and their ieee
+  1788-2015 compliance.
+\newblock \emph{Concurrency and Computation: Practice and Experience},
+  36\penalty0 (1):\penalty0 e7856, 2024.
+\newblock \doi{10.1002/cpe.7856}.
+
+\bibitem[Goldberg(1991)]{goldberg1991}
+David Goldberg.
+\newblock What every computer scientist should know about floating-point
+  arithmetic.
+\newblock \emph{ACM Computing Surveys}, 23\penalty0 (1):\penalty0 5--48, 1991.
+\newblock \doi{10.1145/103162.103163}.
+
+\bibitem[Jain(1991)]{Jain1991}
+Raj Jain.
+\newblock \emph{The Art of Computer Systems Performance Analysis: Techniques
+  for Experimental Design, Measurement, Simulation, and Modeling}.
+\newblock John Wiley \& Sons, 1991.
+\newblock ISBN 9780471503361.
+
+\bibitem[Kearfott(1996)]{kearfott1996}
+R.~Baker Kearfott.
+\newblock \emph{Rigorous Global Search: Continuous Problems}.
+\newblock Kluwer Academic Publishers, Dordrecht, 1996.
+\newblock ISBN 978-0-7923-2387-6.
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2009.
+\newblock ISBN 978-0-89871-669-6.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\bibitem[Rothermel and Harrold(1996)]{Rothermel1996}
+Gregg Rothermel and Mary~Jean Harrold.
+\newblock Analyzing regression test selection techniques.
+\newblock \emph{IEEE Transactions on Software Engineering}, 22\penalty0
+  (8):\penalty0 529--551, 1996.
+\newblock \doi{10.1109/32.536955}.
+
+\bibitem[Sandve et~al.(2013)Sandve, Nekrutenko, Taylor, and Hovig]{Sandve2013}
+Geir~Kjetil Sandve, Anton Nekrutenko, James Taylor, and Eivind Hovig.
+\newblock Ten simple rules for reproducible computational research.
+\newblock \emph{PLoS Computational Biology}, 9\penalty0 (10):\penalty0
+  e1003285, 2013.
+\newblock \doi{10.1371/journal.pcbi.1003285}.
+
+\bibitem[Taschuk and Wilson(2017)]{Taschuk2017}
+Morgan Taschuk and Greg Wilson.
+\newblock Ten simple rules for making research software more robust.
+\newblock \emph{PLoS Computational Biology}, 13\penalty0 (4):\penalty0
+  e1005412, 2017.
+\newblock \doi{10.1371/journal.pcbi.1005412}.
+
+\bibitem[Yoo and Harman(2012)]{Yoo2012}
+Shin Yoo and Mark Harman.
+\newblock Regression testing minimization, selection and prioritization: A
+  survey.
+\newblock \emph{Software Testing, Verification and Reliability}, 22\penalty0
+  (2):\penalty0 67--120, 2012.
+\newblock \doi{10.1002/stv.430}.
+
+\end{thebibliography}

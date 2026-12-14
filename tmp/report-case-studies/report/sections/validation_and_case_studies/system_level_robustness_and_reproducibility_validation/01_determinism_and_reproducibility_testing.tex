@@ -1,0 +1,13 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+
+\subsubsection{Determinism and Reproducibility Testing}
+
+Determinism and reproducibility testing verifies that repeated executions under identical conditions produce the same verification result, ensuring that the certified trust region is not affected by uncontrolled computational variability \cite{Sandve2013,Taschuk2017}. Reproducible computational experiments require the relevant inputs, parameters, software versions, and sources of randomness to be controlled and recorded \cite{Sandve2013}.
+
+The verifier is executed repeatedly using identical source code, inputs, configuration, and software environment. The resulting computation-graph structure, nominal output, generated constraints, certified radius $\rho_{\mathrm{safe}}$, and limiting constraint are compared across runs. The test passes when these results remain identical, or numerically equal within a predefined floating-point tolerance. For randomized tests, a fixed and recorded random seed is used to ensure repeatable test sequences \cite{Taschuk2017}. This test therefore confirms that the reported trust-region certificate can be reproduced reliably under the documented execution conditions.
+
+% ------------------------------------------------------------
+\end{document}

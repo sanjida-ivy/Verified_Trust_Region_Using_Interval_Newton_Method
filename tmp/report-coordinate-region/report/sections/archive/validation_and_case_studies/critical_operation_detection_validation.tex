@@ -1,0 +1,126 @@
+\subsection{Critical-Operation Detection Validation}
+\label{sec:critical_operation_detection_validation}
+
+The second validation level examines whether operations with mathematically
+critical boundaries are recognized automatically by the framework. In contrast
+to the preceding tests, the primary objective is not only agreement of an
+output radius but correct identification of the mathematical condition that
+limits the admissible neighbourhood.
+
+The selected files are listed in
+Table~\ref{tab:critical_operation_detection_tests}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+
+\caption{Dedicated tests for automatic detection of critical mathematical
+boundaries.}
+\label{tab:critical_operation_detection_tests}
+
+\begin{tabularx}{\textwidth}{
+    >{\centering\arraybackslash}p{0.8cm}
+    >{\raggedright\arraybackslash}p{4.3cm}
+    >{\raggedright\arraybackslash}p{2.7cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{ID}
+&
+\textbf{Python file}
+&
+\textbf{Entry function}
+&
+\textbf{Boundary to be detected}
+\\
+\midrule
+
+43 &
+\texttt{43\_division\_boundary\_detection.py}
+&
+\texttt{safe\_division}
+&
+Zero denominator
+\\
+
+44 &
+\texttt{44\_log\_domain\_detection.py}
+&
+\texttt{safe\_log}
+&
+Logarithm domain boundary $x=0$
+\\
+
+45 &
+\texttt{45\_sqrt\_domain\_detection.py}
+&
+\texttt{safe\_sqrt}
+&
+Square-root domain boundary $x=0$
+\\
+
+46 &
+\texttt{46\_secant\_singularity\_detection.py}
+&
+\texttt{safe\_secant}
+&
+$\cos(x)=0$
+\\
+
+47 &
+\texttt{47\_cosecant\_singularity\_detection.py}
+&
+\texttt{safe\_cosecant}
+&
+$\sin(x)=0$
+\\
+
+48 &
+\texttt{48\_tangent\_singularity\_detection.py}
+&
+\texttt{safe\_tangent}
+&
+$\cos(x)=0$
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The expected safety conditions for the principal restricted operations include
+\begin{equation}
+    0\notin D(X)
+    \qquad
+    \text{for division},
+\end{equation}
+\begin{equation}
+    \inf Z(X)>0
+    \qquad
+    \text{for }\log(z),
+\end{equation}
+and
+\begin{equation}
+    \inf Z(X)\geq0
+    \qquad
+    \text{for }\sqrt{z}.
+\end{equation}
+
+For the trigonometric quotient functions,
+\begin{equation}
+    \sec(x)=\frac{1}{\cos(x)},
+    \qquad
+    \csc(x)=\frac{1}{\sin(x)},
+    \qquad
+    \tan(x)=\frac{\sin(x)}{\cos(x)},
+\end{equation}
+the relevant singularity surfaces are therefore inherited from their
+denominators.
+
+A successful result in this validation group requires the software to identify
+the appropriate critical operation, construct the corresponding scalar
+boundary condition, and prevent the final verified region from crossing that
+boundary.
+
+
+% ============================================================

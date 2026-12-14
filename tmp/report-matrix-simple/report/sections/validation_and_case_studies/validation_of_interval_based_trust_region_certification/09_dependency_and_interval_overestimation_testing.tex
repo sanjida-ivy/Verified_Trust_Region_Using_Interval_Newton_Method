@@ -1,0 +1,15 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Dependency and Interval-Overestimation Testing}
+% ------------------------------------------------------------
+
+Interval dependency is evaluated using expressions in which the same uncertain variable appears multiple times. A standard example is
+\[
+f(x)=x-x.
+\]
+The exact range is $\{0\}$, while a natural interval evaluation may produce a wider enclosure. Similar tests with repeated variables are used to quantify conservatism and distinguish sound overestimation from implementation error.
+
+% ------------------------------------------------------------
+\end{document}

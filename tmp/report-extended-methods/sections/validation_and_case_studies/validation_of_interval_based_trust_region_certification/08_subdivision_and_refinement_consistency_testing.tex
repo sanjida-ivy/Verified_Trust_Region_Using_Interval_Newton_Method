@@ -1,0 +1,23 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Subdivision and Refinement Consistency Testing}
+\label{sec:subdivision_refinement}
+
+Subdivision and refinement consistency testing verifies that partitioning an input interval into smaller subregions preserves mathematically valid certificates, and is used to reduce interval overestimation without introducing unsupported certified regions \cite{moore2009,kearfott1996,neumaier1990}.
+
+Let a parent box \(X\) be subdivided into child boxes \(X_i\subseteq X\). For an inclusion-isotonic interval extension \(F\), refinement should satisfy
+
+\[
+X_i\subseteq X
+\quad\Longrightarrow\quad
+F(X_i)\subseteq F(X).
+\]
+
+Therefore, a child enclosure must not become wider than the corresponding parent enclosure when evaluated using the same interval extension \cite{moore2009,neumaier1990}. Subdivision may nevertheless certify a child box when its parent is inconclusive because smaller intervals can reduce dependency-related overestimation \cite{kearfott1996}.
+
+The implemented test consequently checks that: (i) every refined box remains inside its parent; (ii) each \texttt{SAFE} child is independently verified over its complete box; (iii) a certificate established for a \texttt{SAFE} parent remains valid on its children; (iv) child interval enclosures satisfy the required inclusion relation; and (v) overlapping \texttt{SAFE} boxes do not produce contradictory execution paths or disjoint output certificates. A refined region that becomes \texttt{SAFE} while its parent was \texttt{UNKNOWN} is accepted only when it obtains its own successful verification. Thus, refinement can improve certification through tighter enclosures, but cannot create an unsupported safety claim.
+
+The test reports \texttt{PASS} only when subdivision is actually performed, at least one region is certified, and no refinement-consistency violation is detected; otherwise the result is reported as \texttt{FAIL} or \texttt{INCONCLUSIVE}.
+\end{document}

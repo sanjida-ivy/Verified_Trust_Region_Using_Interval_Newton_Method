@@ -1,0 +1,31 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{ISO/IEC/IEEE}(2021)]{ISO29119_4_2021}
+{ISO/IEC/IEEE}.
+\newblock \emph{{ISO/IEC/IEEE 29119-4:2021}: Software and Systems
+  Engineering---Software Testing---Part 4: Test Techniques}.
+\newblock International Organization for Standardization, 2021.
+\newblock URL \url{https://www.iso.org/standard/79430.html}.
+
+\bibitem[McCabe(1976)]{McCabe1976Complexity}
+Thomas~J. McCabe.
+\newblock A complexity measure.
+\newblock \emph{IEEE Transactions on Software Engineering}, SE-2\penalty0
+  (4):\penalty0 308--320, 1976.
+\newblock \doi{10.1109/TSE.1976.233837}.
+
+\bibitem[Pnueli et~al.(1998)Pnueli, Siegel, and
+  Singerman]{Pnueli1998TranslationValidation}
+Amir Pnueli, Michael Siegel, and Eli Singerman.
+\newblock Translation validation.
+\newblock In \emph{Tools and Algorithms for the Construction and Analysis of
+  Systems}, volume 1384 of \emph{Lecture Notes in Computer Science}, pages
+  151--166. Springer, 1998.
+\newblock \doi{10.1007/BFb0054170}.
+
+\end{thebibliography}

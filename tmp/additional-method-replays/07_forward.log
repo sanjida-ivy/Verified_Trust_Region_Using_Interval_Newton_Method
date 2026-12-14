@@ -1,0 +1,51 @@
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+[ [0, 5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+[ [0, 5] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 5/2 ]
+3. Function result matrix g(m):
+[ [3/2, 3/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1]  [0, 0] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = -p + x**2
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+[ [0, 5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+[ [0, 5] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 5/2 ]
+3. Function result matrix g(m):
+[ [-1/4, -1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([-11/4, 9/4]) / ([2, 4])
+N_x(X) = [3/8, 23/8]
+Substituted N_p(X) = 5/2 - ([-3/2, 3/2]) / ([-1, -1])
+N_p(X) = [1, 4]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [3/8, 23/8] ]
+[ [1, 4]      ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 2] ]
+[ [1, 4] ]

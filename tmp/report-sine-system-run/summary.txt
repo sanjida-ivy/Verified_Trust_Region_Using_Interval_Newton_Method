@@ -1,0 +1,168 @@
+EXACT LOWER ROOT ENDPOINT 0.598472144103956494051854702186162271703597171576915230788892
+SWEEP 0 {
+  "box": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0",
+      "3/2"
+    ]
+  },
+  "newton_box": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "f_midpoint": [
+    [
+      "0.15929742682568168",
+      "0.15929742682568168"
+    ]
+  ],
+  "coordinate_steps": [
+    {
+      "variable": "x",
+      "derivative": [
+        "-0.8011436155469337",
+        "0.070737201667702906"
+      ],
+      "skipped": true
+    },
+    {
+      "variable": "p",
+      "residual": [
+        "-0.15152785589604351",
+        "1/4"
+      ],
+      "derivative": [
+        "-1",
+        "-1"
+      ],
+      "image": [
+        "0.59847214410395655",
+        "1"
+      ],
+      "input_interval": [
+        "0",
+        "3/2"
+      ]
+    }
+  ],
+  "intersection": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "midpoint": {
+    "x": "2",
+    "p": "3/4"
+  },
+  "gradient": [
+    [
+      "-0.8011436155469337",
+      "0.070737201667702906"
+    ],
+    [
+      "-1",
+      "-1"
+    ]
+  ]
+}
+SWEEP 1 {
+  "box": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "newton_box": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "f_midpoint": [
+    [
+      "0.11006135477370345",
+      "0.11006135477370345"
+    ]
+  ],
+  "coordinate_steps": [
+    {
+      "variable": "x",
+      "derivative": [
+        "-0.8011436155469337",
+        "0.070737201667702906"
+      ],
+      "skipped": true
+    },
+    {
+      "variable": "p",
+      "residual": [
+        "-0.20076392794802175",
+        "0.20076392794802175"
+      ],
+      "derivative": [
+        "-1",
+        "-1"
+      ],
+      "image": [
+        "0.59847214410395655",
+        "1"
+      ],
+      "input_interval": [
+        "0.59847214410395655",
+        "1"
+      ]
+    }
+  ],
+  "intersection": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "midpoint": {
+    "x": "2",
+    "p": "0.79923607205197822"
+  },
+  "gradient": [
+    [
+      "-0.8011436155469337",
+      "0.070737201667702906"
+    ],
+    [
+      "-1",
+      "-1"
+    ]
+  ]
+}
+OUTPUT ROOT SEARCH {'status': 'UNRESOLVED', 'search_complete': False, 'subdivisions': 32, 'reason': 'Some joint boxes remain unresolved; no root is certified there.', 'elapsed_seconds': 0.7190000000118744}
+OUTPUT COUNTS {'newton_checks': 65, 'certified_boxes': 0, 'excluded_boxes': 6, 'unresolved_boxes': 27}
+CANDIDATES [{"box": {"x": ["3/2", "5/2"], "p": ["0", "0.5484721441039565"]}, "status": "CANDIDATE"}, {"box": {"x": ["3/2", "5/2"], "p": ["21/20", "3/2"]}, "status": "CANDIDATE"}]
+VERIFY {"box": {"x": ["3/2", "5/2"], "p": ["0", "0.5484721441039565"]}, "status": "CERTIFIED", "defined_outputs": "YES", "smoothness": "YES", "nominal_path": "YES", "verified_region": "CERTIFIED", "contains_nominal": true, "certified_pieces": [{"exact_bounds": {"x": ["3/2", "5/2"], "p": ["0", "0.5484721441039565"]}, "output_bounds": {"n8": ["1/20", "1"]}, "same_nominal_path": true}]}
+VERIFY {"box": {"x": ["3/2", "5/2"], "p": ["21/20", "3/2"]}, "status": "CERTIFIED", "defined_outputs": "YES", "smoothness": "YES", "nominal_path": "NO", "verified_region": "UNKNOWN", "contains_nominal": false, "certified_pieces": [{"exact_bounds": {"x": ["3/2", "5/2"], "p": ["21/20", "3/2"]}, "output_bounds": {"n10": ["0.098472144103956494", "19/20"]}, "same_nominal_path": null}]}

@@ -1,0 +1,39 @@
+\paragraph{Verified Trust Region.}
+For this worked calculation, choose a conservative coordinatewise subregion
+by leaving a margin $\varepsilon=0.05$ around the root enclosures. For each
+coordinate retain
+\[
+ I_i^-=[D_{i,\min},\underline r_i-\varepsilon],\qquad
+ I_i^+=[\overline r_i+\varepsilon,D_{i,\max}].
+\]
+Substitute the domain and root-enclosure matrices:
+\[
+ D=\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix},\qquad
+ R=\begin{pmatrix}[1.999999999999,2]\\{}[1,1.000000000001]\end{pmatrix}.
+\]
+The remaining coordinate intervals are
+\begin{align*}
+ I_1^-&=[1.6,1.999999999999-0.05]=[1.6,1.949999999999],\\
+ I_1^+&=[2+0.05,2]=[2.05,2]=\varnothing,\\
+ I_2^-&=[1,1-0.05]=[1,0.95]=\varnothing,\\
+ I_2^+&=[1.000000000001+0.05,1.4]=[1.050000000001,1.4].
+\end{align*}
+An interval with lower endpoint greater than its upper endpoint is empty.
+Discard the two empty pieces and form the joint candidate matrix:
+\[
+ C=\begin{pmatrix}I_1^-\cup I_1^+\\I_2^-\cup I_2^+\end{pmatrix}
+ =\begin{pmatrix}[1.6,1.949999999999]\\{}[1.050000000001,1.4]\end{pmatrix}.
+\]
+The nominal input $(1.8,1.2)$ lies in $C$. Both outputs are polynomials,
+and the program has no branches or loops. Independent interval verification
+on this selected box confirms defined outputs, C1 smoothness, and the nominal
+execution path. Therefore
+\[
+ \boxed{\mathcal V=
+ \begin{pmatrix}[1.6,1.949999999999]\\{}[1.050000000001,1.4]\end{pmatrix},
+ \qquad\texttt{CERTIFIED}.}
+\]
+This calculation deliberately selects a smaller verified subregion of $D$
+by excluding both root-coordinate neighbourhoods; it does not claim that
+the discarded inputs are unsafe or that this region is maximal.
+\end{document}

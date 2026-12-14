@@ -1,0 +1,185 @@
+
+CASE componentwise boundary checks 1
+boundary boxes [{'equation': '-p + sin(x)', 'box': {'x': ['3/2', '5/2'], 'p': ['149618036025989123512963675546540567925899292894228807697223/250000000000000000000000000000000000000000000000000000000000', '1']}, 'vector': [['3/2', '5/2'], ['149618036025989123512963675546540567925899292894228807697223/250000000000000000000000000000000000000000000000000000000000', '1']], 'root_variables': ['x', 'p'], 'free_variables': [], 'status': 'BOUNDARY_ENCLOSURE', 'root_verified': False}]
+candidates [{'box': {'x': ['3/2', '5/2'], 'p': ['0', '137118036025989123512963675546540567925899292894228807697223/250000000000000000000000000000000000000000000000000000000000']}, 'status': 'CANDIDATE'}, {'box': {'x': ['3/2', '5/2'], 'p': ['21/20', '3/2']}, 'status': 'CANDIDATE'}]
+verification {'box': {'x': ['3/2', '5/2'], 'p': ['0', '137118036025989123512963675546540567925899292894228807697223/250000000000000000000000000000000000000000000000000000000000']}, 'status': 'CERTIFIED', 'defined_outputs': 'YES', 'smoothness': 'YES', 'nominal_path': 'YES', 'verified_region': 'CERTIFIED', 'contains_nominal': True}
+verification {'box': {'x': ['3/2', '5/2'], 'p': ['21/20', '3/2']}, 'status': 'CERTIFIED', 'defined_outputs': 'YES', 'smoothness': 'YES', 'nominal_path': 'NO', 'verified_region': 'UNKNOWN', 'contains_nominal': False}
+ITERATION 0
+{
+  "box": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0",
+      "3/2"
+    ]
+  },
+  "newton_box": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "f_midpoint": [
+    [
+      "0.15929742682568168",
+      "0.15929742682568168"
+    ]
+  ],
+  "coordinate_steps": [
+    {
+      "variable": "x",
+      "derivative": [
+        "-0.8011436155469337",
+        "0.070737201667702906"
+      ],
+      "skipped": "True"
+    },
+    {
+      "variable": "p",
+      "residual": [
+        "-0.15152785589604351",
+        "1/4"
+      ],
+      "derivative": [
+        "-1",
+        "-1"
+      ],
+      "image": [
+        "0.59847214410395655",
+        "1"
+      ],
+      "input_interval": [
+        "0",
+        "3/2"
+      ]
+    }
+  ],
+  "intersection": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "midpoint": {
+    "x": "2",
+    "p": "3/4"
+  },
+  "gradient": [
+    [
+      "-0.8011436155469337",
+      "0.070737201667702906"
+    ],
+    [
+      "-1",
+      "-1"
+    ]
+  ]
+}
+ITERATION 1
+{
+  "box": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "newton_box": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "f_midpoint": [
+    [
+      "0.11006135477370345",
+      "0.11006135477370345"
+    ]
+  ],
+  "coordinate_steps": [
+    {
+      "variable": "x",
+      "derivative": [
+        "-0.8011436155469337",
+        "0.070737201667702906"
+      ],
+      "skipped": "True"
+    },
+    {
+      "variable": "p",
+      "residual": [
+        "-0.20076392794802175",
+        "0.20076392794802175"
+      ],
+      "derivative": [
+        "-1",
+        "-1"
+      ],
+      "image": [
+        "0.59847214410395655",
+        "1"
+      ],
+      "input_interval": [
+        "0.59847214410395655",
+        "1"
+      ]
+    }
+  ],
+  "intersection": {
+    "x": [
+      "3/2",
+      "5/2"
+    ],
+    "p": [
+      "0.59847214410395655",
+      "1"
+    ]
+  },
+  "midpoint": {
+    "x": "2",
+    "p": "0.79923607205197822"
+  },
+  "gradient": [
+    [
+      "-0.8011436155469337",
+      "0.070737201667702906"
+    ],
+    [
+      "-1",
+      "-1"
+    ]
+  ]
+}
+
+CASE matrix boundary checks 0
+boundary boxes []
+candidates [{'box': {'x': ['1', '2'], 'y': ['1', '2']}, 'status': 'CANDIDATE'}]
+verification {'box': {'x': ['1', '2'], 'y': ['1', '2']}, 'status': 'CERTIFIED', 'defined_outputs': 'YES', 'smoothness': 'YES', 'nominal_path': 'YES', 'verified_region': 'CERTIFIED', 'contains_nominal': True}
+
+CASE selected_block boundary checks 0
+boundary boxes []
+candidates [{'box': {'x': ['1', '2'], 'p': ['0', '5']}, 'status': 'CANDIDATE'}]
+verification {'box': {'x': ['1', '2'], 'p': ['0', '5']}, 'status': 'CERTIFIED', 'defined_outputs': 'YES', 'smoothness': 'YES', 'nominal_path': 'YES', 'verified_region': 'CERTIFIED', 'contains_nominal': True}
+
+CASE krawczyk boundary checks 0
+boundary boxes []
+candidates [{'box': {'x': ['0', '2']}, 'status': 'CANDIDATE'}]
+verification {'box': {'x': ['0', '2']}, 'status': 'CERTIFIED', 'defined_outputs': 'YES', 'smoothness': 'YES', 'nominal_path': 'YES', 'verified_region': 'CERTIFIED', 'contains_nominal': True}

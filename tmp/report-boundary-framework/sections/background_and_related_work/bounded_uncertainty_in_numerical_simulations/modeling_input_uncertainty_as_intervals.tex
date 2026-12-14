@@ -1,0 +1,46 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Modeling Input Uncertainty as Intervals}
+\label{sec:input_uncertainty_intervals}
+
+An uncertain scalar input \(x_i\) can be represented by the closed interval
+\begin{equation}
+    X_i =
+    [\underline{x}_i,\overline{x}_i],
+    \label{eq:uncertain_scalar_interval}
+\end{equation}
+which denotes the set of all real values satisfying
+\(\underline{x}_i \leq x_i \leq \overline{x}_i\)
+\cite{moore2009,jaulin2001}.
+For \(n\) uncertain inputs, the admissible input domain is commonly represented
+as the Cartesian product
+\begin{equation}
+    X
+    =
+    X_1\times X_2\times\cdots\times X_n
+    =
+    \prod_{i=1}^{n}
+    [\underline{x}_i,\overline{x}_i],
+    \label{eq:uncertain_input_box}
+\end{equation}
+forming an axis-aligned interval box in
+\(\mathbb{R}^{n}\)~\cite{moore2009,jaulin2001}.
+
+If uncertainty is described relative to a nominal input
+\(m=(m_1,\ldots,m_n)^{T}\), the component intervals may, for example, be
+written as
+\begin{equation}
+    X_i =
+    [m_i-r_i^{-},\,m_i+r_i^{+}],
+    \qquad
+    r_i^{-},r_i^{+}\geq0,
+    \label{eq:nominal_uncertainty}
+\end{equation}
+which allows different uncertainty widths and asymmetric bounds for different
+input variables~\cite{jaulin2001}.
+Such interval descriptions are suitable when uncertainty is known through
+guaranteed bounds rather than through sufficiently justified probability
+distributions~\cite{jaulin1993,jaulin2001}.
+\end{document}

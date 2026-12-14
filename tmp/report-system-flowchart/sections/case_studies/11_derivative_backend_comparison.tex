@@ -1,0 +1,31 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection*{Comparison of Symbolic, Forward and Reverse Differentiation}
+Every original example was replayed through the public workflow under all
+three derivative selections. The five added examples and the inconsistent
+variant were also replayed through all application buttons under each
+selection. Complete inputs, settings, interval Jacobians and returned
+histories are stored in \texttt{listings/case\_study\_runs/derivative\_methods/}.
+
+The first five cases retained identical boundary and candidate endpoints
+and verified-region classifications under all three selections. Their
+original calculations above are preserved. For the added cases, the actual
+initial Jacobians and final output-root enclosure matrices also agree across
+the three runs. This agreement is checked, not assumed; different interval
+expression structures can generally give different enclosure widths.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Additional case & Symbolic & Forward AD & Reverse AD\\\midrule
+Matrix output system & Verified root & Verified root & Verified root\\
+Selected square block & Verified patch & Verified patch & Verified patch\\
+Compatible overdetermined & Verified root & Verified root & Verified root\\
+Inconsistent variant & No root & No root & No root\\
+Krawczyk fallback & Verified root & Verified root & Verified root\\
+Singular, short budget & Unresolved & Unresolved & Unresolved\\
+\bottomrule\end{tabular}\end{center}
+Changing the derivative method changes how Jacobian bounds are obtained.
+It does not bypass root-existence tests, compatibility checks, stopping
+rules or the independent verification of trust regions.
+\end{document}

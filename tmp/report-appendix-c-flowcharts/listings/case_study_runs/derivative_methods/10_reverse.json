@@ -1,0 +1,1230 @@
+{
+  "id": "10",
+  "source": "def f(x):\n    if x > -2:\n        return x*x\n    return x + 4",
+  "entry": "f",
+  "nominal": {
+    "x": 0.5
+  },
+  "domains": {
+    "x": [
+      "-1",
+      "1"
+    ]
+  },
+  "settings": {
+    "max_iterations": 3,
+    "max_subdivisions": 2,
+    "total_newton_seconds": 60,
+    "tolerance": "1e-8",
+    "epsilon": "0.05"
+  },
+  "method": "Reverse Mode AD",
+  "records": [
+    {
+      "occurrence_id": "event-3",
+      "node_id": "n3",
+      "operation": ">",
+      "operation_type": "Branch",
+      "operation_expression": "x > -2",
+      "b_i": "x - -2",
+      "V_i": "sgn(x(X) - (-2)(X)) = sgn(x(m) - (-2)(m))",
+      "C_i": [
+        "x > -2",
+        "Branch",
+        "x - -2",
+        "sgn(x(X) - (-2)(X)) = sgn(x(m) - (-2)(m))"
+      ],
+      "line": 2,
+      "operand_node_ids": [
+        "n0",
+        "n2"
+      ],
+      "boundaries": [
+        {
+          "expression": "n0 - n2",
+          "operand_node_ids": [
+            "n0",
+            "n2"
+          ],
+          "relation": "= 0",
+          "note": "Candidate selector/comparison surface.",
+          "boundary_function": "x + 2",
+          "boundary_equation": "x + 2 = 0",
+          "variables": [
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "x + 2",
+          "arithmetic_boundary_equation": "x + 2 = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The truth/comparison test is away from its switching surface.",
+      "boundary_functions": [
+        "x + 2"
+      ],
+      "boundary_equations": [
+        "x + 2 = 0"
+      ],
+      "variables": [
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    }
+  ],
+  "result": {
+    "boundary_coverage_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x"
+      ],
+      "dimension": 1,
+      "initial_box": {
+        "x": [
+          "-1",
+          "1"
+        ]
+      },
+      "root_vectors": [],
+      "newton_checks": [
+        {
+          "equation": "x + 2",
+          "initial_box": {
+            "x": [
+              "-1",
+              "1"
+            ]
+          },
+          "box": {
+            "x": [
+              "-1",
+              "1"
+            ]
+          },
+          "status": "NO_BOUNDARY",
+          "reason": "The boundary value enclosure excludes zero.",
+          "gradient": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "value": [
+            "1",
+            "3"
+          ],
+          "history": [],
+          "root_verified": false,
+          "search_equation": "x + 2",
+          "denominator_condition": null,
+          "check_id": 0,
+          "disposition": "NO_BOUNDARY"
+        }
+      ],
+      "equations": [
+        "x + 2"
+      ],
+      "boundary_semantics": "union_of_individual_zero_sets",
+      "boundary_errors": [],
+      "boundary_searches": [
+        {
+          "equation": "x + 2",
+          "roots": [],
+          "unresolved_boxes": [],
+          "newton_checks": [
+            {
+              "equation": "x + 2",
+              "initial_box": {
+                "x": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "box": {
+                "x": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "status": "NO_BOUNDARY",
+              "reason": "The boundary value enclosure excludes zero.",
+              "gradient": [
+                [
+                  "1",
+                  "1"
+                ]
+              ],
+              "value": [
+                "1",
+                "3"
+              ],
+              "history": [],
+              "root_verified": false,
+              "search_equation": "x + 2",
+              "denominator_condition": null,
+              "check_id": 0,
+              "disposition": "NO_BOUNDARY"
+            }
+          ],
+          "excluded_boxes": [
+            {
+              "box": {
+                "x": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "reason": "The boundary value enclosure excludes zero."
+            }
+          ],
+          "subdivisions": 0,
+          "search_complete": true
+        }
+      ],
+      "subdivisions": 0,
+      "incomplete": false,
+      "elapsed_seconds": 0.4220000000204891,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Reverse Mode AD"
+    },
+    "newton_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x"
+      ],
+      "dimension": 1,
+      "initial_box": {
+        "x": [
+          "-1",
+          "1"
+        ]
+      },
+      "root_vectors": [],
+      "newton_checks": [
+        {
+          "equation": "x + 2",
+          "initial_box": {
+            "x": [
+              "-1",
+              "1"
+            ]
+          },
+          "box": {
+            "x": [
+              "-1",
+              "1"
+            ]
+          },
+          "status": "NO_BOUNDARY",
+          "reason": "The boundary value enclosure excludes zero.",
+          "gradient": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "value": [
+            "1",
+            "3"
+          ],
+          "history": [],
+          "root_verified": false,
+          "search_equation": "x + 2",
+          "denominator_condition": null,
+          "check_id": 0,
+          "disposition": "NO_BOUNDARY"
+        }
+      ],
+      "equations": [
+        "x + 2"
+      ],
+      "boundary_semantics": "union_of_individual_zero_sets",
+      "boundary_errors": [],
+      "boundary_searches": [
+        {
+          "equation": "x + 2",
+          "roots": [],
+          "unresolved_boxes": [],
+          "newton_checks": [
+            {
+              "equation": "x + 2",
+              "initial_box": {
+                "x": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "box": {
+                "x": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "status": "NO_BOUNDARY",
+              "reason": "The boundary value enclosure excludes zero.",
+              "gradient": [
+                [
+                  "1",
+                  "1"
+                ]
+              ],
+              "value": [
+                "1",
+                "3"
+              ],
+              "history": [],
+              "root_verified": false,
+              "search_equation": "x + 2",
+              "denominator_condition": null,
+              "check_id": 0,
+              "disposition": "NO_BOUNDARY"
+            }
+          ],
+          "excluded_boxes": [
+            {
+              "box": {
+                "x": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "reason": "The boundary value enclosure excludes zero."
+            }
+          ],
+          "subdivisions": 0,
+          "search_complete": true
+        }
+      ],
+      "subdivisions": 0,
+      "incomplete": false,
+      "elapsed_seconds": 0.4220000000204891,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Reverse Mode AD"
+    },
+    "output_root_results": {
+      "mode": "coupled_boundary_roots",
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        "x**2"
+      ],
+      "initial_box": {
+        "x": [
+          "-1",
+          "1"
+        ]
+      },
+      "certified_boxes": [],
+      "excluded_boxes": [
+        {
+          "box": {
+            "x": [
+              "27/128",
+              "27/64"
+            ]
+          },
+          "reason": "A component enclosure excludes zero on the box."
+        }
+      ],
+      "unresolved_boxes": [
+        {
+          "box": {
+            "x": [
+              "-27/64",
+              "0"
+            ]
+          },
+          "reason": "Subdivision limit reached. Iteration limit reached."
+        },
+        {
+          "box": {
+            "x": [
+              "0",
+              "729/8192"
+            ]
+          },
+          "reason": "Subdivision limit reached. Iteration limit reached."
+        }
+      ],
+      "newton_checks": [
+        {
+          "mode": "vector_roots",
+          "status": "UNRESOLVED",
+          "reason": "Midpoint Jacobian is singular; Krawczyk preconditioning is unavailable.",
+          "variables": [
+            "x"
+          ],
+          "equations": [
+            "x**2"
+          ],
+          "initial_box": {
+            "x": [
+              "-1",
+              "1"
+            ]
+          },
+          "box": {
+            "x": [
+              "-1",
+              "1"
+            ]
+          },
+          "history": [],
+          "iterations": 0,
+          "root_verified": false,
+          "unique": false,
+          "existence_certificate": null,
+          "tolerance_reached": false,
+          "scope": "Coupled roots in a joint interval box; all coordinates vary simultaneously.",
+          "elapsed_seconds": 0.0,
+          "time_limit_seconds": 30.0,
+          "differentiation_method": "Reverse Mode AD"
+        },
+        {
+          "mode": "vector_roots",
+          "status": "UNRESOLVED",
+          "reason": "Iteration limit reached.",
+          "variables": [
+            "x"
+          ],
+          "equations": [
+            "x**2"
+          ],
+          "initial_box": {
+            "x": [
+              "0",
+              "1"
+            ]
+          },
+          "box": {
+            "x": [
+              "0",
+              "27/64"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "0",
+                  "1"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-1/4",
+                  "3/4"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "0",
+                  "3/4"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "1/2"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-1/4",
+                  "-1/4"
+                ]
+              ],
+              "correction": [
+                [
+                  "-3/4",
+                  "1/4"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "1/4",
+                  "1/4"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "0",
+                    "2"
+                  ]
+                ]
+              ]
+            },
+            {
+              "box": {
+                "x": [
+                  "0",
+                  "3/4"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-3/16",
+                  "9/16"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "0",
+                  "9/16"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "3/8"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-9/64",
+                  "-9/64"
+                ]
+              ],
+              "correction": [
+                [
+                  "-9/16",
+                  "3/16"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "4/3",
+                    "4/3"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "9/64",
+                  "9/64"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "0",
+                    "3/2"
+                  ]
+                ]
+              ]
+            },
+            {
+              "box": {
+                "x": [
+                  "0",
+                  "9/16"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-9/64",
+                  "27/64"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "0",
+                  "27/64"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "9/32"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-81/1024",
+                  "-81/1024"
+                ]
+              ],
+              "correction": [
+                [
+                  "-27/64",
+                  "9/64"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "16/9",
+                    "16/9"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "81/1024",
+                  "81/1024"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "0",
+                    "9/8"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "iterations": 3,
+          "root_verified": false,
+          "unique": false,
+          "existence_certificate": null,
+          "tolerance_reached": false,
+          "scope": "Coupled roots in a joint interval box; all coordinates vary simultaneously.",
+          "elapsed_seconds": 0.0,
+          "time_limit_seconds": 30.0,
+          "differentiation_method": "Reverse Mode AD"
+        },
+        {
+          "mode": "vector_roots",
+          "status": "UNRESOLVED",
+          "reason": "Iteration limit reached.",
+          "variables": [
+            "x"
+          ],
+          "equations": [
+            "x**2"
+          ],
+          "initial_box": {
+            "x": [
+              "-1",
+              "0"
+            ]
+          },
+          "box": {
+            "x": [
+              "-27/64",
+              "0"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "-1",
+                  "0"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-3/4",
+                  "1/4"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "-3/4",
+                  "0"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "-1/2"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-1/4",
+                  "-1/4"
+                ]
+              ],
+              "correction": [
+                [
+                  "-1/4",
+                  "3/4"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "1/4",
+                  "1/4"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "-2",
+                    "0"
+                  ]
+                ]
+              ]
+            },
+            {
+              "box": {
+                "x": [
+                  "-3/4",
+                  "0"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-9/16",
+                  "3/16"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "-9/16",
+                  "0"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "-3/8"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-9/64",
+                  "-9/64"
+                ]
+              ],
+              "correction": [
+                [
+                  "-3/16",
+                  "9/16"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "-4/3",
+                    "-4/3"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "9/64",
+                  "9/64"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "-3/2",
+                    "0"
+                  ]
+                ]
+              ]
+            },
+            {
+              "box": {
+                "x": [
+                  "-9/16",
+                  "0"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-27/64",
+                  "9/64"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "-27/64",
+                  "0"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "-9/32"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-81/1024",
+                  "-81/1024"
+                ]
+              ],
+              "correction": [
+                [
+                  "-9/64",
+                  "27/64"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "-16/9",
+                    "-16/9"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "81/1024",
+                  "81/1024"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "-9/8",
+                    "0"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "iterations": 3,
+          "root_verified": false,
+          "unique": false,
+          "existence_certificate": null,
+          "tolerance_reached": false,
+          "scope": "Coupled roots in a joint interval box; all coordinates vary simultaneously.",
+          "elapsed_seconds": 0.0,
+          "time_limit_seconds": 30.0,
+          "differentiation_method": "Reverse Mode AD"
+        },
+        {
+          "mode": "vector_roots",
+          "status": "NO_ROOT",
+          "reason": "A component enclosure excludes zero on the box.",
+          "variables": [
+            "x"
+          ],
+          "equations": [
+            "x**2"
+          ],
+          "initial_box": {
+            "x": [
+              "27/128",
+              "27/64"
+            ]
+          },
+          "box": {
+            "x": [
+              "27/128",
+              "27/64"
+            ]
+          },
+          "history": [],
+          "iterations": 0,
+          "root_verified": false,
+          "unique": false,
+          "existence_certificate": null,
+          "tolerance_reached": false,
+          "scope": "Coupled roots in a joint interval box; all coordinates vary simultaneously.",
+          "elapsed_seconds": 0.0,
+          "time_limit_seconds": 30.0,
+          "differentiation_method": "Reverse Mode AD"
+        },
+        {
+          "mode": "vector_roots",
+          "status": "UNRESOLVED",
+          "reason": "Iteration limit reached.",
+          "variables": [
+            "x"
+          ],
+          "equations": [
+            "x**2"
+          ],
+          "initial_box": {
+            "x": [
+              "0",
+              "27/128"
+            ]
+          },
+          "box": {
+            "x": [
+              "0",
+              "729/8192"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "0",
+                  "27/128"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-27/512",
+                  "81/512"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "0",
+                  "81/512"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "27/256"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-729/65536",
+                  "-729/65536"
+                ]
+              ],
+              "correction": [
+                [
+                  "-81/512",
+                  "27/512"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "128/27",
+                    "128/27"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "729/65536",
+                  "729/65536"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "0",
+                    "27/64"
+                  ]
+                ]
+              ]
+            },
+            {
+              "box": {
+                "x": [
+                  "0",
+                  "81/512"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-81/2048",
+                  "243/2048"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "0",
+                  "243/2048"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "81/1024"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-6561/1048576",
+                  "-6561/1048576"
+                ]
+              ],
+              "correction": [
+                [
+                  "-243/2048",
+                  "81/2048"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "512/81",
+                    "512/81"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "6561/1048576",
+                  "6561/1048576"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "0",
+                    "81/256"
+                  ]
+                ]
+              ]
+            },
+            {
+              "box": {
+                "x": [
+                  "0",
+                  "243/2048"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-243/8192",
+                  "729/8192"
+                ]
+              },
+              "operator": "KRAWCZYK",
+              "intersection": {
+                "x": [
+                  "0",
+                  "729/8192"
+                ]
+              },
+              "contraction_norm": "1",
+              "midpoint": {
+                "x": "243/4096"
+              },
+              "negative_f_midpoint": [
+                [
+                  "-59049/16777216",
+                  "-59049/16777216"
+                ]
+              ],
+              "correction": [
+                [
+                  "-729/8192",
+                  "243/8192"
+                ]
+              ],
+              "inverse_enclosure": null,
+              "preconditioner": [
+                [
+                  [
+                    "2048/243",
+                    "2048/243"
+                  ]
+                ]
+              ],
+              "f_midpoint": [
+                [
+                  "59049/16777216",
+                  "59049/16777216"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "0",
+                    "243/1024"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "iterations": 3,
+          "root_verified": false,
+          "unique": false,
+          "existence_certificate": null,
+          "tolerance_reached": false,
+          "scope": "Coupled roots in a joint interval box; all coordinates vary simultaneously.",
+          "elapsed_seconds": 0.0,
+          "time_limit_seconds": 30.0,
+          "differentiation_method": "Reverse Mode AD"
+        }
+      ],
+      "search_complete": false,
+      "subdivisions": 2,
+      "scope": "Coupled zero equations on joint boxes. Graph-derived equations require recorded-path validity.",
+      "equation_source": "program_outputs",
+      "jacobian_shape": [
+        1,
+        1
+      ],
+      "system_type": "square",
+      "task": "Coupled roots",
+      "elapsed_seconds": 0.3909999999741558,
+      "time_limit_seconds": 30.0,
+      "differentiation_method": "Reverse Mode AD",
+      "status": "UNRESOLVED",
+      "reason": "Some joint boxes remain unresolved; no root is certified there."
+    },
+    "differentiation_method": "Reverse Mode AD",
+    "newton_framework": {
+      "name": "Generalized vector Interval Newton framework",
+      "boundary_method": "Componentwise Interval Newton; each boundary searched separately",
+      "output_method": "Matrix Interval Newton",
+      "jacobian_shape": [
+        1,
+        1
+      ],
+      "operators_observed": [
+        "KRAWCZYK"
+      ],
+      "output_status": "UNRESOLVED",
+      "boundary_complete": true,
+      "output_complete": false,
+      "compatibility_policy": "A subsystem certificate alone is insufficient. A common-root certificate requires verified regularity and either an exact common-point zero or inclusion plus exact identities for every extra equation.",
+      "unresolved_policy": "Singular, unsupported, or budget-limited boxes remain unresolved; a small box or residual is not an existence proof."
+    },
+    "newton_elapsed_seconds": 0.8129999999946449
+  },
+  "candidates": {
+    "mode": "vector_interval_candidates",
+    "variables": [
+      "x"
+    ],
+    "dimension": 1,
+    "initial_box": {
+      "x": [
+        "-1",
+        "1"
+      ]
+    },
+    "epsilon": "1/20",
+    "excluded_neighborhoods": [],
+    "candidate_boxes": [
+      {
+        "box": {
+          "x": [
+            "-1",
+            "1"
+          ]
+        },
+        "status": "CANDIDATE"
+      }
+    ],
+    "complete": true,
+    "selection": "all_boxes",
+    "reason": "",
+    "scope": "Joint boxes after epsilon boundary exclusion. Smoothness is checked by Verify.",
+    "workflow_step": 5,
+    "task": "Form candidate input intervals",
+    "region_kind": "epsilon_candidates",
+    "c1_certified": false,
+    "trust_region_status": "NOT_VERIFIED",
+    "newton_coverage_used": true,
+    "newton_coverage_complete": true,
+    "unresolved_boxes": [],
+    "nominal_point_in_candidates": true,
+    "elapsed_seconds": 0.32800000000861473,
+    "time_limit_seconds": 60
+  },
+  "verification": {
+    "mode": "vector_box_verification",
+    "variables": [
+      "x"
+    ],
+    "boxes": [
+      {
+        "interval": "{'x': ['-1', '1']}",
+        "contains_nominal": true,
+        "status": "CERTIFIED",
+        "nominal_path": "YES",
+        "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+        "counterexample": null,
+        "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+        "nominal_path_counterexample": null,
+        "samples_checked": 3,
+        "certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "-1",
+                "1"
+              ]
+            },
+            "output_bounds": {
+              "n5": [
+                "-1",
+                "1"
+              ]
+            },
+            "same_nominal_path": true
+          }
+        ],
+        "unresolved_pieces": [],
+        "path_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "-1",
+                "1"
+              ]
+            }
+          }
+        ],
+        "path_unresolved_pieces": [],
+        "smoothness": "YES",
+        "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+        "smoothness_certified_pieces": [
+          {
+            "exact_bounds": {
+              "x": [
+                "-1",
+                "1"
+              ]
+            }
+          }
+        ],
+        "smoothness_unresolved_pieces": [],
+        "verified_region": "CERTIFIED",
+        "box": {
+          "x": [
+            "-1",
+            "1"
+          ]
+        },
+        "exact_bounds": {
+          "x": [
+            "-1",
+            "1"
+          ]
+        },
+        "defined_outputs": "YES"
+      }
+    ],
+    "scope": "All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked separately. A verified region requires all three. Certificates concern real arithmetic, not Python floating-point behavior.",
+    "verification_version": 2,
+    "totals": {
+      "CERTIFIED": 1,
+      "UNSAFE": 0,
+      "UNKNOWN": 0
+    },
+    "verified_region_totals": {
+      "CERTIFIED": 1,
+      "UNSAFE": 0,
+      "UNKNOWN": 0
+    },
+    "excluded_neighborhoods": [],
+    "epsilon": "1/20"
+  }
+}

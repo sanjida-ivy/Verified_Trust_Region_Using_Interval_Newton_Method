@@ -108,5 +108,7 @@ def collect_operation_internals(graph):
 
 def with_operation_internals(graph):
     """Return the graph plus structural internals, without changing analysis nodes."""
+    from .equation_systems import with_equation_systems
+    graph = with_equation_systems(graph)
     return dict(graph, internal_graph_schema=INTERNAL_GRAPH_SCHEMA,
                 operation_internals=collect_operation_internals(graph))

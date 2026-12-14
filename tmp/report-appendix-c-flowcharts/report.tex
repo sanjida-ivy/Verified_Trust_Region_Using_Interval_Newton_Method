@@ -1,0 +1,32 @@
+%!TEX TS-program = pdflatex
+%!TEX encoding = utf-8
+%!TEX root = report.tex
+%!TEX spellcheck = en-US
+%!BIB TS-program = bibtex
+
+\documentclass[a4paper,11pt,titlepage]{book}
+\input{config/preamble}
+
+\begin{document}
+\frontmatter
+\subfile{frontmatter/00_titlepage.tex}
+\tableofcontents
+\subfile{frontmatter/01_acknowledgement.tex}
+\subfile{frontmatter/02_abstract.tex}
+\listoffigures
+\listoftables
+\listoftheorems
+\subfile{frontmatter/03_symbols_and_indices.tex}
+\subfile{frontmatter/04_abbreviations_and_definitions.tex}
+
+\mainmatter
+\subfile{sections/report_body.tex}
+
+\appendix
+\subfile{appendices/01_supporting_materials.tex}
+\subfile{appendices/02_software_documentation.tex}
+\subfile{appendices/03_whole_system_flowcharts.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

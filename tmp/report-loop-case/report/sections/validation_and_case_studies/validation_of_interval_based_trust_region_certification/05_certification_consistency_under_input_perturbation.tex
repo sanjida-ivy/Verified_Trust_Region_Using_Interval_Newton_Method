@@ -1,0 +1,54 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Certification Consistency under Input Perturbation}
+\label{sec:perturbation_consistency}
+
+Certification consistency under input perturbation tests whether small changes in
+the nominal input produce correspondingly consistent verified certificates; it is
+used to detect unstable or discontinuous certification behaviour when an exact
+analytical certificate is unavailable
+\cite{Liu2014Metamorphic,Lin2020Metamorphic,higham2002}.
+
+For each nominal scalar input \(x_i\), deterministic and seeded random
+perturbations are generated using
+\begin{equation}
+    \delta_i =
+    \max\!\left(
+        \delta_{\mathrm{abs}},
+        \delta_{\mathrm{rel}} |x_i|
+    \right),
+    \qquad
+    x_i^{\pm}=x_i\pm\delta_i .
+\end{equation}
+Each perturbed point is independently traced, converted into a computation graph,
+and passed through the complete certification procedure. The resulting certified
+radius \(\rho_{\mathrm{safe}}\), limiting constraint, execution path, and verified
+output enclosure are then compared with the nominal result.
+
+The test follows the principle of metamorphic testing, where relations between
+multiple related executions are examined instead of requiring an exact output
+oracle \cite{Liu2014Metamorphic}. This approach is particularly suitable for
+scientific software, where analytically known reference outputs are often
+unavailable \cite{Lin2020Metamorphic}. Small numerical changes are assessed using
+absolute and relative tolerances,
+\begin{equation}
+    |\Delta q|
+    \leq
+    \mathrm{atol}
+    +
+    \mathrm{rtol}\,|q|,
+\end{equation}
+consistent with the general perturbation and stability principles of numerical
+analysis \cite{higham2002}.
+
+A comparison is classified as \texttt{STABLE} when the certificate remains valid
+and the radius and enclosure changes remain within the prescribed tolerances.
+Changes of branch path or limiting constraint are recorded as
+\texttt{REGIME\_CHANGE} only when the numerical response remains stable; otherwise
+the case is marked for \texttt{REVIEW}. Any perturbed certificate that violates
+the verified safety conditions is reported as \texttt{FAIL}. These tests provide
+evidence of local robustness, but do not constitute a proof of global continuity
+of the certified radius.
+\end{document}

@@ -1,0 +1,142 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Matrix Interval Newton: Two Simultaneous Output Equations}
+\label{sec:case_added_matrix}
+
+The following listing was run through the application with Symbolic
+Differentiation, Forward Mode AD and Reverse Mode AD. It retains a real
+branch operation, whose switching equation is searched separately from
+the simultaneous program-output equations.
+\begin{lstlisting}[language=Python]
+def f(x, y):
+    if x + y >= 0:
+        return x*x + y*y - 5, x*y - 2
+    return x - y, x + y
+\end{lstlisting}
+\paragraph{1. Initialize and distinguish the two searches.}
+\[
+D=\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix},\qquad
+x^\circ=\begin{pmatrix}1.8\\1.2\end{pmatrix}.
+\]
+The branch boundary is $g=x+y=0$. Its value interval is $[2.6,3.4]$,
+so the branch remains true. On that recorded branch, the simultaneous
+output-root problem is
+\[
+F(x,y)=\begin{pmatrix}x^2+y^2-5\\xy-2\end{pmatrix}=0.
+\]
+There are two equations and two inputs, so the output solver uses matrix
+Interval Newton~\cite[Chapter~8]{moore2009}. These output equations differ
+from the critical denominator equations in Case~\ref{sec:case_matrix_newton}.
+
+\paragraph{2. Calculate the Jacobian by all three derivative methods.}
+Symbolic differentiation gives
+\[
+J_F(x,y)=\begin{pmatrix}2x&2y\\y&x\end{pmatrix}.
+\]
+Forward Mode AD with seeds $(\dot x,\dot y)=(1,0)$ returns the first
+column $(2X,Y)^T$; seed $(0,1)$ returns $(2Y,X)^T$.
+Reverse Mode AD seeds $\bar f_1=1$ for the first row and $\bar f_2=1$
+for the second. The local square and multiplication rules give rows
+$(2X,2Y)$ and $(Y,X)$. The actual initial enclosure is therefore
+\[
+J_0=\begin{pmatrix}[3.2,4]&[2,2.8]\\{}[1,1.4]&[1.6,2]\end{pmatrix}
+\]
+under every derivative selection.
+
+\paragraph{3. Substitute the first matrix Newton calculation.}
+\[
+c_0=\begin{pmatrix}1.8\\1.2\end{pmatrix},\quad
+F(c_0)=\begin{pmatrix}-0.32\\0.16\end{pmatrix},\quad
+\Delta_0=[3.2,4][1.6,2]-[2,2.8][1,1.4]=[1.2,6].
+\]
+The determinant excludes zero. The verified inverse enclosure is
+\[
+V_0=\frac1{[1.2,6]}
+\begin{pmatrix}[1.6,2]&[-2.8,-2]\\{}[-1.4,-1]&[3.2,4]\end{pmatrix}
+=\begin{pmatrix}[4/15,5/3]&[-7/3,-1/3]\\{}[-7/6,-1/6]&[8/15,10/3]\end{pmatrix}.
+\]
+Multiply and subtract:
+\[
+V_0F(c_0)=\begin{pmatrix}[-68/75,-52/375]\\{}[52/375,68/75]\end{pmatrix},
+\]
+\[
+N_0=c_0-V_0F(c_0)=\begin{pmatrix}[727/375,203/75]\\{}[22/75,398/375]\end{pmatrix},
+\]
+\[
+X_1=D\cap N_0=\begin{pmatrix}[727/375,2]\\{}[1,398/375]\end{pmatrix}.
+\]
+The first image is not contained in $D$. The solver instead establishes
+an exact projected point root:
+\[
+z=\operatorname{proj}_{D}(\operatorname{mid}(N_0))=
+\begin{pmatrix}2\\1\end{pmatrix},\qquad F(z)=\begin{pmatrix}0\\0\end{pmatrix}.
+\]
+Together with verified regularity, this proves a unique root in $D$.
+The stored certificate is \texttt{EXACT\_PROJECTED\_ROOT}. Continue refining
+the certified enclosure until its width meets $\tau=10^{-8}$.
+\paragraph{Recorded local attempt 1.}
+The first stored operator box (after any preparatory row contractions),
+or the reported box when there is no recorded update, is
+\[X_{\mathrm{recorded}}=\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix}.\]
+Midpoints and point residuals below are approximate; non-point
+residuals and interval endpoints are displayed outwards. The next update
+uses the full stored intervals, not these rounded displays.
+\begin{center}\small\begin{tabular}{@{}rll@{}}\toprule
+$k$ & Midpoint / dependent midpoint & Evaluated residual\\
+\midrule
+0 & $\begin{pmatrix}1.8\\{}1.2\end{pmatrix}$ & $\begin{pmatrix}-0.32\\{}0.16\end{pmatrix}$\\
+1 & $\begin{pmatrix}1.969333333333\\{}1.030666666667\end{pmatrix}$ & $\begin{pmatrix}-0.05945244\\{}0.02972622\end{pmatrix}$\\
+2 & $\begin{pmatrix}1.999225909728\\{}1.000774090272\end{pmatrix}$ & $\begin{pmatrix}-0.001546982\\{}0.0007734911\end{pmatrix}$\\
+3 & $\begin{pmatrix}1.999999500808\\{}1.000000499192\end{pmatrix}$ & $\begin{pmatrix}-9.983832 \cdot 10^{-7}\\{}4.991916 \cdot 10^{-7}\end{pmatrix}$\\
+\bottomrule\end{tabular}\end{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rlp{0.38\linewidth}p{0.38\linewidth}@{}}\toprule
+$k$ & Operator & Image $N_k$ or $K_k$ & Intersection $X_{k+1}$\\
+\midrule\endhead
+0 & Newton & $\begin{pmatrix}[1.938666666666,2.706666666667]\\{}[0.293333333333,1.061333333334]\end{pmatrix}$ & $\begin{pmatrix}[1.938666666666,2]\\{}[1,1.061333333334]\end{pmatrix}$\\
+1 & Newton & $\begin{pmatrix}[1.998451819456,2.003908513791]\\{}[0.996091486209,1.001548180544]\end{pmatrix}$ & $\begin{pmatrix}[1.998451819456,2]\\{}[1,1.001548180544]\end{pmatrix}$\\
+2 & Newton & $\begin{pmatrix}[1.999999001616,2.000002203639]\\{}[0.999997796361,1.000000998384]\end{pmatrix}$ & $\begin{pmatrix}[1.999999001616,2]\\{}[1,1.000000998384]\end{pmatrix}$\\
+3 & Newton & $\begin{pmatrix}[1.999999999999,2.000000000001]\\{}[0.999999999999,1.000000000001]\end{pmatrix}$ & $\begin{pmatrix}[1.999999999999,2]\\{}[1,1.000000000001]\end{pmatrix}$\\
+\bottomrule\end{longtable}}
+Stopping reason: Unique coupled root proved.
+
+\paragraph{4. Record the final root-enclosure matrix.}
+After four updates the stored maximum width is approximately
+$4.153\times10^{-13}$. The final outward display is
+\[
+\boxed{R\subseteq\begin{pmatrix}[1.999999999999,2]\\{}[1,1.000000000001]\end{pmatrix},
+\qquad\texttt{VERIFIED\_ROOT}.}
+\]
+The actual exact root is $(2,1)^T$. The displayed matrix encloses the
+full stored root box; its rounded endpoints are not reused in verification.
+\paragraph{Derivative-backend replay.}
+The initial Jacobian matrices and the final output-root matrices were
+identical across these three runs. This is a result for this example,
+not an assumption made by the solver.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Derivative selection & Output-root result & Recorded operator steps\\
+\midrule
+Symbolic differentiation & \texttt{VERIFIED\_ROOT} & 4\\
+Forward Mode AD & \texttt{VERIFIED\_ROOT} & 4\\
+Reverse Mode AD & \texttt{VERIFIED\_ROOT} & 4\\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Verified Trust Region: boundary exclusion and independent verification.}
+The recorded branch boundary is $x+y=0$. On $D$,
+\[
+[x+y](D)=[2.6,3.4],\qquad\text{recorded branch: }\mathrm{true}.
+\]
+Zero is excluded, so the boundary phase returns no boundary box:
+$\mathcal B=\varnothing$, $\mathcal U=\varnothing$. There is no
+margin-expanded boundary box to subtract, even with $\varepsilon=0.05$.
+Thus Form Candidate Input Intervals returns the entire domain, $C=D$.
+Independent verification proves defined outputs, C1 arithmetic and the
+nominal branch throughout this box, returning YES for all three checks.
+Consequently,
+\[
+\boxed{\mathcal V=C=D=\begin{pmatrix}[1.6,2]\\{}[1,1.4]\end{pmatrix},\quad\texttt{CERTIFIED}.}
+\]
+The nominal input is contained in this region. Program output zeros are
+included: an output zero is not a critical-operation or switching boundary.
+\end{document}

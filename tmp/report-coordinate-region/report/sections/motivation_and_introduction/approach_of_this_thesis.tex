@@ -1,0 +1,176 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Approach of This Thesis}
+\label{subsec:thesis_approach_intro}
+
+The framework developed in this thesis begins with numerical Python source
+code rather than requiring the user to manually derive a system of equations.
+A supported bounded nominal execution is interpreted and transformed into a
+scalar computation graph whose nodes represent elementary operations,
+comparisons, branch decisions, and intermediate values
+\cite{griewank2008,naumann2011,Lotz:667318}.
+
+Computation graphs and evaluation procedures are established representations
+for expressing data dependencies and elementary numerical operations in
+algorithmic differentiation and numerical program transformation
+\cite{griewank2008,naumann2011,Lotz:667318}.
+
+This program-level view also appears in later STCE work by Deussen and Naumann.
+In their study of subdomain separability, continuously differentiable
+objectives are considered as functions implemented by computer programs, and
+interval function values and interval derivatives are propagated through the
+program representation \cite{deussen2023}. The relevance to the
+present thesis is structural: intermediate program quantities can be analysed
+over complete input domains, although the optimization objective and the
+verification method of that work differ from the safe-region problem studied
+here.
+
+The computation graph is then analysed to identify operations associated with
+numerically important boundaries. These include, among others, zero
+denominators, restricted function domains, nonsmooth points, equality
+surfaces of minimum and maximum operations, and branch switching surfaces
+\cite{moore2009,kearfott1996,griewank2008,goubault2006}.
+Each detected criticality is transformed into an interval constraint
+associated with the corresponding graph quantity
+\cite{benhamou1999,jaulin2001}.
+
+Forward interval propagation is used to determine enclosures of intermediate
+values, while backward interval contraction propagates output and intermediate
+requirements toward the original inputs. Such forward--backward contraction is
+closely related in spirit to interval constraint-propagation techniques used
+for nonlinear numerical constraints
+\cite{benhamou1999,neumaier1990,jaulin2001,hansen2004}.
+Forward--backward contractors have also been applied in more recent
+program-analysis and software-verification settings
+\cite{aldughaim2023,menezes2024}.
+
+The same graph also supplies the derivatives needed later in the analysis.
+Forward and reverse interval algorithmic differentiation are implemented as
+interchangeable derivative backends. Forward mode seeds inputs with interval
+unit tangents; reverse mode seeds a scalar constraint and accumulates interval
+adjoints backward through local chain-rule rules. Both construct
+first-derivative enclosures rather than finite-difference estimates
+\cite{griewank2008,naumann2011,naumann2015ad}. Section~
+\ref{sec:interval_forward_ad} gives the mathematical definition and explains
+how nonsmooth and path-uncertain nodes are treated.
+
+After contraction, the remaining multidimensional search is parameterised by
+the scalar radius $\rho$ from Equation~\eqref{eq:equal_radius_box_intro}.
+Potential constraint boundaries are analysed using the scalar Interval Newton
+method together with subdivision when a radius interval cannot be contracted
+sufficiently
+\cite{moore2009,neumaier1990,kearfott1996,hansen2004}.
+
+For a scalar boundary function $g$ and a current radius interval $R_{k}$, the
+classical midpoint Interval Newton step has the form
+
+\begin{equation}
+    m_{k}
+    =
+    \operatorname{mid}(R_{k}),
+\end{equation}
+
+\begin{equation}
+    N(R_{k})
+    =
+    m_{k}
+    -
+    \frac{g(m_{k})}{G'(R_{k})},
+    \label{eq:intro_interval_newton}
+\end{equation}
+
+followed by
+
+\begin{equation}
+    R_{k+1}
+    =
+    R_{k}\cap N(R_{k}),
+    \label{eq:intro_interval_newton_contraction}
+\end{equation}
+
+where $G'(R_{k})$ is required to enclose the derivative of $g$ throughout the
+current interval
+\cite{moore2009,neumaier1990,kearfott1996,alefeld1983}.
+For a smooth, path-stable constraint with a fixed active box corner, this
+enclosure follows from either interval-AD backend and the chain rule. A sum
+of absolute input-gradient bounds is also useful as a bound on directional
+slopes, but it is not automatically the classical derivative of a nonsmooth
+box-envelope function. In that more general case, the Newton calculation is a
+boundary-search heuristic and no existence or uniqueness conclusion is drawn
+from it alone.
+
+A crucial design decision in this thesis is that the radius obtained from the
+Interval Newton boundary search is not automatically considered the final
+certificate. Instead, it is treated as a candidate limiting radius.
+The corresponding complete input box is evaluated again using interval
+propagation, and all tracked output, intermediate-operation, and branch
+constraints are checked. Only a radius that passes this final interval
+containment test is reported as a safe region
+\cite{rump2010,tucker2011,kearfott1996,moore2009}.
+
+The distinction between numerical boundary localisation and a subsequent
+validated containment check is consistent with the general philosophy of
+verified numerical computation, in which a computed candidate and a
+mathematically justified enclosure are not treated as equivalent
+\cite{rump2010,tucker2011}.
+
+The resulting analysis pipeline can therefore be summarized as
+
+\begin{equation}
+\begin{aligned}
+    \text{Python simulation}
+    &\longrightarrow
+    \text{controlled execution trace}
+    \\[1mm]
+    \text{computation graph}
+    &\longrightarrow
+    \text{interval values and derivatives}
+    \\[1mm]
+    \text{critical constraints}
+    &\longrightarrow
+    \text{interval contraction}
+    \\[1mm]
+    \text{scalar radius analysis}
+    &\longrightarrow
+    \text{Interval Newton boundary search}
+    \\[1mm]
+    \text{final interval verification}
+    &\longrightarrow
+    \rho_{\mathrm{safe}}.
+\end{aligned}
+\label{eq:thesis_pipeline_intro}
+\end{equation}
+
+The individual mathematical components of this pipeline are supported by
+established work on computation graphs, interval analysis, interval
+constraint propagation, and validated root computation
+\cite{griewank2008,moore2009,benhamou1999,kearfott1996}.
+
+The term \emph{trust region} is used in this thesis for this certified
+neighbourhood of simulation inputs. This terminology should be distinguished
+from classical trust-region optimisation, where a local approximation of an
+objective function is optimised within a neighbourhood whose size is adjusted
+according to model agreement
+\cite{conn2000}. Here, the region instead
+represents an input box for which explicitly tracked numerical and
+control-flow requirements have been verified.
+
+The main objective of the thesis is therefore to investigate how established
+ideas from interval arithmetic and Interval Newton methods can be integrated
+with automatic computation-graph extraction and source-level criticality
+analysis to construct meaningful verified neighbourhoods around numerical
+simulations
+\cite{moore2009,kearfott1996,griewank2008,naumann2011}.
+The intended result is not only a numerical radius, but also an
+explanation of which operation or switching boundary limits that radius,
+thereby connecting verified numerical computation with debugger-style analysis
+of real simulation programs
+\cite{griewank2008,naumann2011,goubault2006}.
+
+% ------------------------------- Background --------------------------------- %
+% ------------------------------- Background --------------------------------- %
+
+% ------------------------------- Background --------------------------------- %
+\end{document}

@@ -1,0 +1,404 @@
+% ============================================================
+\subsubsection{Reciprocal Branch}
+\label{sec:reciprocal_branch}
+An exported runtime-graph view is provided in Appendix~\ref{app:supplementary_figures}.
+% ============================================================
+
+This case study evaluates the complete verification pipeline on a
+branch-dependent reciprocal computation. The objective is to certify an
+equal-radius input box for which the nominal execution path is preserved,
+the active reciprocal remains inside its mathematical domain, and the
+output remains inside the prescribed admissible interval.
+
+% ------------------------------------------------------------
+\paragraph{Primal program and nominal execution.}
+% ------------------------------------------------------------
+
+The primal computation is
+
+\begin{equation}
+m=x_1x_2,
+\qquad
+h=m-T,
+\qquad
+y=
+\begin{cases}
+\dfrac{1}{m}, & h>0,\\[5pt]
+\dfrac{1}{T}, & h\leq0.
+\end{cases}
+\label{eq:reciprocal_branch_model}
+\end{equation}
+
+The mathematical model and its Python implementation are shown in
+Figure~\ref{fig:reciprocal_branch_model_code}.
+
+\begin{figure}[!htbp]
+\centering
+\small
+
+\begin{minipage}[t]{0.46\textwidth}
+\vspace{0pt}
+\textbf{Mathematical representation}
+
+\[
+m=x_1x_2,
+\qquad
+h=m-T,
+\]
+
+\[
+y=
+\begin{cases}
+\dfrac{1}{x_1x_2}, & x_1x_2>T,\\[5pt]
+\dfrac{1}{T},      & x_1x_2\leq T.
+\end{cases}
+\]
+
+Switching surface:
+\[
+x_1x_2-T=0.
+\]
+
+Active reciprocal-domain condition:
+\[
+x_1x_2\neq0.
+\]
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\textbf{Python implementation}
+
+\begin{lstlisting}[style=pythonstyle]
+def reciprocal_branch(x1, x2, T):
+    mul = x1 * x2
+    h = mul - T
+
+    if h > 0:
+        y = 1 / mul
+    else:
+        y = 1 / T
+
+    return y
+
+
+x1 = 2.0
+x2 = 4.0
+T = 1.0
+
+result = reciprocal_branch(x1, x2, T)
+\end{lstlisting}
+\end{minipage}
+
+\caption{Primal mathematical model and Python implementation of the
+reciprocal-branch simulation.}
+\label{fig:reciprocal_branch_model_code}
+\end{figure}
+
+For the nominal input
+
+\begin{equation}
+\mathbf{m}=(x_1^\ast,x_2^\ast,T^\ast)=(2,4,1),
+\end{equation}
+
+the product and switching function are
+
+\begin{equation}
+m^\ast=8,
+\qquad
+h^\ast=8-1=7>0.
+\end{equation}
+
+Hence, the nominal execution follows the true branch and evaluates
+
+\begin{equation}
+y^\ast=\frac{1}{8}=0.125.
+\label{eq:reciprocal_branch_nominal_output}
+\end{equation}
+
+The configured verification problem uses
+
+\begin{equation}
+Y_{\mathrm{adm}}
+=
+[0.0625,\,0.1875],
+\qquad
+R_0=[0,0.5].
+\label{eq:reciprocal_branch_configuration}
+\end{equation}
+
+% ------------------------------------------------------------
+\paragraph{Computational graph and active path.}
+% ------------------------------------------------------------
+
+The runtime trace is converted into a directed acyclic computation graph
+(DAG). For the nominal input, the active data-flow path is
+
+\begin{equation}
+(x_1,x_2)
+\rightarrow
+m=x_1x_2
+\rightarrow
+h=m-T
+\rightarrow
+(h>0)
+\rightarrow
+y=\frac{1}{m}.
+\end{equation}
+
+Thus, \(1/(x_1x_2)\) is the active critical operation, whereas \(1/T\)
+belongs to the inactive branch and does not constrain the certified
+nominal path.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  node distance=8mm,
+  box/.style={draw,rounded corners,align=center,minimum height=8mm,
+              minimum width=18mm,font=\small},
+  decision/.style={draw,diamond,aspect=2.1,align=center,inner sep=1.5pt,
+                   font=\small},
+  active/.style={->,very thick},
+  inactive/.style={->,dashed,gray}
+]
+\node[box] (inputs) at (0,0) {$x_1,x_2,T$};
+\node[box] (mul) at (2.5,0) {$m=x_1x_2$};
+\node[decision] (pred) at (5.0,0) {$m-T>0$};
+\node[box] (true) at (7.5,0.8) {$y=1/m$};
+\node[box,gray] (false) at (7.5,-0.8) {$y=1/T$};
+\node[box] (out) at (10.0,0) {output $y$};
+\draw[active] (inputs) -- (mul);
+\draw[active] (mul) -- (pred);
+\draw[active] (pred) -- node[above,font=\scriptsize]{true} (true);
+\draw[inactive] (pred) -- node[below,font=\scriptsize]{false} (false);
+\draw[active] (true) -- (out);
+\draw[inactive] (false) -- (out);
+\end{tikzpicture}
+\caption{Simplified semantic computation graph for the reciprocal-branch
+simulation. The thick path is executed at the nominal input; the dashed
+alternative is inactive. The complete node-level graph is retained as a
+repository artifact and described in Appendix~\ref{ch:supporting_materials}.}
+\label{fig:reciprocal_branch_graph}
+\end{figure}
+
+\paragraph{Critical nodes and safe-radius construction.}
+The graph has two active critical records.  First, the comparison node uses
+$h=x_1x_2-T$; preservation of the nominal true branch requires
+$\inf h(X(\rho))>0$.  Second, the reciprocal node requires
+$0\notin(x_1x_2)(X(\rho))$.  The output node adds
+$Y(X(\rho))\subseteq[0.0625,0.1875]$.  The converter retains these as separate
+constraints rather than treating the branch and reciprocal as a single
+expression.  Boundary localisation shows that the branch and denominator
+surfaces occur outside the configured search interval, while the output upper
+boundary occurs at $\rho\approx0.483388521576417$.  A complete interval pass
+over the corresponding closed box then establishes the reported
+$\rho_{\mathrm{safe}}$.
+
+% ------------------------------------------------------------
+\paragraph{Interval model and verification constraints.}
+% ------------------------------------------------------------
+
+All three inputs are uncertain with a common radius \(\rho\),
+
+\begin{equation}
+Z(\rho)
+=
+[2-\rho,2+\rho]
+\times
+[4-\rho,4+\rho]
+\times
+[1-\rho,1+\rho].
+\label{eq:reciprocal_branch_box}
+\end{equation}
+
+For \(\rho<2\), the product interval is
+
+\begin{equation}
+M(\rho)
+=
+[(2-\rho)(4-\rho),
+ (2+\rho)(4+\rho)].
+\end{equation}
+
+The corresponding switching-function interval is
+
+\begin{equation}
+H(\rho)
+=
+M(\rho)-[1-\rho,1+\rho].
+\end{equation}
+
+Certification of the nominal path requires the simultaneous conditions
+
+\begin{equation}
+\underbrace{\inf H(\rho)>0}_{\text{path preservation}},
+\qquad
+\underbrace{0\notin M(\rho)}_{\text{domain safety}},
+\qquad
+\underbrace{Y(\rho)\subseteq Y_{\mathrm{adm}}}_{\text{output containment}},
+\label{eq:reciprocal_branch_constraints}
+\end{equation}
+
+where the interval extension of the active output is
+
+\begin{equation}
+Y(\rho)
+=
+\left[
+\frac{1}{(2+\rho)(4+\rho)},
+\frac{1}{(2-\rho)(4-\rho)}
+\right].
+\label{eq:reciprocal_branch_output}
+\end{equation}
+
+% ------------------------------------------------------------
+\paragraph{Boundary localisation.}
+% ------------------------------------------------------------
+
+The branch-switching boundary follows from
+
+\begin{equation}
+(2-\rho)(4-\rho)-(1+\rho)=0,
+\end{equation}
+
+which gives the first positive root
+
+\begin{equation}
+\rho^\star_{\mathrm{branch}}
+=
+\frac{7-\sqrt{21}}{2}
+\approx1.208712.
+\end{equation}
+
+The active reciprocal becomes singular only when the product interval can
+contain zero, giving
+
+\begin{equation}
+\rho^\star_{\mathrm{domain}}=2.
+\end{equation}
+
+Both boundaries lie outside the configured search interval
+\(R_0=[0,0.5]\). The relevant boundary is therefore generated by the
+upper output constraint,
+
+\begin{equation}
+\frac{1}{(2-\rho)(4-\rho)}
+=
+0.1875.
+\end{equation}
+
+Equivalently,
+
+\begin{equation}
+3\rho^2-18\rho+8=0,
+\end{equation}
+
+whose admissible root is
+
+\begin{equation}
+\boxed{
+\rho^\star_{\mathrm{output}}
+=
+3-\frac{\sqrt{57}}{3}
+\approx
+0.483388521576417
+}.
+\label{eq:reciprocal_branch_analytical_radius}
+\end{equation}
+
+The implementation localises this scalar boundary using Interval Newton
+with forward-mode interval automatic differentiation (AD), followed by
+complete interval-forward verification of the candidate box.
+
+% ------------------------------------------------------------
+\paragraph{Verified certificate.}
+% ------------------------------------------------------------
+
+The implemented verifier returns
+
+\begin{equation}
+\boxed{
+\rho_{\mathrm{safe}}
+=
+0.483388521576
+}
+\end{equation}
+
+with the upper output constraint as the active limiting constraint. The
+corresponding equal-radius trust region is
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+x_1 &\in [1.516611478424,\;2.483388521576],\\
+x_2 &\in [3.516611478424,\;4.483388521576],\\
+T   &\in [0.516611478424,\;1.483388521576].
+\end{aligned}
+}
+\label{eq:reciprocal_branch_safe_box}
+\end{equation}
+
+At this radius, the analytical output enclosure is approximately
+
+\begin{equation}
+Y(\rho_{\mathrm{safe}})
+\approx
+[0.089815016695,\;0.187500000000]
+\subseteq
+[0.0625,0.1875].
+\end{equation}
+
+The analytical and system radii agree to approximately
+
+\begin{equation}
+\left|
+\rho^\star_{\mathrm{output}}
+-
+\rho_{\mathrm{safe}}
+\right|
+\approx
+4.2\times10^{-13}.
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Certificate item} & \textbf{Result} \\
+\midrule
+Nominal input & $(2,4,1)$ \\
+Nominal branch & $x_1x_2>T$ \\
+Nominal output & $0.125$ \\
+Computation-graph size & $12$ nodes \\
+Generated constraints & $3$ \\
+Output target & $[0.0625,0.1875]$ \\
+Search interval & $[0,0.5]$ \\
+Analytical output boundary & $0.483388521576417$ \\
+Certified radius & $0.483388521576$ \\
+Limiting constraint & output upper \\
+Branch verification & PASS \\
+Domain verification & PASS \\
+Output verification & PASS \\
+Whole-box verification & PASS \\
+\bottomrule
+\end{tabular}
+\caption{Verified certificate for the reciprocal-branch simulation.}
+\label{tab:reciprocal_branch_certificate}
+\end{table}
+
+% ------------------------------------------------------------
+\paragraph{Interpretation.}
+% ------------------------------------------------------------
+
+This case demonstrates path-sensitive trust-region certification on a
+branched numerical program. The computation graph identifies the active
+reciprocal \(1/(x_1x_2)\), generates separate switching-surface,
+operation-domain, and output constraints, and localises the first relevant
+boundary in radius space. For the configured problem, neither the branch
+surface nor the reciprocal singularity is limiting; the admissible output
+upper bound determines the verified trust region. Final whole-box
+verification confirms that the certified region simultaneously preserves
+the nominal path, reciprocal-domain safety, and output containment.

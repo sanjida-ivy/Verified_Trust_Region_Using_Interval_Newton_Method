@@ -1,0 +1,22 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Functional Stress Testing}
+% ------------------------------------------------------------
+
+The larger examples test whether the complete workflow remains functional when
+the graph contains many dynamic nodes, loop iterations, and tracked
+constraints. They do not establish a complexity law: that would require a
+controlled size-versus-runtime experiment with fixed hardware and comparable
+constraint families~\cite{Jain1991,kearfott1996}.
+
+The final exact run includes a 219-node branched feedback loop with 49 tracked
+constraints and 67 Newton/refinement records. It demonstrates that the
+implementation can process a moderately large unrolled trace. A previously
+recorded 157-node Basic RNN result is retained only as historical evidence:
+the corresponding source is absent from the final checkout and was not rerun.
+Both observations are functional stress tests, not evidence of asymptotic
+scalability.
+% ------------------------------------------------------------
+\end{document}

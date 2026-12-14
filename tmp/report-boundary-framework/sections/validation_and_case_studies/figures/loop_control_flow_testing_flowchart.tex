@@ -1,0 +1,49 @@
+% Rendering of the supplied loop and control-flow testing workflow.
+\clearpage
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+p/.style={draw,rounded corners=1.5pt,fill=black!3,text width=6cm,align=center,inner sep=5pt,minimum height=.7cm,font=\small},
+s/.style={p,text width=3.5cm},
+d/.style={draw,diamond,aspect=3,fill=black!7,text width=4.2cm,align=center,inner sep=2pt,font=\small},
+f/.style={-{Stealth[length=1.7mm]},line width=.45pt},
+l/.style={fill=white,inner sep=2pt,font=\scriptsize}]
+\node[p] (A) at (0,0) {Python source + test inputs};
+\node[p] (B) at (0,-1.15) {Cases: 0, 1, multiple iterations\\Branches, nested loops, termination};
+\node[p] (C) at (0,-2.3) {Convert original Python to graph};
+\node[d] (D) at (0,-3.65) {Conversion supported?};
+\node[s] (E) at (6,-3.65) {Report unsupported\\\texttt{break} / \texttt{continue}};
+\node[s] (F) at (-2.15,-5.3) {Run instrumented Python};
+\node[s] (G) at (2.15,-5.3) {Evaluate computation graph};
+\node[p] (H) at (0,-6.6) {Compare execution};
+\node[p] (I) at (0,-7.7) {Iteration counts and sequence};
+\node[p] (J) at (0,-8.8) {Executed path and guard decisions};
+\node[p] (K) at (0,-9.9) {Intermediate scalar state $\approx$};
+\node[p] (L) at (0,-11) {Final output $\approx$};
+\node[d] (M) at (0,-12.4) {All comparisons match?};
+\node[s] (N) at (6,-12.4) {FAIL: report mismatch};
+\node[d] (O) at (0,-14.5) {Required 0 / 1 / multiple\\coverage achieved?};
+\node[s] (P) at (6,-14.5) {FAIL: missing coverage};
+\node[s] (Q) at (0,-16.5) {PASS};
+\draw[f] (A) -- (B);
+\draw[f] (B) -- (C);
+\draw[f] (C) -- (D);
+\draw[f] (D) -- node[l] {No} (E);
+\draw[f] (D.south) -- (0,-4.55) -| node[l,pos=.75] {Yes} (F.north);
+\draw[f] (D.south) -- (0,-4.55) -| node[l,pos=.75] {Yes} (G.north);
+\draw[f] (F.south) -- (-2.15,-6) -| (H.north);
+\draw[f] (G.south) -- (2.15,-6) -| (H.north);
+\draw[f] (H) -- (I);
+\draw[f] (I) -- (J);
+\draw[f] (J) -- (K);
+\draw[f] (K) -- (L);
+\draw[f] (L) -- (M);
+\draw[f] (M) -- node[l] {No} (N);
+\draw[f] (M) -- node[l] {Yes} (O);
+\draw[f] (O) -- node[l] {No} (P);
+\draw[f] (O) -- node[l] {Yes} (Q);
+\end{tikzpicture}
+\caption{Loop and control-flow testing workflow for a Python program and its computation graph.}
+\label{fig:loop-control-flow-testing-workflow}
+\end{figure}
+\clearpage

@@ -1,0 +1,139 @@
+\subsubsection{\texorpdfstring{\nolinkurl{reciprocal_branch_loop.py}}{reciprocal_branch_loop.py}}
+\label{sec:reciprocal_branch_loop_case}
+
+This compact example checks how the tracer handles a genuine loop-carried
+recurrence. It is deliberately smaller than the feedback-loop study: its role
+is to make unrolling, state reuse, and reciprocal constraints easy to inspect.
+
+\paragraph{Recurrence and nominal execution.}
+Let $s_0=x_1$ and $L_0=0$. For two iterations, the program evaluates
+\begin{equation}
+ m_k=s_kx_2,\qquad
+ y_k=
+ \begin{cases}
+  1/m_k, & m_k-T>0,\\
+  1/T,   & m_k-T\le0,
+ \end{cases}
+ \label{eq:reciprocal_loop_program}
+\end{equation}
+then carries both results forward:
+\begin{equation}
+ L_{k+1}=L_k+y_k,
+ \qquad
+ s_{k+1}=s_k+y_k.
+ \label{eq:reciprocal_loop_recurrence}
+\end{equation}
+Thus, each product uses the updated state, each reciprocal contributes to the
+accumulator, and the reciprocal also changes the state used by the next
+iteration.
+
+At $(x_1,x_2,T)=(2,4,3)$, the first iteration gives
+$m_0=8$ and $y_0=1/8$. The updated state is $s_1=17/8$, so the second
+iteration gives $m_1=17/2$ and $y_1=2/17$. Both predicates are true and
+\begin{equation}
+ L_2=\frac18+\frac2{17}
+ =0.2426470588235294.
+\end{equation}
+The configured output target is $[0.1,0.3]$, and the radius search is limited
+to $[0,0.1]$.
+
+\paragraph{Unrolled computation graph.}
+The exact run traces three uncertain inputs to a 35-node graph with one output.
+It records five constraints: output containment, two branch switching
+surfaces, and two reciprocal-domain restrictions. Each executed iteration
+receives distinct dynamic nodes. The transition to the next unrolled iteration
+carries $L_{k+1}$ and $s_{k+1}$ forward, but it does not create a graph cycle;
+the resulting numerical computation graph is acyclic. The structural parameter
+\texttt{steps} is fixed at two and is excluded from the equal-radius box.
+
+Figure~\ref{fig:reciprocal_loop_iteration_dag} isolates one copied iteration
+cell.  The dashed alternative is represented structurally, whereas the solid
+path is the branch executed at the nominal input.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+ >=Latex,
+ box/.style={draw,rounded corners,align=center,minimum height=7mm,
+             minimum width=14mm,font=\small},
+ decision/.style={draw,diamond,aspect=2.0,align=center,inner sep=1pt,
+                  font=\small},
+ flow/.style={->,thick},
+ inactive/.style={->,dashed,gray}
+]
+\node[box] (state) at (0,0) {$s_k,x_2,T,L_k$};
+\node[box] (mul) at (2.2,0) {$m_k=s_kx_2$};
+\node[decision] (pred) at (4.4,0) {$m_k-T>0$};
+\node[box] (recip) at (6.7,0.8) {$y_k=1/m_k$};
+\node[box,gray] (alt) at (6.7,-0.8) {$y_k=1/T$};
+\node[box] (update) at (9.2,0) {$L_{k+1}=L_k+y_k$\\$s_{k+1}=s_k+y_k$};
+\draw[flow] (state) -- (mul);
+\draw[flow] (mul) -- (pred);
+\draw[flow] (pred) -- node[above,font=\scriptsize]{true} (recip);
+\draw[inactive] (pred) -- node[below,font=\scriptsize]{false} (alt);
+\draw[flow] (recip) -- (update);
+\draw[inactive] (alt) -- (update);
+\end{tikzpicture}
+\caption{One unrolled iteration of the reciprocal branch loop.  The reciprocal
+and the branch comparison are critical nodes; the update outputs feed the next
+copied cell.}
+\label{fig:reciprocal_loop_iteration_dag}
+\end{figure}
+
+\paragraph{Critical nodes and safe-radius construction.}
+At iteration $k$, the comparison contributes the switching surface
+$h_k=s_kx_2-T$.  The recorded true path requires
+$\inf h_k(X(\rho))>0$, while the active reciprocal requires
+$0\notin M_k(X(\rho))$, where $M_k$ encloses $s_kx_2$.  The final accumulator
+must additionally remain in $[0.1,0.3]$.  These three checks are repeated for
+the two copied cells, yielding two branch constraints, two reciprocal-domain
+constraints, and one output constraint.  No constraint boundary limits the
+configured interval $\rho\in[0,0.1]$; complete interval-forward verification
+therefore accepts the search upper bound as $\rho_{\mathrm{safe}}$.
+
+\paragraph{Whole-box result.}
+The final outward-rounded evaluation verifies
+\begin{equation}
+ \rho_{\mathrm{safe}}=0.09999999999999964,
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+ x_1&\in[1.9000000000000004,2.0999999999999996],\\
+ x_2&\in[3.9000000000000004,4.1],\\
+ T&\in[2.9000000000000004,3.0999999999999996].
+\end{aligned}
+\end{equation}
+Over this box, the output enclosure is
+$[0.22527493297050324,0.262131308365478]$. Output, domain, nonsmooth,
+and branch verification all pass.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact-run certificate for \nolinkurl{reciprocal_branch_loop.py}.}
+\label{tab:reciprocal_loop_certificate}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Certificate item & Result \\
+\midrule
+Nominal input & $(x_1,x_2,T)=(2,4,3)$ \\
+Structural parameter & \texttt{steps}=2; excluded from $X(\rho)$ \\
+Nominal branch path & true, true \\
+Nominal output & $0.2426470588235294$ \\
+Computation-graph size & 35 nodes \\
+Tracked constraints & 5 \\
+Output target & $[0.1,0.3]$ \\
+Configured search interval & $[0,0.1]$ \\
+$\rho_{\mathrm{boundary}}$ & no limiting boundary within the search interval \\
+$\rho_{\mathrm{safe}}$ & $0.09999999999999964$ \\
+Result class & configured search upper bound verified \\
+Whole-box verification & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This result certifies the configured upper bound; it does not identify a
+globally maximal radius. The larger feedback-loop case remains the stronger
+end-to-end loop study because it combines termination, multiple critical
+operations, six unrolled iterations, and 49 tracked constraints.

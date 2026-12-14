@@ -21,7 +21,8 @@ def build_tape(expression, variable, box):
             return indices[node]
         if isinstance(node, sp.Piecewise):
             for function, condition in node.args:
-                decision = _branch_condition(condition, variable, box)
+                decision = _branch_condition(condition, box if isinstance(box, dict) else variable,
+                                             None if isinstance(box, dict) else box)
                 if decision is None:
                     raise ValueError('An internal arithmetic branch can switch on X; restrict the interval before applying scalar Interval Newton.')
                 if decision:
@@ -29,10 +30,10 @@ def build_tape(expression, variable, box):
                     indices[node] = index
                     return index
             raise ValueError('No smooth arithmetic branch is defined on X.')
-        children = [] if node == variable or not node.free_symbols else list(node.args)
+        children = [] if node.is_Symbol or not node.free_symbols else list(node.args)
         refs = [visit(child) for child in children]
         values = [tape[index][1] for index in refs]
-        value = evaluate(node, variable, box)
+        value = evaluate(node, box if isinstance(box, dict) else variable, None if isinstance(box, dict) else box)
         partials = []
         if refs:
             if node.func == sp.Add:

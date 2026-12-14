@@ -1,0 +1,62 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Definition of a Verified Trust Region}
+\label{sec:verified_trust_region_definition}
+
+Related interval-analysis literature considers the problem of determining sets
+of admissible parameters whose corresponding outputs satisfy prescribed
+bounds~\cite{jaulin1993,jaulin2001}.
+Similarly, verified precondition synthesis for numerical programs aims to
+identify input regions under which specified numerical postconditions can be
+guaranteed~\cite{kramer2022}.
+These concepts provide relevant background for defining certified input
+regions, although they are distinct from classical trust-region optimization.
+
+In this work, let
+\begin{equation}
+    f:\mathbb{R}^{n}\rightarrow\mathbb{R}^{p}
+\end{equation}
+denote the numerical simulation, let \(m\in\mathbb{R}^{n}\) be a nominal input,
+and let \(Y_{\mathrm{adm}}\subseteq\mathbb{R}^{p}\) denote the admissible output
+set.
+An input region \(X\) is called a \emph{verified admissible input region} if a
+validated enclosure \(F(X)\) satisfies
+\begin{equation}
+    F(X)\subseteq Y_{\mathrm{adm}},
+    \label{eq:verified_input_region}
+\end{equation}
+which guarantees
+\begin{equation}
+    f(x)\in Y_{\mathrm{adm}}
+    \qquad
+    \forall x\in X,
+    \label{eq:verified_input_property}
+\end{equation}
+by the inclusion principle of interval analysis
+\cite{moore2009,jaulin2001}.
+
+If additional intermediate constraints are required, let
+\(C_j(X)\) denote a verified enclosure of the \(j\)-th tracked quantity and
+\(S_j\) its admissible set.
+The complete verification condition can then be written as
+\begin{equation}
+    F(X)\subseteq Y_{\mathrm{adm}}
+    \quad\land\quad
+    C_j(X)\subseteq S_j,
+    \qquad j=1,\ldots,q .
+    \label{eq:complete_verified_region}
+\end{equation}
+Set-based constraint formulations of this form are consistent with interval
+constraint solving and set-inversion methods, in which all feasible parameter
+values satisfying prescribed bounds are retained
+\cite{jaulin1993,jaulin2001}.
+
+The term \emph{verified trust region} is used in this work for such a certified
+input neighborhood around the nominal point.
+This terminology should therefore be understood as thesis-specific: unlike a
+classical optimization trust region, the region is not introduced to control a
+local optimization model, but to represent a neighborhood in which the selected
+simulation properties have been verified for all represented inputs.
+\end{document}

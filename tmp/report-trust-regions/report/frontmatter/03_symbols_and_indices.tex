@@ -1,0 +1,74 @@
+\documentclass[../report.tex]{subfiles}
+\begin{document}
+\chapter*{Formula Symbols and Indices}
+\addcontentsline{toc}{chapter}{Formula Symbols and Indices}
+\markboth{Formula Symbols and Indices}{Formula Symbols and Indices}
+
+This list summarises the notation used in the theoretical background and
+implemented method. Local definitions take precedence where notation is
+reused, especially for output and constraint indices.
+
+\section*{Input Regions and Interval Quantities}
+\begin{longtable}{@{}p{.25\textwidth}p{.69\textwidth}@{}}
+\toprule Symbol & Meaning \\
+\midrule\endhead
+$x,\ x_i$ & Input vector and its scalar components. \\
+$m,\ m_i$ & Nominal input vector and its scalar components. \\
+$n$ & Number of uncertain scalar inputs. \\
+$X=[\underline{x},\overline{x}]$ & Scalar interval; vector intervals denote Cartesian products of scalar intervals. \\
+$\underline{x},\overline{x}$ & Lower and upper interval endpoints. \\
+$X(\rho)$ & Equal-radius input box $\prod_{i=1}^{n}[m_i-\rho,m_i+\rho]$. \\
+$\rho$ & Nonnegative common input radius, measured in each input's numerical units. \\
+$\rho^{*}$ & Supremum of radii satisfying the verification predicate in the theoretical formulation. \\
+$\rho_{\mathrm{safe}}$ & Radius accepted by final whole-box verification. \\
+$\rho_B$ & Common radius extracted from a backward-contracted box as a search bound. \\
+$R,\ r_0$ & Radius interval and its midpoint in scalar Newton refinement. \\
+$\|\cdot\|_{\infty}$ & Maximum absolute component norm. \\
+$\operatorname{int}(X)$ & Interior of an interval or box. \\
+$\subseteq,\ \cap,\ \varnothing$ & Set inclusion, intersection, and the empty set. \\
+\bottomrule
+\end{longtable}
+
+\section*{Graphs, Constraints, and Derivatives}
+\begin{longtable}{@{}p{.25\textwidth}p{.69\textwidth}@{}}
+\toprule Symbol & Meaning \\
+\midrule\endhead
+$P$ & Source numerical program. \\
+$\Gamma_{P,m}$ & Computation graph specialised to program $P$ at nominal input $m$. \\
+$V,E,C,O$ & Graph operation occurrences, dependency edges, constraint set, and outputs. \\
+$c,\ A_c=[a_c,b_c]$ & Scalar constrained quantity and its allowed interval. \\
+$F,\ F_{\Gamma,j}$ & Numerical mapping or interval extension; graph output enclosure for output $j$. \\
+$Y_j,\ Y_{\mathrm{adm}}$ & Requested target interval for output $j$, or admissible output set. \\
+$C_j,\ S_j$ & Constraint enclosure and admissible set in the background formulation. \\
+$V(\rho),\mathcal{V}(\rho)$ & Whole-box verification predicates; $V$ also denotes graph nodes in the graph tuple. \\
+$O_Y$ & Outputs for which target intervals were supplied. \\
+$h$ & Signed gap defining a branch surface, typically a difference of compared operands. \\
+$g(\rho)$ & Scalar boundary margin whose zero is a candidate radius boundary. \\
+$D_i$ & Interval derivative of a scalar constraint with respect to uncertain input $i$. \\
+$\mathcal I_v$ & Interval value of graph node $v$ in the implemented AD replay. \\
+$\dot{\mathcal I}_{v,i}$ & Interval tangent of node $v$ for Cartesian input direction $i$. \\
+$\bar{\mathcal I}_v$ & Interval adjoint of node $v$ for the currently seeded scalar constraint. \\
+$A_{v,r}$ & Local partial interval for operand position $r$ of graph node $v$; distinct from the admissible constraint interval $A_c$. \\
+$D_\rho(R)$ & Sum of absolute interval input derivatives used as a radius-search slope bound. \\
+$\nabla c$ & Gradient of scalar constraint $c$ with respect to its inputs. \\
+$N(R)$ & Scalar Interval Newton image of a radius interval. \\
+$\varepsilon_b$ & Clearance used to preserve a recorded branch side. \\
+$r_b,\delta_{\mathrm{in}}$ & Branch boundary candidate and inward radius clearance before verification. \\
+\bottomrule
+\end{longtable}
+
+\section*{Indices and Qualifiers}
+\begin{longtable}{@{}p{.25\textwidth}p{.69\textwidth}@{}}
+\toprule Index or qualifier & Meaning \\
+\midrule\endhead
+$i$ & Scalar input or component index. \\
+$j$ & Output index in the method; constraint index in the background predicate. \\
+$k$ & Iteration, time-step, or graph-occurrence index as defined locally. \\
+$q$ & Number of constraints in the background verification predicate. \\
+$\mathrm{lower},\mathrm{upper}$ & Lower and upper sides of a scalar constraint. \\
+$\mathrm{safe}$ & Quantity accepted by final verification. \\
+$\mathrm{adm}$ & Admissible set or interval. \\
+$\ast$ & Nominal/reference value in some case studies; on $\rho^{*}$ it denotes a supremal radius. \\
+\bottomrule
+\end{longtable}
+\end{document}

@@ -13,7 +13,7 @@ def find_boundary_points(critical_operations, input_domains, nominal_graph=None,
     symbols = {name: sp.Symbol(name, real=True) for name in input_domains}
     expand = _graph_resolver(nominal_graph, symbols) if nominal_graph is not None else None
     nominal_values = {
-        symbols[node['label']]: sp.Rational(str(node['value']))
+        symbols[node['label']]: sp.Rational(node['value'])
         for node in (nominal_graph or {}).get('nodes', ())
         if node['kind'] == 'input' and node['label'] in symbols
     }

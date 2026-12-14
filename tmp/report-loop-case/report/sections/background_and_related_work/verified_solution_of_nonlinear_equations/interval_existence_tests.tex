@@ -1,0 +1,13 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Interval Existence Tests}
+\label{sec:interval_existence}
+
+Interval methods can be used to obtain mathematically certified solutions of \(f(x)=0\).  A basic approach is {\em interval bisection} (branch-and-bound): one subdivides a candidate box \(X\subset\mathbb{R}^n\) into smaller boxes and uses interval evaluation of \(f\) to exclude subregions that provably contain no root (for example, by sign tests or by failing to enclose the zero vector).  More powerful tests leverage derivatives via fixed-point theorems.  For instance, given a point \(x_0\in X\) and an approximate inverse Jacobian \(A \approx J_f(x_0)^{-1}\), one can define an {\em interval Newton} or {\em Krawczyk} operator such as
+\[
+    K(x_0,X) \;=\; x_0 \;-\; A\,f(x_0) \;+\; (I - A\,J_f(X))\,(X - x_0),
+\]
+where \(J_f(X)\) is an interval extension of the Jacobian on \(X\).  If \(K(x_0,X)\subseteq \mathrm{int}(X)\), then it follows that a unique solution of \(f(x)=0\) lies in \(X\).  Such interval-based existence theorems provide rigorous guarantees of (local) existence and uniqueness of a root in \(X\), in contrast to the unvalidated output of the classical Newton iteration.
+\end{document}

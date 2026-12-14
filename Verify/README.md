@@ -1,6 +1,53 @@
 # Verify
 
-The Verify button checks **every supplied closed candidate interval**, including
+Joint verification now reports `defined_outputs`, `smoothness`, `nominal_path`
+and `verified_region` separately for every box. The existing `status` and
+`totals` fields retain their safety-only meaning for API compatibility.
+`verified_region` is `CERTIFIED` only when safety is certified, smoothness is
+`YES`, and nominal-path agreement is `YES`. Charts and verified-region lists
+use this combined result. Safe alternate paths or a safe `sqrt` endpoint
+cannot be displayed as a verified nominal C1 region.
+
+C1 verification independently re-executes the original program to obtain local
+traces, then replays them over complete interval pieces with strict primitive
+smoothness conditions. It does not trust a candidate's C1 flag or rerun root
+searches. Proof pieces and unresolved pieces are retained separately for each
+guarantee. Finite loops prove every guard and fixed integer range bound.
+The C1 phase shares the remaining time, sample and subdivision budgets and
+has an additional explicit `max_smoothness_subdivisions=256` cap in
+`verify_candidate_boxes`. On a limit, known safety/path proofs are retained
+and the combined region remains unknown.
+
+## Joint interval-box workflow
+
+The application's **Verify** button uses the original candidate verification
+procedure in `verification.py`, extended to joint input boxes. Every input
+varies simultaneously. Step 5 supplies unverified candidates outside epsilon-expanded critical/branch
+boundary enclosures. Verify checks them using the original program without
+running boundary searches again. Epsilon exclusion alone proves none of the
+three program guarantees.
+
+The shared engine executes the midpoint and vector endpoints (box corners)
+to obtain local traces and exact counterexamples, replays a local trace using
+the complete interval box, and bisects unresolved boxes along their widest
+coordinate. All pieces must be proved before the original box is certified.
+Sampling alone never certifies a box. The original per-candidate time, sample
+and subdivision limits apply. Fixed loops use the original finite-trace proof.
+
+`verify_candidate_boxes(graph, candidates)` returns one result per box with
+the same Safety (`CERTIFIED`, `UNSAFE`, `UNKNOWN`), nominal-path
+(`YES`, `NO`, `UNKNOWN`), witness, output-bound and subdivision evidence as
+the coordinate API. `verify_vector_boxes` delegates to this shared engine.
+Alternate branches can be safe: a different path is not a safety failure.
+Safety and smoothness are reported separately.
+
+The UI shows the verified interval vectors and a table separating safety,
+nominal-path agreement, nominal membership and reasons. Graph colors are
+green for verified, red for an exact unsafe witness, and orange for unknown.
+
+## Original coordinate API
+
+The coordinate API checks **every supplied closed candidate interval**, including
 intervals that do not contain the nominal input. Each input varies separately;
 all other inputs stay nominal. **Joint combinations are not certified.**
 

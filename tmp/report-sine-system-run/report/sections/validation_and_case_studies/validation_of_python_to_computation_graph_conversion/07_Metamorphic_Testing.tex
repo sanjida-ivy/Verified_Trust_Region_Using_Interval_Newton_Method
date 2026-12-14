@@ -1,0 +1,58 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Metamorphic and Equivalent-Program Testing}
+\label{sec:metamorphic_testing}
+
+Metamorphic and equivalent-program testing validates whether the
+Python-to-computation-graph conversion preserves program semantics under
+semantics-preserving transformations, providing an effective testing oracle when
+the exact expected output is difficult to specify
+\cite{Chen2018Metamorphic,Le2014EMI}. Metamorphic testing addresses the
+\emph{oracle problem} by checking necessary relations between related executions
+rather than relying only on predefined reference outputs
+\cite{Chen2018Metamorphic}. Equivalence Modulo Inputs (EMI) similarly validates
+program transformations by comparing program variants that are equivalent for a
+specified set of test inputs \cite{Le2014EMI}.
+
+\paragraph{Validation Method.}
+Two complementary levels are used. At the graph level, a graph generated from
+the original Python execution is transformed using relations that should preserve
+its numerical result: (i) swapping operands of commutative operators,
+(ii) replacing an output \(y\) by \(y+0\), and (iii) replacing \(y\) by
+\(-(-y)\). For an input \(x\), the basic validation condition is
+
+\[
+G(x) \approx T(G)(x),
+\]
+
+where \(G\) is the generated computation graph and \(T(G)\) is a
+semantics-preserving graph transformation.
+
+At the source-program level, equivalent Python variants are independently
+executed and independently converted into computation graphs. For an original
+program \(P\), an equivalent variant \(P'\), and a selected input \(x\), the
+test checks
+
+\[
+P(x) \approx P'(x), \qquad
+P(x) \approx G_{P}(x), \qquad
+P'(x) \approx G_{P'}(x),
+\]
+
+and additionally verifies agreement between the independently generated graphs.
+The implemented variants include introduction of temporary variables,
+commutative reordering, algebraic rewriting, and modifications of code that is
+not executed for the selected inputs. The latter follows the EMI principle and
+therefore establishes equivalence only for the tested inputs, rather than
+claiming global program equivalence \cite{Le2014EMI}.
+
+Both explicit boundary cases and reproducibly generated input cases are used.
+A test fails when a semantics-preserving transformation or equivalent source
+variant produces an inconsistent numerical result, thereby exposing possible
+errors in operator conversion, dependency construction, output handling, or
+execution semantics. Deliberately incorrect program variants and corrupted
+graphs are additionally used as negative controls to confirm that the validation
+procedure can detect genuine conversion errors.
+\end{document}

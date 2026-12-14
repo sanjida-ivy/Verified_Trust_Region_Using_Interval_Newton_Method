@@ -1,0 +1,87 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Case Studies}
+\label{sec:validation}\label{sec:newton_case_studies}
+
+Every listing in this section was rerun through the current generalized
+framework and through the six application buttons. The two replays agreed
+on the boundary-enclosure matrices, candidate matrices and verified-region
+classifications. The calculations below use the returned histories and exact
+endpoints, rather than a separate illustrative root system. Source code,
+inputs, settings and full returned histories are stored with the report in
+\texttt{listings/case\_study\_runs/}.
+
+The first five programs have critical or branch equations. For these equations,
+the actual boundary route is componentwise interval Newton with subdivision.
+Square-matrix, selected-block and Krawczyk operators belong to the separate
+simultaneous-root routines in Section~\ref{subsubsec:boundary_interval_newton};
+they are not substituted for the individual boundary searches. The titles
+therefore identify the methods actually used by the boundary button.
+The numerical foundations are interval Newton~\cite[Chapter~8]{moore2009}
+and interval solution-set contraction and subdivision~\cite{kubica2011,kubica2015}.
+
+\paragraph{Reproducible settings.}
+The original five displayed calculations used symbolic differentiation, $\tau=10^{-8}$, $50$ Newton sweeps
+per local box, and $60$ seconds total for the Newton action, split equally
+between boundary and output-root phases. Cases 1 and 5 used $32$ subdivisions
+per phase; Cases 2--4 used $64$. Candidate formation and independent
+verification each had a $60$-second allowance. Every case used
+$\varepsilon=0.05$. These deliberately selected case-study settings differ
+from the UI defaults. Full-precision stored intervals drive all proof tests.
+Root bounds in tables are rounded outwards; any displayed verified subboxes
+are explicitly rounded inwards. Repeated rounded table entries can still
+represent distinct full-precision iterations.
+
+\paragraph{Meaning of the final result.}
+The boundary target is the union $Z_{\partial}=\bigcup_i\{g_i=0\}$.
+Boundary matrices are conservative outer enclosures, not automatic
+existence certificates. Form Candidate Input Intervals subtracts their
+margin-expanded joint boxes from $D$. Verify then checks defined outputs,
+C1 smoothness and nominal-path agreement separately. A verified trust region
+is the union of candidates satisfying all three checks. A defined, smooth
+box on another branch is not labelled unsafe; it has no nominal-path
+certificate. When the returned union does not contain the nominal input,
+that limitation is stated explicitly. These regions are not claimed maximal.
+Output-root searches are reported separately and do not determine the
+boundary-exclusion regions.
+
+\begin{table}[H]\centering\small
+\caption{Results of the current application replay.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Case & Boundary boxes & Candidates & Verified boxes & Nominal contained \\
+\midrule
+Conditional sine & 1 & 2 & 1 & YES \\
+Two denominators & 3 & 5 & 5 & NO \\
+Parameterized reciprocal & 1 & 2 & 2 & YES \\
+Scalar reciprocal & 1 & 2 & 2 & YES \\
+While-loop simulation & 2 & 3 & 1 & YES \\
+\bottomrule\end{tabular}\end{table}
+
+
+\paragraph{Additional solver routes and derivative selections.}
+Cases~\ref{sec:case_added_matrix}--\ref{sec:case_added_singular} supplement
+the five boundary examples; none of those examples is removed. Their branch
+boundaries lie outside the chosen domains, allowing the button's separate
+output-root phase to demonstrate matrix Newton, a selected square block,
+overdetermined compatibility, automatic Krawczyk fallback and an unresolved
+singular case. Each is run with all three derivative backends. Cases 6--9
+use $50$ local steps and $64$ subdivisions per phase; Case 10 deliberately
+uses $3$ local steps and $2$ subdivisions. All use $60$ seconds total for
+Newton, $60$ seconds for candidate formation and verification separately,
+and margin $0.05$. The output-root enclosures are never substituted for
+critical or switching boundary enclosures when forming the trust region.
+
+\subfile{case_studies/01_componentwise_interval_newton.tex}
+\subfile{case_studies/02_matrix_interval_newton.tex}
+\subfile{case_studies/03_selected_square_block_interval_newton.tex}
+\subfile{case_studies/04_preconditioned_krawczyk_fallback.tex}
+\subfile{case_studies/05_loop_verified_trust_region.tex}
+\subfile{case_studies/06_matrix_output_roots.tex}
+\subfile{case_studies/07_verified_parameter_patch.tex}
+\subfile{case_studies/08_overdetermined_compatibility.tex}
+\subfile{case_studies/09_automatic_krawczyk_fallback.tex}
+\subfile{case_studies/10_singular_unresolved_root.tex}
+\subfile{case_studies/11_derivative_backend_comparison.tex}
+\end{document}

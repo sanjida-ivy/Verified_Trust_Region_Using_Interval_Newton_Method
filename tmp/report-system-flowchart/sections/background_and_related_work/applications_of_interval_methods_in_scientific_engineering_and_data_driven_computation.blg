@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: applications_of_interval_methods_in_scientific_engineering_and_data_driven_computation.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 17 items.
+Database file #1: ../../references.bib
+You've used 10 entries,
+            2773 wiz_defined-function locations,
+            672 strings with 7045 characters,
+and the built_in function-call counts, 5072 in all, are:
+= -- 484
+> -- 273
+< -- 7
++ -- 91
+- -- 81
+* -- 439
+:= -- 780
+add.period$ -- 44
+call.type$ -- 10
+change.case$ -- 55
+chr.to.int$ -- 10
+cite$ -- 20
+duplicate$ -- 220
+empty$ -- 402
+format.name$ -- 101
+if$ -- 1064
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 12
+newline$ -- 70
+num.names$ -- 40
+pop$ -- 91
+preamble$ -- 1
+purify$ -- 47
+quote$ -- 0
+skip$ -- 171
+stack$ -- 0
+substring$ -- 220
+swap$ -- 24
+text.length$ -- 2
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 100
+warning$ -- 0
+while$ -- 47
+width$ -- 0
+write$ -- 164

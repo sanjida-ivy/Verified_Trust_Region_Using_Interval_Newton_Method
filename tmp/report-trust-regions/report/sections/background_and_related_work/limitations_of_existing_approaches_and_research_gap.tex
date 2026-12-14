@@ -1,0 +1,112 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Limitations of Existing Approaches and Research Gap}
+\label{sec:research_gap}
+
+The individual mathematical and program-analysis techniques relevant to this
+work are well established, but have typically been developed for different
+verification objectives. Classical interval analysis provides rigorous range
+enclosures, nonlinear equation solving, subdivision, and validated root
+localization~\cite{moore2009,kearfott1996,jaulin2001}. Interval Newton methods,
+in particular, are normally formulated for nonlinear equations or systems whose
+mathematical expressions are explicitly available to the solver
+\cite{moore2009,kearfott1996}. These methods provide strong mathematical
+guarantees, but they do not by themselves extract numerical constraints or
+control-flow information from an implementation-level simulation program.
+
+A separate line of research direction analyses numerical software directly.
+For instance, Daisy performs sound range and floating-point roundoff-error
+analysis on numerical programs using interval arithmetic, affine arithmetic,
+and more precise range-analysis techniques~\cite{darulova2018}.
+FP-Taylor similarly computes rigorous floating-point roundoff-error bounds using
+symbolic Taylor expansions and global optimization~\cite{solovyev2018}.
+Such tools demonstrate that numerical properties can be analysed at program
+level; however, their primary objective is numerical error estimation rather
+than computation of a largest certified neighborhood around a nominal input
+subject simultaneously to output, operation-domain, and branch-preservation
+constraints~\cite{darulova2018,solovyev2018}.
+
+The inverse problem of determining admissible input regions has also been
+studied. Kr{\"a}mer et al.\ automatically infer interval-valued preconditions
+under which user-defined floating-point accuracy requirements are guaranteed
+\cite{kramer2022}. This work is particularly close to the present problem
+because the desired result is an input region rather than only an output error
+bound. Its verification objective, however, is the satisfaction of
+floating-point accuracy requirements; it does not formulate the admissible
+region through automatically detected mathematical-domain restrictions,
+preservation of represented branch conditions, and Interval Newton
+localization of a common-radius safety boundary~\cite{kramer2022}.
+
+Control flow introduces an additional challenge for numerical-program
+verification. Static analyses have shown that numerical behavior near branch
+conditions may require explicit treatment because small perturbations can alter
+the executed path or make real-valued and floating-point executions disagree
+\cite{goubault2006,goubault2013}. Consequently, verifying only the final output
+range does not necessarily establish that the same internal numerical regime is
+preserved throughout an input neighborhood.
+
+The reviewed literature therefore provides the principal components required
+for the present problem:
+\begin{itemize}
+    \item interval arithmetic and verified range enclosure
+          \cite{moore2009,jaulin2001};
+    \item Interval Newton and subdivision for validated nonlinear root
+          localization~\cite{kearfott1996,moore2009};
+    \item program-level range and floating-point analysis
+          \cite{darulova2018,solovyev2018};
+    \item analysis of numerical control flow and unstable branch conditions
+          \cite{goubault2006,goubault2013}; and
+    \item automatic inference of interval-valued input preconditions
+          \cite{kramer2022}.
+\end{itemize}
+
+What is less directly addressed by these approaches is their integration into
+a single source-to-verification workflow whose input is numerical simulation
+code and whose output is a conservative certified neighborhood around a
+specified nominal input. In particular, the literature reviewed above does not
+directly provide the complete combination considered in this work:
+\begin{equation}
+\begin{aligned}
+    \text{numerical source code}
+    &\longrightarrow
+    \text{computation graph} \\
+    &\longrightarrow
+    \text{operation and branch constraints} \\
+    &\longrightarrow
+    \text{interval propagation and contraction} \\
+    &\longrightarrow
+    \text{scalar safety-boundary localization} \\
+    &\longrightarrow
+    \text{verified input region}.
+\end{aligned}
+\label{eq:research_gap_pipeline}
+\end{equation}
+
+The present work investigates this integration for supported numerical Python
+programs. Rather than requiring the user to manually formulate the complete
+nonlinear equation system, a supported Python source file is used as the
+starting point. A bounded nominal execution is represented as a computation
+graph, and constraints are associated with relevant intermediate operations,
+output requirements, and represented branch-switching conditions. The resulting
+multidimensional input problem is subsequently parameterized by a scalar radius
+\(\rho\), allowing classical Interval Newton analysis to be applied to
+automatically constructed candidate safety-boundary equations.
+
+The research question is therefore not whether Interval Newton or interval
+arithmetic can solve nonlinear verification problems individually, but whether
+these established techniques can be connected reliably to the internal
+structure of numerical simulation code in order to compute a meaningful
+certified input neighborhood. In this setting, the Interval Newton result is
+used to localize a candidate limiting boundary, while acceptance of the reported
+radius is based on a subsequent interval verification of the represented
+computation and its tracked constraints.
+
+Accordingly, the contribution should be interpreted as an integration and
+adaptation of established validated-numerics and program-analysis techniques,
+rather than as a new theory of interval arithmetic or a new Interval Newton
+method. The implementation also does not claim verification of arbitrary Python
+semantics; its certificate applies to the supported bounded execution and the
+operations represented in the generated computation graph.
+\end{document}

@@ -1,0 +1,93 @@
+\subsection{Composite and Branched Validation}
+\label{sec:composite_branched_validation}
+
+The third validation level combines several elementary mechanisms inside the
+same computation graph. These examples test whether independently validated
+operation rules remain consistent when dependencies, nonlinear expressions,
+and branches interact.
+
+The selected programs are shown in
+Table~\ref{tab:composite_branched_tests}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+
+\caption{Composite and branched validation programs.}
+\label{tab:composite_branched_tests}
+
+\begin{tabularx}{\textwidth}{
+    >{\centering\arraybackslash}p{0.8cm}
+    >{\raggedright\arraybackslash}p{4.4cm}
+    >{\raggedright\arraybackslash}p{2.8cm}
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{ID}
+&
+\textbf{Python file}
+&
+\textbf{Entry function}
+&
+\textbf{Combined mechanism}
+\\
+\midrule
+
+36 &
+\texttt{36\_nested\_sqrt\_reciprocal.py}
+&
+\texttt{nested\_expression}
+&
+Nested square-root and reciprocal domain constraints
+\\
+
+37 &
+\texttt{37\_log\_plus\_reciprocal.py}
+&
+\texttt{log\_plus\_reciprocal}
+&
+Logarithm and reciprocal in the same expression
+\\
+
+41 &
+\texttt{41\_branched\_program.py}
+&
+\texttt{branched\_program}
+&
+Multiple numerical operations under control flow
+\\
+
+42 &
+\texttt{42\_branch\_with\_critical\_operation.py}
+&
+\texttt{branch\_with\_critical\_operation}
+&
+Branch switching together with a critical mathematical operation
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These examples are particularly important because the global safe radius is
+not necessarily determined by the final output constraint. Instead, several
+candidate conditions may compete.
+
+If the candidate limiting radii are
+\begin{equation}
+    \rho_1,\rho_2,\ldots,\rho_q,
+\end{equation}
+the first active boundary is conceptually
+\begin{equation}
+    \rho_{\mathrm{lim}}
+    =
+    \min_{j=1,\ldots,q}\rho_j.
+\end{equation}
+
+The validation therefore checks whether the framework correctly reports not
+only the final trust input region but also the operation or branch condition
+that becomes limiting first.
+
+
+% ============================================================

@@ -1,0 +1,14 @@
+test_float_constant_uses_exact_execution_value (tests.test_audit_corrections.AuditCorrectionTests.test_float_constant_uses_exact_execution_value) ... ok
+test_hard_deadline_covers_noncooperative_preprocessing (tests.test_audit_corrections.AuditCorrectionTests.test_hard_deadline_covers_noncooperative_preprocessing) ... ok
+test_modulo_and_floor_division_endpoints_rejected (tests.test_audit_corrections.AuditCorrectionTests.test_modulo_and_floor_division_endpoints_rejected) ... ok
+test_negated_truth_guard_still_excludes_zero (tests.test_audit_corrections.AuditCorrectionTests.test_negated_truth_guard_still_excludes_zero) ... ok
+test_pi_is_not_replaced_by_a_display_decimal (tests.test_audit_corrections.AuditCorrectionTests.test_pi_is_not_replaced_by_a_display_decimal) ... ok
+test_preprocessing_is_included_in_reported_elapsed_time (tests.test_audit_corrections.AuditCorrectionTests.test_preprocessing_is_included_in_reported_elapsed_time) ... ok
+test_source_error_remains_an_error (tests.test_audit_corrections.AuditCorrectionTests.test_source_error_remains_an_error) ... ok
+test_tiny_budget_never_fabricates_empty_root_set (tests.test_audit_corrections.AuditCorrectionTests.test_tiny_budget_never_fabricates_empty_root_set) ... ok
+test_unknown_nonpoint_constant_is_not_silently_scalarized (tests.test_audit_corrections.AuditCorrectionTests.test_unknown_nonpoint_constant_is_not_silently_scalarized) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.333s
+
+OK

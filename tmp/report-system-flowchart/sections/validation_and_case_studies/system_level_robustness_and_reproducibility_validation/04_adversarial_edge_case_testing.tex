@@ -1,0 +1,20 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Adversarial Edge-Case Testing}
+% ------------------------------------------------------------
+Adversarial edge-case testing deliberately evaluates the verifier near
+mathematical and numerical boundaries to expose unsound certification that may
+remain hidden under ordinary inputs \cite{benet2024,goldberg1991}.
+Test cases are therefore placed close to operation-domain limits and
+singularities, branch-switching surfaces, output-constraint boundaries, and
+floating-point-sensitive values such as neighbouring representable numbers,
+subnormals, and extreme magnitudes. The verifier is expected to remain
+conservative: a region must not be certified when it crosses an unsafe domain,
+violates an output bound, or fails the required branch condition. These tests
+provide targeted evidence of robustness against boundary and rounding effects,
+but do not by themselves constitute a proof of correctness for all possible
+inputs \cite{benet2024}.
+% ============================================================
+\end{document}

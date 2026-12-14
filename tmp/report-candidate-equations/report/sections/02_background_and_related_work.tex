@@ -1,0 +1,39 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Background and Related Work}
+\label{sec:background}
+
+The problem studied in this thesis sits between numerical analysis, validated
+computation, and program analysis. Mathematically, a simulation maps inputs to
+outputs. Its implementation, however, is a sequence of elementary operations,
+intermediate values, loops, and control-flow decisions. A neighbourhood around
+a nominal input is therefore safe only when the final output remains
+admissible, every executed operation stays within its mathematical domain, and
+the relevant control-flow decisions remain stable
+\cite{higham2002,griewank2008,naumann2011,goubault2006}.
+
+This section brings together the tools needed to reason about those
+requirements: interval arithmetic, verified numerical computation,
+computation graphs, interval constraint propagation, contractors, and
+Interval Newton methods
+\cite{moore1966,moore2009,neumaier1990,rump2010,kearfott1996,
+benhamou1999}.
+Section~\ref{sec:validation} later returns to these ideas in the experimental
+evaluation.
+
+
+
+\subfile{background_and_related_work/verified_numerical_computation.tex}%
+\subfile{background_and_related_work/interval_arithmetic.tex}%
+\subfile{background_and_related_work/verified_solution_of_nonlinear_equations.tex}%
+\subfile{background_and_related_work/interval_newton_method.tex}%
+\subfile{background_and_related_work/bounded_uncertainty_in_numerical_simulations.tex}%
+\subfile{background_and_related_work/trust_regions_and_verified_input_regions.tex}%
+\subfile{background_and_related_work/computation_graphs_for_numerical_programs.tex}%
+\subfile{background_and_related_work/interval_forward_mode_ad.tex}%
+\subfile{background_and_related_work/branched_and_piecewise_computations.tex}%
+\subfile{background_and_related_work/applications_of_interval_methods_in_scientific_engineering_and_data_driven_computation.tex}%
+\subfile{background_and_related_work/limitations_of_existing_approaches_and_research_gap.tex}%
+\end{document}

@@ -1,0 +1,143 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Motivation}
+\label{subsec:motivation}
+
+Numerical simulation has become an essential tool for studying systems in
+engineering, physics, economics, and other scientific disciplines when an
+analytical solution is unavailable or computationally impractical
+\cite{higham2002,tucker2011,jaulin2001}.
+Nevertheless, the result of a numerical simulation is meaningful only if the
+effect of uncertainty in its input data and intermediate computations is
+understood. Conventional floating-point evaluation produces a numerical value
+for a particular input, but this value alone does not establish how the
+simulation behaves when the input is perturbed or whether all nearby executions
+remain numerically admissible
+\cite{higham2002,rump2010,ieee754,tucker2011}.
+
+This issue is particularly important for programs containing operations whose
+mathematical behaviour changes at critical values. Examples include division,
+where a denominator approaching zero produces a singularity; logarithms and
+square roots, which have restricted domains; and nonsmooth operations such as
+absolute value, minimum, maximum, and rectified linear units
+\cite{moore2009,neumaier1990,griewank2008,kearfott1996}.
+In addition,
+numerical simulation programs frequently contain conditional statements and
+loops whose execution depends on comparisons involving computed quantities
+\cite{griewank2008,naumann2011,goubault2006}.
+A small perturbation of an input may therefore cause not only a quantitative
+change in the output but also a qualitative change in the executed computation
+path
+\cite{griewank2008,goubault2006,cousot1977}.
+
+Naumann's work on \emph{Differentiable Scripting} provides a closely related
+program-level perspective for computational science, engineering, and finance
+scripts. In a prototype Python-like scripting language, differentiability is
+treated explicitly at the language and data-flow level, including the need to
+exclude nondifferentiable branches when differentiability of the overall
+program is required \cite{naumann2021}. This does not provide the
+branch-preservation method used in the present thesis, but it supports the
+broader motivation for treating control flow as part of the numerical
+analysis rather than as an implementation detail.
+
+For example, consider a branch condition of the form
+
+\begin{equation}
+    a(\mathbf{x}) > b(\mathbf{x}),
+\end{equation}
+
+where $\mathbf{x}\in\mathbb{R}^{n}$ denotes the simulation input. The condition
+can be represented by the switching function
+
+\begin{equation}
+    h(\mathbf{x})
+    =
+    a(\mathbf{x})-b(\mathbf{x}).
+    \label{eq:switching_function_intro}
+\end{equation}
+
+The surface
+
+\begin{equation}
+    h(\mathbf{x})=0
+    \label{eq:switching_surface_intro}
+\end{equation}
+
+separates the two possible branch regimes
+\cite{griewank2008,goubault2006,benhamou1999}.
+If the nominal input
+$\mathbf{m}$ satisfies
+
+\begin{equation}
+    h(\mathbf{m})>0,
+\end{equation}
+
+then preserving the nominal branch requires establishing that $h(\mathbf{x})$
+remains positive for every admissible perturbation of $\mathbf{m}$
+\cite{moore2009,neumaier1990}.
+Checking
+the condition only at a finite number of sampled points cannot, in general,
+prove such a property over a continuous input region. This motivates the use
+of set-based numerical methods capable of analysing all values in a prescribed
+region simultaneously
+\cite{moore2009,tucker2011,jaulin2001}.
+
+Interval arithmetic provides such a framework by replacing individual real
+numbers with intervals that represent sets of possible values
+\cite{moore2009,neumaier1990,alefeld1983,tucker2011}. A real quantity $x$ is represented
+by a closed interval
+
+\begin{equation}
+    X
+    =
+    [\underline{x},\overline{x}]
+    =
+    \left\{
+        x\in\mathbb{R}
+        \;:\;
+        \underline{x}\leq x\leq\overline{x}
+    \right\}.
+    \label{eq:interval_definition_intro}
+\end{equation}
+
+Arithmetic and elementary functions are then extended to intervals in such a
+way that the resulting interval encloses the corresponding real-valued result
+for all admissible inputs
+\cite{moore2009,neumaier1990,alefeld1983,ieee1788}.
+This inclusion property makes interval analysis fundamentally different from
+sampling-based sensitivity analysis: the objective is not to observe several
+representative executions, but to compute an enclosure valid for an entire
+continuous set of inputs
+\cite{moore2009,tucker2011,rump2010}.
+
+A major challenge of practical interval computation is the dependency problem.
+If the same uncertain quantity occurs repeatedly in an expression, ordinary
+interval evaluation may treat its occurrences too independently and therefore
+produce an enclosure wider than the exact range
+\cite{moore2009,neumaier1990,stolfi2003,deFigueiredoStolfi2004}. Although such overestimation is
+usually conservative, excessive widening may cause an interval to cross a
+critical operation boundary or branch switching surface even when the exact
+range would remain safe
+\cite{moore2009,stolfi2003,deFigueiredoStolfi2004}.
+Consequently, practical verification requires a
+combination of interval propagation, dependency-aware evaluation, domain
+contraction, and suitable root-localisation techniques
+\cite{benhamou1999,jaulin2001,kearfott1996,goubault2006}.
+
+The Interval Newton method is particularly relevant in this context. It extends
+the classical Newton method from point iterates to interval enclosures and can
+be used to eliminate regions that contain no root and, under appropriate
+mathematical assumptions, to establish the existence or uniqueness of a root
+inside an interval
+\cite{moore2009,neumaier1990,kearfott1996,alefeld1983,tucker2011}.
+Rather than using Interval Newton directly to solve the complete
+$n$-dimensional simulation, this thesis reformulates the search for a safe
+input neighbourhood as a scalar boundary problem in a radius parameter.
+This reduction permits the classical scalar Interval Newton contractor to be
+used as a boundary-localisation mechanism while the final safety property is
+verified independently by interval evaluation of the complete computation
+graph
+\cite{moore2009,kearfott1996,rump2010,tucker2011}.
+\end{document}

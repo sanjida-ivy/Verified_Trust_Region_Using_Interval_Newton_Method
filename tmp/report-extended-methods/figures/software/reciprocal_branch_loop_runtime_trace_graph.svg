@@ -1,0 +1,710 @@
+<svg width="8639" height="2140" viewBox="0.00 0.00 6479.00 1605.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="background: rgb(255, 255, 255); width: 8638.67px; height: 2140px;">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1587.24)">
+<title>ComputationGraph</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-1587.24 6461.19,-1587.24 6461.19,18 -18,18"/>
+<text xml:space="preserve" text-anchor="middle" x="3221.59" y="-1552.64" font-family="Times,serif" font-size="14.00">Human-readable computation graph: reciprocal_branch_steps</text>
+<g id="clust2" class="cluster">
+<title>cluster_iteration_1</title>
+<path fill="#fefce8" stroke="#ca8a04" stroke-width="1.4" d="M945.23,-970C945.23,-970 2636.55,-970 2636.55,-970 2642.55,-970 2648.55,-976 2648.55,-982 2648.55,-982 2648.55,-1109 2648.55,-1109 2648.55,-1115 2642.55,-1121 2636.55,-1121 2636.55,-1121 945.23,-1121 945.23,-1121 939.23,-1121 933.23,-1115 933.23,-1109 933.23,-1109 933.23,-982 933.23,-982 933.23,-976 939.23,-970 945.23,-970"/>
+<text xml:space="preserve" text-anchor="middle" x="970.19" y="-1104.4" font-family="Times,serif" font-size="14.00">Iteration 1</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_iteration_2</title>
+<path fill="#fefce8" stroke="#ca8a04" stroke-width="1.4" d="M3550.47,-389C3550.47,-389 5217.53,-389 5217.53,-389 5223.53,-389 5229.53,-395 5229.53,-401 5229.53,-401 5229.53,-528 5229.53,-528 5229.53,-534 5223.53,-540 5217.53,-540 5217.53,-540 3550.47,-540 3550.47,-540 3544.47,-540 3538.47,-534 3538.47,-528 3538.47,-528 3538.47,-401 3538.47,-401 3538.47,-395 3544.47,-389 3550.47,-389"/>
+<text xml:space="preserve" text-anchor="middle" x="3575.43" y="-523.4" font-family="Times,serif" font-size="14.00">Iteration 2</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_0001</title>
+<path fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" d="M153.88,-1129C153.88,-1129 2131.41,-1129 2131.41,-1129 2137.41,-1129 2143.41,-1135 2143.41,-1141 2143.41,-1141 2143.41,-1268 2143.41,-1268 2143.41,-1274 2137.41,-1280 2131.41,-1280 2131.41,-1280 153.88,-1280 153.88,-1280 147.88,-1280 141.88,-1274 141.88,-1268 141.88,-1268 141.88,-1141 141.88,-1141 141.88,-1135 147.88,-1129 153.88,-1129"/>
+<text xml:space="preserve" text-anchor="middle" x="247.85" y="-1263.4" font-family="Times,serif" font-size="14.00">reciprocal_branch_steps:L13 L8: 1</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_0002</title>
+<path fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" d="M141.55,-1345C141.55,-1345 2910.23,-1345 2910.23,-1345 2916.23,-1345 2922.23,-1351 2922.23,-1357 2922.23,-1357 2922.23,-1494 2922.23,-1494 2922.23,-1500 2916.23,-1506 2910.23,-1506 2910.23,-1506 141.55,-1506 141.55,-1506 135.55,-1506 129.55,-1500 129.55,-1494 129.55,-1494 129.55,-1357 129.55,-1357 129.55,-1351 135.55,-1345 141.55,-1345"/>
+<text xml:space="preserve" text-anchor="middle" x="232.02" y="-1489.4" font-family="Times,serif" font-size="14.00">reciprocal_branch_steps:L8 L8: 1</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_0003</title>
+<path fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" d="M153.88,-548C153.88,-548 4732.4,-548 4732.4,-548 4738.4,-548 4744.4,-554 4744.4,-560 4744.4,-560 4744.4,-687 4744.4,-687 4744.4,-693 4738.4,-699 4732.4,-699 4732.4,-699 153.88,-699 153.88,-699 147.88,-699 141.88,-693 141.88,-687 141.88,-687 141.88,-560 141.88,-560 141.88,-554 147.88,-548 153.88,-548"/>
+<text xml:space="preserve" text-anchor="middle" x="247.85" y="-682.4" font-family="Times,serif" font-size="14.00">reciprocal_branch_steps:L13 L8: 2</text>
+</g>
+<g id="clust7" class="cluster">
+<title>cluster_0004</title>
+<path fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" d="M141.55,-747C141.55,-747 5491.22,-747 5491.22,-747 5497.22,-747 5503.22,-753 5503.22,-759 5503.22,-759 5503.22,-896 5503.22,-896 5503.22,-902 5497.22,-908 5491.22,-908 5491.22,-908 141.55,-908 141.55,-908 135.55,-908 129.55,-902 129.55,-896 129.55,-896 129.55,-759 129.55,-759 129.55,-753 135.55,-747 141.55,-747"/>
+<text xml:space="preserve" text-anchor="middle" x="232.02" y="-891.4" font-family="Times,serif" font-size="14.00">reciprocal_branch_steps:L8 L8: 2</text>
+</g>
+<g id="clust8" class="cluster">
+<title>cluster_0005</title>
+<path fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" d="M20,-145C20,-145 6272.37,-145 6272.37,-145 6278.37,-145 6284.37,-151 6284.37,-157 6284.37,-157 6284.37,-369 6284.37,-369 6284.37,-375 6278.37,-381 6272.37,-381 6272.37,-381 20,-381 20,-381 14,-381 8,-375 8,-369 8,-369 8,-157 8,-157 8,-151 14,-145 20,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="95.5" y="-364.4" font-family="Times,serif" font-size="14.00">reciprocal_branch_steps:L8 </text>
+</g>
+<!-- n00001&#45;&gt;n00005 -->
+<g id="edge1" class="edge data-flow" aria-label="n00001-&gt;n00005 visited flow">
+<title>n00001-&gt;n00005</title>
+<path fill="none" stroke="#64748b" d="M214.55,-1525.47C262.49,-1519.98 349.53,-1510 349.53,-1510 349.53,-1510 814.09,-1179.72 940.95,-1089.52"/>
+<polygon fill="#64748b" stroke="#64748b" points="942.22,-1091.41 946.2,-1085.79 939.58,-1087.7 942.22,-1091.41"/>
+</g>
+<!-- n00001&#45;&gt;n00010 -->
+<g id="edge9" class="edge data-flow" aria-label="n00001-&gt;n00010 visited flow">
+<title>n00001-&gt;n00010</title>
+<path fill="none" stroke="#64748b" d="M215.26,-1528.04C342.29,-1524.19 810.19,-1510 810.19,-1510 810.19,-1510 1117.06,-1122 1117.06,-1122 1117.06,-1122 1418.3,-919 1418.3,-919 1418.3,-919 1609.16,-703 1609.16,-703 1609.16,-703 1789.23,-444 1789.23,-444 1789.23,-444 2001.06,-138 2001.06,-138 2001.06,-138 3339.64,-138 3339.64,-138 3339.64,-138 3538.47,-459 3538.47,-459 3538.47,-459 3538.77,-459.17 3539.33,-459.48"/>
+<polygon fill="#64748b" stroke="#64748b" points="3537.96,-461.32 3544.74,-462.5 3540.18,-457.35 3537.96,-461.32"/>
+</g>
+<!-- n00002&#45;&gt;n00005 -->
+<g id="edge2" class="edge data-flow" aria-label="n00002-&gt;n00005 visited flow">
+<title>n00002-&gt;n00005</title>
+<path fill="none" stroke="#64748b" d="M214.08,-476.78C269.27,-485.47 380.53,-503 380.53,-503 380.53,-503 714.39,-541 714.39,-541 714.39,-541 933.23,-1045 933.23,-1045 933.23,-1045 933.54,-1045.17 934.09,-1045.48"/>
+<polygon fill="#64748b" stroke="#64748b" points="932.72,-1047.32 939.51,-1048.5 934.94,-1043.35 932.72,-1047.32"/>
+</g>
+<!-- n00002&#45;&gt;n00010 -->
+<g id="edge10" class="edge data-flow" aria-label="n00002-&gt;n00010 visited flow">
+<title>n00002-&gt;n00010</title>
+<path fill="none" stroke="#64748b" d="M215.56,-471.28C286.11,-469.69 449.57,-466 449.57,-466 449.57,-466 933.23,-138 933.23,-138 933.23,-138 1916.03,-57 1916.03,-57 1916.03,-57 3339.64,-57 3339.64,-57 3339.64,-57 3515.47,-59 3515.47,-59 3515.47,-59 3538.47,-459 3538.47,-459 3538.47,-459 3538.77,-459.17 3539.33,-459.48"/>
+<polygon fill="#64748b" stroke="#64748b" points="3537.96,-461.32 3544.74,-462.5 3540.18,-457.35 3537.96,-461.32"/>
+</g>
+<!-- n00003&#45;&gt;n00006 -->
+<g id="edge4" class="edge data-flow" aria-label="n00003-&gt;n00006 visited flow">
+<title>n00003-&gt;n00006</title>
+<path fill="none" stroke="#64748b" d="M214.51,-407.75C269.85,-414.5 380.53,-428 380.53,-428 380.53,-428 449.57,-428 449.57,-428 449.57,-428 480.57,-26 480.57,-26 480.57,-26 663.87,-7 663.87,-7 663.87,-7 714.39,-7 714.39,-7 714.39,-7 910.23,-15 910.23,-15 910.23,-15 1117.06,-974 1117.06,-974 1117.06,-974 1130.76,-979.37 1148.46,-986.32"/>
+<polygon fill="#64748b" stroke="#64748b" points="1147.41,-988.35 1154.29,-988.61 1149.07,-984.12 1147.41,-988.35"/>
+</g>
+<!-- n00003&#45;&gt;n00011 -->
+<g id="edge12" class="edge data-flow" aria-label="n00003-&gt;n00011 visited flow">
+<title>n00003-&gt;n00011</title>
+<path fill="none" stroke="#64748b" d="M215.3,-402.22C285.71,-398.25 449.57,-389 449.57,-389 449.57,-389 480.57,-3 480.57,-3 480.57,-3 663.87,0 663.87,0 663.87,0 714.39,0 714.39,0 714.39,0 810.19,-1 810.19,-1 810.19,-1 3515.47,-51 3515.47,-51 3515.47,-51 3722.3,-393 3722.3,-393 3722.3,-393 3735.99,-398.37 3753.7,-405.32"/>
+<polygon fill="#64748b" stroke="#64748b" points="3752.65,-407.35 3759.53,-407.61 3754.31,-403.12 3752.65,-407.35"/>
+</g>
+<!-- n00004&#45;&gt;n00020 -->
+<g id="edge54" class="edge control-flow recorded-taken" aria-label="n00004-&gt;n00020 visited flow">
+<title>n00004-&gt;n00020</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M215.33,-1312.09C263.43,-1321.38 349.53,-1338 349.53,-1338 349.53,-1338 439.48,-1355.89 500.56,-1368.03"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="499.79,-1370.2 506.61,-1369.23 500.68,-1365.74 499.79,-1370.2"/>
+<text xml:space="preserve" text-anchor="middle" x="415.05" y="-1359.97" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00005&#45;&gt;n00006 -->
+<g id="edge3" class="edge data-flow" aria-label="n00005-&gt;n00006 visited flow">
+<title>n00005-&gt;n00006</title>
+<path fill="none" stroke="#64748b" d="M1006.3,-1060.72C1037.98,-1054.43 1088.28,-1044.45 1132.83,-1035.62"/>
+<polygon fill="#64748b" stroke="#64748b" points="1133.08,-1037.89 1139.01,-1034.39 1132.19,-1033.42 1133.08,-1037.89"/>
+</g>
+<!-- n00005&#45;&gt;n00006 -->
+<g id="edge26" class="edge control-flow recorded-taken" aria-label="n00005-&gt;n00006 visited flow">
+<title>n00005-&gt;n00006</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M1006.3,-1060.72C1037.39,-1054.55 1086.41,-1044.82 1130.34,-1036.11"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="1130.7,-1038.36 1136.64,-1034.86 1129.82,-1033.89 1130.7,-1038.36"/>
+<text xml:space="preserve" text-anchor="middle" x="1061.55" y="-1056.29" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00005&#45;&gt;n00007 -->
+<g id="edge5" class="edge data-flow" aria-label="n00005-&gt;n00007 visited flow">
+<title>n00005-&gt;n00007</title>
+<path fill="none" stroke="#64748b" d="M1006.24,-1070.33C1048.2,-1074.75 1117.06,-1082 1117.06,-1082 1117.06,-1082 1338.27,-1082 1338.27,-1082 1338.27,-1082 1691.56,-1074.43 1811.98,-1071.85"/>
+<polygon fill="#64748b" stroke="#64748b" points="1811.94,-1074.13 1818.39,-1071.71 1811.84,-1069.58 1811.94,-1074.13"/>
+</g>
+<!-- n00006&#45;&gt;n00008 -->
+<g id="edge6" class="edge data-flow" aria-label="n00006-&gt;n00008 visited flow">
+<title>n00006-&gt;n00008</title>
+<path fill="none" stroke="#64748b" d="M1333.39,-1021.04C1547.51,-1029.29 2032.92,-1047.99 2243.72,-1056.11"/>
+<polygon fill="#64748b" stroke="#64748b" points="2243.62,-1058.39 2250.2,-1056.36 2243.79,-1053.84 2243.62,-1058.39"/>
+</g>
+<!-- n00006&#45;&gt;n00015 -->
+<g id="edge17" class="edge data-flow" aria-label="n00006-&gt;n00015 visited flow">
+<title>n00006-&gt;n00015</title>
+<path fill="none" stroke="#64748b" d="M1290,-1051.6C1344.68,-1082.45 1422.04,-1126.09 1461.75,-1148.49"/>
+<polygon fill="#64748b" stroke="#64748b" points="1460.15,-1150.2 1466.93,-1151.41 1462.39,-1146.24 1460.15,-1150.2"/>
+</g>
+<!-- n00006&#45;&gt;n00015 -->
+<g id="edge27" class="edge control-flow recorded-taken" aria-label="n00006-&gt;n00015 visited flow">
+<title>n00006-&gt;n00015</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M1303.34,-1042.28C1356.4,-1060.25 1418.3,-1081.2 1418.3,-1081.2 1418.3,-1081.2 1449.3,-1137 1449.3,-1137 1449.3,-1137 1454.86,-1140.79 1461.74,-1145.48"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="1460.26,-1147.22 1466.92,-1149 1462.82,-1143.46 1460.26,-1147.22"/>
+<text xml:space="preserve" text-anchor="middle" x="1393.78" y="-1083.9" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00007&#45;&gt;n00008 -->
+<g id="edge7" class="edge data-flow" aria-label="n00007-&gt;n00008 visited flow">
+<title>n00007-&gt;n00008</title>
+<path fill="none" stroke="#64748b" d="M1885.46,-1070.29C1956.22,-1068.7 2129.15,-1064.83 2241.41,-1062.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="2241.43,-1064.59 2247.88,-1062.17 2241.33,-1060.04 2241.43,-1064.59"/>
+</g>
+<!-- n00007&#45;&gt;n00016 -->
+<g id="edge20" class="edge control-flow recorded-taken" aria-label="n00007-&gt;n00016 visited flow">
+<title>n00007-&gt;n00016</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M1885.15,-1083.39C1920.49,-1097.29 1978.22,-1120 2019.2,-1136.11"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="2018.17,-1138.15 2025.05,-1138.41 2019.83,-1133.91 2018.17,-1138.15"/>
+<text xml:space="preserve" text-anchor="middle" x="1943.05" y="-1118.22" font-family="Arial" font-size="9.00">rejoin · taken</text>
+</g>
+<!-- n00008&#45;&gt;n00009 -->
+<g id="edge8" class="edge data-flow" aria-label="n00008-&gt;n00009 visited flow">
+<title>n00008-&gt;n00009</title>
+<path fill="none" stroke="#64748b" d="M2440.64,-1062.89C2484.37,-1064.23 2534.01,-1065.75 2567.62,-1066.79"/>
+<polygon fill="#64748b" stroke="#64748b" points="2567.31,-1069.05 2573.88,-1066.98 2567.45,-1064.51 2567.31,-1069.05"/>
+</g>
+<!-- n00008&#45;&gt;n00009 -->
+<g id="edge29" class="edge control-flow recorded-taken" aria-label="n00008-&gt;n00009 visited flow">
+<title>n00008-&gt;n00009</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M2440.64,-1062.89C2483.26,-1064.2 2531.5,-1065.68 2565.04,-1066.71"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="2564.89,-1068.98 2571.46,-1066.9 2565.03,-1064.43 2564.89,-1068.98"/>
+<text xml:space="preserve" text-anchor="middle" x="2510.22" y="-1068.77" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00009&#45;&gt;n00023 -->
+<g id="edge30" class="edge control-flow loop-back recorded-taken" aria-label="n00009-&gt;n00023 visited flow">
+<title>n00009-&gt;n00023</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M2623.44,-1085.75C2665.29,-1137.71 2787.44,-1289.36 2832.34,-1345.12"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="2830.31,-1346.22 2836.16,-1349.85 2833.85,-1343.37 2830.31,-1346.22"/>
+<text xml:space="preserve" text-anchor="middle" x="2713.32" y="-1246.39" font-family="Arial" font-size="9.00">next iteration · taken</text>
+</g>
+<!-- n00010&#45;&gt;n00011 -->
+<g id="edge11" class="edge data-flow" aria-label="n00010-&gt;n00011 visited flow">
+<title>n00010-&gt;n00011</title>
+<path fill="none" stroke="#64748b" d="M3607.78,-463.11C3624.4,-452.46 3642.27,-441 3642.27,-441 3642.27,-441 3677.52,-440.07 3717.63,-439.01"/>
+<polygon fill="#64748b" stroke="#64748b" points="3717.49,-441.29 3723.93,-438.85 3717.37,-436.74 3717.49,-441.29"/>
+</g>
+<!-- n00010&#45;&gt;n00011 -->
+<g id="edge42" class="edge control-flow recorded-taken" aria-label="n00010-&gt;n00011 visited flow">
+<title>n00010-&gt;n00011</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M3611.53,-475.35C3642.19,-469.87 3690.3,-461.28 3733.75,-453.52"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="3733.93,-455.8 3739.93,-452.42 3733.13,-451.32 3733.93,-455.8"/>
+<text xml:space="preserve" text-anchor="middle" x="3666.78" y="-471.63" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00010&#45;&gt;n00012 -->
+<g id="edge13" class="edge data-flow" aria-label="n00010-&gt;n00012 visited flow">
+<title>n00010-&gt;n00012</title>
+<path fill="none" stroke="#64748b" d="M3611.48,-485.44C3653.44,-491.33 3722.3,-501 3722.3,-501 3722.3,-501 3943.5,-501 3943.5,-501 3943.5,-501 4293.07,-493.45 4412.89,-490.86"/>
+<polygon fill="#64748b" stroke="#64748b" points="4412.82,-493.14 4419.27,-490.72 4412.72,-488.59 4412.82,-493.14"/>
+</g>
+<!-- n00011&#45;&gt;n00013 -->
+<g id="edge14" class="edge data-flow" aria-label="n00011-&gt;n00013 visited flow">
+<title>n00011-&gt;n00013</title>
+<path fill="none" stroke="#64748b" d="M3938.4,-440.12C4086.9,-445.97 4341.2,-456 4341.2,-456 4341.2,-456 4673.09,-468.63 4844.98,-475.17"/>
+<polygon fill="#64748b" stroke="#64748b" points="4844.69,-477.44 4851.28,-475.41 4844.87,-472.89 4844.69,-477.44"/>
+</g>
+<!-- n00011&#45;&gt;n00025 -->
+<g id="edge33" class="edge data-flow" aria-label="n00011-&gt;n00025 visited flow">
+<title>n00011-&gt;n00025</title>
+<path fill="none" stroke="#64748b" d="M3895.23,-470.6C3949.91,-501.45 4027.27,-545.09 4066.98,-567.49"/>
+<polygon fill="#64748b" stroke="#64748b" points="4065.38,-569.2 4072.16,-570.41 4067.62,-565.24 4065.38,-569.2"/>
+</g>
+<!-- n00011&#45;&gt;n00025 -->
+<g id="edge43" class="edge control-flow recorded-taken" aria-label="n00011-&gt;n00025 visited flow">
+<title>n00011-&gt;n00025</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M3895.23,-470.6C3948.78,-500.81 4024.08,-543.29 4064.47,-566.07"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="4063.28,-568.01 4070.05,-569.22 4065.51,-564.05 4063.28,-568.01"/>
+<text xml:space="preserve" text-anchor="middle" x="3999.02" y="-545.54" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00012&#45;&gt;n00013 -->
+<g id="edge15" class="edge data-flow" aria-label="n00012-&gt;n00013 visited flow">
+<title>n00012-&gt;n00013</title>
+<path fill="none" stroke="#64748b" d="M4486.46,-489.29C4557.22,-487.7 4730.15,-483.83 4842.41,-481.31"/>
+<polygon fill="#64748b" stroke="#64748b" points="4842.43,-483.59 4848.87,-481.17 4842.32,-479.04 4842.43,-483.59"/>
+</g>
+<!-- n00012&#45;&gt;n00026 -->
+<g id="edge36" class="edge control-flow recorded-taken" aria-label="n00012-&gt;n00026 visited flow">
+<title>n00012-&gt;n00026</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M4486.25,-503.3C4529.57,-521.52 4602.06,-552 4602.06,-552 4602.06,-552 4608.43,-554.12 4617.21,-557.04"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="4616.45,-559.18 4623.34,-559.08 4617.89,-554.87 4616.45,-559.18"/>
+<text xml:space="preserve" text-anchor="middle" x="4544.04" y="-541.31" font-family="Arial" font-size="9.00">rejoin · taken</text>
+</g>
+<!-- n00013&#45;&gt;n00014 -->
+<g id="edge16" class="edge data-flow" aria-label="n00013-&gt;n00014 input flow">
+<title>n00013-&gt;n00014</title>
+<path fill="none" stroke="#64748b" d="M5041.26,-482.12C5078.52,-483.36 5119.37,-484.71 5148.51,-485.68"/>
+<polygon fill="#64748b" stroke="#64748b" points="5148.32,-487.95 5154.89,-485.89 5148.47,-483.4 5148.32,-487.95"/>
+</g>
+<!-- n00013&#45;&gt;n00014 -->
+<g id="edge45" class="edge control-flow recorded-taken" aria-label="n00013-&gt;n00014 input flow">
+<title>n00013-&gt;n00014</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M5041.26,-482.12C5077.57,-483.32 5117.28,-484.64 5146.24,-485.61"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="5145.89,-487.87 5152.47,-485.81 5146.05,-483.32 5145.89,-487.87"/>
+<text xml:space="preserve" text-anchor="middle" x="5101.21" y="-487.55" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00014&#45;&gt;n00041 -->
+<g id="edge57" class="edge data-flow" aria-label="n00014-&gt;n00041">
+<title>n00014-&gt;n00041</title>
+<path fill="none" stroke="#64748b" d="M5221.8,-475.93C5264.72,-460.93 5336.08,-436 5336.08,-436 5336.08,-436 5686.79,-138 5686.79,-138 5686.79,-138 5839.1,-138 5839.1,-138 5839.1,-138 6284.37,-140 6284.37,-140 6284.37,-140 6346.13,-234.61 6381.55,-288.88"/>
+<polygon fill="#64748b" stroke="#64748b" points="6379.45,-289.82 6384.91,-294.02 6383.26,-287.33 6379.45,-289.82"/>
+</g>
+<!-- n00014&#45;&gt;n00033 -->
+<g id="edge46" class="edge control-flow loop-back recorded-taken" aria-label="n00014-&gt;n00033 next consumer">
+<title>n00014-&gt;n00033</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M5202.01,-504.73C5241.69,-563.92 5367.08,-751 5367.08,-751 5367.08,-751 5368.82,-751.47 5371.72,-752.25"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="5371.04,-754.42 5377.91,-753.92 5372.22,-750.03 5371.04,-754.42"/>
+<text xml:space="preserve" text-anchor="middle" x="5294.3" y="-703.2" font-family="Arial" font-size="9.00">next iteration · taken</text>
+</g>
+<!-- n00015&#45;&gt;n00017 -->
+<g id="edge18" class="edge control-flow branch-selection recorded-taken" aria-label="n00015-&gt;n00017 visited flow">
+<title>n00015-&gt;n00017</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M1526.75,-1161.99C1557.16,-1161.16 1600.12,-1160 1631.73,-1159.14"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="1631.61,-1161.42 1638.05,-1158.97 1631.49,-1156.87 1631.61,-1161.42"/>
+<text xml:space="preserve" text-anchor="middle" x="1583.9" y="-1163.79" font-family="Arial" font-size="9.00">True · taken</text>
+</g>
+<!-- n00015&#45;&gt;n00018 -->
+
+<!-- n00016&#45;&gt;n00008 -->
+<g id="edge28" class="edge control-flow recorded-taken" aria-label="n00016-&gt;n00008 visited flow">
+<title>n00016-&gt;n00008</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M2109.86,-1140.98C2152.65,-1126.22 2220.89,-1102.67 2272.79,-1084.77"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="2273.49,-1086.93 2278.89,-1082.66 2272,-1082.63 2273.49,-1086.93"/>
+<text xml:space="preserve" text-anchor="middle" x="2190.92" y="-1121.5" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00017&#45;&gt;n00007 -->
+<g id="edge19" class="edge control-flow recorded-taken" aria-label="n00017-&gt;n00007 visited flow">
+<title>n00017-&gt;n00007</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M1702.02,-1144.98C1730.76,-1130.76 1777.15,-1107.83 1810.65,-1091.26"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="1811.39,-1093.44 1816.21,-1088.52 1809.37,-1089.36 1811.39,-1093.44"/>
+<text xml:space="preserve" text-anchor="middle" x="1764.72" y="-1127.55" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00018&#45;&gt;n00019 -->
+
+<!-- n00019&#45;&gt;n00016 -->
+
+<!-- n00020&#45;&gt;n00022 -->
+<g id="edge24" class="edge control-flow branch-selection recorded-taken" aria-label="n00020-&gt;n00022 visited flow">
+<title>n00020-&gt;n00022</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M628.85,-1377.38C663.94,-1376.58 705.05,-1375.64 735.02,-1374.95"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="734.75,-1377.24 741.2,-1374.81 734.65,-1372.69 734.75,-1377.24"/>
+<text xml:space="preserve" text-anchor="middle" x="689.13" y="-1379.2" font-family="Arial" font-size="9.00">True · taken</text>
+</g>
+<!-- n00020&#45;&gt;n00024 -->
+
+<!-- n00022&#45;&gt;n00005 -->
+<g id="edge25" class="edge control-flow recorded-taken" aria-label="n00022-&gt;n00005 visited flow">
+<title>n00022-&gt;n00005</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M802.91,-1360.94C807.13,-1358.66 810.19,-1357 810.19,-1357 810.19,-1357 917.59,-1165.27 957.73,-1093.6"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="959.6,-1094.92 960.79,-1088.14 955.63,-1092.7 959.6,-1094.92"/>
+<text xml:space="preserve" text-anchor="middle" x="875.71" y="-1304.22" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00023&#45;&gt;n00030 -->
+<g id="edge55" class="edge control-flow loop-back recorded-taken" aria-label="n00023-&gt;n00030 visited flow">
+<title>n00023-&gt;n00030</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M2859.15,-1353.16C2901.89,-1284.48 3103.84,-959.94 3164.01,-863.25"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="3165.79,-864.68 3167.3,-857.96 3161.93,-862.28 3165.79,-864.68"/>
+<text xml:space="preserve" text-anchor="middle" x="3010.02" y="-1212.09" font-family="Arial" font-size="9.00">loop back / next iteration · taken</text>
+</g>
+<!-- n00024&#45;&gt;n00021 -->
+
+<!-- n00025&#45;&gt;n00027 -->
+<g id="edge34" class="edge control-flow branch-selection recorded-taken" aria-label="n00025-&gt;n00027 visited flow">
+<title>n00025-&gt;n00027</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M4131.99,-580.98C4161.91,-580.15 4203.88,-579 4234.94,-578.15"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="4234.66,-580.43 4241.09,-577.98 4234.53,-575.88 4234.66,-580.43"/>
+<text xml:space="preserve" text-anchor="middle" x="4189.13" y="-582.79" font-family="Arial" font-size="9.00">True · taken</text>
+</g>
+<!-- n00025&#45;&gt;n00028 -->
+
+<!-- n00026&#45;&gt;n00013 -->
+<g id="edge44" class="edge control-flow recorded-taken" aria-label="n00026-&gt;n00013 visited flow">
+<title>n00026-&gt;n00013</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M4712.95,-561.33C4729.43,-556.44 4744.4,-552 4744.4,-552 4744.4,-552 4817.36,-525.53 4875.4,-504.46"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="4875.9,-506.7 4881.24,-502.34 4874.35,-502.42 4875.9,-506.7"/>
+<text xml:space="preserve" text-anchor="middle" x="4791.92" y="-545.66" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00027&#45;&gt;n00012 -->
+<g id="edge35" class="edge control-flow recorded-taken" aria-label="n00027-&gt;n00012 visited flow">
+<title>n00027-&gt;n00012</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M4304.82,-563.98C4333.13,-549.81 4378.76,-526.97 4411.84,-510.41"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="4412.5,-512.63 4417.29,-507.68 4410.46,-508.56 4412.5,-512.63"/>
+<text xml:space="preserve" text-anchor="middle" x="4365.71" y="-546.55" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00028&#45;&gt;n00029 -->
+
+<!-- n00029&#45;&gt;n00026 -->
+
+<!-- n00030&#45;&gt;n00032 -->
+<g id="edge40" class="edge control-flow branch-selection recorded-taken" aria-label="n00030-&gt;n00032 visited flow">
+<title>n00030-&gt;n00032</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M3228.62,-827.04C3267.36,-819.43 3322.49,-808.61 3360.13,-801.23"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="3360.45,-803.48 3366.39,-800 3359.57,-799.02 3360.45,-803.48"/>
+<text xml:space="preserve" text-anchor="middle" x="3314.37" y="-817.2" font-family="Arial" font-size="9.00">True · taken</text>
+</g>
+<!-- n00030&#45;&gt;n00034 -->
+
+<!-- n00032&#45;&gt;n00010 -->
+<g id="edge41" class="edge control-flow recorded-taken" aria-label="n00032-&gt;n00010 visited flow">
+<title>n00032-&gt;n00010</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M3428.15,-779.94C3432.37,-777.66 3435.44,-776 3435.44,-776 3435.44,-776 3529.6,-580.96 3564.8,-508.06"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="3566.68,-509.4 3567.46,-502.55 3562.59,-507.42 3566.68,-509.4"/>
+<text xml:space="preserve" text-anchor="middle" x="3490.95" y="-707.41" font-family="Arial" font-size="9.00">next · taken</text>
+</g>
+<!-- n00033&#45;&gt;n00035 -->
+<g id="edge56" class="edge control-flow loop-back recorded-taken" aria-label="n00033-&gt;n00035 next consumer">
+<title>n00033-&gt;n00035</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M5486.73,-754.94C5496.28,-752.66 5503.22,-751 5503.22,-751 5503.22,-751 5688.33,-446.92 5745.4,-353.18"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="5747.18,-354.63 5748.62,-347.9 5743.29,-352.27 5747.18,-354.63"/>
+<text xml:space="preserve" text-anchor="middle" x="5591.01" y="-709.5" font-family="Arial" font-size="9.00">loop back / next iteration · taken</text>
+</g>
+<!-- n00034&#45;&gt;n00031 -->
+
+<!-- n00035&#45;&gt;n00037 -->
+
+<!-- n00035&#45;&gt;n00040 -->
+<g id="edge52" class="edge control-flow branch-selection recorded-taken" aria-label="n00035-&gt;n00040 next consumer">
+<title>n00035-&gt;n00040</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M5840.71,-326C5875.5,-326 5915.31,-326 5944.61,-326"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="5944.47,-328.28 5950.97,-326 5944.47,-323.73 5944.47,-328.28"/>
+<text xml:space="preserve" text-anchor="middle" x="5897.11" y="-328.7" font-family="Arial" font-size="9.00">False · taken</text>
+</g>
+<!-- n00036&#45;&gt;n00041 -->
+<g id="edge58" class="edge control-flow recorded-taken" aria-label="n00036-&gt;n00041 next consumer">
+<title>n00036-&gt;n00041</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M6276.87,-326C6302.13,-326 6333.66,-326 6359.21,-326"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="6358.97,-328.28 6365.47,-326 6358.97,-323.73 6358.97,-328.28"/>
+<text xml:space="preserve" text-anchor="middle" x="6323.38" y="-328.7" font-family="Arial" font-size="9.00"> · taken</text>
+</g>
+<!-- n00037&#45;&gt;n00038 -->
+
+<!-- n00038&#45;&gt;n00039 -->
+
+<!-- n00040&#45;&gt;n00036 -->
+<g id="edge53" class="edge control-flow recorded-taken" aria-label="n00040-&gt;n00036 next consumer">
+<title>n00040-&gt;n00036</title>
+<path fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="5,2" d="M6021.03,-326C6060.3,-326 6127.5,-326 6175.11,-326"/>
+<polygon fill="#15803d" stroke="#15803d" stroke-width="2.6" points="6174.83,-328.28 6181.33,-326 6174.83,-323.73 6174.83,-328.28"/>
+<text xml:space="preserve" text-anchor="middle" x="6103.42" y="-328.7" font-family="Arial" font-size="9.00">False / exhausted · taken</text>
+</g>
+<!-- n00001 -->
+<g id="node1" class="node input-node" aria-label="">
+<title>n00001</title>
+<g id="a_node1"><a xlink:title="Function input x1">
+<ellipse fill="#ecfeff" stroke="#0891b2" cx="182.76" cy="-1529" rx="32.4" ry="15.44"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-1525.7" font-family="Arial" font-size="11.00">x1</text>
+</a>
+</g>
+</g>
+<!-- n00002 -->
+<g id="node2" class="node input-node" aria-label="">
+<title>n00002</title>
+<g id="a_node2"><a xlink:title="Function input x2">
+<ellipse fill="#ecfeff" stroke="#0891b2" cx="182.76" cy="-472" rx="32.4" ry="15.44"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-468.7" font-family="Arial" font-size="11.00">x2</text>
+</a>
+</g>
+</g>
+<!-- n00003 -->
+<g id="node3" class="node input-node" aria-label="">
+<title>n00003</title>
+<g id="a_node3"><a xlink:title="Function input T">
+<ellipse fill="#ecfeff" stroke="#0891b2" cx="182.76" cy="-404" rx="32.4" ry="15.44"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-400.7" font-family="Arial" font-size="11.00">T</text>
+</a>
+</g>
+</g>
+<!-- n00004 -->
+<g id="cg_node_trace_1" class="node selectable-computation-node operation-node selectable-node" data-semantic-node-id="trace_1" aria-label="trace_1">
+<title>n00004</title>
+<g id="a_cg_node_trace_1"><a xlink:title="L = 0">
+<path fill="#f8fafc" stroke="#64748b" d="M203.48,-1323.52C203.48,-1323.52 162.04,-1323.52 162.04,-1323.52 156.2,-1323.52 150.36,-1317.68 150.36,-1311.84 150.36,-1311.84 150.36,-1300.16 150.36,-1300.16 150.36,-1294.32 156.2,-1288.48 162.04,-1288.48 162.04,-1288.48 203.48,-1288.48 203.48,-1288.48 209.32,-1288.48 215.16,-1294.32 215.16,-1300.16 215.16,-1300.16 215.16,-1311.84 215.16,-1311.84 215.16,-1317.68 209.32,-1323.52 203.48,-1323.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-1309.3" font-family="Arial" font-size="11.00">L</text>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-1296.1" font-family="Arial" font-size="11.00">0</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="144.25" y="-1278.58" font-family="Arial" font-size="11.00">L6</text>
+</g>
+<!-- n00041 -->
+<g id="node5" class="node output-node" aria-label="">
+<title>n00041</title>
+<g id="a_node5"><a xlink:title="Final output L">
+<ellipse fill="#dcfce7" stroke="#16a34a" stroke-width="2" cx="6406.79" cy="-326" rx="32.4" ry="32.4"/>
+<ellipse fill="none" stroke="#16a34a" stroke-width="2" cx="6406.79" cy="-326" rx="36.4" ry="36.4"/>
+<text xml:space="preserve" text-anchor="middle" x="6406.79" y="-329.3" font-family="Arial" font-size="11.00">output</text>
+<text xml:space="preserve" text-anchor="middle" x="6406.79" y="-316.1" font-family="Arial" font-size="11.00">L</text>
+</a>
+</g>
+</g>
+<!-- n00005 -->
+<g id="cg_node_trace_3" class="node selectable-computation-node operation-node selectable-node" data-semantic-node-id="trace_3" aria-label="trace_3">
+<title>n00005</title>
+<g id="a_cg_node_trace_3"><a xlink:title="mul = x1 * x2">
+<path fill="#f8fafc" stroke="#64748b" d="M994.35,-1084.52C994.35,-1084.52 952.91,-1084.52 952.91,-1084.52 947.07,-1084.52 941.23,-1078.68 941.23,-1072.84 941.23,-1072.84 941.23,-1061.16 941.23,-1061.16 941.23,-1055.32 947.07,-1049.48 952.91,-1049.48 952.91,-1049.48 994.35,-1049.48 994.35,-1049.48 1000.19,-1049.48 1006.03,-1055.32 1006.03,-1061.16 1006.03,-1061.16 1006.03,-1072.84 1006.03,-1072.84 1006.03,-1078.68 1000.19,-1084.52 994.35,-1084.52"/>
+<text xml:space="preserve" text-anchor="middle" x="973.63" y="-1070.3" font-family="Arial" font-size="11.00">mul[1]</text>
+<text xml:space="preserve" text-anchor="middle" x="973.63" y="-1057.1" font-family="Arial" font-size="11.00">x1 * x2</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="935.11" y="-1039.58" font-family="Arial" font-size="11.00">L9</text>
+</g>
+<!-- n00006 -->
+<g id="cg_node_trace_4" class="node selectable-computation-node surface-node selectable-node" data-semantic-node-id="trace_4" aria-label="trace_4">
+<title>n00006</title>
+<g id="a_cg_node_trace_4"><a xlink:title="h = mul - T">
+<polygon fill="#ffedd5" stroke="#ea580c" points="1338.27,-1017 1282.96,-1056.39 1172.36,-1056.39 1117.06,-1017 1172.36,-977.61 1282.96,-977.61 1338.27,-1017"/>
+<text xml:space="preserve" text-anchor="middle" x="1227.66" y="-1026.9" font-family="Arial" font-size="11.00">h[1]</text>
+<text xml:space="preserve" text-anchor="middle" x="1227.66" y="-1013.7" font-family="Arial" font-size="11.00">branch switching surface</text>
+<text xml:space="preserve" text-anchor="middle" x="1227.66" y="-1000.5" font-family="Arial" font-size="11.00">mul[1] - T</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="1107.89" y="-967.71" font-family="Arial" font-size="11.00">L10</text>
+</g>
+<!-- n00007 -->
+<g id="cg_node_trace_5" class="node selectable-computation-node operation-node selectable-node" data-semantic-node-id="trace_5" aria-label="trace_5">
+<title>n00007</title>
+<g id="a_cg_node_trace_5"><a xlink:title="y = 1 / mul">
+<path fill="#f8fafc" stroke="#64748b" d="M1873.35,-1088.52C1873.35,-1088.52 1831.91,-1088.52 1831.91,-1088.52 1826.07,-1088.52 1820.23,-1082.68 1820.23,-1076.84 1820.23,-1076.84 1820.23,-1065.16 1820.23,-1065.16 1820.23,-1059.32 1826.07,-1053.48 1831.91,-1053.48 1831.91,-1053.48 1873.35,-1053.48 1873.35,-1053.48 1879.19,-1053.48 1885.03,-1059.32 1885.03,-1065.16 1885.03,-1065.16 1885.03,-1076.84 1885.03,-1076.84 1885.03,-1082.68 1879.19,-1088.52 1873.35,-1088.52"/>
+<text xml:space="preserve" text-anchor="middle" x="1852.63" y="-1074.3" font-family="Arial" font-size="11.00">y[1]</text>
+<text xml:space="preserve" text-anchor="middle" x="1852.63" y="-1061.1" font-family="Arial" font-size="11.00">1 / mul[1]</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="1811.05" y="-1043.58" font-family="Arial" font-size="11.00">L14</text>
+</g>
+<!-- n00008 -->
+<g id="cg_node_trace_6" class="node selectable-computation-node merge-node selectable-node" data-semantic-node-id="trace_6" aria-label="trace_6">
+<title>n00008</title>
+<g id="a_cg_node_trace_6"><a xlink:title="y after if h &gt; 0: y = 1 / mul else: y = 1 / T">
+<polygon fill="#fef3c7" stroke="#d97706" points="2444.7,-1060 2395.14,-1088.61 2296,-1088.61 2246.44,-1060 2296,-1031.39 2395.14,-1031.39 2444.7,-1060"/>
+<text xml:space="preserve" text-anchor="middle" x="2345.57" y="-1063.3" font-family="Arial" font-size="11.00">y[1]</text>
+<text xml:space="preserve" text-anchor="middle" x="2345.57" y="-1050.1" font-family="Arial" font-size="11.00">selected branch value</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="2237.26" y="-1021.49" font-family="Arial" font-size="11.00">L13</text>
+</g>
+<!-- n00009 -->
+<g id="cg_node_trace_7" class="node selectable-computation-node operation-node selectable-node" data-semantic-node-id="trace_7" aria-label="trace_7">
+<title>n00009</title>
+<g id="a_cg_node_trace_7"><a xlink:title="L = y">
+<path fill="#f8fafc" stroke="#64748b" d="M2628.87,-1085.52C2628.87,-1085.52 2587.43,-1085.52 2587.43,-1085.52 2581.59,-1085.52 2575.75,-1079.68 2575.75,-1073.84 2575.75,-1073.84 2575.75,-1062.16 2575.75,-1062.16 2575.75,-1056.32 2581.59,-1050.48 2587.43,-1050.48 2587.43,-1050.48 2628.87,-1050.48 2628.87,-1050.48 2634.71,-1050.48 2640.55,-1056.32 2640.55,-1062.16 2640.55,-1062.16 2640.55,-1073.84 2640.55,-1073.84 2640.55,-1079.68 2634.71,-1085.52 2628.87,-1085.52"/>
+<text xml:space="preserve" text-anchor="middle" x="2608.15" y="-1071.3" font-family="Arial" font-size="11.00">L[1]</text>
+<text xml:space="preserve" text-anchor="middle" x="2608.15" y="-1058.1" font-family="Arial" font-size="11.00">y[1]</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="2566.57" y="-1040.58" font-family="Arial" font-size="11.00">L18</text>
+</g>
+<!-- n00010 -->
+<g id="cg_node_trace_9" class="node selectable-computation-node operation-node selectable-node" data-semantic-node-id="trace_9" aria-label="trace_9">
+<title>n00010</title>
+<g id="a_cg_node_trace_9"><a xlink:title="mul = x1 * x2">
+<path fill="#f8fafc" stroke="#64748b" d="M3599.59,-498.52C3599.59,-498.52 3558.15,-498.52 3558.15,-498.52 3552.31,-498.52 3546.47,-492.68 3546.47,-486.84 3546.47,-486.84 3546.47,-475.16 3546.47,-475.16 3546.47,-469.32 3552.31,-463.48 3558.15,-463.48 3558.15,-463.48 3599.59,-463.48 3599.59,-463.48 3605.43,-463.48 3611.27,-469.32 3611.27,-475.16 3611.27,-475.16 3611.27,-486.84 3611.27,-486.84 3611.27,-492.68 3605.43,-498.52 3599.59,-498.52"/>
+<text xml:space="preserve" text-anchor="middle" x="3578.87" y="-484.3" font-family="Arial" font-size="11.00">mul[2]</text>
+<text xml:space="preserve" text-anchor="middle" x="3578.87" y="-471.1" font-family="Arial" font-size="11.00">x1 * x2</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="3540.35" y="-453.58" font-family="Arial" font-size="11.00">L9</text>
+</g>
+<!-- n00011 -->
+<g id="cg_node_trace_10" class="node selectable-computation-node surface-node selectable-node" data-semantic-node-id="trace_10" aria-label="trace_10">
+<title>n00011</title>
+<g id="a_cg_node_trace_10"><a xlink:title="h = mul - T">
+<polygon fill="#ffedd5" stroke="#ea580c" points="3943.5,-436 3888.2,-475.39 3777.6,-475.39 3722.3,-436 3777.6,-396.61 3888.2,-396.61 3943.5,-436"/>
+<text xml:space="preserve" text-anchor="middle" x="3832.9" y="-445.9" font-family="Arial" font-size="11.00">h[2]</text>
+<text xml:space="preserve" text-anchor="middle" x="3832.9" y="-432.7" font-family="Arial" font-size="11.00">branch switching surface</text>
+<text xml:space="preserve" text-anchor="middle" x="3832.9" y="-419.5" font-family="Arial" font-size="11.00">mul[2] - T</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="3713.12" y="-386.71" font-family="Arial" font-size="11.00">L10</text>
+</g>
+<!-- n00012 -->
+<g id="cg_node_trace_11" class="node selectable-computation-node operation-node selectable-node" data-semantic-node-id="trace_11" aria-label="trace_11">
+<title>n00012</title>
+<g id="a_cg_node_trace_11"><a xlink:title="y = 1 / mul">
+<path fill="#f8fafc" stroke="#64748b" d="M4474.35,-507.52C4474.35,-507.52 4432.91,-507.52 4432.91,-507.52 4427.07,-507.52 4421.23,-501.68 4421.23,-495.84 4421.23,-495.84 4421.23,-484.16 4421.23,-484.16 4421.23,-478.32 4427.07,-472.48 4432.91,-472.48 4432.91,-472.48 4474.35,-472.48 4474.35,-472.48 4480.19,-472.48 4486.03,-478.32 4486.03,-484.16 4486.03,-484.16 4486.03,-495.84 4486.03,-495.84 4486.03,-501.68 4480.19,-507.52 4474.35,-507.52"/>
+<text xml:space="preserve" text-anchor="middle" x="4453.63" y="-493.3" font-family="Arial" font-size="11.00">y[2]</text>
+<text xml:space="preserve" text-anchor="middle" x="4453.63" y="-480.1" font-family="Arial" font-size="11.00">1 / mul[2]</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="4412.05" y="-462.58" font-family="Arial" font-size="11.00">L14</text>
+</g>
+<!-- n00013 -->
+<g id="cg_node_trace_12" class="node selectable-computation-node merge-node selectable-node" data-semantic-node-id="trace_12" aria-label="trace_12">
+<title>n00013</title>
+<g id="a_cg_node_trace_12"><a xlink:title="y after if h &gt; 0: y = 1 / mul else: y = 1 / T">
+<polygon fill="#fef3c7" stroke="#d97706" points="5045.7,-479 4996.13,-507.61 4897,-507.61 4847.43,-479 4897,-450.39 4996.13,-450.39 5045.7,-479"/>
+<text xml:space="preserve" text-anchor="middle" x="4946.57" y="-482.3" font-family="Arial" font-size="11.00">y[2]</text>
+<text xml:space="preserve" text-anchor="middle" x="4946.57" y="-469.1" font-family="Arial" font-size="11.00">selected branch value</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="4838.26" y="-440.49" font-family="Arial" font-size="11.00">L13</text>
+</g>
+<!-- n00014 -->
+<g id="cg_node_trace_13" class="node selectable-computation-node operation-node selectable-node" data-semantic-node-id="trace_13" aria-label="trace_13 executing">
+<title>n00014</title>
+<g id="a_cg_node_trace_13"><a xlink:title="L = y">
+<path fill="#f8fafc" stroke="#64748b" d="M5209.85,-504.52C5209.85,-504.52 5168.41,-504.52 5168.41,-504.52 5162.57,-504.52 5156.73,-498.68 5156.73,-492.84 5156.73,-492.84 5156.73,-481.16 5156.73,-481.16 5156.73,-475.32 5162.57,-469.48 5168.41,-469.48 5168.41,-469.48 5209.85,-469.48 5209.85,-469.48 5215.69,-469.48 5221.53,-475.32 5221.53,-481.16 5221.53,-481.16 5221.53,-492.84 5221.53,-492.84 5221.53,-498.68 5215.69,-504.52 5209.85,-504.52"/>
+<text xml:space="preserve" text-anchor="middle" x="5189.13" y="-490.3" font-family="Arial" font-size="11.00">L[2]</text>
+<text xml:space="preserve" text-anchor="middle" x="5189.13" y="-477.1" font-family="Arial" font-size="11.00">y[2]</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="5147.55" y="-459.58" font-family="Arial" font-size="11.00">L18</text>
+</g>
+<!-- n00015 -->
+<g id="cg_node_gt_1" class="node selectable-computation-node condition-node selectable-node" data-semantic-node-id="gt_1" aria-label="gt_1">
+<title>n00015</title>
+<g id="a_cg_node_gt_1"><a xlink:title="Recorded condition">
+<polygon fill="#ede9fe" stroke="#7c3aed" points="1488.47,-1184.84 1449.3,-1163 1488.47,-1141.16 1527.64,-1163 1488.47,-1184.84"/>
+<text xml:space="preserve" text-anchor="middle" x="1488.47" y="-1159.7" font-family="Arial" font-size="11.00">h &gt; 0</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="1440.12" y="-1131.26" font-family="Arial" font-size="11.00">L13</text>
+</g>
+<!-- n00016 -->
+<g id="node17" class="node merge-node" aria-label="">
+<title>n00016</title>
+<polygon fill="#fef3c7" stroke="#d97706" points="2135.41,-1155 2101.82,-1172.83 2034.65,-1172.83 2001.06,-1155 2034.65,-1137.17 2101.82,-1137.17 2135.41,-1155"/>
+<text xml:space="preserve" text-anchor="middle" x="2068.23" y="-1151.7" font-family="Arial" font-size="11.00">branch merge</text>
+</g>
+<!-- n00017 -->
+<g id="node18" class="node control-node" aria-label="">
+<title>n00017</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M1698.68,-1170.6C1698.68,-1170.6 1650.68,-1170.6 1650.68,-1170.6 1646.48,-1170.6 1642.28,-1166.4 1642.28,-1162.2 1642.28,-1162.2 1642.28,-1153.8 1642.28,-1153.8 1642.28,-1149.6 1646.48,-1145.4 1650.68,-1145.4 1650.68,-1145.4 1698.68,-1145.4 1698.68,-1145.4 1702.88,-1145.4 1707.08,-1149.6 1707.08,-1153.8 1707.08,-1153.8 1707.08,-1162.2 1707.08,-1162.2 1707.08,-1166.4 1702.88,-1170.6 1698.68,-1170.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1674.68" y="-1154.7" font-family="Arial" font-size="11.00">True path</text>
+</g>
+<!-- n00018 -->
+<g id="node19" class="node control-node" aria-label="">
+<title>n00018</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M207.25,-1162.6C207.25,-1162.6 158.28,-1162.6 158.28,-1162.6 154.08,-1162.6 149.88,-1158.4 149.88,-1154.2 149.88,-1154.2 149.88,-1145.8 149.88,-1145.8 149.88,-1141.6 154.08,-1137.4 158.28,-1137.4 158.28,-1137.4 207.25,-1137.4 207.25,-1137.4 211.45,-1137.4 215.65,-1141.6 215.65,-1145.8 215.65,-1145.8 215.65,-1154.2 215.65,-1154.2 215.65,-1158.4 211.45,-1162.6 207.25,-1162.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-1146.7" font-family="Arial" font-size="11.00">False path</text>
+</g>
+<!-- n00019 -->
+<g id="node20" class="node control-node" aria-label="">
+<title>n00019</title>
+<g id="a_node20"><a xlink:title="y = 1 / T">
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M206.76,-1247.6C206.76,-1247.6 158.76,-1247.6 158.76,-1247.6 154.56,-1247.6 150.36,-1243.4 150.36,-1239.2 150.36,-1239.2 150.36,-1230.8 150.36,-1230.8 150.36,-1226.6 154.56,-1222.4 158.76,-1222.4 158.76,-1222.4 206.76,-1222.4 206.76,-1222.4 210.96,-1222.4 215.16,-1226.6 215.16,-1230.8 215.16,-1230.8 215.16,-1239.2 215.16,-1239.2 215.16,-1243.4 210.96,-1247.6 206.76,-1247.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-1231.7" font-family="Arial" font-size="11.00">y = 1 / T</text>
+</a>
+</g>
+</g>
+<!-- n00020 -->
+<g id="node21" class="node condition-node" aria-label="">
+<title>n00020</title>
+<g id="a_node21"><a xlink:title="Recorded condition">
+<polygon fill="#ede9fe" stroke="#7c3aed" points="556.72,-1400.84 480.57,-1379 556.72,-1357.16 632.87,-1379 556.72,-1400.84"/>
+<text xml:space="preserve" text-anchor="middle" x="556.72" y="-1375.7" font-family="Arial" font-size="11.00">range(steps)</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="474.45" y="-1347.26" font-family="Arial" font-size="11.00">L8</text>
+</g>
+<!-- n00021 -->
+<g id="node22" class="node merge-node" aria-label="">
+<title>n00021</title>
+<polygon fill="#fef3c7" stroke="#d97706" points="227.97,-1371 205.37,-1388.83 160.16,-1388.83 137.55,-1371 160.16,-1353.17 205.37,-1353.17 227.97,-1371"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-1367.7" font-family="Arial" font-size="11.00">loop exit</text>
+</g>
+<!-- n00022 -->
+<g id="node23" class="node control-node" aria-label="">
+<title>n00022</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M801.79,-1386.6C801.79,-1386.6 753.79,-1386.6 753.79,-1386.6 749.59,-1386.6 745.39,-1382.4 745.39,-1378.2 745.39,-1378.2 745.39,-1369.8 745.39,-1369.8 745.39,-1365.6 749.59,-1361.4 753.79,-1361.4 753.79,-1361.4 801.79,-1361.4 801.79,-1361.4 805.99,-1361.4 810.19,-1365.6 810.19,-1369.8 810.19,-1369.8 810.19,-1378.2 810.19,-1378.2 810.19,-1382.4 805.99,-1386.6 801.79,-1386.6"/>
+<text xml:space="preserve" text-anchor="middle" x="777.79" y="-1370.7" font-family="Arial" font-size="11.00">True path</text>
+</g>
+<!-- n00023 -->
+<g id="node24" class="node control-node" aria-label="">
+<title>n00023</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M2905.83,-1378.6C2905.83,-1378.6 2794.49,-1378.6 2794.49,-1378.6 2790.29,-1378.6 2786.09,-1374.4 2786.09,-1370.2 2786.09,-1370.2 2786.09,-1361.8 2786.09,-1361.8 2786.09,-1357.6 2790.29,-1353.4 2794.49,-1353.4 2794.49,-1353.4 2905.83,-1353.4 2905.83,-1353.4 2910.03,-1353.4 2914.23,-1357.6 2914.23,-1361.8 2914.23,-1361.8 2914.23,-1370.2 2914.23,-1370.2 2914.23,-1374.4 2910.03,-1378.6 2905.83,-1378.6"/>
+<text xml:space="preserve" text-anchor="middle" x="2850.16" y="-1362.7" font-family="Arial" font-size="11.00">continue / next iteration</text>
+</g>
+<!-- n00024 -->
+<g id="node25" class="node control-node" aria-label="">
+<title>n00024</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M207.25,-1473.6C207.25,-1473.6 158.28,-1473.6 158.28,-1473.6 154.08,-1473.6 149.88,-1469.4 149.88,-1465.2 149.88,-1465.2 149.88,-1456.8 149.88,-1456.8 149.88,-1452.6 154.08,-1448.4 158.28,-1448.4 158.28,-1448.4 207.25,-1448.4 207.25,-1448.4 211.45,-1448.4 215.65,-1452.6 215.65,-1456.8 215.65,-1456.8 215.65,-1465.2 215.65,-1465.2 215.65,-1469.4 211.45,-1473.6 207.25,-1473.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-1457.7" font-family="Arial" font-size="11.00">False path</text>
+</g>
+<!-- n00025 -->
+<g id="cg_node_gt_2" class="node selectable-computation-node condition-node selectable-node" data-semantic-node-id="gt_2" aria-label="gt_2">
+<title>n00025</title>
+<g id="a_cg_node_gt_2"><a xlink:title="Recorded condition">
+<polygon fill="#ede9fe" stroke="#7c3aed" points="4093.7,-603.84 4054.53,-582 4093.7,-560.16 4132.87,-582 4093.7,-603.84"/>
+<text xml:space="preserve" text-anchor="middle" x="4093.7" y="-578.7" font-family="Arial" font-size="11.00">h &gt; 0</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="4045.35" y="-550.26" font-family="Arial" font-size="11.00">L13</text>
+</g>
+<!-- n00026 -->
+<g id="node27" class="node merge-node" aria-label="">
+<title>n00026</title>
+<polygon fill="#fef3c7" stroke="#d97706" points="4736.4,-574 4702.82,-591.83 4635.64,-591.83 4602.06,-574 4635.64,-556.17 4702.82,-556.17 4736.4,-574"/>
+<text xml:space="preserve" text-anchor="middle" x="4669.23" y="-570.7" font-family="Arial" font-size="11.00">branch merge</text>
+</g>
+<!-- n00027 -->
+<g id="node28" class="node control-node" aria-label="">
+<title>n00027</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M4301.8,-589.6C4301.8,-589.6 4253.8,-589.6 4253.8,-589.6 4249.6,-589.6 4245.4,-585.4 4245.4,-581.2 4245.4,-581.2 4245.4,-572.8 4245.4,-572.8 4245.4,-568.6 4249.6,-564.4 4253.8,-564.4 4253.8,-564.4 4301.8,-564.4 4301.8,-564.4 4306,-564.4 4310.2,-568.6 4310.2,-572.8 4310.2,-572.8 4310.2,-581.2 4310.2,-581.2 4310.2,-585.4 4306,-589.6 4301.8,-589.6"/>
+<text xml:space="preserve" text-anchor="middle" x="4277.8" y="-573.7" font-family="Arial" font-size="11.00">True path</text>
+</g>
+<!-- n00028 -->
+<g id="node29" class="node control-node" aria-label="">
+<title>n00028</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M207.25,-581.6C207.25,-581.6 158.28,-581.6 158.28,-581.6 154.08,-581.6 149.88,-577.4 149.88,-573.2 149.88,-573.2 149.88,-564.8 149.88,-564.8 149.88,-560.6 154.08,-556.4 158.28,-556.4 158.28,-556.4 207.25,-556.4 207.25,-556.4 211.45,-556.4 215.65,-560.6 215.65,-564.8 215.65,-564.8 215.65,-573.2 215.65,-573.2 215.65,-577.4 211.45,-581.6 207.25,-581.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-565.7" font-family="Arial" font-size="11.00">False path</text>
+</g>
+<!-- n00029 -->
+<g id="node30" class="node control-node" aria-label="">
+<title>n00029</title>
+<g id="a_node30"><a xlink:title="y = 1 / T">
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M206.76,-666.6C206.76,-666.6 158.76,-666.6 158.76,-666.6 154.56,-666.6 150.36,-662.4 150.36,-658.2 150.36,-658.2 150.36,-649.8 150.36,-649.8 150.36,-645.6 154.56,-641.4 158.76,-641.4 158.76,-641.4 206.76,-641.4 206.76,-641.4 210.96,-641.4 215.16,-645.6 215.16,-649.8 215.16,-649.8 215.16,-658.2 215.16,-658.2 215.16,-662.4 210.96,-666.6 206.76,-666.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-650.7" font-family="Arial" font-size="11.00">y = 1 / T</text>
+</a>
+</g>
+</g>
+<!-- n00030 -->
+<g id="node31" class="node condition-node" aria-label="">
+<title>n00030</title>
+<g id="a_node31"><a xlink:title="Recorded condition">
+<polygon fill="#ede9fe" stroke="#7c3aed" points="3181.96,-857.84 3105.81,-836 3181.96,-814.16 3258.11,-836 3181.96,-857.84"/>
+<text xml:space="preserve" text-anchor="middle" x="3181.96" y="-832.7" font-family="Arial" font-size="11.00">range(steps)</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="3099.69" y="-804.26" font-family="Arial" font-size="11.00">L8</text>
+</g>
+<!-- n00031 -->
+<g id="node32" class="node merge-node" aria-label="">
+<title>n00031</title>
+<polygon fill="#fef3c7" stroke="#d97706" points="227.97,-773 205.37,-790.83 160.16,-790.83 137.55,-773 160.16,-755.17 205.37,-755.17 227.97,-773"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-769.7" font-family="Arial" font-size="11.00">loop exit</text>
+</g>
+<!-- n00032 -->
+<g id="node33" class="node control-node" aria-label="">
+<title>n00032</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M3427.04,-805.6C3427.04,-805.6 3379.04,-805.6 3379.04,-805.6 3374.84,-805.6 3370.64,-801.4 3370.64,-797.2 3370.64,-797.2 3370.64,-788.8 3370.64,-788.8 3370.64,-784.6 3374.84,-780.4 3379.04,-780.4 3379.04,-780.4 3427.04,-780.4 3427.04,-780.4 3431.24,-780.4 3435.44,-784.6 3435.44,-788.8 3435.44,-788.8 3435.44,-797.2 3435.44,-797.2 3435.44,-801.4 3431.24,-805.6 3427.04,-805.6"/>
+<text xml:space="preserve" text-anchor="middle" x="3403.04" y="-789.7" font-family="Arial" font-size="11.00">True path</text>
+</g>
+<!-- n00033 -->
+<g id="node34" class="node control-node" aria-label="">
+<title>n00033</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M5486.82,-780.6C5486.82,-780.6 5375.48,-780.6 5375.48,-780.6 5371.28,-780.6 5367.08,-776.4 5367.08,-772.2 5367.08,-772.2 5367.08,-763.8 5367.08,-763.8 5367.08,-759.6 5371.28,-755.4 5375.48,-755.4 5375.48,-755.4 5486.82,-755.4 5486.82,-755.4 5491.02,-755.4 5495.22,-759.6 5495.22,-763.8 5495.22,-763.8 5495.22,-772.2 5495.22,-772.2 5495.22,-776.4 5491.02,-780.6 5486.82,-780.6"/>
+<text xml:space="preserve" text-anchor="middle" x="5431.15" y="-764.7" font-family="Arial" font-size="11.00">continue / next iteration</text>
+</g>
+<!-- n00034 -->
+<g id="node35" class="node control-node" aria-label="">
+<title>n00034</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M207.25,-875.6C207.25,-875.6 158.28,-875.6 158.28,-875.6 154.08,-875.6 149.88,-871.4 149.88,-867.2 149.88,-867.2 149.88,-858.8 149.88,-858.8 149.88,-854.6 154.08,-850.4 158.28,-850.4 158.28,-850.4 207.25,-850.4 207.25,-850.4 211.45,-850.4 215.65,-854.6 215.65,-858.8 215.65,-858.8 215.65,-867.2 215.65,-867.2 215.65,-871.4 211.45,-875.6 207.25,-875.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-859.7" font-family="Arial" font-size="11.00">False path</text>
+</g>
+<!-- n00035 -->
+<g id="node36" class="node condition-node" aria-label="">
+<title>n00035</title>
+<g id="a_node36"><a xlink:title="Recorded condition">
+<polygon fill="#ede9fe" stroke="#7c3aed" points="5762.95,-347.84 5686.79,-326 5762.95,-304.16 5839.1,-326 5762.95,-347.84"/>
+<text xml:space="preserve" text-anchor="middle" x="5762.95" y="-322.7" font-family="Arial" font-size="11.00">range(steps)</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="5680.68" y="-294.26" font-family="Arial" font-size="11.00">L8</text>
+</g>
+<!-- n00036 -->
+<g id="node37" class="node merge-node" aria-label="">
+<title>n00036</title>
+<polygon fill="#fef3c7" stroke="#d97706" points="6276.37,-326 6253.76,-343.83 6208.55,-343.83 6185.95,-326 6208.55,-308.17 6253.76,-308.17 6276.37,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="6231.16" y="-322.7" font-family="Arial" font-size="11.00">loop exit</text>
+</g>
+<!-- n00037 -->
+<g id="node38" class="node control-node" aria-label="">
+<title>n00037</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M206.76,-178.6C206.76,-178.6 158.76,-178.6 158.76,-178.6 154.56,-178.6 150.36,-174.4 150.36,-170.2 150.36,-170.2 150.36,-161.8 150.36,-161.8 150.36,-157.6 154.56,-153.4 158.76,-153.4 158.76,-153.4 206.76,-153.4 206.76,-153.4 210.96,-153.4 215.16,-157.6 215.16,-161.8 215.16,-161.8 215.16,-170.2 215.16,-170.2 215.16,-174.4 210.96,-178.6 206.76,-178.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-162.7" font-family="Arial" font-size="11.00">True path</text>
+</g>
+<!-- n00038 -->
+<g id="node39" class="node control-node" aria-label="">
+<title>n00038</title>
+<g id="a_node39"><a xlink:title="mul = x1 * x2&#10;h = mul - T&#10;if h &gt; 0:&#10;    y = 1 / mul&#10;else:&#10;    y = 1 / T&#10;L = y">
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M341.13,-263.6C341.13,-263.6 24.4,-263.6 24.4,-263.6 20.2,-263.6 16,-259.4 16,-255.2 16,-255.2 16,-246.8 16,-246.8 16,-242.6 20.2,-238.4 24.4,-238.4 24.4,-238.4 341.13,-238.4 341.13,-238.4 345.33,-238.4 349.53,-242.6 349.53,-246.8 349.53,-246.8 349.53,-255.2 349.53,-255.2 349.53,-259.4 345.33,-263.6 341.13,-263.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-247.7" font-family="Arial" font-size="11.00">mul = x1 * x2; h = mul - T; if h &gt; 0: y = 1 / mul else: y = 1 / T; L = y</text>
+</a>
+</g>
+</g>
+<!-- n00039 -->
+<g id="node40" class="node control-node" aria-label="">
+<title>n00039</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M238.43,-348.6C238.43,-348.6 127.1,-348.6 127.1,-348.6 122.9,-348.6 118.7,-344.4 118.7,-340.2 118.7,-340.2 118.7,-331.8 118.7,-331.8 118.7,-327.6 122.9,-323.4 127.1,-323.4 127.1,-323.4 238.43,-323.4 238.43,-323.4 242.63,-323.4 246.83,-327.6 246.83,-331.8 246.83,-331.8 246.83,-340.2 246.83,-340.2 246.83,-344.4 242.63,-348.6 238.43,-348.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.76" y="-332.7" font-family="Arial" font-size="11.00">continue / next iteration</text>
+</g>
+<!-- n00040 -->
+<g id="node41" class="node control-node" aria-label="">
+<title>n00040</title>
+<path fill="#f5f3ff" stroke="#8b5cf6" stroke-dasharray="5,2" d="M6012.49,-338.6C6012.49,-338.6 5963.52,-338.6 5963.52,-338.6 5959.32,-338.6 5955.12,-334.4 5955.12,-330.2 5955.12,-330.2 5955.12,-321.8 5955.12,-321.8 5955.12,-317.6 5959.32,-313.4 5963.52,-313.4 5963.52,-313.4 6012.49,-313.4 6012.49,-313.4 6016.69,-313.4 6020.89,-317.6 6020.89,-321.8 6020.89,-321.8 6020.89,-330.2 6020.89,-330.2 6020.89,-334.4 6016.69,-338.6 6012.49,-338.6"/>
+<text xml:space="preserve" text-anchor="middle" x="5988.01" y="-322.7" font-family="Arial" font-size="11.00">False path</text>
+</g>
+</g>
+</svg>

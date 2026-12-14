@@ -1,0 +1,57 @@
+\usepackage[english]{stcestyle}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[expansion=false]{microtype}
+\usepackage{xurl}
+% Allow flexible line breaks and natural page bottoms around floats.
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+% Keep floats close to the text that introduces them without crowding either
+% the prose or the caption.  These values are intentionally smaller than the
+% book-class defaults, which leave conspicuous gaps in a figure-heavy report.
+\setlength{\textfloatsep}{12pt plus 3pt minus 4pt}
+\setlength{\intextsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{10pt plus 2pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning}
+\setcounter{secnumdepth}{3}
+\newcommand{\runval}[1]{#1}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+% Keep figures, tables, and algorithms within their section.  Barriers before
+% every subsection created large holes whenever a float did not fit in the
+% remaining space on the page.
+\usepackage{placeins}
+\AddToHook{cmd/section/before}{\FloatBarrier}
+
+\usepackage{subfiles}
+
+% Standalone sections use full-report labels only for references outside themselves.
+\ifSubfilesClassLoaded{%
+  \usepackage{xr}%
+  \edef\ReportSectionReferences{\subfix{build/report/section-references}}%
+  \edef\ReportMainPDF{../../\subfix{report.pdf}}%
+  \externaldocument[report-][nocite]{\ReportSectionReferences}[\ReportMainPDF]%
+  \AtBeginDocument{%
+    \begingroup
+    \def\newlabel#1#2{%
+      \ifcsname r@#1\endcsname\else
+        \expandafter\global\expandafter\let\csname r@#1\expandafter\endcsname
+          \csname r@report-#1\endcsname
+      \fi}%
+    \input{\ReportSectionReferences.aux}%
+    \endgroup
+  }%
+}{}

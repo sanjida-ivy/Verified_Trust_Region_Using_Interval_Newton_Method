@@ -1,0 +1,81 @@
+% Full-page, two-column rendering of the supplied workflow.
+\clearpage
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+every node/.style={font=\fontsize{8}{9.3}\selectfont},x=1cm,y=1cm,font=\fontsize{8}{9.3}\selectfont,
+p/.style={font=\scriptsize,draw,rounded corners=1.5pt,fill=black!3,text width=5.1cm,align=center,inner sep=4pt,minimum height=.65cm},
+s/.style={p,text width=2.25cm},
+d/.style={font=\scriptsize,draw,diamond,aspect=3,fill=black!7,text width=3.7cm,align=center,inner sep=1pt},
+c/.style={draw,circle,fill=white,inner sep=2pt,font=\bfseries\footnotesize},
+f/.style={-{Stealth[length=1.7mm]},line width=.45pt},
+l/.style={fill=white,inner sep=1.5pt,font=\fontsize{7}{8}\selectfont}]
+\node[p] (A) at (3,22) {Start: Python simulation + test configuration};
+\node[p] (B) at (3,20.9) {Resolve function and nominal inputs};
+\node[d] (C) at (3,19.4) {Explicit test cases supplied?};
+\node[s] (D) at (1.5,17.8) {Validate supplied cases};
+\node[s] (E) at (4.6,17.6) {Generate seeded random inputs\\Default: 100 trials};
+\node[s] (F) at (4.6,15.65) {Add boundary probes\\Endpoints, thresholds, and adjacent values};
+\node[s] (G) at (4.6,13.6) {Apply bounds and validity predicate\\Retry within attempt limit};
+\node[d] (H) at (3,11.55) {Input generation valid?};
+\node[s] (X) at (1.4,9.9) {Stop with configuration or generation error};
+\node[p] (I) at (3,8.3) {Select next input vector};
+\node[c] (return) at (.05,8.3) {1};
+\node[p] (J) at (3,6.95) {Independently execute original Python\\Record output and executed lines};
+\node[p] (K) at (3,5.6) {Retrace and reconvert for this input\\Capture executed branch and loop path};
+\node[p] (L) at (3,4.25) {Execute computation graph\\Record output and trace events};
+\node[c] (out) at (3,3.25) {2};
+\draw[f] (A) -- (B);
+\draw[f] (B) -- (C);
+\draw[f] (C.west) -- (0.35,19.4) -- node[l] {Yes} (0.35,18.55) -| (D.north);
+\draw[f] (C.east) -- (6.1,19.4) -- node[l] {No} (6.1,18.55) -| (E.north);
+\draw[f] (E) -- (F);
+\draw[f] (F) -- (G);
+\draw[f] (G.south) |- (3,12.45) -- (H.north);
+\draw[f] (D.south) -- (1.5,12.45) -- (3,12.45) -- (H.north);
+\draw[f] (H.south) -- (3,10.65) -| node[l,pos=.6] {No} (X.north);
+\draw[f] (H.east) -- (6.1,11.55) -- (6.1,9.05) -| node[l,pos=.7] {Yes} (I.north);
+\draw[f] (return) -- (I);
+\draw[f] (I) -- (J);
+\draw[f] (J) -- (K);
+\draw[f] (K) -- (L);
+\draw[f] (L) -- (out);
+\node[c] (in) at (10.8,23) {2};
+\node[d] (M) at (10.8,21.7) {Both executions successful?};
+\node[p] (O) at (10.8,20.1) {Compare flattened numerical outputs};
+\node[d,text width=3.3cm,aspect=2.1] (P) at (10.8,17.8) {Same output count, finite values,\\and every output satisfies\\$|y_{\mathrm{Python}}-y_{\mathrm{graph}}|$\\$\leq \mathrm{atol}+\mathrm{rtol}\,|y_{\mathrm{Python}}|$?};
+\node[s] (N) at (9.15,15.3) {Mark comparison as failed};
+\node[s] (Q) at (12.3,15.3) {Numerical comparison passed};
+\node[p] (R) at (10.8,13.65) {Repeat executions for determinism checks\\Retrace graph on each repeat};
+\node[d] (S) at (10.8,11.85) {Any comparison or determinism failure?};
+\node[s] (T) at (9.15,9.75) {Write failure JSON\\Input, outputs, errors, paths, exceptions, seed, and source hash};
+\node[s] (U) at (12.3,9.75) {Record passing case};
+\node[d] (V) at (10.8,7.65) {More inputs?};
+\node[c] (again) at (14.2,7.65) {1};
+\node[d] (W) at (10.8,5.8) {Every case passed?};
+\node[p,text width=1.8cm] (Y) at (9.15,4.1) {PASS};
+\node[p,text width=1.8cm] (Z) at (12.3,4.1) {FAIL};
+\draw[f] (in) -- (M);
+\draw[f] (M) -- node[l] {Yes} (O);
+\draw[f] (M.west) -- (6.8,21.7) -- node[l,pos=.12] {No} (6.8,15.3) -- (N.west);
+\draw[f] (O) -- (P);
+\draw[f] (P.west) -- node[l] {No} (6.8,17.8);
+\draw[f] (P.south) -- (10.8,16) -| node[l,pos=.6] {Yes} (Q.north);
+\draw[f] (N.south) -- (9.15,14.35) -- (10.8,14.35) -- (R.north);
+\draw[f] (Q.south) -- (12.3,14.35) -- (10.8,14.35) -- (R.north);
+\draw[f] (R) -- (S);
+\draw[f] (S.west) -- (7.65,11.85) -- node[l] {Yes} (7.65,10.85) -| (T.north);
+\draw[f] (S.east) -- (14,11.85) -- node[l] {No} (14,10.85) -| (U.north);
+\draw[f] (T.south) -- (9.15,8.55) -- (10.8,8.55) -- (V.north);
+\draw[f] (U.south) -- (12.3,8.55) -- (10.8,8.55) -- (V.north);
+\draw[f] (V.east) -- node[l] {Yes} (again);
+\draw[f] (V) -- node[l] {No} (W);
+\draw[f] (W.west) -- (7.65,5.8) -- node[l] {Yes} (7.65,4.75) -| (Y.north);
+\draw[f] (W.east) -- (14,5.8) -- node[l] {No} (14,4.75) -| (Z.north);
+\node[align=center,text width=13cm,font=\fontsize{8}{9.3}\selectfont] at (7.1,2.55)
+{Matching numbered connectors continue the flow:\quad\textbf{1} next input vector;\quad\textbf{2} execution results.};
+\end{tikzpicture}
+\caption{Differential-testing workflow for independent Python and computation-graph executions.}
+\label{fig:differential-testing-workflow}
+\end{figure}
+\clearpage

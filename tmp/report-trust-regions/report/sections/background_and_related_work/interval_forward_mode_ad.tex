@@ -1,0 +1,179 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Forward- and Reverse-Mode Interval Algorithmic Differentiation}
+\label{sec:interval_forward_ad}
+
+Algorithmic differentiation (AD) evaluates derivatives of a function expressed
+as a composition of differentiable elementary operations by applying the chain
+rule. Griewank and Walther~\cite{griewank2008} and
+Naumann~\cite{naumann2011} develop its two principal accumulation modes:
+forward mode propagates input perturbations towards the outputs, whereas
+reverse mode propagates output sensitivities towards the inputs. Unlike finite
+differences, these methods introduce no step-size truncation error, although
+floating-point rounding still requires attention. Interval AD combines this
+chain-rule calculus with inclusion-preserving interval arithmetic to bound
+derivatives over an entire input box. Moore, Kearfott, and
+Cloud~\cite{moore2009} discuss automatic differentiation within interval
+analysis; Deussen and Naumann~\cite{Deussen2019Discrete} specifically study
+discrete interval adjoints in unconstrained global optimization.
+
+Let $f:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$ be continuously
+differentiable on a neighbourhood of the box $X$, with Jacobian
+$J_f(x)$. A derivative enclosure is an interval matrix $\mathcal{J}(X)$
+satisfying the componentwise inclusion
+\begin{equation}
+    \{J_f(x):x\in X\}\subseteq\mathcal{J}(X).
+    \label{eq:interval_ad_jacobian_enclosure}
+\end{equation}
+For a finite evaluation graph, write each intermediate quantity as
+$v_i=\phi_i((v_j)_{j\in P(i)})$, where $P(i)$ is its set of predecessor
+nodes. Let $V_i$ enclose the range of $v_i$ on $X$, and let
+$A_{ij}$ enclose $\partial\phi_i/\partial v_j$ on the corresponding
+predecessor boxes. The following interval chain rules assume that all
+$\phi_i$ are continuously differentiable on these boxes, their domains are
+respected, and every interval operation uses outward rounding. These
+conditions connect AD with the inclusion principles of verified numerical
+computation~\cite{moore2009,neumaier1990,rump2010}.
+
+\subsubsection{Forward Interval AD}
+\label{sec:forward_interval_ad_background}
+
+Forward mode associates a tangent with each intermediate value. For a fixed
+input direction $s\in\mathbb{R}^{n}$, its pointwise meaning is
+$\dot v_i(x)=Dv_i(x)s$. Interval tangents start from the degenerate seeds
+$\dot V_j=[s_j,s_j]$ at the inputs and satisfy
+\begin{equation}
+    \dot V_i=\sum_{j\in P(i)} A_{ij}\dot V_j,
+    \qquad
+    \{J_f(x)s:x\in X\}\subseteq\dot F(X;s),
+    \label{eq:interval_tangent_propagation}
+\end{equation}
+where $\dot F(X;s)$ collects the output tangents. Thus a single direction
+produces an enclosure of a Jacobian--vector product. Choosing the Cartesian
+basis directions $s=e_k$, $k=1,\ldots,n$, encloses the Jacobian column by
+column; carrying all directions together is equivalent to using the identity
+seed matrix $I_n$~\cite{griewank2008,naumann2011}.
+
+The interval form retains the ordinary differential rules. For example,
+for interval values $U,V$ and tangents $\dot U,\dot V$,
+\begin{equation}
+    \begin{aligned}
+        W=U+V &: & \dot W&=\dot U+\dot V,\\
+        W=UV &: & \dot W&=V\dot U+U\dot V,\\
+        W=\exp(U) &: & \dot W&=\exp(U)\dot U.
+    \end{aligned}
+    \label{eq:forward_interval_ad_rules}
+\end{equation}
+These expressions enclose derivatives rather than giving exact derivative
+ranges: repeated occurrences of the same uncertain quantity lose correlation
+in ordinary interval arithmetic~\cite{moore2009,neumaier1990}.
+
+In the standard dense AD cost model, if $L$ denotes the number of elementary
+operations, one tangent direction requires $O(L)$ derivative work, while
+$n$ directions require $O(nL)$. Forward mode is therefore attractive when
+there are few input directions or when directional sensitivities alone are
+needed. Values and tangents advance together, so their storage depends on the
+intermediates still needed by subsequent operations rather than necessarily
+on the entire evaluation history~\cite{griewank2008,naumann2011}.
+
+\subsubsection{Reverse-Mode Interval AD}
+\label{sec:reverse_interval_ad_background}
+
+Reverse mode uses adjoints, which measure the sensitivity of a weighted output
+$w^{T}f(x)$ to intermediate quantities, for a fixed
+$w\in\mathbb{R}^{m}$. After enclosing the intermediate values, the output
+adjoints are seeded with $[w_\ell,w_\ell]$. Each predecessor receives the
+sum of the contributions from all its successor nodes. With $S(j)$ denoting
+those successors, the interval recurrence is
+\begin{equation}
+    \bar V_j=\sum_{i\in S(j)}A_{ij}\bar V_i,
+    \qquad
+    \{J_f(x)^{T}w:x\in X\}\subseteq\bar X(X;w),
+    \label{eq:interval_adjoint_propagation}
+\end{equation}
+where $\bar X(X;w)$ is the vector of input adjoints. This is the interval
+counterpart of a transposed Jacobian--vector product. For scalar $f$, the seed
+$w=1$ encloses the complete gradient in one reverse derivative sweep; for
+vector outputs, $w=e_\ell$ selects the $\ell$th Jacobian
+row~\cite{griewank2008,naumann2011,Deussen2019Discrete}.
+
+For the elementary product $v_i=v_pv_q$, for example, its two local
+contributions are
+\begin{equation}
+    \Delta\bar V_p=V_q\bar V_i,
+    \qquad
+    \Delta\bar V_q=V_p\bar V_i.
+    \label{eq:reverse_interval_ad_product}
+\end{equation}
+If either operand participates in further operations, the corresponding
+adjoint includes those contributions as well. The summation is essential for
+shared intermediates. Reverse differentiation propagates sensitivities; it is
+distinct from backward interval constraint propagation, whose purpose is to
+reduce admissible value domains~\cite{griewank2008,benhamou1999}.
+
+Deussen and Naumann~\cite{Deussen2019Discrete} place interval adjoints in the
+context of deterministic global optimization, where derivative enclosures
+provide information throughout a search box. This complements the use of
+interval Jacobians in verified nonlinear equation solving and Interval Newton
+methods~\cite{neumaier1990,moore2009}. The principal computational benefit is
+that one weighted output requires $O(L)$ derivative work irrespective of $n$;
+forming a dense Jacobian row by row requires $O(mL)$. Reverse propagation
+needs earlier intermediate values in reverse order, giving a storage or
+recomputation tradeoff. Checkpointing addresses this tradeoff in classical
+reverse AD~\cite{griewank2008,naumann2011}.
+
+Table~\ref{tab:forward_reverse_interval_ad} compares the two modes using the
+notation above. Its work estimates count interval operations at fixed
+precision for a fixed graph and exclude sparsity exploitation; they are not
+claims about the cost of obtaining a specified enclosure width.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.22}
+    \caption{Comparison of forward and reverse interval AD. The accumulation
+    principles follow \cite{griewank2008,naumann2011}; interval enclosure
+    properties follow \cite{moore2009,neumaier1990}, with interval adjoints
+    studied in \cite{Deussen2019Discrete}.}
+    \label{tab:forward_reverse_interval_ad}
+    \begin{tabularx}{\textwidth}{@{}p{0.21\textwidth}XX@{}}
+        \toprule
+        Property & Forward Interval AD & Reverse-Mode Interval AD \\
+        \midrule
+        Propagation & Inputs to outputs & Outputs to inputs after value evaluation \\
+        Seed & $\dot X=[s,s]$, $s\in\mathbb{R}^{n}$
+             & $\bar F=[w,w]$, $w\in\mathbb{R}^{m}$ \\
+        Chain rule & $\dot V_i=\sum_{j\in P(i)}A_{ij}\dot V_j$
+                   & $\bar V_j=\sum_{i\in S(j)}A_{ij}\bar V_i$ \\
+        Enclosed product & $J_f(x)s\in\dot F(X;s)$
+                         & $J_f(x)^Tw\in\bar X(X;w)$ \\
+        Dense Jacobian & $s=e_k$: column $k$; $n$ directions
+                       & $w=e_\ell$: row $\ell$; $m$ weights \\
+        Derivative work & $O(L)$ per direction; $O(nL)$ for $J_f$
+                        & $O(L)$ per weight; $O(mL)$ for $J_f$ \\
+        Scalar output & $n$ basis directions for $\nabla f(X)$
+                      & One weight $w=1$ for $\nabla f(X)$ \\
+        Storage & Values and tangents of live intermediates
+                & Earlier values retained or recomputed for reversal \\
+        Typical use & Few input directions; directional sensitivities
+                    & Few outputs; scalar objective gradients \\
+        Enclosure width & Depends on interval dependency and expression structure
+                        & Depends on interval dependency and accumulation structure \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Both modes enclose the same classical derivatives under the stated
+assumptions, but their interval endpoints need not coincide. Changing the
+chain-rule accumulation changes interval expressions, and interval arithmetic
+does not preserve all identities of real arithmetic. Consequently, the
+operation-count advantage of one mode does not imply universally tighter
+bounds~\cite{griewank2008,moore2009,neumaier1990}. At a switching surface or a
+nonsmooth operation, a classical derivative may fail to exist. Differentiating
+one selected branch then describes that branch only; whole-box conclusions
+require justified branch treatment or a separate generalized derivative or
+slope framework. Classical smooth Interval Newton results cannot be inferred
+from an arbitrary hull of branch slopes~\cite{neumaier1990,moore2009}.
+\end{document}

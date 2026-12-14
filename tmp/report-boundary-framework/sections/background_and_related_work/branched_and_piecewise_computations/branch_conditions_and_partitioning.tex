@@ -1,0 +1,51 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Branch Conditions and Partitioning}
+\label{sec:branch_conditions}
+
+A conditional numerical computation can be represented abstractly as
+\begin{equation}
+    y(x)=
+    \begin{cases}
+        f_{+}(x), & h(x)>0,\\
+        f_{-}(x), & h(x)\leq0,
+    \end{cases}
+    \label{eq:piecewise_branch}
+\end{equation}
+where \(h(x)\) is the branch or switching function
+\cite{griewank2008,naumann2021}.
+The equation
+\begin{equation}
+    h(x)=0
+    \label{eq:switching_surface}
+\end{equation}
+defines the boundary separating the two computational regimes
+\cite{goubault2013}.
+
+Close inputs can lead to different execution paths when they lie near such a
+switching boundary~\cite{goubault2013}.
+Goubault and Putot show that unstable tests are especially important in
+finite-precision numerical programs because real-valued and floating-point
+executions may follow different branches near a comparison boundary
+\cite{goubault2013}.
+
+Let \(H(X)\) be an inclusion function enclosing
+\(\{h(x):x\in X\}\).
+If
+\begin{equation}
+    \inf H(X)>0,
+    \label{eq:positive_branch_preservation}
+\end{equation}
+then \(h(x)>0\) for every \(x\in X\); similarly,
+\begin{equation}
+    \sup H(X)<0
+    \label{eq:negative_branch_preservation}
+\end{equation}
+establishes \(h(x)<0\) throughout \(X\)
+\cite{moore2009}.
+Hence, interval range enclosure can be used to prove that an input box remains
+entirely on one side of a branch-switching surface
+\cite{moore2009,goubault2013}.
+\end{document}

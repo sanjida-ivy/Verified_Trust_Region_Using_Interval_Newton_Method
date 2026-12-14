@@ -1,0 +1,349 @@
+%!TeX root = report.tex
+
+% ---------------------------------------------------------------------------- %
+% This file is part of the template for reports of seminars, labs, B.Sc./M.Sc.
+% theses, etc. to be submitted to the institute for Software and Tools for
+% Computational Engineering (STCE).
+%
+% Copyright (C) 2025 STCE
+% ---------------------------------------------------------------------------- %
+
+% Paket
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stcestyle}
+
+% ---------------------------------------------------------------------------- %
+% LAYOUT
+% ---------------------------------------------------------------------------- %
+\usepackage{geometry}
+
+\geometry{
+    a4paper, top=25mm, left=30mm, right=25mm, bottom=30mm,
+    headsep=10mm, footskip=12mm, head=13.6pt
+}
+\setlength\parindent{0em}
+
+% If a blank page is needed
+\newcommand\blankpage{
+    \mbox{}
+    \thispagestyle{empty}
+    \newpage
+}
+
+% Blank pages after chapters if necessary
+\usepackage{emptypage}
+
+% Enable different section numbering
+\newcommand{\sectionnumbering}[1]{
+    \setcounter{section}{0}
+    \renewcommand{\thesection}{\csname #1\endcsname{section}}
+}
+
+% Use in order to list all definitions
+\usepackage{thmtools}
+\newtheorem{definition}{Definition}
+\renewcommand{\listtheoremname}{List of Definitions}
+
+% ---------------------------------------------------------------------------- %
+% COLORS
+% ---------------------------------------------------------------------------- %
+\usepackage{xcolor}            % colored writing
+
+% Official RWTH colors
+\definecolor{rwth-blue}{RGB}{0,84,159}
+\definecolor{rwth-magenta}{RGB}{227,0,102}
+\definecolor{rwth-yellow}{RGB}{255,237,0}
+\definecolor{rwth-petrol}{RGB}{0,97,101}
+\definecolor{rwth-turquoise}{RGB}{0,152,161}
+\definecolor{rwth-green}{RGB}{87,171,39}
+\definecolor{rwth-maygreen}{RGB}{189,205,0}
+\definecolor{rwth-orange}{RGB}{246,168,0}
+\definecolor{rwth-red}{RGB}{204,7,30}
+\definecolor{rwth-bordeaux}{RGB}{161,16,53}
+\definecolor{rwth-violet}{RGB}{97,33,88}
+\definecolor{rwth-purple}{RGB}{122,111,172}
+\definecolor{rwth-blue-2}{RGB}{64,127,183}
+\definecolor{rwth-blue-3}{RGB}{142,186,229}
+\definecolor{rwth-blue-4}{RGB}{199,221,242}
+\definecolor{rwth-blue-5}{RGB}{232,241,250}
+
+% ---------------------------------------------------------------------------- %
+% REFERENCES
+% ---------------------------------------------------------------------------- %
+\newcommand{\fig}[1]{Fig.~\ref{#1}}
+\newcommand{\figg}[1]{Figure~\ref{#1}}
+\newcommand{\eq}[1]{Eq.~\eqref{#1}}
+\newcommand{\eqq}[1]{Equation~\eqref{#1}}
+\newcommand{\tab}[1]{Table~\ref{#1}}
+\newcommand{\chap}[1]{Chapter~\ref{#1}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\newcommand{\defi}[1]{Definition~\ref{#1}}
+\newcommand{\defii}[1]{Def.~\ref{#1}}
+
+\usepackage[pdftex,colorlinks,hypertexnames=false]{hyperref}
+\hypersetup{%
+	linkcolor={rwth-blue},
+	citecolor={rwth-red},
+}
+
+% ---------------------------------------------------------------------------- %
+% LIST CUSTOMIZATION
+% ---------------------------------------------------------------------------- %
+\usepackage{enumitem}
+
+% Enumeration with alphs
+\newenvironment{enumAlph}[1][,]{
+    \begin{enumerate}[
+        label=\alph*),
+    ]
+}{
+    \end{enumerate}
+}
+
+% Enumeration with Roman
+\newenvironment{enumRom}[1][,]{
+    \begin{enumerate}[
+        label=\roman*),
+    ]
+}{
+    \end{enumerate}
+}
+
+% Enumeration with Arabic
+\newenvironment{enumArab}[1][,]{
+    \begin{enumerate}[
+        label=\arabic*),
+    ]
+}{
+    \end{enumerate}
+}
+
+% ---------------------------------------------------------------------------- %
+% LANGUAGE SETTINGS
+% ---------------------------------------------------------------------------- %
+\newif\if@german
+\newif\if@english
+
+\DeclareOption{german}{
+\@germantrue}
+
+\DeclareOption{english}{
+\@englishtrue}
+
+\ProcessOptions{}
+
+\if@german
+    \usepackage[ngerman]{babel}
+    \usepackage[ngerman]{translator}
+\else
+    \usepackage[english]{babel}
+    \usepackage[english]{translator}
+\fi
+
+\usepackage[numbers]{natbib}
+
+% ---------------------------------------------------------------------------- %
+% FONT SETTINGS
+% ---------------------------------------------------------------------------- %
+\usepackage[T1]{fontenc}		  % european character set
+\usepackage[utf8]{inputenc}	% UTF-8 source and bibliography encoding
+\usepackage{scrlayer-scrpage}	% page headers and footers
+
+% Disable single lines at the start of a paragraph (Schusterjungen)
+\clubpenalty = 10000
+
+% Disable single lines at the end of a paragraph (Hurenkinder)
+\widowpenalty = 10000
+\displaywidowpenalty = 10000
+
+% ---------------------------------------------------------------------------- %
+% IMAGES & TABLES
+% ---------------------------------------------------------------------------- %
+\usepackage{graphicx}
+\usepackage{subfig}		  % subfloats, also mehrere Bilder nebeneinander
+\usepackage{adjustbox}  % shrink tables and other objects
+\usepackage{booktabs}
+
+% ---------------------------------------------------------------------------- %
+% CODING
+% ---------------------------------------------------------------------------- %
+\usepackage{listings}
+
+\newcommand{\cpp}{% C++
+    {\ttfamily{C\kern-.03em{\raisebox{-.18ex}{+\kern-.028em{+}}}}}%
+}
+
+\newcommand{\dcocpp}{% dco/c++
+    {\ttfamily dco\kern-.08em{\raisebox{-.1ex}{/}\kern-.15em%
+    {c\kern-.03em{\raisebox{-.18ex}{+\kern-.028em{+}}}}}}%
+}
+
+\newcommand{\dcofortran}{% dco/Fortran
+    {\ttfamily dco\kern-.08em{\raisebox{-.1ex}{/}\kern-.15em{fortran}}}%
+}
+
+% C++ Style
+\lstloadlanguages{[ISO]C++}
+\definecolor{mybg}{rgb}{0.99,0.99,0.99}
+\definecolor{mygreen}{rgb}{0,0.7,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.8,0.2,0.5}
+
+\lstset{
+    backgroundcolor=\color{mybg},
+    language=C++,
+    basicstyle=\scriptsize,
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=5pt,
+    breaklines=true,
+    columns=fixed,
+    keywordstyle=\ttfamily,
+    numberstyle=\tiny\color{mygray},
+    keywordstyle=\color{blue},
+    stringstyle=\color{mymauve},
+    commentstyle=\color{mygreen},
+    morekeywords=[2]{
+        dco,ga1s,gt1s,global_tape,tape_t,type,derivative,value,
+        get,set,tape_options,jacobian_preaccumulator_t,
+        external_adjoint_object_t,derivative_t,value_t,
+        local_gradient_t,passive_t,passive_value,is_dco_type,
+        is_adjoint_type,is_tangent_type,create,remove,iterator_t,
+        get_position,register_variable,register_output_variable,
+        register_input,register_output,write_data,read_data,
+        interpret_adjoint,interpret_adjoint_from,
+        interpret_adjoint_to,interpret_adjoint_from_to,
+        interpret_adjoint_and_reset_to,reset,reset_to,
+        interpret_adjoint_and_zero_adjoints_from_to,
+        interpret_adjoint_and_zero_adjoints_to,zero_adjoints,
+        zero_adjoints_from,zero_adjoints_to,zero_adjoints_from_to,
+        create_callback_object,insert_callback,get_output_adjoint,
+        increment_input_adjoint,tape,tape_index,mode,
+        vector_reference,create_local_gradient_object,finalize,put,
+        switch_to_passive,switch_to_active,is_active,tape_options_t,
+        chunk_size_in_byte,log_level_enum,logger,level,stream,
+        plasma_enum_t
+    }
+}
+
+% Python listings used by the validation case studies.
+% Keep this as a named style so subfiles can be compiled independently.
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{mybg},
+    basicstyle=\scriptsize\ttfamily,
+    numbers=left,
+    numberstyle=\tiny\color{mygray},
+    stepnumber=1,
+    numbersep=5pt,
+    breaklines=true,
+    columns=fixed,
+    showstringspaces=false,
+    keywordstyle=\color{blue},
+    stringstyle=\color{mymauve},
+    commentstyle=\color{mygreen}
+}
+
+% ---------------------------------------------------------------------------- %
+% IMPROVED UNDERLINING
+% ---------------------------------------------------------------------------- %
+\usepackage{ulem}
+\usepackage{tikz}
+\normalem
+
+% arg 1: underline depth;
+% arg 2: underline thickness;
+% arg 3: space around descenders in pt (!)
+\newcommand\improvedul[4]{
+    \begingroup
+        \renewcommand\ULdepth{#1}
+        \renewcommand\ULthickness{#2}
+        \uline{\phantom{\smash{#4}}}
+        \foreach \hshift in {0.0, 0.1, ..., #3}{
+            \foreach \upshift in {-0.4, -0.3, ..., 1.0}{
+                \llap{\color{white}\raisebox{\upshift0pt}[0pt]{#4}\hspace{\hshift0pt}}
+                \llap{\color{white}\raisebox{\upshift0pt}[0pt]{#4}\hspace{-\hshift0pt}}
+            }
+        }
+        \llap{#4}
+    \endgroup
+}
+
+\newcommand\myul[1]{\improvedul{1.75pt}{0.5pt}{1}{#1}}
+
+% ---------------------------------------------------------------------------- %
+% MATH
+% ---------------------------------------------------------------------------- %
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsopn}
+
+% Math typeset for vectors
+\usepackage{bm} % \bm for bold math text style used in vectors and matrices
+
+\newcommand{\R}{\mathbb{R}} % real numbers
+\newcommand{\E}{\mathbb{E}} % expectation
+
+\usepackage{mathtools} % For DeclarePairedDelimiter
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter\scalarp{\langle}{\rangle}
+\DeclarePairedDelimiter\mydq{\dq}{\dq}
+
+\usepackage{amsmath} % For DeclareMathOperator
+\DeclareMathOperator{\avg}{avg}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\trace}{trace}
+\DeclareMathOperator{\var}{var}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\landau}{\mathcal{O}}
+
+\newcommand{\fa}{\ensuremath{\forall}}
+\newcommand{\fol}{\ensuremath{\Rightarrow}}
+\newcommand{\is}{\ensuremath{\widehat{=}}}
+\newcommand{\mbeq}{\ensuremath{\overset{!}{=}}}
+\newcommand{\mbl}{\ensuremath{\overset{!}{<}}}
+\newcommand{\mbg}{\ensuremath{\overset{!}{>}}}
+\newcommand{\ip}{\ensuremath{\boldsymbol{\cdot}}}
+\newcommand{\pdv}[2]{\frac{\partial#1}{\partial#2}} % physic pack errors
+\newcommand{\tdv}[2]{\frac{\dd#1}{\dd#2}} % physic pack errors
+\newcommand{\timesSmall}{{\mkern-2mu\times\mkern-2mu}} % less space around X
+\newcommand{\dd}{\mathop{}\mathrm{d}} % integral infinitissemal symbol
+
+\newcommand{\mat}[1]{\ensuremath{\bm{#1}}}
+\newcommand{\vek}[1]{\ensuremath{\bm{#1}}}
+\newcommand{\ten}[1]{\ensuremath{\mathbf{#1}}}
+\newcommand{\con}[1]{\ensuremath{\mathrm{#1}}}
+
+\newcommand{\bmat}[1]{ % less space in matrix
+    \ensuremath{
+        \begingroup % keep the change local
+            \setlength\arraycolsep{2pt}
+            \begin{bmatrix}
+                #1
+            \end{bmatrix}
+        \endgroup
+    }
+}
+
+\newcommand\bs{\verb|\|}
+\newcommand\mmax[1]{\smash{\displaystyle\max_{#1}}} % max
+\newcommand\mmin[1]{\smash{\displaystyle\min_{#1}}} % min
+\newcommand\msup[1]{\smash{\displaystyle\sup_{#1}}} % sup
+\newcommand\minf[1]{\smash{\displaystyle\inf_{#1}}} % inf
+\newcommand\mlim[1]{\smash{\displaystyle\lim_{#1}}} % lim
+\newcommand\mint[4]{\int_{#3}^{#4} #1 \, \mathrm{d}#2} % integral
+\newcommand\moint[4]{\oint_{#3}^{#4} #1 \, \mathrm{d}#2} % o integral
+\newcommand\mdq[1]{$\mydq{\textrm{#1}}$} % quotes
+\def\cross{\mathcal{X}}
+
+\usepackage{braket}
+\usepackage{xfrac}
+
+\endinput

@@ -1,0 +1,33 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cousot and Cousot(1977)]{cousot1977}
+Patrick Cousot and Radhia Cousot.
+\newblock Abstract interpretation: A unified lattice model for static analysis
+  of programs by construction or approximation of fixpoints.
+\newblock In \emph{Proceedings of the 4th ACM SIGACT-SIGPLAN Symposium on
+  Principles of Programming Languages}, pages 238--252, New York, NY, USA,
+  1977. Association for Computing Machinery.
+\newblock \doi{10.1145/512950.512973}.
+\newblock URL \url{https://doi.org/10.1145/512950.512973}.
+
+\bibitem[Godefroid et~al.(2005)Godefroid, Klarlund, and Sen]{Godefroid2005}
+Patrice Godefroid, Nils Klarlund, and Koushik Sen.
+\newblock {DART}: Directed automated random testing.
+\newblock In \emph{Proceedings of the 2005 ACM SIGPLAN Conference on
+  Programming Language Design and Implementation}, pages 213--223. ACM, 2005.
+\newblock \doi{10.1145/1065010.1065036}.
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2009.
+\newblock ISBN 978-0-89871-669-6.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\end{thebibliography}

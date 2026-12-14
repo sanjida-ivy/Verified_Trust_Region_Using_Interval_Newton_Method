@@ -1,0 +1,1221 @@
+{
+  "representation": "static_program",
+  "source": "def f(x):\n    a = 1 / (x*x - 2)\n    return a",
+  "entry_point": "f",
+  "input_names": [
+    "x"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        8,
+        2,
+        9,
+        "constant",
+        "1"
+      ],
+      "expression": "1",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s2",
+      "kind": "operation",
+      "label": "*",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        13,
+        2,
+        16,
+        "operation",
+        "*"
+      ],
+      "expression": "x*x",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "constant",
+      "label": "2",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        19,
+        2,
+        20,
+        "constant",
+        "2"
+      ],
+      "expression": "2",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s4",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        13,
+        2,
+        20,
+        "operation",
+        "-"
+      ],
+      "expression": "x*x - 2",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "operation",
+      "label": "/",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        8,
+        2,
+        21,
+        "operation",
+        "/"
+      ],
+      "expression": "1 / (x*x - 2)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "assignment",
+      "label": "a",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        4,
+        2,
+        21,
+        "assignment",
+        "a"
+      ],
+      "expression": "a = 1 / (x*x - 2)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        3,
+        12,
+        "output",
+        "return"
+      ],
+      "expression": "return a",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s0",
+      "target": "s2",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s4",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s3",
+      "target": "s4",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s1",
+      "target": "s5",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s5",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s5",
+      "target": "s6",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s6",
+      "target": "s7",
+      "kind": "data",
+      "operand": 1
+    }
+  ],
+  "outputs": [
+    "s7"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s7"
+      ],
+      "shape": [
+        1,
+        1
+      ],
+      "is_square": true,
+      "components": [
+        {
+          "index": 0,
+          "output": "s7",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {}
+}
+Graph construction completed. Graph has 8 nodes and 8 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def f(x):\n    a = 1 / (x*x - 2)\n    return a',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 1.5,
+            'nominal_bounds': ['3/2', '3/2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'constant',
+            'label': '1',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 2,
+            'expression': '1',
+            'source_key': [2, 8, 2, 9, 'constant', '1'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n2',
+            'kind': 'operation',
+            'label': '*',
+            'value': 2.25,
+            'nominal_bounds': ['9/4', '9/4'],
+            'line': 2,
+            'expression': 'x*x',
+            'source_key': [2, 13, 2, 16, 'operation', '*'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n3',
+            'kind': 'constant',
+            'label': '2',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 2,
+            'expression': '2',
+            'source_key': [2, 19, 2, 20, 'constant', '2'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n4',
+            'kind': 'operation',
+            'label': '-',
+            'value': 0.25,
+            'nominal_bounds': ['1/4', '1/4'],
+            'line': 2,
+            'expression': 'x*x - 2',
+            'source_key': [2, 13, 2, 20, 'operation', '-'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n5',
+            'kind': 'operation',
+            'label': '/',
+            'value': 4,
+            'nominal_bounds': ['4', '4'],
+            'line': 2,
+            'expression': '1 / (x*x - 2)',
+            'source_key': [2, 8, 2, 21, 'operation', '/'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n6',
+            'kind': 'assignment',
+            'label': 'a',
+            'value': 4,
+            'nominal_bounds': ['4', '4'],
+            'line': 2,
+            'expression': 'a = 1 / (x*x - 2)',
+            'source_key': [2, 4, 2, 21, 'assignment', 'a'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n7',
+            'kind': 'output',
+            'label': 'return',
+            'value': 4,
+            'nominal_bounds': ['4', '4'],
+            'line': 3,
+            'expression': 'return a',
+            'source_key': [3, 4, 3, 12, 'output', 'return'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']}],
+ 'edges': [{'source': 'n0', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n0', 'target': 'n2', 'kind': 'data', 'operand': 2},
+           {'source': 'n2', 'target': 'n4', 'kind': 'data', 'operand': 1},
+           {'source': 'n3', 'target': 'n4', 'kind': 'data', 'operand': 2},
+           {'source': 'n1', 'target': 'n5', 'kind': 'data', 'operand': 1},
+           {'source': 'n4', 'target': 'n5', 'kind': 'data', 'operand': 2},
+           {'source': 'n5', 'target': 'n6', 'kind': 'data', 'operand': 1},
+           {'source': 'n6', 'target': 'n7', 'kind': 'data', 'operand': 1}],
+ 'outputs': ['n7'],
+ 'execution_path': [],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 1.5,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['3/2', '3/2'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'constant',
+                      'node_id': 'n1',
+                      'label': '1',
+                      'value': 1,
+                      'line': 2,
+                      'expression': '1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': []},
+                     {'sequence': 2,
+                      'event': 'operation',
+                      'node_id': 'n2',
+                      'label': '*',
+                      'value': 2.25,
+                      'line': 2,
+                      'expression': 'x*x',
+                      'nominal_bounds': ['9/4', '9/4'],
+                      'operands': ['n0', 'n0']},
+                     {'sequence': 3,
+                      'event': 'constant',
+                      'node_id': 'n3',
+                      'label': '2',
+                      'value': 2,
+                      'line': 2,
+                      'expression': '2',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 4,
+                      'event': 'operation',
+                      'node_id': 'n4',
+                      'label': '-',
+                      'value': 0.25,
+                      'line': 2,
+                      'expression': 'x*x - 2',
+                      'nominal_bounds': ['1/4', '1/4'],
+                      'operands': ['n2', 'n3']},
+                     {'sequence': 5,
+                      'event': 'operation',
+                      'node_id': 'n5',
+                      'label': '/',
+                      'value': 4,
+                      'line': 2,
+                      'expression': '1 / (x*x - 2)',
+                      'nominal_bounds': ['4', '4'],
+                      'operands': ['n1', 'n4']},
+                     {'sequence': 6,
+                      'event': 'assignment',
+                      'node_id': 'n6',
+                      'label': 'a',
+                      'value': 4,
+                      'line': 2,
+                      'expression': 'a = 1 / (x*x - 2)',
+                      'nominal_bounds': ['4', '4'],
+                      'operands': ['n5']},
+                     {'sequence': 7,
+                      'event': 'output',
+                      'node_id': 'n7',
+                      'label': 'return',
+                      'value': 4,
+                      'line': 3,
+                      'expression': 'return a',
+                      'nominal_bounds': ['4', '4'],
+                      'operands': ['n6']}],
+ 'execution_steps': 10,
+ 'nominal_inputs': {'x': 1.5},
+ 'entry_point': 'f',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x'],
+                       'outputs': ['n7'],
+                       'shape': [1, 1],
+                       'is_square': True,
+                       'components': [{'index': 0,
+                                       'output': 'n7',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-5',
+  'node_id': 'n5',
+  'operation': '/',
+  'operation_type': 'Domain',
+  'operation_expression': '1 / (x * x - 2)',
+  'b_i': 'x * x - 2',
+  'V_i': '0 not in (x * x - 2)(X)',
+  'C_i': ('1 / (x * x - 2)', 'Domain', 'x * x - 2', '0 not in (x * x - 2)(X)'),
+  'line': 2,
+  'operand_node_ids': ['n1', 'n4'],
+  'boundaries': [{'expression': 'n4',
+                  'operand_node_ids': ['n4'],
+                  'relation': '= 0',
+                  'note': '',
+                  'boundary_function': 'x**2 - 2',
+                  'boundary_equation': 'x**2 - 2 = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x**2 - 2',
+                  'arithmetic_boundary_equation': 'x**2 - 2 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The denominator is nonzero.',
+  'boundary_functions': ['x**2 - 2'],
+  'boundary_equations': ['x**2 - 2 = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x**2 - 2 ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [0, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 2] ]
+2. Midpoint vector m = mid(X):
+[ 1 ]
+3. Function result matrix g(m):
+[ [-1, -1] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 4] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+x: derivative interval contains zero; retain current coordinate interval.
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 2] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 2] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [0, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 1] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+3. Function result matrix g(m):
+[ [-7/4, -7/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [0, 2] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x**2 - 2
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+3. Function result matrix g(m):
+[ [1/4, 1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([1/4, 1/4]) / ([2, 4])
+N_x(X) = [11/8, 23/16]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [11/8, 23/16] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [11/8, 23/16] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [11/8, 23/16] ]
+2. Midpoint vector m = mid(X):
+[ 45/32 ]
+3. Function result matrix g(m):
+[ [-23/1024, -23/1024] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [11/4, 23/8] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 45/32 - ([-23/1024, -23/1024]) / ([11/4, 23/8])
+N_x(X) = [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 3 ---
+Current interval vector X:
+[ [181/128, 1414417613636363636363636363636363636363636363636363636363637/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [181/64, 1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2828480113636363636363636363636363636363636363636363636363637/2000000000000000000000000000000000000000000000000000000000000 - ([299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 299753236376549586776859504132231404958677685950413223144095751549586776859504132231404958677685950413223140495867769/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([181/64, 1414417613636363636363636363636363636363636363636363636363637/500000000000000000000000000000000000000000000000000000000000])
+N_x(X) = [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 4 ---
+Current interval vector X:
+[ [1131370847435619378110588557600109584037258572667914707091/800000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/500000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 88388347663803223191781706194984223794008422375617813082891/62500000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [2737348703022017110626988870580357124008751131084563995304298124618592445362970680549217721177641281636917881/3906250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 2737348703022017110626988870580357124008751131084563995304298124618592445362970680549217721177641281636917881/3906250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1131370847435619378110588557600109584037258572667914707091/400000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/250000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 88388347663803223191781706194984223794008422375617813082891/62500000000000000000000000000000000000000000000000000000000 - ([2737348703022017110626988870580357124008751131084563995304298124618592445362970680549217721177641281636917881/3906250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 2737348703022017110626988870580357124008751131084563995304298124618592445362970680549217721177641281636917881/3906250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([1131370847435619378110588557600109584037258572667914707091/400000000000000000000000000000000000000000000000000000000, 707106782973589459749389450619679090680848150092438317394381/250000000000000000000000000000000000000000000000000000000000])
+N_x(X) = [707106781186547524120325326139369872116567812058736101900761/500000000000000000000000000000000000000000000000000000000000, 1414213562373095049406131337061068343618528262874492270236259/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [707106781186547524120325326139369872116567812058736101900761/500000000000000000000000000000000000000000000000000000000000, 1414213562373095049406131337061068343618528262874492270236259/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [707106781186547524120325326139369872116567812058736101900761/500000000000000000000000000000000000000000000000000000000000, 1414213562373095049406131337061068343618528262874492270236259/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 5 ---
+Current interval vector X:
+[ [707106781186547524120325326139369872116567812058736101900761/500000000000000000000000000000000000000000000000000000000000, 1414213562373095049406131337061068343618528262874492270236259/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 2828427124746190097646781989339808087851663886991964474037781/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [245533161752898137413417720803880994711010528694971713317282353648558689119812872306983495585815403961/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 245533161752898137413417720803880994711010528694971713317282353648558689119812872306983495585815403961/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [707106781186547524120325326139369872116567812058736101900761/250000000000000000000000000000000000000000000000000000000000, 1414213562373095049406131337061068343618528262874492270236259/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2828427124746190097646781989339808087851663886991964474037781/2000000000000000000000000000000000000000000000000000000000000 - ([245533161752898137413417720803880994711010528694971713317282353648558689119812872306983495585815403961/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 245533161752898137413417720803880994711010528694971713317282353648558689119812872306983495585815403961/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([707106781186547524120325326139369872116567812058736101900761/250000000000000000000000000000000000000000000000000000000000, 1414213562373095049406131337061068343618528262874492270236259/500000000000000000000000000000000000000000000000000000000000])
+N_x(X) = [353553390593273762200422181052424519640223941262883681728319/250000000000000000000000000000000000000000000000000000000000, 1414213562373095048801688724209698078578781024895068350332211/1000000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [353553390593273762200422181052424519640223941262883681728319/250000000000000000000000000000000000000000000000000000000000, 1414213562373095048801688724209698078578781024895068350332211/1000000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [353553390593273762200422181052424519640223941262883681728319/250000000000000000000000000000000000000000000000000000000000, 1414213562373095048801688724209698078578781024895068350332211/1000000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 6 ---
+Current interval vector X:
+[ [353553390593273762200422181052424519640223941262883681728319/250000000000000000000000000000000000000000000000000000000000, 1414213562373095048801688724209698078578781024895068350332211/1000000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 2828427124746190097603377448419396157139676789946603077245487/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [1883954172511713731597483588548183590048368406402265257312563653111428187261867169/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1883954172511713731597483588548183590048368406402265257312563653111428187261867169/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [353553390593273762200422181052424519640223941262883681728319/125000000000000000000000000000000000000000000000000000000000, 1414213562373095048801688724209698078578781024895068350332211/500000000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2828427124746190097603377448419396157139676789946603077245487/2000000000000000000000000000000000000000000000000000000000000 - ([1883954172511713731597483588548183590048368406402265257312563653111428187261867169/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1883954172511713731597483588548183590048368406402265257312563653111428187261867169/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([353553390593273762200422181052424519640223941262883681728319/125000000000000000000000000000000000000000000000000000000000, 1414213562373095048801688724209698078578781024895068350332211/500000000000000000000000000000000000000000000000000000000000])
+N_x(X) = [1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000] ]
+
+--- Iteration 7 ---
+Current interval vector X:
+[ [1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000] ]
+2. Midpoint vector m = mid(X):
+[ 2828427124746190097603377448419396157139343750753896146353359/2000000000000000000000000000000000000000000000000000000000000 ]
+3. Function result matrix g(m):
+[ [-2692557772721185189006714755409862062864201054707366309417119/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -2692557772721185189006714755409862062864201054707366309417119/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1414213562373095048801688724209698078569671875376948073176679/500000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/12500000000000000000000000000000000000000000000000000000000] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 2828427124746190097603377448419396157139343750753896146353359/2000000000000000000000000000000000000000000000000000000000000 - ([-2692557772721185189006714755409862062864201054707366309417119/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -2692557772721185189006714755409862062864201054707366309417119/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]) / ([1414213562373095048801688724209698078569671875376948073176679/500000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/12500000000000000000000000000000000000000000000000000000000])
+N_x(X) = [1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1414213562373095048801688724209698078569671875376948073176679/1000000000000000000000000000000000000000000000000000000000000, 35355339059327376220042218105242451964241796884423701829417/25000000000000000000000000000000000000000000000000000000000] ]
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 2] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [0, 1] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [0, 1] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [3/2, 2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 2] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 3/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 3/2] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [5/4, 3/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/4, 3/2] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1, 5/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 5/4] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11/8, 3/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 3/2] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [5/4, 11/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/4, 11/8] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [23/16, 3/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [23/16, 3/2] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11/8, 23/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 23/16] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [45/32, 23/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [45/32, 23/16] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11/8, 45/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 45/32] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [91/64, 23/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [91/64, 23/16] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [45/32, 91/64] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [45/32, 91/64] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [181/128, 91/64] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [181/128, 91/64] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [45/32, 181/128] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [45/32, 181/128] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [363/256, 91/64] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [363/256, 91/64] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [181/128, 363/256] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [181/128, 363/256] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [725/512, 363/256] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [725/512, 363/256] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [181/128, 725/512] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [181/128, 725/512] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1449/1024, 725/512] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1449/1024, 725/512] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [181/128, 1449/1024] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [181/128, 1449/1024] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [2897/2048, 1449/1024] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [2897/2048, 1449/1024] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [181/128, 2897/2048] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [181/128, 2897/2048] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [5793/4096, 2897/2048] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5793/4096, 2897/2048] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [181/128, 5793/4096] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [181/128, 5793/4096] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11585/8192, 5793/4096] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11585/8192, 5793/4096] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [181/128, 11585/8192] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [181/128, 11585/8192] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [23171/16384, 5793/4096] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [23171/16384, 5793/4096] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11585/8192, 23171/16384] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11585/8192, 23171/16384] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [46341/32768, 23171/16384] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [46341/32768, 23171/16384] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11585/8192, 46341/32768] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11585/8192, 46341/32768] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [92681/65536, 46341/32768] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [92681/65536, 46341/32768] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11585/8192, 92681/65536] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11585/8192, 92681/65536] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [185363/131072, 46341/32768] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [185363/131072, 46341/32768] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [92681/65536, 185363/131072] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [92681/65536, 185363/131072] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [370727/262144, 46341/32768] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [370727/262144, 46341/32768] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [185363/131072, 370727/262144] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [185363/131072, 370727/262144] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [741455/524288, 46341/32768] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [741455/524288, 46341/32768] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [370727/262144, 741455/524288] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [370727/262144, 741455/524288] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [1482911/1048576, 46341/32768] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1482911/1048576, 46341/32768] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [741455/524288, 1482911/1048576] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [741455/524288, 1482911/1048576] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [2965821/2097152, 1482911/1048576] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [2965821/2097152, 1482911/1048576] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [741455/524288, 2965821/2097152] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [741455/524288, 2965821/2097152] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [5931641/4194304, 2965821/2097152] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5931641/4194304, 2965821/2097152] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [741455/524288, 5931641/4194304] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [741455/524288, 5931641/4194304] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11863283/8388608, 2965821/2097152] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11863283/8388608, 2965821/2097152] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [5931641/4194304, 11863283/8388608] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5931641/4194304, 11863283/8388608] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [23726567/16777216, 2965821/2097152] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [23726567/16777216, 2965821/2097152] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11863283/8388608, 23726567/16777216] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11863283/8388608, 23726567/16777216] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [47453133/33554432, 23726567/16777216] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [47453133/33554432, 23726567/16777216] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11863283/8388608, 47453133/33554432] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11863283/8388608, 47453133/33554432] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [94906265/67108864, 47453133/33554432] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [94906265/67108864, 47453133/33554432] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [11863283/8388608, 94906265/67108864] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11863283/8388608, 94906265/67108864] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [189812531/134217728, 47453133/33554432] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [189812531/134217728, 47453133/33554432] ]
+Interval Newton stopped: Division denominator contains zero.
+
+=== Coupled-system Interval Newton ===
+Variable order: x
+1. Initial interval vector X_0:
+[ [94906265/67108864, 189812531/134217728] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [94906265/67108864, 189812531/134217728] ]
+Stopped: F(X) excludes zero in at least one row; no root in this box.

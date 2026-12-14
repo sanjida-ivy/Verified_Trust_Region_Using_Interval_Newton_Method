@@ -1,0 +1,173 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Matrix Interval Newton: A Unique Root of Two Output Equations}
+\label{sec:case_matrix_newton}
+
+\noindent\textbf{1. Source, graph expansion, and method selection.}\par\smallskip
+\begin{lstlisting}[language=Python]
+def f(x, y):
+    return x*x - 2, y - x
+\end{lstlisting}
+Choose $(x^\circ,y^\circ)=(3/2,3/2)$ and $D=[1,2]^2$.
+Graph expansion gives $a=x\cdot x$, $u=a-2$, $v=y-x$, with output vector
+\[
+ \boxed{F(x,y)=\begin{pmatrix}x^2-2\\y-x\end{pmatrix}=0.}
+\]
+At the nominal input, $F=(1/4,0)^T$. There are no critical-operation or
+branch boundaries. Since there are two equations and two inputs, the
+output-root search selects square matrix interval Newton.
+
+\paragraph{2. Initial function and Jacobian enclosures.}
+On $X^{(0)}=[1,2]^2$,
+\[
+ [F](X^{(0)})=
+ \begin{pmatrix}[1,4]-2\\{}[1,2]-[1,2]\end{pmatrix}
+ =\begin{pmatrix}[-1,2]\\{}[-1,1]\end{pmatrix}.
+\]
+Both components contain zero. Differentiate and evaluate:
+\[
+ F'(x,y)=\begin{pmatrix}2x&0\\-1&1\end{pmatrix},\qquad
+ J_0=\begin{pmatrix}[2,4]&[0,0]\\{}[-1,-1]&[1,1]\end{pmatrix}.
+\]
+The interval determinant is $\Delta_0=[2,4]$, excluding zero.
+The implemented adjugate calculation encloses all inverses by
+\[
+ V_0=\frac{1}{[2,4]}
+ \begin{pmatrix}[1,1]&[0,0]\\{}[1,1]&[2,4]\end{pmatrix}
+ =\begin{pmatrix}[1/4,1/2]&[0,0]\\{}[1/4,1/2]&[1/2,2]\end{pmatrix}.
+\]
+The lower-right interval is intentionally not replaced by $1$: the
+implemented interval quotient loses the dependency between numerator and
+denominator, while still enclosing every inverse.
+
+\paragraph{3. Iteration $k=0$: a complete matrix update.}
+\[
+ c_0=\begin{pmatrix}3/2\\3/2\end{pmatrix},\qquad
+ r_0=F(c_0)=\begin{pmatrix}1/4\\0\end{pmatrix}.
+\]
+Calculate the entire correction vector before intersecting either coordinate:
+\[
+ V_0r_0=
+ \begin{pmatrix}[1/4,1/2](1/4)+[0,0](0)\\
+ [1/4,1/2](1/4)+[1/2,2](0)\end{pmatrix}
+ =\begin{pmatrix}[1/16,1/8]\\{}[1/16,1/8]\end{pmatrix}.
+\]
+Hence
+\[
+ N_0=c_0-V_0r_0=[11/8,23/16]^2,\qquad
+ \boxed{X^{(1)}=X^{(0)}\cap N_0=[11/8,23/16]^2.}
+\]
+Since $N_0\subseteq X^{(0)}$ and every matrix in $J_0$ is nonsingular,
+the first iteration already proves a unique common root in $X^{(0)}$.
+The following iterations refine this certified enclosure.
+
+\paragraph{4. Iteration $k=1$: recompute every quantity.}
+The midpoint, residual, determinant, and inverse enclosure are
+\begin{align*}
+ c_1&=(45/32,45/32)^T,&
+ r_1&=(-23/1024,0)^T,\\
+ J_1&=\begin{pmatrix}[11/4,23/8]&0\\-1&1\end{pmatrix},&
+ \Delta_1&=[11/4,23/8],\\
+ V_1&=\begin{pmatrix}[8/23,4/11]&0\\{}[8/23,4/11]&[22/23,23/22]\end{pmatrix}.&&
+\end{align*}
+Entries displayed as $0$, $1$, or $-1$ are point intervals. Then
+\[
+ V_1r_1=
+ \begin{pmatrix}[-23/2816,-1/128]\\{}[-23/2816,-1/128]\end{pmatrix},
+\]
+\[
+ N_1=\left[\frac{45}{32}+\frac1{128},
+                 \frac{45}{32}+\frac{23}{2816}\right]^2
+ =\left[\frac{181}{128},\frac{3983}{2816}\right]^2.
+\]
+Intersecting gives $X^{(2)}=X^{(1)}\cap N_1=N_1$, up to outward grid rounding.
+
+\paragraph{5. Iteration $k=2$: final refinement.}
+For the ideal rational endpoints $a=181/128$, $b=3983/2816$,
+\[
+ c_2=\left(\frac{a+b}{2},\frac{a+b}{2}\right)^T
+     =(7965/5632,7965/5632)^T,
+\]
+\[
+ r_2=(2377/31719424,0)^T,\qquad
+ J_2=\begin{pmatrix}[181/64,3983/1408]&0\\-1&1\end{pmatrix},
+\]
+\[
+ V_2=\begin{pmatrix}
+ [1408/3983,64/181]&0\\
+ [1408/3983,64/181]&[3982/3983,3983/3982]
+ \end{pmatrix}.
+\]
+Both correction components equal
+\[
+ [1408/3983,64/181]\,\frac{2377}{31719424}.
+\]
+Thus, before grid rounding,
+\[
+ N_2=\left[
+ \frac{7965}{5632}-\frac{2377}{31719424}\frac{64}{181},
+ \frac{7965}{5632}-\frac{2377}{31719424}\frac{1408}{3983}
+ \right]^2
+ =\left[\frac{126864143}{89706496},\frac{126896003}{89729024}\right]^2.
+\]
+Write the final root enclosure as an interval column vector, with one row
+for each input. An outward display of the stored intersection is
+\[
+ \boxed{
+ \begin{pmatrix}x^*\\y^*\end{pmatrix}\in X^{(3)}\subseteq R=
+ \begin{pmatrix}
+ [1.41421355929,1.41421356595]\\{}[1.41421355929,1.41421356595]
+ \end{pmatrix}.}
+\]
+The first interval encloses $x^*$ and the second encloses $y^*$.
+They happen to be equal in this example because the second output equation
+requires $y=x$. The interval column vector denotes their Cartesian product;
+it is not a matrix of independent point roots.
+\begin{table}[H]
+ \centering\small
+ \caption{Root enclosures for each coordinate after every matrix Newton update.}
+ \label{tab:case-matrix-history}
+ \begin{tabular}{@{}cll@{}}
+ \toprule
+ Update $k$ & Retained $x$ interval & Retained $y$ interval \\
+ \midrule
+ $0$ & $[11/8,23/16]$ & $[11/8,23/16]$ \\
+ $1$ & $[181/128,3983/2816]$ & $[181/128,3983/2816]$ \\
+ $2$ & $[1.41421355929,1.41421356595]$ &
+ $[1.41421355929,1.41421356595]$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{6. Verified Trust Region.}
+There are no critical-operation or branch boundaries in this program.
+Consequently, no boundary neighbourhood needs to be excluded, and the
+candidate input region is the original domain:
+\[
+ C=D=\begin{pmatrix}[1,2]\\{}[1,2]\end{pmatrix}.
+\]
+The system's \emph{Verify} module independently checks this candidate:
+\[
+ [F](C)=\begin{pmatrix}[-1,2]\\{}[-1,1]\end{pmatrix},\qquad
+ F'(x,y)=\begin{pmatrix}2x&0\\-1&1\end{pmatrix}.
+\]
+Both outputs are polynomials, so they are defined and continuously
+differentiable throughout $C$. There are no branch or loop decisions to
+change. With no additional output-range constraint, the checks are
+\[
+ \text{defined outputs: YES},\quad\text{C1: YES},\quad
+ \text{nominal path: YES}.
+\]
+Therefore the final verified input region is
+\[
+ \boxed{\begin{pmatrix}x\\y\end{pmatrix}\in\mathcal V
+ =\begin{pmatrix}[1,2]\\{}[1,2]\end{pmatrix},
+ \qquad\texttt{CERTIFIED}.}
+\]
+Every combination $x\in[1,2]$ and $y\in[1,2]$ is verified, including
+the nominal input $(1.5,1.5)$ and the enclosed root. The centred inscribed
+radius is $\rho=0.5$. The root enclosure above locates the zero; this final
+matrix gives the input region accepted by \emph{Verify}.
+\end{document}

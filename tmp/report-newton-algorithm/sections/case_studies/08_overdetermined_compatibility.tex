@@ -1,0 +1,137 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Overdetermined Interval Newton: Full-System Compatibility}
+\label{sec:case_added_overdetermined}
+
+The following listing was run through the application with Symbolic
+Differentiation, Forward Mode AD and Reverse Mode AD. It retains a real
+branch operation, whose switching equation is searched separately from
+the simultaneous program-output equations.
+\begin{lstlisting}[language=Python]
+def f(x):
+    if x > 0:
+        g = x*x - 2
+        return g, 2*g
+    return x - 1, 2*x - 2
+\end{lstlisting}
+\paragraph{1. Initialize and select the simultaneous system.}
+\[
+D=[1,2],\quad x^\circ=1.5,\qquad
+F(x)=\begin{pmatrix}x^2-2\\2(x^2-2)\end{pmatrix}=0.
+\]
+The branch $x>0$ is fixed on $D$. Two output equations and one input give
+$q=2>n=1$. The system selects one equation for Newton contraction and
+retains the other for full-system compatibility verification.
+\[
+J_F(D)=\begin{pmatrix}[2,4]\\{}[4,8]\end{pmatrix}.
+\]
+Symbolic differentiation gives $(2x,4x)^T$. Forward Mode AD propagates
+$\dot x=1$ through $g=x^2-2$ and $2g$. Reverse Mode AD seeds each output
+in turn; the second output multiplies the $g$ adjoint by $2$. Both return
+the same initial Jacobian as the symbolic backend.
+
+\paragraph{2. Contract each row before selecting the square subsystem.}
+The first row gives
+\[
+c=3/2,\quad f_1(c)=1/4,\quad
+X_1=[1,2]\cap\left(3/2-\frac{1/4}{[2,4]}\right)=[11/8,23/16].
+\]
+For the second row, $c=45/32$, $f_2(c)=-23/512$ and
+$[f_2'](X_1)=[11/2,23/4]$, so
+\[
+X_2=X_1\cap\left(\frac{45}{32}-\frac{-23/512}{[11/2,23/4]}\right)
+=\left[\frac{181}{128},\frac{3983}{2816}\right].
+\]
+
+\paragraph{3. Verify the selected subsystem and the remaining equation.}
+The first row is selected. Its derivative interval $2X_2$ excludes zero.
+The next Newton calculation is
+\[
+c=\operatorname{mid}(X_2),\quad
+N=c-\frac{c^2-2}{2X_2}\subseteq X_2.
+\]
+The omitted equation has the exact identity $f_2=2f_1$. Thus every root
+of the verified subsystem is also a root of the full system. The returned
+certificate is \texttt{SUBSYSTEM\_WITH\_}\allowbreak\texttt{EXACT\_IDENTITIES}; this additional
+step is essential for an overdetermined problem~\cite{duff2022}.
+\paragraph{Recorded local attempt 1.}
+The first stored operator box (after any preparatory row contractions),
+or the reported box when there is no recorded update, is
+\[X_{\mathrm{recorded}}=\begin{pmatrix}[1.4140625,1.414417613637]\end{pmatrix}.\]
+Midpoints and point residuals below are approximate; non-point
+residuals and interval endpoints are displayed outwards. The next update
+uses the full stored intervals, not these rounded displays.
+\begin{center}\small\begin{tabular}{@{}rll@{}}\toprule
+$k$ & Midpoint / dependent midpoint & Evaluated residual\\
+\midrule
+0 & $\begin{pmatrix}1.414240056818\end{pmatrix}$ & $\begin{pmatrix}7.493831 \cdot 10^{-5}\end{pmatrix}$\\
+\bottomrule\end{tabular}\end{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rlp{0.38\linewidth}p{0.38\linewidth}@{}}\toprule
+$k$ & Operator & Image $N_k$ or $K_k$ & Intersection $X_{k+1}$\\
+\midrule\endhead
+0 & Newton & $\begin{pmatrix}[1.414213559294,1.414213565948]\end{pmatrix}$ & $\begin{pmatrix}[1.414213559294,1.414213565948]\end{pmatrix}$\\
+\bottomrule\end{longtable}}
+Stopping reason: A unique common root is proved using a regular subsystem and exact compatibility.
+
+\paragraph{4. Record the final common-root enclosure.}
+\[
+\boxed{R\subseteq\begin{pmatrix}[1.414213559294,1.414213565948]\end{pmatrix},
+\quad\texttt{VERIFIED\_ROOT}.}
+\]
+The common root is $\sqrt2$. The full stored width is approximately
+$6.653\times10^{-9}<\tau$; the exact-identity certificate, not small
+width alone, establishes the common root.
+\paragraph{Derivative-backend replay.}
+The initial Jacobian matrices and the final output-root matrices were
+identical across these three runs. This is a result for this example,
+not an assumption made by the solver.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Derivative selection & Output-root result & Recorded operator steps\\
+\midrule
+Symbolic differentiation & \texttt{VERIFIED\_ROOT} & 1\\
+Forward Mode AD & \texttt{VERIFIED\_ROOT} & 1\\
+Reverse Mode AD & \texttt{VERIFIED\_ROOT} & 1\\
+\bottomrule\end{tabular}\end{center}
+
+\paragraph{5. Inconsistent variant: do not certify a subsystem root.}
+Change only the true-branch second return value from $2g$ to $g+1$:
+\begin{lstlisting}[language=Python]
+def f(x):
+    if x > 0:
+        g = x*x - 2
+        return g, g + 1
+    return x, x + 1
+\end{lstlisting}
+Now $f_2-f_1=1$, so no common root can exist. In the actual replay,
+the first componentwise row contracts to $[11/8,23/16]$, and the second
+row then gives
+\[
+[f_2]([11/8,23/16])=[57/64,273/256],\qquad 0\notin[f_2](X).
+\]
+The common-root box is excluded: $R=\varnothing$ and
+\texttt{NO\_ROOT} under every derivative selection. No subsystem
+certificate is promoted to a full-system certificate.
+\paragraph{Verified Trust Region: boundary exclusion and independent verification.}
+The recorded branch boundary is $x=0$. On $D$,
+\[
+[x](D)=[1,2],\qquad\text{recorded branch: }\mathrm{true}.
+\]
+Zero is excluded, so the boundary phase returns no boundary box:
+$\mathcal B=\varnothing$, $\mathcal U=\varnothing$. There is no
+margin-expanded boundary box to subtract, even with $\varepsilon=0.05$.
+Thus Form Candidate Input Intervals returns the entire domain, $C=D$.
+Independent verification proves defined outputs, C1 arithmetic and the
+nominal branch throughout this box, returning YES for all three checks.
+Consequently,
+\[
+\boxed{\mathcal V=C=D=\begin{pmatrix}[1,2]\end{pmatrix},\quad\texttt{CERTIFIED}.}
+\]
+The nominal input is contained in this region. Program output zeros are
+included: an output zero is not a critical-operation or switching boundary.
+
+The inconsistent variant has this same verified input region: inconsistent
+output-zero equations do not make a defined, smooth simulation unsafe.
+\end{document}

@@ -1,0 +1,52 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Critical Mathematical Operations}
+\label{sec:critical_operations}
+
+In addition to explicit branches, elementary mathematical operations may
+introduce boundaries through their domains or singularities
+\cite{moore2009,neumaier1990}.
+For example, real-valued computations involving
+\begin{equation}
+    \frac{1}{z}, \qquad \log(z), \qquad \sqrt{z}
+\end{equation}
+require, respectively,
+\begin{equation}
+    z\neq0, \qquad z>0, \qquad z\geq0
+    \label{eq:critical_operation_domains}
+\end{equation}
+\cite{moore2009,neumaier1990}.
+
+For an interval enclosure \(Z\) of the argument of a reciprocal or division
+operation, the condition
+\begin{equation}
+    0\notin Z
+    \label{eq:division_safe_condition}
+\end{equation}
+is required for ordinary bounded interval division
+\cite{moore2009}.
+Similarly, the logarithm is verified over the real domain when
+\begin{equation}
+    \inf Z>0,
+    \label{eq:log_safe_condition}
+\end{equation}
+whereas real square-root evaluation requires
+\begin{equation}
+    \inf Z\geq0
+    \label{eq:sqrt_safe_condition}
+\end{equation}
+\cite{moore2009,neumaier1990}.
+
+The implementation groups these checks as \emph{critical-operation classes},
+but three kinds of boundary must be kept distinct. True domain restrictions or
+singularities arise from division, reciprocal, logarithm, square root, and
+applicable powers. Nonsmooth operation boundaries arise from absolute value,
+ReLU, minimum, and maximum. Absolute value, in particular, is defined for every
+real argument but is nondifferentiable at zero. Finally, branch switching
+surfaces are the comparison predicates used by the executed control flow.
+Nonsmooth and switching boundaries matter when certification requires a fixed
+smooth regime or preservation of the nominal execution path
+\cite{griewank2008,naumann2021}.
+\end{document}

@@ -1,0 +1,13 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Classical Newton Method }
+\label{sec:newton_method}
+
+For a continuously differentiable mapping \(f:\mathbb{R}^n\to\mathbb{R}^n\) with Jacobian \(J_f\), the classical Newton iteration is 
+\[
+    x_{k+1} = x_k - J_f(x_k)^{-1}\,f(x_k).
+\]
+Under standard Kantorovich-type hypotheses (e.g.\ \(J_f(x_*)\) nonsingular at a root \(x_*\) and \(J_f\) Lipschitz continuous near \(x_*\)), the Newton iterates converge quadratically to \(x_*\) if the initial guess is sufficiently close \cite{kelley2003,nocedal2006}.  In particular, if \(\|J_f(x_0)^{-1}f(x_0)\|\le\eta\) and \(\|J_f(x)-J_f(y)\|\le L\|x-y\|\) on a ball around \(x_0\) with \(L\eta \le 1/2\), then there is a unique root in that ball and \(\|x_{k+1}-x_*\| = O(\|x_k-x_*\|^2)\) \cite{kelley2003,nocedal2006}.  These convergence results depend on smoothness of \(f\) and nonsingularity of the Jacobian at the solution.  Notably, the classical Newton method produces only a point estimate of \(x_*\); it does {\em not} by itself provide a rigorous error bound for the computed solution \cite{higham2002,rump2010}.
+\end{document}

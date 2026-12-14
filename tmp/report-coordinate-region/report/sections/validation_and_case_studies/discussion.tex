@@ -1,0 +1,58 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Discussion}
+% ============================================================
+
+The validation results distinguish three different notions of correctness. First, mathematical unit validation checks that individual operations and important boundaries are correctly represented. Second, source-to-graph validation checks that the executable graph reproduces the semantics of the Python program. Third, interval-certification validation checks that the system's reported input region is conservatively enclosed and satisfies all tracked output, domain, and branch constraints.
+
+For smooth analytically solvable cases, the system radius agrees with the analytical reference within numerical tolerance. For branch-aware and repeated-variable cases, the certified radius may be smaller than the mathematical optimum because strict path preservation, explicit safety margins, interval dependency, or conservative rounding can limit the result earlier. Such conservatism is acceptable provided that the final certified region is sound.
+
+Sampling is useful as a diagnostic but is not treated as the verification argument. The certified result is based on interval containment over the complete box rather than only a finite set of numerical samples.
+
+Forward and reverse interval AD are now implemented as interchangeable
+derivative backends. The focused tests in Section~\ref{sec:interval_ad_validation}
+check smooth derivative enclosure and parity and require both modes to recover
+$\rho_{\mathrm{safe}}=1/3$ for the linear two-input example with successful
+whole-box verification. These checks support integration of reverse mode;
+they do not establish a universal speed or memory advantage. Forward mode
+carries input tangents, whereas reverse mode accumulates scalar-constraint
+adjoints and may require repeated sweeps for multiple constraints. Enclosure
+width, slope bounds, and Newton behaviour can consequently differ, and a
+broader runtime, memory, and solver-trace comparison remains to be recorded.
+The existing case-study tables are not reinterpreted as paired backend
+benchmarks. Backend choice may affect the search and attainable radius, but
+the whole-box verification and certification standard remain unchanged.
+
+The resulting assurance is conditional rather than absolute. The tests provide
+evidence that the controlled translator preserves the supported source
+constructs and that the interval primitives enclose the tested real
+operations. They do not constitute a machine-checked proof of the complete
+translator, constraint generator, or reporting pipeline. In particular, the
+claim is about the real-valued semantics of the accepted computation graph,
+not bit-for-bit equivalence to every perturbed CPython execution.
+
+Methodological limitations arise at four levels. First, language coverage is
+restricted: bounded path-specialised execution excludes arbitrary libraries,
+recursion, external state, dynamic shapes, and alternative paths not preserved
+by the recorded guards. Second, numerical enclosure may be conservative due to
+dependency, wrapping, joined branches, and broad slopes at nonsmooth nodes;
+therefore failure to certify is not evidence of unsafety. Third, the scalar
+equal-radius parameterisation does not search general anisotropic or
+non-rectangular regions, and a search-upper-bound result does not establish a
+globally maximal radius. Fourth, the binary64 endpoint implementation and its
+\texttt{nextafter}-based transcendental expansion have been tested on the
+reported platform but are not claimed to be a platform-independent proof of
+correct rounding or full IEEE~1788 conformance.
+
+These limitations do not invalidate the reported case-study results: each
+positive result is tied to its recorded program, configuration, graph,
+constraints, platform, and successful final whole-box replay. They do limit
+generalisation. A stronger formal-verification claim would require, at minimum,
+a formally specified source subset, a proved or proof-producing translation,
+a validated transcendental backend, and proof that automatic constraint
+extraction is complete for that subset.
+
+% ============================================================
+\end{document}

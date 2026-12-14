@@ -1,0 +1,362 @@
+\documentclass[../report.tex]{subfiles}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\subsection{Interval-AD Implementation in the Verification System}
+\label{subsec:interval_ad_implementation}
+
+The verification system needs sensitivities of the quantities constrained by
+operation domains, branch conditions, and user-specified limits. It obtains
+these sensitivities from the executed computation graph
+$\Gamma_{P,m}$ rather than by perturbing the Python source and taking finite
+differences. This subsection documents the graph-based implementation in
+\path{src/safe_input_region/derivative_backends.py} and its connection to
+\path{interval_newton_method.py} and \path{final_safe_region.py}.
+The accumulation principles were introduced in
+Section~\ref{sec:interval_forward_ad}; here the emphasis is on the actual
+data flow, supported rules, and solver restrictions.
+
+\subsubsection{Derivative requests and backend scheduling}
+\label{subsubsec:implemented_ad_selection}
+
+Both backends implement \texttt{constraint\_gradient}, which returns one
+interval derivative for every graph input. A \texttt{SafeConstraint} selects
+either a graph quantity $c(x)=v(x)$ or a difference
+$c(x)=a(x)-b(x)$. Thus an output target and a branch gap can use the same
+derivative interface; the acceptable interval $A_c$ is separate from the
+function being differentiated. Write
+\begin{equation}
+ D_i(X)\supseteq
+ \left\{\frac{\partial c}{\partial x_i}(x):x\in X\right\},
+ \qquad i=1,\ldots,n,
+ \label{eq:implemented_ad_constraint_gradient}
+\end{equation}
+on a smooth, domain-valid represented computation, subject to the interval
+primitive assumptions. At a nonsmooth or ambiguous selection, the code's
+returned slope bounds have the more limited interpretation described below.
+
+The ordinary and event-streaming radius workflows use an
+\texttt{IntervalGradientSession}. Forward is the default; Reverse can be
+selected explicitly. Auto resolves one mode for the solve by comparing the
+required ancestor subgraphs and participating input directions, as specified
+in Equation~\eqref{eq:proposed_ad_work_estimate}. It counts each referenced
+scalar function once and selects Forward on a tie. Explicit choices are
+retained, independently of the number of outputs.
+
+The session caches at most 64 gradients by default. Its key includes graph
+inputs and node structure, exact input-box endpoints, and the constraint's
+function references. The allowed interval and its lower or upper side do not
+alter the gradient, so both sides reuse it. A changed box or graph produces a
+different key. Reverse requests additionally share interval values for the
+same graph and box. These are bounded gradient reuse and primal-value reuse;
+the implementation does not provide checkpointing or compressed seed matrices.
+
+\subsubsection{Forward Interval AD: input seeds and dependency evaluation}
+\label{subsubsec:implemented_forward_ad}
+
+For a node $v$, let $\mathcal I_v$ be its interval value and
+$\dot{\mathcal I}_{v,i}$ its tangent for input direction $i$. The code stores
+these in dictionaries indexed by node and input names. The session first
+walks backwards through references to identify inputs that can affect the
+requested quantity. It processes those input directions in batches of at
+most 16 by default; other input derivatives remain initialised to $[0,0]$.
+This limits the number of tangent components carried in one evaluation,
+without combining different input directions.
+
+Within each batch, \texttt{forward\_interval\_gradients} performs the
+following steps.
+\begin{enumerate}
+ \item Initialise input values from $X$ and seed each requested Cartesian
+ direction with
+ \begin{equation}
+  \dot{\mathcal I}_{x_j,i}=
+  \begin{cases}[1,1],&j=i,\\{}[0,0],&j\ne i.\end{cases}
+  \label{eq:implemented_forward_seeds}
+ \end{equation}
+ Numeric literals are point intervals with zero tangents.
+ \item Starting from the constraint's referenced node or nodes, recursively
+ evaluate missing predecessors. Store each computed value and tangent so a
+ shared predecessor is evaluated once within that batch. This is a
+ dependency-first traversal of the required graph, rather than a sweep over
+ every node in the source listing.
+ \item Evaluate node values with \path{evaluate_interval} and propagate
+ tangents with \path{_forward_op_gradient}. For smooth operations, the
+ implemented chain-rule structure is
+ \begin{equation}
+  \dot{\mathcal I}_{v,i}
+   =\sum_{r=1}^{d_v} A_{v,r}\dot{\mathcal I}_{a_r,i},
+  \qquad v=\phi_v(a_1,\ldots,a_{d_v}),
+  \label{eq:implemented_forward_accumulation}
+ \end{equation}
+ where $A_{v,r}$ is the local partial interval for operand position $r$.
+ Operand positions remain distinct when the same reference occurs twice.
+ The explicit expressions in Table~\ref{tab:implemented_ad_smooth_rules}
+ give the arithmetic used by the code; they need not have the same interval
+ endpoints as an algebraically rearranged chain rule.
+ \item Extract $D_i=\dot{\mathcal I}_{v,i}$ for a variable constraint, or
+ $D_i=\dot{\mathcal I}_{a,i}-\dot{\mathcal I}_{b,i}$ for a gap constraint.
+ Combine the batches into the input-gradient dictionary.
+\end{enumerate}
+
+The direct \texttt{ForwardIntervalADBackend} interface uses the same
+propagation routine with all graph inputs as seeds. Input pruning and the
+default 16-direction batching belong to the session used by the radius
+workflow. Neither interface uses the affine value tracker to compute these
+tangents: AD values are replayed with the ordinary interval operation rules.
+
+Figure~\ref{fig:forward_ad_steps} shows the direction of tangent propagation.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[flow/.style={-{Stealth[length=2mm]},thick},font=\normalsize]
+\node[font=\small\bfseries] at (0.8,1.55) {FORWARD-MODE INTERVAL AD};
+\node (x1) at (-4,0.75) {$x_1$};
+\node (x2) at (-4,0) {$x_2$};
+\node (x3) at (-4,-0.75) {$x_3$};
+\coordinate (join) at (-2.7,0);
+\node[draw,rounded corners=2pt,minimum width=4.3cm,minimum height=1.2cm,align=center] (graph) at (0,0) {Computation graph\\$\Gamma_{P,m}$};
+\node (out) at (4.4,0) {$c(x)$};
+\foreach \k in {1,2,3} {\draw[flow] (x\k.east)--(join);}
+\draw[flow] (join)--(graph.west);\draw[flow] (graph.east)--(out.west);
+\draw[flow] (-2.6,-1.45)--(4.2,-1.45) node[midway,above,font=\small]{Interval-tangent propagation};
+\node[font=\small] at (0.8,-2.2) {$\dot{\mathcal I}_{x_j,i}=[\delta_{ji},\delta_{ji}]\qquad\longrightarrow\qquad D_i=\dot{\mathcal I}_{c,i}$};
+\end{tikzpicture}
+\caption{Forward Interval AD: input-seeded tangents travel towards the scalar constraint. Three inputs illustrate an arbitrary input set; $c$ is the requested graph quantity or gap.}
+\label{fig:forward_ad_steps}
+\end{figure}
+\FloatBarrier
+
+\subsubsection{Reverse Interval AD: primal replay and adjoint accumulation}
+\label{subsubsec:implemented_reverse_ad}
+
+Reverse mode first obtains interval values for the references needed by the
+scalar constraint. The helper \texttt{\_interval\_replay\_for\_references}
+recursively evaluates missing dependencies and appends a node to an
+\emph{evaluation tape} after its predecessors have been evaluated. The tape
+is an ordered list of evaluated graph nodes. In a session, a new request on
+the same box extends the existing value map and tape only with missing nodes.
+An adjoint map is nevertheless created afresh for each scalar constraint.
+
+The reverse procedure \texttt{\_reverse\_gradient} then performs these steps.
+\begin{enumerate}
+ \item Treat absent adjoints as $[0,0]$. For $c=v$, add the seed $[1,1]$ to
+ node $v$. For $c=a-b$, add $[1,1]$ to $a$ and $[-1,-1]$ to $b$.
+ Numeric literals receive no adjoints. Seeds are added, so coincident
+ references receive both contributions.
+ \item Traverse the evaluated tape in reverse order. Skip a node whose
+ adjoint is absent or exactly $[0,0]$. Obtain its local partial intervals
+ from \texttt{\_local\_partials}, using the stored operand values.
+ \item For every referenced operand position $r$, accumulate
+ \begin{equation}
+  \bar{\mathcal I}_{a_r}\leftarrow
+  \bar{\mathcal I}_{a_r}+A_{v,r}\bar{\mathcal I}_v.
+  \label{eq:implemented_reverse_accumulation}
+ \end{equation}
+ Exact-zero partials and exact-zero contributions are skipped. All other
+ contributions are added to any existing operand adjoint. This accumulation
+ accounts for shared intermediates and repeated operands; overwriting an
+ adjoint would lose dependencies.
+ \item Return $D_i=\bar{\mathcal I}_{x_i}$ at the graph inputs, using $[0,0]$
+ where no contribution was received.
+\end{enumerate}
+
+For example, when a multiplication uses the same input twice, its two operand
+positions each contribute to that input's adjoint. Different constraints are
+processed with independent seeds; their adjoints are not summed into one
+multi-output objective. The direct \texttt{ReverseIntervalADBackend} performs
+a fresh primal replay for its request, whereas the session adds the reuse
+described above. Reverse AD propagates sensitivities. Backward interval
+narrowing in Section~\ref{subsec:implemented_propagation} separately restricts
+value domains and is not an adjoint sweep.
+
+Figure~\ref{fig:reverse_ad_steps} shows the direction of adjoint propagation after the primal replay.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[flow/.style={-{Stealth[length=2mm]},thick},font=\normalsize]
+\node[font=\small\bfseries] at (0.8,1.55) {REVERSE-MODE INTERVAL AD};
+\node (x1) at (-4,0.75) {$x_1$};
+\node (x2) at (-4,0) {$x_2$};
+\node (x3) at (-4,-0.75) {$x_3$};
+\coordinate (join) at (-2.7,0);
+\node[draw,rounded corners=2pt,minimum width=4.3cm,minimum height=1.2cm,align=center] (graph) at (0,0) {Computation graph\\$\Gamma_{P,m}$};
+\node (out) at (4.4,0) {$c(x)$};
+\foreach \k in {1,2,3} {\draw[flow] (join)--(x\k.east);}
+\draw[flow] (out.west)--(graph.east);\draw[flow] (graph.west)--(join);
+\draw[flow] (4.2,-1.45)--(-2.6,-1.45) node[midway,above,font=\small]{Interval-adjoint propagation};
+\node[font=\small] at (0.8,-2.2) {$D_i=\bar{\mathcal I}_{x_i}\qquad\longleftarrow\qquad\bar{\mathcal I}_c=[1,1]$};
+\end{tikzpicture}
+\caption{Reverse Interval AD: the scalar constraint seed travels backwards as interval adjoints. Primal values are evaluated forwards first. For a gap $c=a-b$, the implementation seeds $a$ with $[1,1]$ and $b$ with $[-1,-1]$.}
+\label{fig:reverse_ad_steps}
+\end{figure}
+\FloatBarrier
+
+\subsubsection{Implemented operation rules and domain restrictions}
+\label{subsubsec:implemented_ad_rules}
+
+Table~\ref{tab:implemented_ad_smooth_rules} lists the explicit smooth rules
+shared by the graph backends. Here $U,V$ are operand intervals,
+$\dot U,\dot V$ denote one seeded tangent component, and the reverse column
+lists partials in operand order. Each reverse contribution is the listed
+partial multiplied by the node adjoint, then accumulated using
+Equation~\eqref{eq:implemented_reverse_accumulation}. All arithmetic in the
+table is interval arithmetic. The sigmoid rule uses the computed interval
+$S=\operatorname{sigmoid}(U)$ and the interval product $S(1-S)$; it does not
+replace that product with an independently optimised derivative range.
+
+\begin{table}[p]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\caption{Smooth operation rules implemented in the graph-based interval-AD
+backends. The chain-rule interpretation follows
+\cite{griewank2008,naumann2011}; these expressions reproduce the implemented
+rules rather than assert exact derivative ranges.}
+\label{tab:implemented_ad_smooth_rules}
+\begin{tabularx}{\textwidth}{@{}p{.27\textwidth}XX@{}}
+\toprule
+Graph operation & Forward tangent & Reverse local partials \\
+\midrule
+\texttt{add}: $U+V$ & $\dot U+\dot V$ & $([1,1],[1,1])$ \\
+\texttt{sub}: $U-V$ & $\dot U-\dot V$ & $([1,1],[-1,-1])$ \\
+\texttt{mul}: $UV$ & $\dot U V+U\dot V$ & $(V,U)$ \\
+\texttt{div}: $U/V$ & $(\dot U V-U\dot V)/V^2$ & $(1/V,-U/V^2)$ \\
+\texttt{neg}: $-U$ & $-\dot U$ & $[-1,-1]$ \\
+\texttt{reciprocal}: $1/U$ & $-\dot U/U^2$ & $-1/U^2$ \\
+\texttt{square}: $U^2$ & $(2U)\dot U$ & $2U$ \\
+\texttt{pow}: $U^{\alpha}$ & $(\alpha U^{\alpha-1})\dot U$ & $\alpha U^{\alpha-1}$ \\
+\texttt{sin}: $\sin U$ & $(\cos U)\dot U$ & $\cos U$ \\
+\texttt{cos}: $\cos U$ & $-(\sin U)\dot U$ & $-\sin U$ \\
+\texttt{exp}: $\exp U$ & $(\exp U)\dot U$ & $\exp U$ \\
+\texttt{log}: $\log U$ & $\dot U/U$ & $1/U$ \\
+\texttt{sqrt}: $\sqrt U$ & $\dot U/(2\sqrt U)$ & $1/(2\sqrt U)$ \\
+\texttt{sigmoid} & $[S(1-S)]\dot U$ & $S(1-S)$ \\
+\texttt{weighted\_sum}: $b+\sum_r w_r U_r$ & $\sum_r w_r\dot U_r$ & $([w_1,w_1],\ldots,[w_d,w_d])$ \\
+\texttt{trace}: $U$ & $\dot U$ & $[1,1]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The exponent $\alpha$ is a fixed floating-point node parameter (default $2$),
+evaluated through \texttt{pow\_const}; no variable-exponent derivative is
+implemented. Weighted sums use fixed weights (all $1$ if omitted) and a
+fixed bias (default $0$), which contributes no derivative. A \texttt{trace}
+node is an identity for numerical values and derivatives. The rules cover
+the operations registered for graph evaluation. Additional interval-library
+helpers, such as \texttt{tan} and \texttt{tanh}, do not by their presence
+provide graph-backend AD support.
+
+Domain protection is handled separately by
+\path{forward_pass_execution.py}. Division and reciprocal constrain the
+denominator away from zero on its nominal side. Logarithm and square root
+require a positive argument with clearance. Negative integer powers require
+a nonzero base, and noninteger powers require a positive base in the
+certified region. The AD routines do not themselves enforce these constraints:
+for example, the reciprocal interval primitive returns the whole real
+interval when its argument contains zero. Broad derivative bounds therefore
+cannot replace the final domain checks. The arithmetic primitives expand
+finite bounds with \texttt{math.nextafter}; their numerical limitations are
+the same as those stated in Section~\ref{subsec:implemented_propagation}.
+
+\subsubsection{Branches and nonsmooth operations}
+\label{subsubsec:implemented_ad_branches}
+
+Both backends evaluate an \texttt{if} condition before its alternatives.
+If its interval $Q$ satisfies $\inf Q>0$, only the true alternative is
+evaluated; if $\sup Q\leq0$, only the false alternative is evaluated.
+Otherwise both alternatives are evaluated. The forward tangent of an
+ambiguous selector is the interval hull of their tangents. Reverse mode
+instead uses independent local partials $[0,1]$ for the two alternatives
+and adds their adjoint contributions. It assigns zero partial to the
+condition itself. The forward selector rule likewise omits a condition
+tangent. These distinct interval expressions need not produce the same width.
+
+Table~\ref{tab:implemented_ad_nonsmooth_rules} records the remaining
+selection rules. Write $H(A,B)$ for the enclosing interval hull of $A$ and $B$.
+Intervals such as $[-1,1]$ and $[0,1]$ bound branch-local or one-sided slopes;
+they do not establish a classical derivative at a kink or discontinuity.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Implemented slope and selection rules. Reverse partials are
+accumulated independently; forward hulls are formed componentwise.}
+\label{tab:implemented_ad_nonsmooth_rules}
+\begin{tabularx}{\textwidth}{@{}p{.19\textwidth}XX@{}}
+\toprule
+Operation & Forward rule & Reverse local partials \\
+\midrule
+\texttt{abs} & $s(U)\dot U$, where $s=[1,1]$ for $\inf U>0$, $s=[-1,-1]$ for $\sup U<0$, otherwise $s=[-1,1]$. & The same $s(U)$. \\
+\texttt{relu} & $t(U)\dot U$, where $t=[1,1]$ for $\inf U>0$, $t=[0,0]$ for $\sup U<0$, otherwise $t=[0,1]$. & The same $t(U)$. \\
+\texttt{max}, \texttt{min} & Always $H(\dot U,\dot V)$, even when one operand is separated from the other. & $(1,0)$ or $(0,1)$ if strict interval separation determines the selected operand; otherwise $([0,1],[0,1])$. \\
+\texttt{if} & Selected alternative's tangent if decided; otherwise $H(\dot U,\dot V)$. & $(0,1,0)$ or $(0,0,1)$ if decided; otherwise $(0,[0,1],[0,1])$. \\
+Comparisons & Whole interval for each seeded derivative when differentiated directly. & Whole interval for every operand partial when differentiated directly. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Here $0$ and $1$ in reverse tuples denote point intervals. For
+\texttt{max}, strict separation selects $U$ when $\inf U>\sup V$ and $V$
+when $\inf V>\sup U$; for \texttt{min}, the corresponding conditions are
+$\sup U<\inf V$ and $\sup V<\inf U$. Equality or overlap uses the wider
+partial pair. Direct comparison operations
+\texttt{gt}, \texttt{ge}, \texttt{lt}, \texttt{le}, \texttt{eq}, and
+\texttt{ne} have no finite classical derivative rule in these backends.
+The forward rule's default and the reverse local-partial rule return
+$[-\infty,\infty]$ for them. The same fallback applies to an unrecognised
+derivative operation, although unknown graph operations are rejected by the
+operation registry before ordinary evaluation.
+
+For certification, the numerical switching gap $h=a-b$ is constrained
+separately rather than differentiating a Boolean comparison output.
+Recorded branch guards keep these conditions reachable even when a branch
+produces no numerical update. The operation-safety pass also constrains
+\texttt{abs}/\texttt{relu} away from zero and numerical \texttt{min}/\texttt{max}
+away from equality. Boolean composition selectors are excluded from the
+numerical min/max kink rule; their underlying comparison gaps are tracked.
+These constraints preserve the recorded computation. An ambiguous selector's
+slope bounds alone do not certify both source paths or justify a smooth
+Interval Newton theorem across a switching surface
+\cite{neumaier1990,moore2009}.
+
+\subsubsection{From constraint gradients to the radius solver}
+\label{subsubsec:implemented_ad_solver_interface}
+
+Figure~\ref{fig:implemented_interval_ad_paths} shows how the two derivative
+paths join the solver. The workflow first evaluates gradients on the box
+at the search upper bound to assess Newton eligibility. For an eligible
+solve, each radius-cell derivative request uses the larger box
+$X(\sup R)$ and constructs $D_\rho(R)$ in
+Equation~\eqref{eq:implemented_radius_slope_bound}. The lower and upper
+boundary margins reuse the same nonnegative absolute-gradient sum; a gap's
+signed input derivatives are combined before their absolute values are taken.
+
+The eligibility check in \texttt{\_newton\_workflow\_eligibility} admits
+input references and literals, \texttt{add}, \texttt{sub}, \texttt{neg},
+\texttt{weighted\_sum}, and \texttt{trace}. Multiplication is admitted only
+when at least one operand is a numeric literal; division requires a nonzero
+literal denominator. All referenced predecessors must also pass this
+structural check, and all computed gradient endpoints must be finite.
+The gate applies to the complete constraint set: one failing constraint
+routes the solve to whole-box verified bisection. It does not recognise
+every mathematically affine expression after simplification.
+
+For an admitted affine quantity $c(x)=\beta+\sum_i\alpha_i x_i$, the ideal
+equal-radius range has endpoints $c(m)\pm\rho\sum_i|\alpha_i|$. Both boundary
+margins therefore have radius derivative $\sum_i|\alpha_i|$. This explains
+why the absolute-gradient sum can support Newton in the admitted affine
+case. It is not generally the derivative of a nonlinear interval endpoint.
+The scalar contractor divides by $D_\rho(R)$ only when it excludes zero,
+forms the Newton image in Equation~\eqref{eq:implemented_radius_newton},
+and intersects it with $R$. A zero-containing derivative skips division;
+the boundary search can subdivide radius cells. Unresolved searches can
+fall back to whole-box verified bisection.
+
+Nonlinear or structurally unproved constraints still receive interval-AD
+evaluation during eligibility assessment, but their current global radius
+search uses fresh containment checks in bisection rather than substituting
+the sensitivity sum into a nonlinear Newton equation. Every route requires
+the final verification of Section~\ref{subsec:implemented_final_verification}.
+The selectable graph backends described here are distinct from the separate
+AST-based interval-dual routines in \path{critical_operation_analyzer.py}
+used for local diagnostic calculations.
+
+\subfile{figures/interval_ad_implementation_flowchart.tex}
+\FloatBarrier
+\end{document}

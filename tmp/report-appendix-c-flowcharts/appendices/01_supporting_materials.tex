@@ -1,0 +1,94 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\appendix}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\chapter{Supporting Material and Verification Evidence}
+\label{ch:supporting_materials}
+
+This appendix identifies the files needed to reproduce the thesis results.
+The system and derivative algorithms are given in Section~\ref{sec:Contribution};
+the calculations and verified trust regions are in
+Section~\ref{sec:newton_case_studies}. They are not repeated here.
+
+\section{Current Evidence Package}
+\label{app:current-evidence-package}
+
+The current evidence directory is \path{listings/case_study_runs/} inside
+the report folder. Its numerical records preserve exact endpoint strings,
+including rational numbers, rather than only the rounded values printed
+in the thesis.
+\begin{table}[htbp]\centering\small
+\caption{Files supporting the implemented generalized interval Newton framework.}
+\label{tab:current-evidence-files}
+\begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}X@{}}\toprule
+File or group & Evidence retained\\\midrule
+Five original \path{*.tex.json} files & Source, entry point, nominal inputs,
+domain, settings, boundary histories, candidate boxes and independent
+verification for Cases 1.4.1--1.4.5.\\
+\path{derivative_methods/} run files & Thirty-three replays: eleven program
+configurations, each with symbolic differentiation, Forward Mode AD and
+Reverse Mode AD. The eleven configurations include the inconsistent variant.\\
+\path{derivative_methods/derivative_evidence.json} & Initial Jacobian
+enclosures for the added cases and the actual tape values, forward
+tangents and reverse adjoints for $x^2-p$.\\
+\path{current_evidence_manifest.json} & SHA-256 identities of the retained
+records and implementation files, Python and package versions, and the
+source-snapshot identity.\\
+\path{current_implementation.zip} and \path{replay_evidence.py} & A snapshot
+of the analysed Python modules and tests, plus a replay script that compares
+exact numerical results with the stored evidence.\\\bottomrule
+\end{tabularx}\end{table}
+
+Each run keeps three separate result groups: boundary coverage, simultaneous
+output roots, and independently checked input boxes. This separation allows
+an auditor to identify which record supports each claim. Timing fields and
+rounded display strings do not determine the comparison.
+
+\section{Reproducing a Recorded Result}
+\label{app:reproduction-protocol}
+
+Use the implementation snapshot, or check an existing checkout against the
+manifest. The manifest lists the package versions of the recorded environment;
+the snapshot does not contain a Python interpreter or a virtual environment.
+Run the replay script from the analysis-repository directory using that
+environment. In the following command, replace \path{<evidence>} with the
+report's \path{listings/case_study_runs} path and \path{<record>} with
+the path of a retained JSON run, such as \path{06_forward.json}:
+\begin{verbatim}
+python <evidence>/replay_evidence.py <record>
+\end{verbatim}
+Passing the \path{derivative_methods} directory instead of one file replays
+all thirty-three configurations. Each run rebuilds the graph from the stored
+source and inputs, calls the same Newton entry point used by the button,
+forms candidates with the stored margin, and invokes independent verification.
+The script compares boundary completion, exact enclosure and candidate
+endpoints, output-root certificates, unresolved boxes, and the separate
+definedness, C1 and nominal-path decisions. A mismatch fails explicitly;
+the script does not overwrite the stored records or replace an unresolved
+result by a certificate.
+
+\section{Provenance and Scope}
+\label{app:independent-benchmarks}
+
+The evidence package concerns the programs and domains in Section~
+\ref{sec:newton_case_studies}. The first five cases retain their original
+symbolic calculations; the comparison package records their additional
+forward and reverse runs. The added matrix, square-block, compatibility,
+Krawczyk and singular cases are current system replays, not historical
+radius-search measurements. The manifest identifies actual source-file
+contents, including local changes; a repository revision alone would not
+identify such a checkout.
+
+Older feedback, RNN, MLP and battery records in \path{appendices/evidence/}
+are historical material. They are not included in the thirty-three-run
+comparison and do not supply certificates for the present case studies.
+Historical graph exports are not included in this report and do not
+constitute numerical verification evidence. No historical timing or radius table is
+reproduced in this appendix.
+
+Reproducing a stored result checks its consistency with the captured
+implementation and configuration. It is not a proof of arbitrary Python
+semantics or of every unrecorded execution path. The thesis conclusions
+remain limited to the supported operations, recorded equations, specified
+domains and whole-box verification conditions stated in the main text.
+\end{document}

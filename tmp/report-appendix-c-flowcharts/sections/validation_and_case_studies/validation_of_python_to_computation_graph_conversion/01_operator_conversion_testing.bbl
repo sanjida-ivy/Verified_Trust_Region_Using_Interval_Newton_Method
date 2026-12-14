@@ -1,0 +1,32 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Necula(2000)]{Necula2000TranslationValidation}
+George~C. Necula.
+\newblock Translation validation for an optimizing compiler.
+\newblock In \emph{Proceedings of the ACM SIGPLAN Conference on Programming
+  Language Design and Implementation}, pages 83--95, 2000.
+\newblock \doi{10.1145/349299.349314}.
+
+\bibitem[Pnueli et~al.(1998)Pnueli, Siegel, and
+  Singerman]{Pnueli1998TranslationValidation}
+Amir Pnueli, Michael Siegel, and Eli Singerman.
+\newblock Translation validation.
+\newblock In \emph{Tools and Algorithms for the Construction and Analysis of
+  Systems}, volume 1384 of \emph{Lecture Notes in Computer Science}, pages
+  151--166. Springer, 1998.
+\newblock \doi{10.1007/BFb0054170}.
+
+\bibitem[Tristan et~al.(2011)Tristan, Govereau, and
+  Morrisett]{Tristan2011ValueGraph}
+Jean-Baptiste Tristan, Paul Govereau, and Greg Morrisett.
+\newblock Evaluating value-graph translation validation for llvm.
+\newblock In \emph{Proceedings of the 32nd ACM SIGPLAN Conference on
+  Programming Language Design and Implementation}, pages 295--305, 2011.
+\newblock \doi{10.1145/1993498.1993533}.
+
+\end{thebibliography}

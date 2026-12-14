@@ -1,0 +1,56 @@
+\documentclass[../../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../../references}}
+\begin{document}
+\subsubsection{Interval-AD Derivative Validation}
+\label{sec:interval_ad_validation}
+
+Derivative validation is separated from the Interval Newton tests because a
+contractor can appear to converge even when the derivative supplied to it is
+wrong. Forward- and reverse-mode backends are compared on identical graphs,
+input boxes, scalar constraints, and solver settings. Each must enclose the
+reference derivative; endpoint agreement is checked where equivalent
+accumulation is expected, but differing conservative widths are permitted.
+The interval-dual rules remain an additional operator-level cross-check.
+
+Three independent oracles are used. Elementary test expressions with known
+symbolic derivatives provide exact structural checks. Higher-precision point
+evaluation at deterministic samples verifies that every sampled derivative is
+contained in the interval automatic-differentiation result. Carefully scaled central differences are
+used only as a diagnostic for likely implementation errors; cancellation and
+truncation error prevent finite differences from serving as a certificate
+\cite{griewank2008,naumann2011}. Tests also cover repeated variables, narrow
+and wide boxes, denominator intervals near zero, and derivatives whose
+intervals contain zero.
+
+For nonsmooth operators and uncertain branches, the expected result is a hull
+of admissible one-sided or branch-local slopes rather than a classical
+derivative. These cases verify conservatism of the slope hull and confirm that
+the software does not issue a classical existence or uniqueness claim on a
+box that intersects a switching surface. A derivative test passes only when
+each backend encloses every independent reference value and preserves the
+applicable smoothness and branch restrictions.
+
+The implemented backend tests cover smooth-gradient enclosure and endpoint
+parity, shared-subgraph adjoint accumulation, signed difference-constraint
+seeds, active-branch propagation, and end-to-end certification with each mode.
+For $f(x,y)=x+2y$ at $(0,0)$ with target $[-1,1]$, both modes are tested against
+$\rho_{\mathrm{safe}}=1/3$ (absolute radius tolerance $10^{-8}$) and must pass
+the final whole-box replay. This radius tolerance is a comparison criterion,
+not a relaxation of the certification standard.
+
+The broader forward-versus-reverse validation protocol records six quantities:
+derivative enclosure endpoints and widths; derivative-stage and total runtime;
+peak memory; signed radius derivatives or absolute slope bounds; Newton images,
+iteration counts, zero-containing slopes and subdivision behaviour; and
+$\rho_{\mathrm{safe}}$, limiting constraint, and final verification status.
+Runtime and peak memory are measured on the same platform with repeated runs,
+identical boxes and settings, and separately reported tracing costs. Varying
+input dimension, graph size, and scalar-constraint count tests the expected
+trade-off between forward tangent storage and repeated reverse sweeps.
+Neither speed nor endpoint parity alone establishes enclosure correctness.
+The existing focused tests do not provide measured runtime or memory results,
+or a comprehensive comparison of slope bounds and Newton traces; those
+comparisons require separately recorded runs. In all comparisons, the
+whole-box verification and certification standard remain unchanged.
+\end{document}

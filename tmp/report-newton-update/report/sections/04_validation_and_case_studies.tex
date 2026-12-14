@@ -1,0 +1,65 @@
+\documentclass[../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../references}}
+\begin{document}
+\section{Validation and Case Studies}
+\label{sec:validation}
+
+The framework first converts a numerical Python program into an executable
+computation graph, then analyses that graph with interval methods. A single
+end-to-end example cannot show whether each step is working for the right
+reason, so the evaluation proceeds through six layers:
+
+\begin{enumerate}
+    \item mathematical unit validation,
+    \item direct analytical--system accuracy comparison,
+    \item validation of Python-to-computation-graph conversion,
+    \item validation of interval-based trust-region certification,
+    \item system-level robustness and reproducibility validation, and
+    \item numerical simulation case studies.
+\end{enumerate}
+
+Together, these layers separate mathematical correctness, source-to-graph
+agreement, certification behaviour, and system-level robustness. Analytically
+solvable functions provide reference cases; larger feedback-loop and recurrent
+network programs exercise the complete workflow with branches, loops, reused
+state, nonlinear operations, and multiple constraints.
+
+For an uncertain nominal input vector
+\[
+m=(m_1,\ldots,m_n),
+\]
+an equal-radius input box is defined as
+\begin{equation}
+X(\rho)=\prod_{i=1}^{n}[m_i-\rho,m_i+\rho].
+\end{equation}
+Given an admissible output interval $Y_{\mathrm{adm}}$ and all tracked domain and branch constraints, the configured analytical safe radius is
+\begin{equation}
+\rho_{\mathrm{ana,safe}}
+=
+\sup\left\{
+\rho\in[\rho_{\mathrm{lower}},\rho_{\mathrm{upper}}]:
+F(X(\rho))\subseteq Y_{\mathrm{adm}}
+\ \text{and all tracked constraints hold}
+\right\}.
+\end{equation}
+The system result is denoted by $\rho_{\mathrm{sys}}$. Direct numerical accuracy is measured using
+\begin{equation}
+e_{\rho}^{\mathrm{abs}}
+=
+\left|
+\rho_{\mathrm{ana,safe}}-\rho_{\mathrm{sys}}
+\right|.
+\end{equation}
+
+% ============================================================
+\subfile{validation_and_case_studies/mathematical_unit_validation.tex}%
+\subfile{validation_and_case_studies/direct_analytical_system_accuracy_comparison.tex}%
+\subfile{validation_and_case_studies/validation_of_python_to_computation_graph_conversion.tex}%
+\subfile{validation_and_case_studies/validation_of_interval_based_trust_region_certification.tex}%
+\subfile{validation_and_case_studies/system_level_robustness_and_reproducibility_validation.tex}%
+\subfile{validation_and_case_studies/exact_validation_runs.tex}%
+\subfile{validation_and_case_studies/numerical_simulation_case_studies.tex}%
+\subfile{validation_and_case_studies/discussion.tex}%
+\subfile{validation_and_case_studies/validation_summary.tex}%
+\end{document}

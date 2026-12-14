@@ -1,0 +1,29 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Moore et~al.(2009)Moore, Kearfott, and Cloud]{moore2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock \emph{Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  2009.
+\newblock ISBN 978-0-89871-669-6.
+\newblock \doi{10.1137/1.9780898717716}.
+
+\bibitem[Neumaier(1990)]{neumaier1990}
+Arnold Neumaier.
+\newblock \emph{Interval Methods for Systems of Equations}.
+\newblock Cambridge University Press, Cambridge, 1990.
+\newblock ISBN 978-0-521-33196-8.
+
+\bibitem[Neumaier(1993)]{neumaier1993}
+Arnold Neumaier.
+\newblock The wrapping effect, ellipsoid arithmetic, stability and confidence
+  regions.
+\newblock In \emph{Validation Numerics: Theory and Applications}, volume~9 of
+  \emph{Computing Supplementum}, pages 175--190. Springer, Vienna, 1993.
+
+\end{thebibliography}

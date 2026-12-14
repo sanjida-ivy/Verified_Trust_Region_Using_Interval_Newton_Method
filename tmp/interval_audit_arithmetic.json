@@ -1,0 +1,6 @@
+{
+  "elementary_point_checks": 396,
+  "exact_inverse_entry_checks": 180,
+  "failures": [],
+  "scope": "Spot checks corroborate arithmetic; they do not prove inclusion for all inputs."
+}

@@ -1,0 +1,110 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Selected Square-Block Interval Newton: A Verified Parameter Patch}
+\label{sec:case_added_patch}
+
+The following listing was run through the application with Symbolic
+Differentiation, Forward Mode AD and Reverse Mode AD. It retains a real
+branch operation, whose switching equation is searched separately from
+the simultaneous program-output equations.
+\begin{lstlisting}[language=Python]
+def f(x, p):
+    if x > 0:
+        return x*x - p
+    return -p
+\end{lstlisting}
+\paragraph{1. Extract the boundary and output equation.}
+\[
+D=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix},\qquad
+x^\circ=\begin{pmatrix}1.5\\0.5\end{pmatrix},\qquad F(x,p)=x^2-p=0.
+\]
+The branch boundary $x=0$ is outside $D$. The output problem has $q=1<n=2$.
+It therefore uses a square dependent-variable block while retaining an
+interval parameter~\cite{kubica2011,kubica2015}.
+
+\paragraph{2. Obtain the same interval Jacobian by three routes.}
+Symbolically, $F_x=2x$, $F_p=-1$. Forward seeds $(1,0)$ and $(0,1)$ give
+$[2,4]$ and $[-1,-1]$. Reverse accumulation from $\bar F=1$ gives
+$\bar x=2X$ and $\bar p=-1$. Hence every backend returns
+\[
+J_F(D)=\begin{pmatrix}[2,4]&[-1,-1]\end{pmatrix}.
+\]
+
+\paragraph{3. Perform the componentwise row preparation.}
+With $c=(1.5,2.5)^T$, $F(c)=-0.25$, the $x$ residual is
+$R_x=[-2.75,2.25]$. Thus $N_x=[0.375,2.875]$ and $X_x^+=[1,2]$.
+For $p$, the mean-value residual and direct residual intersect to
+$R_p=[-1.5,1.5]$, giving
+\[
+N_p=2.5-[-1.5,1.5]/[-1,-1]=[1,4],\qquad X_p^+=[1,4].
+\]
+
+\paragraph{4. Select and verify the square block.}
+The zero-width, nonzero $p$ column is selected as the dependent block.
+Keep $x\in P=[1,2]$ as an interval parameter and let $Y=[1,4]$ denote $p$.
+\begin{align*}
+c_Y&=2.5,&J_Y&=[-1,-1],&V_Y&=[-1,-1],\\
+r_P&=[F](P,c_Y)=[1,4]-2.5=[-1.5,1.5],\\
+N_Y&=c_Y-V_Yr_P=2.5-[-1,-1][-1.5,1.5]=[1,4]\subseteq Y.
+\end{align*}
+The block is regular and inclusion holds uniformly for all $x\in[1,2]$.
+The solver returns \texttt{PARAMETRIC\_NEWTON\_INCLUSION}: each parameter
+value has exactly one dependent value $p=x^2$ in $Y$.
+\paragraph{Recorded local attempt 1.}
+The first stored operator box (after any preparatory row contractions),
+or the reported box when there is no recorded update, is
+\[X_{\mathrm{recorded}}=\begin{pmatrix}[1,2]\\{}[1,4]\end{pmatrix}.\]
+Midpoints and point residuals below are approximate; non-point
+residuals and interval endpoints are displayed outwards. The next update
+uses the full stored intervals, not these rounded displays.
+\begin{center}\small\begin{tabular}{@{}rll@{}}\toprule
+$k$ & Midpoint / dependent midpoint & Evaluated residual\\
+\midrule
+0 & $\begin{pmatrix}2.5\end{pmatrix}$ & $\begin{pmatrix}[-1.5,1.5]\end{pmatrix}$\\
+\bottomrule\end{tabular}\end{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rlp{0.38\linewidth}p{0.38\linewidth}@{}}\toprule
+$k$ & Operator & Image $N_k$ or $K_k$ & Intersection $X_{k+1}$\\
+\midrule\endhead
+0 & Newton & $\begin{pmatrix}[1,4]\end{pmatrix}$ & $\begin{pmatrix}[1,2]\\{}[1,4]\end{pmatrix}$\\
+\bottomrule\end{longtable}}
+Stopping reason: For every parameter value in this box, exactly one dependent-variable root exists.
+
+\paragraph{5. Record the final root-patch enclosure.}
+\[
+\boxed{R=\begin{pmatrix}[1,2]\\{}[1,4]\end{pmatrix},\qquad\texttt{VERIFIED\_PATCH}.}
+\]
+This rectangle encloses a curve of solutions. It is not a unique full
+input vector and its interior points need not be roots. The certified
+patch is stored immediately; free parameter widths need not reach $\tau$.
+\paragraph{Derivative-backend replay.}
+The initial Jacobian matrices and the final output-root matrices were
+identical across these three runs. This is a result for this example,
+not an assumption made by the solver.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Derivative selection & Output-root result & Recorded operator steps\\
+\midrule
+Symbolic differentiation & \texttt{VERIFIED\_PATCH} & 1\\
+Forward Mode AD & \texttt{VERIFIED\_PATCH} & 1\\
+Reverse Mode AD & \texttt{VERIFIED\_PATCH} & 1\\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Verified Trust Region: boundary exclusion and independent verification.}
+The recorded branch boundary is $x=0$. On $D$,
+\[
+[x](D)=[1,2],\qquad\text{recorded branch: }\mathrm{true}.
+\]
+Zero is excluded, so the boundary phase returns no boundary box:
+$\mathcal B=\varnothing$, $\mathcal U=\varnothing$. There is no
+margin-expanded boundary box to subtract, even with $\varepsilon=0.05$.
+Thus Form Candidate Input Intervals returns the entire domain, $C=D$.
+Independent verification proves defined outputs, C1 arithmetic and the
+nominal branch throughout this box, returning YES for all three checks.
+Consequently,
+\[
+\boxed{\mathcal V=C=D=\begin{pmatrix}[1,2]\\{}[0,5]\end{pmatrix},\quad\texttt{CERTIFIED}.}
+\]
+The nominal input is contained in this region. Program output zeros are
+included: an output zero is not a critical-operation or switching boundary.
+\end{document}

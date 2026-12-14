@@ -1,0 +1,98 @@
+\documentclass[../../report.tex]{subfiles}
+\AtBeginDocument{\setcounter{chapter}{1}}
+\AtEndDocument{\bibliographystyle{plainnat}\bibliography{../../references}}
+\begin{document}
+\subsection{Direct Analytical--System Accuracy Comparison}
+% ============================================================
+
+Direct analytical--system comparison is meaningful only when the hand
+calculation and the software use the same function, nominal inputs, targets,
+uncertain variables, and search interval. Table~\ref{tab:direct-comparison}
+therefore separates a localised mathematical boundary from the radius accepted
+by final whole-box verification. The distinction matters whenever a predicate
+is strict or the configured search stops before a boundary is reached.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative direct analytical--system comparisons for critical mathematical operations.}
+\label{tab:direct-comparison}
+\small
+\renewcommand{\arraystretch}{1.10}
+
+\begin{tabularx}{\textwidth}{@{}p{2.25cm}p{2.2cm}p{2.35cm}p{2.05cm}X@{}}
+\toprule
+\textbf{Critical operation} &
+\textbf{$\rho_{\mathrm{boundary}}$} &
+\textbf{$\rho_{\mathrm{safe}}$} &
+\textbf{Endpoint condition} &
+\textbf{Interpretation} \\
+\midrule
+
+Division
+& $>0.05$
+& \runval{$0.05$}
+& inclusive
+& search upper bound verified \\
+
+Reciprocal
+& $0.181818$
+& \runval{$0.181818$}
+& inclusive output
+& boundary-limited; verified \\
+
+Reciprocal product
+& $0.483389$
+& \runval{$0.483389$}
+& inclusive output
+& boundary-limited; verified \\
+
+Logarithm
+& $0.0951626$
+& \runval{$0.0951626$}
+& inclusive output
+& boundary-limited; verified \\
+
+
+ReLU
+& $0.4$
+& \runval{$0.36$}
+& strict active side
+& search upper bound verified \\
+
+Minimum
+& $0.5$
+& \runval{$0.40$}
+& strict active side
+& search upper bound verified \\
+
+Maximum
+& $0.5$
+& \runval{$0.40$}
+& strict active side
+& search upper bound verified \\
+
+Branch predicate
+& $0.5$
+& \runval{$0.499998$}
+& strict $x>T$
+& kept inside switching boundary \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Here, $\rho_{\mathrm{boundary}}$ denotes an Interval Newton-localised
+boundary enclosure or a candidate switching-boundary supremum, whereas
+$\rho_{\mathrm{safe}}$ denotes a radius whose complete closed box passed the
+fresh outward-rounded verification. For a strict predicate such as $x>T$,
+equality belongs to the opposite branch. The implementation therefore keeps
+$\rho_{\mathrm{safe}}$ inside the switching boundary. A search-bound result
+states only that the configured upper bound was certified; it is not a claim of
+global maximality. Nominal infeasibility and \textsc{Unknown} are reported as
+non-certification, never as verified radius-zero results.
+The full-precision run values are listed in
+Appendix~\ref{app:exact-run-records}; the values in this table are rounded
+only for display.
+
+% ============================================================
+\end{document}

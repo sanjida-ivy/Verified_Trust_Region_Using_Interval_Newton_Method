@@ -1,0 +1,24 @@
+\begin{thebibliography}{2}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2018)Chen, Kuo, Liu, Poon, Towey, Tse, and
+  Zhou]{Chen2018Metamorphic}
+Tsong~Yueh Chen, Fei-Ching Kuo, Huai Liu, Pak-Lok Poon, Dave Towey, T.~H. Tse,
+  and Zhi~Quan Zhou.
+\newblock Metamorphic testing: A review of challenges and opportunities.
+\newblock \emph{ACM Computing Surveys}, 51\penalty0 (1):\penalty0 4:1--4:27,
+  2018.
+\newblock \doi{10.1145/3143561}.
+
+\bibitem[Le et~al.(2014)Le, Afshari, and Su]{Le2014EMI}
+Vu~Le, Mehrdad Afshari, and Zhendong Su.
+\newblock Compiler validation via equivalence modulo inputs.
+\newblock In \emph{Proceedings of the 35th ACM SIGPLAN Conference on
+  Programming Language Design and Implementation}. ACM, 2014.
+\newblock \doi{10.1145/2594291.2594334}.
+
+\end{thebibliography}

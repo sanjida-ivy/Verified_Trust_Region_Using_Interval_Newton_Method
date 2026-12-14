@@ -1,0 +1,815 @@
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = -p + x**2
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2] ]
+[ [0, 5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2] ]
+[ [0, 5] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 5/2 ]
+3. Function result matrix g(m):
+[ [-1/4, -1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([-11/4, 9/4]) / ([2, 4])
+N_x(X) = [3/8, 23/8]
+Substituted N_p(X) = 5/2 - ([-3/2, 3/2]) / ([-1, -1])
+N_p(X) = [1, 4]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [3/8, 23/8] ]
+[ [1, 4]      ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 2] ]
+[ [1, 4] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [1, 2] ]
+[ [1, 4] ]
+2. Midpoint vector m = mid(X):
+[ 3/2 ]
+[ 5/2 ]
+3. Function result matrix g(m):
+[ [-1/4, -1/4] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [2, 4]  [-1, -1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 3/2 - ([-7/4, 5/4]) / ([2, 4])
+N_x(X) = [7/8, 19/8]
+Substituted N_p(X) = 5/2 - ([-3/2, 3/2]) / ([-1, -1])
+N_p(X) = [1, 4]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [7/8, 19/8] ]
+[ [1, 4]      ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [1, 2] ]
+[ [1, 4] ]
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2]   ]
+[ [0, 5/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2]   ]
+[ [0, 5/8] ]
+2. Midpoint vector m = mid(X):
+[ 3/2  ]
+[ 5/16 ]
+3. Function result matrix g(m):
+[ [16/31, 16/31] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-256/9, -1/8]  [1/16, 64/9] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 2]    ]
+[ [35/8, 5] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 2]    ]
+[ [35/8, 5] ]
+2. Midpoint vector m = mid(X):
+[ 3/2   ]
+[ 75/16 ]
+3. Function result matrix g(m):
+[ [-16/39, -16/39] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-256/9, -1/8]  [1/16, 64/9] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 2]   ]
+[ [5/8, 5/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 2]   ]
+[ [5/8, 5/4] ]
+2. Midpoint vector m = mid(X):
+[ 7/4   ]
+[ 15/16 ]
+3. Function result matrix g(m):
+[ [8/17, 8/17] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-4, -64/243]  [64/729, 1] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 2]    ]
+[ [5/4, 15/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 2]    ]
+[ [5/4, 15/8] ]
+2. Midpoint vector m = mid(X):
+[ 7/4   ]
+[ 25/16 ]
+3. Function result matrix g(m):
+[ [2/3, 2/3] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-256/9, -48/121]  [16/121, 64/9] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 3/2]    ]
+[ [5/2, 25/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 3/2]    ]
+[ [5/2, 25/8] ]
+2. Midpoint vector m = mid(X):
+[ 5/4   ]
+[ 45/16 ]
+3. Function result matrix g(m):
+[ [-4/5, -4/5] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-48, -128/289]  [64/289, 16] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 3/2]     ]
+[ [25/8, 15/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 3/2]     ]
+[ [25/8, 15/4] ]
+2. Midpoint vector m = mid(X):
+[ 5/4   ]
+[ 55/16 ]
+3. Function result matrix g(m):
+[ [-8/15, -8/15] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-192/49, -32/121]  [16/121, 64/49] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 3/2]     ]
+[ [15/4, 35/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 3/2]     ]
+[ [15/4, 35/8] ]
+2. Midpoint vector m = mid(X):
+[ 5/4   ]
+[ 65/16 ]
+3. Function result matrix g(m):
+[ [-2/5, -2/5] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-4/3, -128/729]  [64/729, 4/9] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 3/2]     ]
+[ [5/8, 15/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 3/2]     ]
+[ [5/8, 15/16] ]
+2. Midpoint vector m = mid(X):
+[ 5/4   ]
+[ 25/32 ]
+3. Function result matrix g(m):
+[ [32/25, 32/25] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-768, -128/169]  [64/169, 256] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 2]      ]
+[ [15/8, 35/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 2]      ]
+[ [15/8, 35/16] ]
+2. Midpoint vector m = mid(X):
+[ 7/4   ]
+[ 65/32 ]
+3. Function result matrix g(m):
+[ [32/33, 32/33] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1024, -192/289]  [64/289, 256] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 2]      ]
+[ [65/16, 35/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 2]      ]
+[ [65/16, 35/8] ]
+2. Midpoint vector m = mid(X):
+[ 7/4    ]
+[ 135/32 ]
+3. Function result matrix g(m):
+[ [-32/37, -32/37] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1024, -192/289]  [64/289, 256] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [5/4, 3/2]   ]
+[ [15/16, 5/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/4, 3/2]   ]
+[ [15/16, 5/4] ]
+2. Midpoint vector m = mid(X):
+[ 11/8  ]
+[ 35/32 ]
+3. Function result matrix g(m):
+[ [64/51, 64/51] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-768/25, -640/441]  [256/441, 256/25] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 5/4]      ]
+[ [15/8, 35/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 5/4]      ]
+[ [15/8, 35/16] ]
+2. Midpoint vector m = mid(X):
+[ 9/8   ]
+[ 65/32 ]
+3. Function result matrix g(m):
+[ [-64/49, -64/49] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-128/5, -512/361]  [256/361, 256/25] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 5/4]     ]
+[ [35/16, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 5/4]     ]
+[ [35/16, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 9/8   ]
+[ 75/32 ]
+3. Function result matrix g(m):
+[ [-64/69, -64/69] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-32/5, -8/9]  [4/9, 64/25] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [7/4, 2]     ]
+[ [35/16, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [7/4, 2]     ]
+[ [35/16, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 15/8  ]
+[ 75/32 ]
+3. Function result matrix g(m):
+[ [64/75, 64/75] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1024/81, -896/841]  [256/841, 256/81] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [7/4, 2]     ]
+[ [5/2, 45/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [7/4, 2]     ]
+[ [5/2, 45/16] ]
+2. Midpoint vector m = mid(X):
+[ 15/8  ]
+[ 85/32 ]
+3. Function result matrix g(m):
+[ [64/55, 64/55] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-64, -14/9]  [4/9, 16] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 7/4]    ]
+[ [25/8, 55/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 7/4]    ]
+[ [25/8, 55/16] ]
+2. Midpoint vector m = mid(X):
+[ 13/8   ]
+[ 105/32 ]
+3. Function result matrix g(m):
+[ [-64/41, -64/41] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-896, -768/361]  [256/361, 256] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 7/4]    ]
+[ [55/16, 15/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 7/4]    ]
+[ [55/16, 15/4] ]
+2. Midpoint vector m = mid(X):
+[ 13/8   ]
+[ 115/32 ]
+3. Function result matrix g(m):
+[ [-64/61, -64/61] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-224/9, -4/3]  [4/9, 64/9] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 7/4]    ]
+[ [15/4, 65/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 7/4]    ]
+[ [15/4, 65/16] ]
+2. Midpoint vector m = mid(X):
+[ 13/8   ]
+[ 125/32 ]
+3. Function result matrix g(m):
+[ [-64/81, -64/81] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-896/121, -768/841]  [256/841, 256/121] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [5/4, 3/2]   ]
+[ [5/4, 45/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/4, 3/2]   ]
+[ [5/4, 45/32] ]
+2. Midpoint vector m = mid(X):
+[ 11/8  ]
+[ 85/64 ]
+3. Function result matrix g(m):
+[ [16/9, 16/9] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-3072/25, -5/2]  [1, 1024/25] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 5/4]      ]
+[ [55/32, 15/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 5/4]      ]
+[ [55/32, 15/8] ]
+2. Midpoint vector m = mid(X):
+[ 9/8    ]
+[ 115/64 ]
+3. Function result matrix g(m):
+[ [-32/17, -32/17] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-512/5, -128/49]  [64/49, 1024/25] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [5/4, 3/2]   ]
+[ [75/32, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/4, 3/2]   ]
+[ [75/32, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 11/8   ]
+[ 155/64 ]
+3. Function result matrix g(m):
+[ [-32/17, -32/17] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1024/3, -128/45]  [256/225, 1024/9] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [7/4, 2]       ]
+[ [45/16, 95/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [7/4, 2]       ]
+[ [45/16, 95/32] ]
+2. Midpoint vector m = mid(X):
+[ 15/8   ]
+[ 185/64 ]
+3. Function result matrix g(m):
+[ [8/5, 8/5] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-4096/9, -896/361]  [256/361, 1024/9] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [9/8, 5/4]     ]
+[ [15/16, 35/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/8, 5/4]     ]
+[ [15/16, 35/32] ]
+2. Midpoint vector m = mid(X):
+[ 19/16 ]
+[ 65/64 ]
+3. Function result matrix g(m):
+[ [256/101, 256/101] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-10240/121, -144/25]  [64/25, 4096/121] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [9/8, 5/4]   ]
+[ [35/32, 5/4] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [9/8, 5/4]   ]
+[ [35/32, 5/4] ]
+2. Midpoint vector m = mid(X):
+[ 19/16 ]
+[ 75/64 ]
+3. Function result matrix g(m):
+[ [256/61, 256/61] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-10240, -256/25]  [1024/225, 4096] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 9/8]       ]
+[ [45/32, 25/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 9/8]       ]
+[ [45/32, 25/16] ]
+2. Midpoint vector m = mid(X):
+[ 17/16 ]
+[ 95/64 ]
+3. Function result matrix g(m):
+[ [-256/91, -256/91] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-1024/9, -512/81]  [256/81, 4096/81] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [11/8, 3/2]    ]
+[ [45/32, 25/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 3/2]    ]
+[ [45/32, 25/16] ]
+2. Midpoint vector m = mid(X):
+[ 23/16 ]
+[ 95/64 ]
+3. Function result matrix g(m):
+[ [256/149, 256/149] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-4096/147, -2816/729]  [1024/729, 4096/441] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [1, 9/8]       ]
+[ [25/16, 55/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [1, 9/8]       ]
+[ [25/16, 55/32] ]
+2. Midpoint vector m = mid(X):
+[ 17/16  ]
+[ 105/64 ]
+3. Function result matrix g(m):
+[ [-256/131, -256/131] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-9216/361, -2048/529]  [1024/529, 4096/361] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [11/8, 3/2]    ]
+[ [25/16, 55/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 3/2]    ]
+[ [25/16, 55/32] ]
+2. Midpoint vector m = mid(X):
+[ 23/16  ]
+[ 105/64 ]
+3. Function result matrix g(m):
+[ [256/109, 256/109] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-12288/121, -64/11]  [256/121, 4096/121] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [11/8, 3/2]   ]
+[ [55/32, 15/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [11/8, 3/2]   ]
+[ [55/32, 15/8] ]
+2. Midpoint vector m = mid(X):
+[ 23/16  ]
+[ 115/64 ]
+3. Function result matrix g(m):
+[ [256/69, 256/69] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-12288, -2816/289]  [1024/289, 4096] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [5/4, 11/8]    ]
+[ [65/32, 35/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/4, 11/8]    ]
+[ [65/32, 35/16] ]
+2. Midpoint vector m = mid(X):
+[ 21/16  ]
+[ 135/64 ]
+3. Function result matrix g(m):
+[ [-256/99, -256/99] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-11264/81, -32/5]  [64/25, 4096/81] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [5/4, 11/8]    ]
+[ [35/16, 75/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [5/4, 11/8]    ]
+[ [35/16, 75/32] ]
+2. Midpoint vector m = mid(X):
+[ 21/16  ]
+[ 145/64 ]
+3. Function result matrix g(m):
+[ [-256/139, -256/139] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-11264/361, -512/125]  [1024/625, 4096/361] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [13/8, 7/4]    ]
+[ [35/16, 75/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [13/8, 7/4]    ]
+[ [35/16, 75/32] ]
+2. Midpoint vector m = mid(X):
+[ 27/16  ]
+[ 145/64 ]
+3. Function result matrix g(m):
+[ [256/149, 256/149] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-14336/361, -208/49]  [64/49, 4096/361] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [13/8, 7/4]  ]
+[ [75/32, 5/2] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [13/8, 7/4]  ]
+[ [75/32, 5/2] ]
+2. Midpoint vector m = mid(X):
+[ 27/16  ]
+[ 155/64 ]
+3. Function result matrix g(m):
+[ [256/109, 256/109] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-14336/81, -3328/529]  [1024/529, 4096/81] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 13/8]    ]
+[ [85/32, 45/16] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 13/8]    ]
+[ [85/32, 45/16] ]
+2. Midpoint vector m = mid(X):
+[ 25/16  ]
+[ 175/64 ]
+3. Function result matrix g(m):
+[ [-256/75, -256/75] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-13312, -256/27]  [256/81, 4096] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 13/8]    ]
+[ [45/16, 95/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 13/8]    ]
+[ [45/16, 95/32] ]
+2. Midpoint vector m = mid(X):
+[ 25/16  ]
+[ 185/64 ]
+3. Function result matrix g(m):
+[ [-256/115, -256/115] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-13312/121, -3072/529]  [1024/529, 4096/121] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [3/2, 13/8]   ]
+[ [95/32, 25/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [3/2, 13/8]   ]
+[ [95/32, 25/8] ]
+2. Midpoint vector m = mid(X):
+[ 25/16  ]
+[ 195/64 ]
+3. Function result matrix g(m):
+[ [-256/155, -256/155] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-13312/441, -192/49]  [64/49, 4096/441] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [15/8, 2]     ]
+[ [95/32, 25/8] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [15/8, 2]     ]
+[ [95/32, 25/8] ]
+2. Midpoint vector m = mid(X):
+[ 31/16  ]
+[ 195/64 ]
+3. Function result matrix g(m):
+[ [256/181, 256/181] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-16384/625, -1280/363]  [1024/1089, 4096/625] ]
+Stopped: g(X) excludes zero; no boundary in this box.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = 1/(-p + x**2)
+Variable order: x, p
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [15/8, 2]      ]
+[ [25/8, 105/32] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [15/8, 2]      ]
+[ [25/8, 105/32] ]
+2. Midpoint vector m = mid(X):
+[ 31/16  ]
+[ 205/64 ]
+3. Function result matrix g(m):
+[ [256/141, 256/141] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [-16384/225, -240/49]  [64/49, 4096/225] ]
+Stopped: g(X) excludes zero; no boundary in this box.

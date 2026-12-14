@@ -14,6 +14,10 @@ SCOPE = ("One input varies; other inputs stay nominal. Joint combinations are no
          "it does not certify smoothness or Python floating-point behavior.")
 FAILURES = (ValueError, ArithmeticError, TypeError, KeyError, StopIteration, RecursionError)
 LOOP_VERIFICATION_VERSION = 4
+JOINT_VERIFICATION_VERSION = 2
+JOINT_SCOPE = ('All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked '
+               'separately. A verified region requires all three. Certificates concern real arithmetic, '
+               'not Python floating-point behavior.')
 
 
 def _path(graph):
@@ -89,10 +93,55 @@ def _internal_selections(graph, values=None):
 
 
 def _bounds(box):
+    if isinstance(box, dict):
+        return {name: _bounds(value) for name, value in box.items()}
     return [str(box.lo), str(box.hi)]
 
 
-def _prove_path(local, name, box, nominal, *, include_values=False):
+def _restore_bounds(bounds):
+    if isinstance(bounds, dict):
+        return {name: _restore_bounds(value) for name, value in bounds.items()}
+    return Interval(*(Fraction(value) for value in bounds))
+
+
+def _midpoint(piece):
+    return tuple(value.mid for value in piece.values()) if isinstance(piece, dict) else piece.mid
+
+
+def _diagnostic_points(piece):
+    if not isinstance(piece, dict):
+        yield from dict.fromkeys((piece.mid, piece.lo, piece.hi))
+        return
+    from itertools import product
+    midpoint = _midpoint(piece)
+    yield midpoint
+    # Corners are vector endpoints. Iterate lazily so the same sample/time
+    # limits used by the scalar verifier also bound high-dimensional boxes.
+    for point in product(*(tuple(dict.fromkeys((value.lo, value.hi))) for value in piece.values())):
+        if point != midpoint:
+            yield point
+
+
+def _point_inputs(point, nominal, name, box):
+    return dict(zip(box, point)) if isinstance(box, dict) else dict(nominal, **{name: point})
+
+
+def _width(piece):
+    return max(value.width for value in piece.values()) if isinstance(piece, dict) else piece.width
+
+
+def _bisect(piece):
+    if not isinstance(piece, dict):
+        return Interval(piece.mid, piece.hi), Interval(piece.lo, piece.mid)
+    name = max(piece, key=lambda key: piece[key].width)
+    interval = piece[name]
+    left, right = dict(piece), dict(piece)
+    left[name] = Interval(interval.lo, interval.mid)
+    right[name] = Interval(interval.mid, interval.hi)
+    return right, left
+
+
+def _prove_path(local, name, box, nominal, *, include_values=False, require_c1=False):
     """Replay a traced path with enclosing values, proving every branch decision."""
     # Nodes are occurrence-specific: replaying every guard proves the finite
     # unrolled execution, including a false while guard or a guarded break.
@@ -108,21 +157,41 @@ def _prove_path(local, name, box, nominal, *, include_values=False):
             branches.setdefault(event['condition_id'], []).append(event['taken'])
         elif event['event'] == 'range_bounds':
             ranges.append(event)
-    values = {}
+    from ExecutionTracing.smoothness import require_smooth_operation, require_smooth_comparison
+    values, dependent = {}, {}
+    nodes_by_id = {node['id']: node for node in local['nodes']}
+
+    def strict_truth(key):
+        node = nodes_by_id[key]
+        if node['kind'] in ('constant', 'comparison'):
+            return
+        if node.get('operation', node['label']) in ('not', 'and', 'or'):
+            refs = node.get('operands')
+            if refs is None:
+                refs = [ref for _, ref in sorted(incoming.get(key, []))]
+            for ref in refs:
+                strict_truth(ref)
+        elif dependent[key] and values[key].contains_zero():
+            raise ValueError('A scalar truth switching boundary is not excluded for C1 verification.')
+
     for node in local['nodes']:
         checkpoint('verify.interval_operation')
         if node.get('piecewise_owner'):
             continue
         kind, key = node['kind'], node['id']
         if kind == 'input':
-            values[key] = box if node['label'] == name else Interval.point(nominal[node['label']])
+            dependent[key] = True
+            values[key] = (box[node['label']] if isinstance(box, dict) else
+                           box if node['label'] == name else Interval.point(nominal[node['label']]))
         elif kind == 'constant':
+            dependent[key] = False
             values[key] = Interval(*(Fraction(value) for value in node['nominal_bounds']))
         else:
             refs = node.get('operands')
             if refs is None:
                 refs = [ref for _, ref in sorted(incoming.get(key, []))]
             args = [values[ref] for ref in refs]
+            dependent[key] = any(dependent[ref] for ref in refs)
             op = node.get('operation', node['label'])
             if kind in ('assignment', 'output') and len(args) == 1:
                 values[key] = args[0]
@@ -132,9 +201,17 @@ def _prove_path(local, name, box, nominal, *, include_values=False):
                 # The interpreter already enumerated range with these same
                 # fixed arguments; this occurrence therefore has a fixed index.
                 values[key] = Interval(*(Fraction(value) for value in node['nominal_bounds']))
+                dependent[key] = False
             elif kind == 'comparison':
+                if require_c1:
+                    require_smooth_comparison(args, refs, dependent[key])
+                if refs[0] == refs[1]:
+                    args = [Interval.point(0), Interval.point(0)]
                 values[key] = compare(op, *args)
             elif kind == 'operation':
+                if require_c1:
+                    require_smooth_operation(op, args, refs, depends_on_inputs=dependent[key],
+                                             dependent_arguments=[dependent[ref] for ref in refs])
                 if op in ('and', 'or'):
                     raise ValueError('Short-circuit boolean certification is unsupported.')
                 if op in ('min', 'max'):
@@ -142,10 +219,14 @@ def _prove_path(local, name, box, nominal, *, include_values=False):
                     values[key] = Interval(select(v.lo for v in args), select(v.hi for v in args))
                 else:
                     values[key] = evaluate_operation(op, args)
+                if require_c1 and op in ('floor', 'ceil', 'trunc', '//'):
+                    dependent[key] = False
             else:
                 raise ValueError(f'Unsupported node: {kind}')
         # Prove decisions immediately, before using downstream traced nodes.
         for taken in branches.get(key, ()):
+            if require_c1:
+                strict_truth(key)
             if truth(values[key]) != taken:
                 raise ValueError('Execution path is not stable throughout this piece.')
     if not local['outputs'] or any(key not in values for key in local['outputs']):
@@ -157,6 +238,8 @@ def _prove_path(local, name, box, nominal, *, include_values=False):
             value = values[ref]
             if value.lo != value.hi or value.lo.denominator != 1:
                 raise ValueError('Range bounds must be fixed integers throughout this piece.')
+            if require_c1 and dependent[ref]:
+                raise ValueError('C1 range bounds must be proved locally constant, not just integer at one input.')
     outputs = {key: _bounds(values[key]) for key in local['outputs']}
     return (outputs, values) if include_values else outputs
 
@@ -172,21 +255,30 @@ def _proved_error(error):
     return None
 
 
-def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions):
+def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions, joint=False,
+                max_smoothness_subdivisions=256):
     result = dict(interval=item.get('interval'), contains_nominal=False, status='UNKNOWN',
                   nominal_path='UNKNOWN', reason='', counterexample=None,
                   nominal_path_reason='', nominal_path_counterexample=None,
                   samples_checked=0, certified_pieces=[], unresolved_pieces=[],
-                  path_certified_pieces=[], path_unresolved_pieces=[])
+                  path_certified_pieces=[], path_unresolved_pieces=[],
+                  smoothness='UNKNOWN', smoothness_reason='', smoothness_certified_pieces=[],
+                  smoothness_unresolved_pieces=[], verified_region='UNKNOWN')
+    phase = 'safety'
     different_path = False
     path_proved = False
     pending, piece = [], None
     try:
-        box = Interval(Fraction(item['lower']), Fraction(item['upper']))
-        result['interval'] = result['interval'] or f'[{box.lo}, {box.hi}]'
+        box = _restore_bounds(item['box']) if joint else Interval(Fraction(item['lower']), Fraction(item['upper']))
+        if joint:
+            if not isinstance(box, dict) or set(box) != set(graph['nominal_inputs']) or not box:
+                raise ValueError('Provide an interval for every input in the joint candidate box.')
+            result['box'] = _bounds(box)
+        result['interval'] = result['interval'] or (str(_bounds(box)) if joint else f'[{box.lo}, {box.hi}]')
         result['exact_bounds'] = _bounds(box)
         nominal = graph['nominal_inputs']
-        result['contains_nominal'] = box.lo <= Fraction(nominal[name]) <= box.hi
+        result['contains_nominal'] = (all(value.lo <= Fraction(nominal[key]) <= value.hi for key, value in box.items())
+                                      if joint else box.lo <= Fraction(nominal[name]) <= box.hi)
         pending, remaining, sampled = [box], max_subdivisions, {}
         with runtime_budget(RuntimeLimits(seconds=seconds), nominal):
             nominal_path = _path(graph)
@@ -198,7 +290,7 @@ def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions):
                     different_path = True
                     if result['nominal_path_counterexample'] is None:
                         result['nominal_path_counterexample'] = {
-                            key: str(value) for key, value in dict(nominal, **{name: point}).items()}
+                            key: str(value) for key, value in _point_inputs(point, nominal, name, box).items()}
                         if actual[0] != nominal_path[0]:
                             detail = 'An explicit branch or loop execution differs from nominal execution.'
                         else:
@@ -214,11 +306,11 @@ def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions):
                 try:
                     # Endpoint and midpoint executions are diagnostic witnesses only.
                     local = None
-                    for point in dict.fromkeys((piece.mid, piece.lo, piece.hi)):
+                    for point in _diagnostic_points(piece):
                         if point not in sampled:
                             if len(sampled) >= max_samples:
                                 raise BudgetExceeded({'reason': 'Diagnostic sample limit reached.'})
-                            inputs = dict(nominal, **{name: point})
+                            inputs = _point_inputs(point, nominal, name, box)
                             try:
                                 sampled[point] = execute_with_nominal_inputs(graph['source'], inputs, graph['entry_point'])
                             except BudgetExceeded:
@@ -234,7 +326,7 @@ def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions):
                                 result['samples_checked'] += 1
                         trace = sampled[point]
                         note_path(trace, point)
-                        if point == piece.mid:
+                        if point == _midpoint(piece):
                             local = trace
                     outputs = _prove_path(local, name, piece, nominal)
                     result['certified_pieces'].append(dict(exact_bounds=_bounds(piece), output_bounds=outputs,
@@ -243,9 +335,9 @@ def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions):
                 except BudgetExceeded:
                     raise
                 except FAILURES as error:
-                    if remaining and piece.width:
+                    if remaining and _width(piece):
                         remaining -= 1
-                        pending.extend((Interval(piece.mid, piece.hi), Interval(piece.lo, piece.mid)))
+                        pending.extend(_bisect(piece))
                     else:
                         result['unresolved_pieces'].append(dict(exact_bounds=_bounds(piece), reason=str(error)))
                     piece = None
@@ -257,22 +349,23 @@ def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions):
             # Safety is already retained. A failed internal-path proof must not
             # downgrade defined outputs to UNKNOWN or UNSAFE.
             if result['status'] == 'CERTIFIED' and not different_path:
-                pending = [Interval(*(Fraction(v) for v in item['exact_bounds']))
+                phase = 'path'
+                pending = [_restore_bounds(item['exact_bounds'])
                            for item in result['certified_pieces']]
                 while pending and not different_path:
                     piece = pending.pop()
                     try:
-                        for point in dict.fromkeys((piece.mid, piece.lo, piece.hi)):
+                        for point in _diagnostic_points(piece):
                             if point not in sampled:
                                 if len(sampled) >= max_samples:
                                     raise BudgetExceeded({'reason': 'Diagnostic sample limit reached.'})
                                 result['samples_checked'] += 1
                                 sampled[point] = execute_with_nominal_inputs(
-                                    graph['source'], dict(nominal, **{name: point}), graph['entry_point'])
+                                    graph['source'], _point_inputs(point, nominal, name, box), graph['entry_point'])
                             note_path(sampled[point], point)
                         if different_path:
                             break
-                        local = sampled[piece.mid]
+                        local = sampled[_midpoint(piece)]
                         _, values = _prove_path(local, name, piece, nominal, include_values=True)
                         if _internal_selections(local, values) != nominal_path[1]:
                             raise ValueError('Internal nominal selections could not be established.')
@@ -280,21 +373,57 @@ def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions):
                     except BudgetExceeded:
                         raise
                     except FAILURES as error:
-                        if remaining and piece.width:
+                        if remaining and _width(piece):
                             remaining -= 1
-                            pending.extend((Interval(piece.mid, piece.hi), Interval(piece.lo, piece.mid)))
+                            pending.extend(_bisect(piece))
                         else:
                             result['path_unresolved_pieces'].append(
                                 {'exact_bounds': _bounds(piece), 'reason': str(error)})
                     piece = None
                 path_proved = not different_path and not result['path_unresolved_pieces']
+            if result['status'] == 'CERTIFIED':
+                phase = 'smoothness'
+                smoothness_remaining = min(remaining, max_smoothness_subdivisions)
+                pending = [_restore_bounds(entry['exact_bounds']) for entry in result['certified_pieces']]
+                while pending:
+                    piece = pending.pop()
+                    try:
+                        checkpoint('verify.c1_piece')
+                        point = _midpoint(piece)
+                        if point not in sampled:
+                            if len(sampled) >= max_samples:
+                                raise BudgetExceeded({'reason': 'Diagnostic sample limit reached.'})
+                            result['samples_checked'] += 1
+                            sampled[point] = execute_with_nominal_inputs(
+                                graph['source'], _point_inputs(point, nominal, name, box), graph['entry_point'])
+                        local = sampled[point]
+                        _prove_path(local, name, piece, nominal, require_c1=True)
+                        result['smoothness_certified_pieces'].append({'exact_bounds': _bounds(piece)})
+                    except BudgetExceeded:
+                        raise
+                    except FAILURES as error:
+                        if smoothness_remaining and _width(piece):
+                            smoothness_remaining -= 1
+                            remaining -= 1
+                            pending.extend(_bisect(piece))
+                        else:
+                            result['smoothness_unresolved_pieces'].append(
+                                {'exact_bounds': _bounds(piece), 'reason': str(error)})
+                    piece = None
+                if not result['smoothness_unresolved_pieces']:
+                    result['smoothness'] = 'YES'
+                    result['smoothness_reason'] = 'Every piece has defined C1 operations and strictly excluded switching boundaries.'
+                else:
+                    result['smoothness_reason'] = ' '.join(sorted({entry['reason'] for entry in result['smoothness_unresolved_pieces']}))
     except BudgetExceeded:
         limit_reason = (f'Verification reached its {seconds:g}-second or execution resource limit. '
                             'Termination and defined outputs have not been proved over the whole interval. '
                             'This is not a proof of safety or of nontermination.')
         if result['status'] == 'CERTIFIED':
-            limit_reason = 'Safety is verified; complete nominal-path agreement exceeded the time or execution resource limit.'
-            target = result['path_unresolved_pieces']
+            limit_reason = f'Safety is verified; {phase} verification exceeded the time or execution resource limit.'
+            target = result['smoothness_unresolved_pieces'] if phase == 'smoothness' else result['path_unresolved_pieces']
+            if phase == 'smoothness':
+                result['smoothness_reason'] = limit_reason
         else:
             result['reason'] = limit_reason
             target = result['unresolved_pieces']
@@ -314,9 +443,41 @@ def _verify_one(graph, name, item, *, seconds, max_samples, max_subdivisions):
             details = sorted({item['reason'] for item in result['path_unresolved_pieces']})
             result['nominal_path_reason'] = result['nominal_path_reason'] or (
                 'Complete nominal-path agreement was not proved. ' + ' '.join(details)).strip()
+        result['defined_outputs'] = 'YES' if result['status'] == 'CERTIFIED' else ('NO' if result['status'] == 'UNSAFE' else 'UNKNOWN')
+        if result['status'] == 'CERTIFIED' and result['nominal_path'] == 'YES' and result['smoothness'] == 'YES':
+            result['verified_region'] = 'CERTIFIED'
+        elif result['status'] == 'UNSAFE':
+            result['verified_region'] = 'UNSAFE'
         for certified in result['certified_pieces']:
             certified['same_nominal_path'] = True if result['nominal_path'] == 'YES' else None
     return result
+
+
+def verify_candidate_boxes(graph, candidates, *, seconds=ANALYSIS_SECONDS,
+                            max_samples=MAX_SAMPLES, max_subdivisions=MAX_SUBDIVISIONS,
+                            max_smoothness_subdivisions=256):
+    """Use the original candidate procedure with vector points and joint boxes.
+
+    Diagnostic endpoints/midpoints find traces or exact counterexamples;
+    interval replay and bounded subdivision prove full-box safety. Internal
+    and explicit nominal-path agreement remain separate from safety.
+    """
+    RuntimeLimits(seconds=seconds)
+    if type(max_samples) is not int or max_samples < 1:
+        raise ValueError('max_samples must be positive.')
+    if type(max_subdivisions) is not int or max_subdivisions < 0:
+        raise ValueError('max_subdivisions must be nonnegative.')
+    if type(max_smoothness_subdivisions) is not int or max_smoothness_subdivisions < 0:
+        raise ValueError('max_smoothness_subdivisions must be nonnegative.')
+    results = [_verify_one(graph, None, item, seconds=seconds, max_samples=max_samples,
+                           max_subdivisions=max_subdivisions, joint=True,
+                           max_smoothness_subdivisions=max_smoothness_subdivisions) for item in candidates]
+    counts = Counter(item['status'] for item in results)
+    return dict(mode='vector_box_verification', variables=list(graph['nominal_inputs']), boxes=results,
+                scope=JOINT_SCOPE, verification_version=JOINT_VERIFICATION_VERSION,
+                totals={status: counts[status] for status in ('CERTIFIED', 'UNSAFE', 'UNKNOWN')},
+                verified_region_totals={status: sum(item['verified_region'] == status for item in results)
+                                        for status in ('CERTIFIED', 'UNSAFE', 'UNKNOWN')})
 
 
 def verify_candidate_intervals(graph, intervals, *, seconds=ANALYSIS_SECONDS,
