@@ -1,0 +1,447 @@
+{
+  "representation": "static_program",
+  "source": "import math\n\ndef logarithm(x):\n    result = math.log(x)\n    return result\n",
+  "entry_point": "logarithm",
+  "input_names": [
+    "x"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "operation",
+      "label": "log",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        13,
+        4,
+        24,
+        "operation",
+        "log"
+      ],
+      "expression": "math.log(x)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "assignment",
+      "label": "result",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        4,
+        4,
+        24,
+        "assignment",
+        "result"
+      ],
+      "expression": "result = math.log(x)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        4,
+        5,
+        17,
+        "output",
+        "return"
+      ],
+      "expression": "return result",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s1",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    }
+  ],
+  "outputs": [
+    "s3"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s3"
+      ],
+      "shape": [
+        1,
+        1
+      ],
+      "is_square": true,
+      "components": [
+        {
+          "index": 0,
+          "output": "s3",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {
+    "s1": {
+      "operation": "log",
+      "mode": "guarded",
+      "arguments": [
+        "s0"
+      ],
+      "placeholders": [
+        "_arg0"
+      ],
+      "aliases": [],
+      "result": "result",
+      "nodes": [
+        {
+          "id": "domain",
+          "label": "(_arg0) <= 0",
+          "kind": "comparison",
+          "operation": "comparison",
+          "operands": [
+            "argument_0"
+          ],
+          "cases": [
+            "negative",
+            "positive"
+          ]
+        },
+        {
+          "id": "positive",
+          "label": "ln(_arg0)",
+          "kind": "operation",
+          "operation": "log",
+          "operands": [
+            "argument_0"
+          ],
+          "cases": [
+            "positive"
+          ]
+        },
+        {
+          "id": "error",
+          "label": "Undefined over the reals: x <= 0",
+          "kind": "assertion",
+          "operation": "annotation",
+          "operands": [],
+          "cases": [
+            "negative"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "domain",
+          "target": "positive",
+          "label": "False",
+          "case": "positive",
+          "kind": "control"
+        },
+        {
+          "source": "domain",
+          "target": "error",
+          "label": "True",
+          "case": "negative",
+          "kind": "control"
+        },
+        {
+          "source": "positive",
+          "target": "result",
+          "label": "",
+          "case": "positive",
+          "kind": "data"
+        },
+        {
+          "source": "argument_0",
+          "target": "domain",
+          "label": "",
+          "case": "negative",
+          "kind": "data"
+        },
+        {
+          "source": "argument_0",
+          "target": "domain",
+          "label": "",
+          "case": "positive",
+          "kind": "data"
+        },
+        {
+          "source": "argument_0",
+          "target": "positive",
+          "label": "",
+          "case": "positive",
+          "kind": "data"
+        }
+      ]
+    }
+  }
+}
+Graph construction completed. Graph has 4 nodes and 3 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'import math\n'
+           '\n'
+           'def logarithm(x):\n'
+           '    result = math.log(x)\n'
+           '    return result\n',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'operation',
+            'label': 'log',
+            'value': 0.6931471805599453,
+            'nominal_bounds': ['1386294361119890618834464242916353136151000268720510508241360018986787/2000000000000000000000000000000000000000000000000000000000000000000000',
+                               '6931471805599453094172321214581765680755001343602552541206800094933937/10000000000000000000000000000000000000000000000000000000000000000000000'],
+            'line': 4,
+            'expression': 'math.log(x)',
+            'source_key': [4, 13, 4, 24, 'operation', 'log'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n2',
+            'kind': 'assignment',
+            'label': 'result',
+            'value': 0.6931471805599453,
+            'nominal_bounds': ['1386294361119890618834464242916353136151000268720510508241360018986787/2000000000000000000000000000000000000000000000000000000000000000000000',
+                               '6931471805599453094172321214581765680755001343602552541206800094933937/10000000000000000000000000000000000000000000000000000000000000000000000'],
+            'line': 4,
+            'expression': 'result = math.log(x)',
+            'source_key': [4, 4, 4, 24, 'assignment', 'result'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n3',
+            'kind': 'output',
+            'label': 'return',
+            'value': 0.6931471805599453,
+            'nominal_bounds': ['1386294361119890618834464242916353136151000268720510508241360018986787/2000000000000000000000000000000000000000000000000000000000000000000000',
+                               '6931471805599453094172321214581765680755001343602552541206800094933937/10000000000000000000000000000000000000000000000000000000000000000000000'],
+            'line': 5,
+            'expression': 'return result',
+            'source_key': [5, 4, 5, 17, 'output', 'return'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']}],
+ 'edges': [{'source': 'n0', 'target': 'n1', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n2', 'target': 'n3', 'kind': 'data', 'operand': 1}],
+ 'outputs': ['n3'],
+ 'execution_path': [],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 2,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'operation',
+                      'node_id': 'n1',
+                      'label': 'log',
+                      'value': 0.6931471805599453,
+                      'line': 4,
+                      'expression': 'math.log(x)',
+                      'nominal_bounds': ['1386294361119890618834464242916353136151000268720510508241360018986787/2000000000000000000000000000000000000000000000000000000000000000000000',
+                                         '6931471805599453094172321214581765680755001343602552541206800094933937/10000000000000000000000000000000000000000000000000000000000000000000000'],
+                      'operands': ['n0']},
+                     {'sequence': 2,
+                      'event': 'assignment',
+                      'node_id': 'n2',
+                      'label': 'result',
+                      'value': 0.6931471805599453,
+                      'line': 4,
+                      'expression': 'result = math.log(x)',
+                      'nominal_bounds': ['1386294361119890618834464242916353136151000268720510508241360018986787/2000000000000000000000000000000000000000000000000000000000000000000000',
+                                         '6931471805599453094172321214581765680755001343602552541206800094933937/10000000000000000000000000000000000000000000000000000000000000000000000'],
+                      'operands': ['n1']},
+                     {'sequence': 3,
+                      'event': 'output',
+                      'node_id': 'n3',
+                      'label': 'return',
+                      'value': 0.6931471805599453,
+                      'line': 5,
+                      'expression': 'return result',
+                      'nominal_bounds': ['1386294361119890618834464242916353136151000268720510508241360018986787/2000000000000000000000000000000000000000000000000000000000000000000000',
+                                         '6931471805599453094172321214581765680755001343602552541206800094933937/10000000000000000000000000000000000000000000000000000000000000000000000'],
+                      'operands': ['n2']}],
+ 'execution_steps': 5,
+ 'nominal_inputs': {'x': 2.0},
+ 'entry_point': 'logarithm',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x'],
+                       'outputs': ['n3'],
+                       'shape': [1, 1],
+                       'is_square': True,
+                       'components': [{'index': 0,
+                                       'output': 'n3',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {'n1': {'operation': 'log',
+                                'mode': 'guarded',
+                                'arguments': ['n0'],
+                                'placeholders': ['_arg0'],
+                                'aliases': [],
+                                'result': 'result',
+                                'nodes': [{'id': 'domain',
+                                           'label': '(_arg0) <= 0',
+                                           'kind': 'comparison',
+                                           'operation': 'comparison',
+                                           'operands': ['argument_0'],
+                                           'cases': ['negative', 'positive']},
+                                          {'id': 'positive',
+                                           'label': 'ln(_arg0)',
+                                           'kind': 'operation',
+                                           'operation': 'log',
+                                           'operands': ['argument_0'],
+                                           'cases': ['positive']},
+                                          {'id': 'error',
+                                           'label': 'Undefined over the reals: '
+                                                    'x <= 0',
+                                           'kind': 'assertion',
+                                           'operation': 'annotation',
+                                           'operands': [],
+                                           'cases': ['negative']}],
+                                'edges': [{'source': 'domain',
+                                           'target': 'positive',
+                                           'label': 'False',
+                                           'case': 'positive',
+                                           'kind': 'control'},
+                                          {'source': 'domain',
+                                           'target': 'error',
+                                           'label': 'True',
+                                           'case': 'negative',
+                                           'kind': 'control'},
+                                          {'source': 'positive',
+                                           'target': 'result',
+                                           'label': '',
+                                           'case': 'positive',
+                                           'kind': 'data'},
+                                          {'source': 'argument_0',
+                                           'target': 'domain',
+                                           'label': '',
+                                           'case': 'negative',
+                                           'kind': 'data'},
+                                          {'source': 'argument_0',
+                                           'target': 'domain',
+                                           'label': '',
+                                           'case': 'positive',
+                                           'kind': 'data'},
+                                          {'source': 'argument_0',
+                                           'target': 'positive',
+                                           'label': '',
+                                           'case': 'positive',
+                                           'kind': 'data'}]}}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-1',
+  'node_id': 'n1',
+  'operation': 'log',
+  'operation_type': 'Domain',
+  'operation_expression': 'math.log(x)',
+  'b_i': 'x',
+  'V_i': 'inf(x(X)) > 0',
+  'C_i': ('math.log(x)', 'Domain', 'x', 'inf(x(X)) > 0'),
+  'line': 4,
+  'operand_node_ids': ['n0'],
+  'boundaries': [{'expression': 'n0',
+                  'operand_node_ids': ['n0'],
+                  'relation': '= 0',
+                  'note': '',
+                  'boundary_function': 'x',
+                  'boundary_equation': 'x = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x',
+                  'arithmetic_boundary_equation': 'x = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The argument is positive and any logarithm base is '
+                          'positive and not one.',
+  'boundary_functions': ['x'],
+  'boundary_equations': ['x = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x ]

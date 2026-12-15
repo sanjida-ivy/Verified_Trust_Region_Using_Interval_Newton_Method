@@ -1,0 +1,972 @@
+{
+  "key": "10_absolute_value",
+  "source": "def absolute_value(x):\n    result = abs(x)\n    return result\n\nx = -2.0\nresult = absolute_value(x)\n",
+  "nominal": {
+    "x": -2.0
+  },
+  "domains": {
+    "x": [
+      "-10",
+      "10"
+    ]
+  },
+  "subdivisions": 16,
+  "settings": {
+    "tolerance": 1e-08,
+    "max_iterations": 50,
+    "max_subdivisions": 16,
+    "max_seconds": 60,
+    "precision_limit": 80,
+    "epsilon": 0.05,
+    "differentiation_method": "Symbolic Differentiation"
+  },
+  "completed_buttons": [
+    "prepare",
+    "execute_nominal_path",
+    "identify_critical",
+    "apply_interval_newton",
+    "find_differentiable_intervals",
+    "verify_intervals"
+  ],
+  "disabled_buttons": [],
+  "result": {
+    "boundary_coverage_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x"
+      ],
+      "differentiation_method": "Symbolic Differentiation",
+      "initial_box": {
+        "x": [
+          "-10",
+          "10"
+        ]
+      },
+      "root_vectors": [
+        {
+          "box": {
+            "x": [
+              "0",
+              "0"
+            ]
+          },
+          "status": "VERIFIED_ROOT",
+          "root_verified": true,
+          "uniqueness_scope": "full_box",
+          "equation": "simultaneous F = 0",
+          "root_variables": [
+            "x"
+          ]
+        }
+      ],
+      "incomplete": false,
+      "equations": [
+        "x"
+      ],
+      "boundary_errors": [],
+      "boundary_semantics": "simultaneous_common_zeros",
+      "newton_checks": [
+        {
+          "initial_box": {
+            "x": [
+              "-10",
+              "10"
+            ]
+          },
+          "box": {
+            "x": [
+              "0",
+              "0"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "midpoint": {
+                "x": "0"
+              },
+              "f_midpoint": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "sweeps": 0,
+              "case": "A",
+              "operator": "INTERVAL_NEWTON",
+              "regularity_verified": true,
+              "inverse_enclosure": [
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "newton_box": {
+                "x": [
+                  "0",
+                  "0"
+                ]
+              },
+              "interior_inclusion": true,
+              "unique_verified": true,
+              "intersection": {
+                "x": [
+                  "0",
+                  "0"
+                ]
+              },
+              "iteration": 1
+            }
+          ],
+          "status": "VERIFIED_ROOT",
+          "disposition": "ACCEPTED",
+          "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root."
+        }
+      ],
+      "subdivisions": 0,
+      "simultaneous_root_results": {
+        "mode": "coupled_boundary_roots",
+        "algorithm": "4.2",
+        "algorithm_version": 3,
+        "status": "COMPLETE",
+        "R": [
+          {
+            "box": {
+              "x": [
+                "0",
+                "0"
+              ]
+            },
+            "status": "VERIFIED_ROOT",
+            "root_verified": true,
+            "unique": true,
+            "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root.",
+            "interior_inclusion": true,
+            "uniqueness_scope": "full_box",
+            "uniqueness_box": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            },
+            "existence_certificate": {
+              "kind": "INTERVAL_NEWTON_INCLUSION",
+              "image": {
+                "x": [
+                  "0",
+                  "0"
+                ]
+              },
+              "inverse_enclosure": [
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "domain": {
+                "x": [
+                  "-10",
+                  "10"
+                ]
+              }
+            }
+          }
+        ],
+        "R_iso": [
+          {
+            "box": {
+              "x": [
+                "0",
+                "0"
+              ]
+            },
+            "status": "VERIFIED_ROOT",
+            "root_verified": true,
+            "unique": true,
+            "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root.",
+            "interior_inclusion": true,
+            "uniqueness_scope": "full_box",
+            "uniqueness_box": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            },
+            "existence_certificate": {
+              "kind": "INTERVAL_NEWTON_INCLUSION",
+              "image": {
+                "x": [
+                  "0",
+                  "0"
+                ]
+              },
+              "inverse_enclosure": [
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "domain": {
+                "x": [
+                  "-10",
+                  "10"
+                ]
+              }
+            }
+          }
+        ],
+        "R_man": [],
+        "R_cand": [],
+        "U": [],
+        "certified_boxes": [
+          {
+            "box": {
+              "x": [
+                "0",
+                "0"
+              ]
+            },
+            "status": "VERIFIED_ROOT",
+            "root_verified": true,
+            "unique": true,
+            "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root.",
+            "interior_inclusion": true,
+            "uniqueness_scope": "full_box",
+            "uniqueness_box": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            },
+            "existence_certificate": {
+              "kind": "INTERVAL_NEWTON_INCLUSION",
+              "image": {
+                "x": [
+                  "0",
+                  "0"
+                ]
+              },
+              "inverse_enclosure": [
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "domain": {
+                "x": [
+                  "-10",
+                  "10"
+                ]
+              }
+            }
+          }
+        ],
+        "candidate_boxes": [],
+        "unresolved_boxes": [],
+        "excluded_boxes": [],
+        "newton_checks": [
+          {
+            "initial_box": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            },
+            "box": {
+              "x": [
+                "0",
+                "0"
+              ]
+            },
+            "history": [
+              {
+                "box": {
+                  "x": [
+                    "-10",
+                    "10"
+                  ]
+                },
+                "midpoint": {
+                  "x": "0"
+                },
+                "f_midpoint": [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "jacobian": [
+                  [
+                    [
+                      "1",
+                      "1"
+                    ]
+                  ]
+                ],
+                "sweeps": 0,
+                "case": "A",
+                "operator": "INTERVAL_NEWTON",
+                "regularity_verified": true,
+                "inverse_enclosure": [
+                  [
+                    [
+                      "1",
+                      "1"
+                    ]
+                  ]
+                ],
+                "newton_box": {
+                  "x": [
+                    "0",
+                    "0"
+                  ]
+                },
+                "interior_inclusion": true,
+                "unique_verified": true,
+                "intersection": {
+                  "x": [
+                    "0",
+                    "0"
+                  ]
+                },
+                "iteration": 1
+              }
+            ],
+            "status": "VERIFIED_ROOT",
+            "disposition": "ACCEPTED",
+            "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root."
+          }
+        ],
+        "diagnostics": [],
+        "subdivisions": 0,
+        "search_complete": true,
+        "variables": [
+          "x"
+        ],
+        "equations": [
+          "x"
+        ],
+        "initial_box": {
+          "x": [
+            "-10",
+            "10"
+          ]
+        },
+        "jacobian_shape": [
+          1,
+          1
+        ],
+        "system_type": "square",
+        "equation_semantics": "simultaneous",
+        "contraction_factor": "1/2",
+        "max_sweeps": 1000,
+        "reason": "All boxes excluded or accepted as root enclosures.",
+        "elapsed_seconds": 0.5,
+        "time_limit_seconds": 60,
+        "differentiation_method": "Symbolic Differentiation",
+        "scope": "Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.",
+        "root_vectors": [
+          {
+            "box": {
+              "x": [
+                "0",
+                "0"
+              ]
+            },
+            "status": "VERIFIED_ROOT",
+            "root_verified": true,
+            "uniqueness_scope": "full_box",
+            "equation": "simultaneous F = 0",
+            "root_variables": [
+              "x"
+            ]
+          }
+        ],
+        "final_boundary_matrix": {
+          "x": [
+            "0",
+            "0"
+          ]
+        },
+        "incomplete": false
+      },
+      "final_boundary_matrix": {
+        "x": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "newton_results": {
+      "mode": "coupled_boundary_roots",
+      "algorithm": "4.2",
+      "algorithm_version": 3,
+      "status": "COMPLETE",
+      "R": [
+        {
+          "box": {
+            "x": [
+              "0",
+              "0"
+            ]
+          },
+          "status": "VERIFIED_ROOT",
+          "root_verified": true,
+          "unique": true,
+          "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root.",
+          "interior_inclusion": true,
+          "uniqueness_scope": "full_box",
+          "uniqueness_box": {
+            "x": [
+              "-10",
+              "10"
+            ]
+          },
+          "existence_certificate": {
+            "kind": "INTERVAL_NEWTON_INCLUSION",
+            "image": {
+              "x": [
+                "0",
+                "0"
+              ]
+            },
+            "inverse_enclosure": [
+              [
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            ],
+            "domain": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            }
+          }
+        }
+      ],
+      "R_iso": [
+        {
+          "box": {
+            "x": [
+              "0",
+              "0"
+            ]
+          },
+          "status": "VERIFIED_ROOT",
+          "root_verified": true,
+          "unique": true,
+          "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root.",
+          "interior_inclusion": true,
+          "uniqueness_scope": "full_box",
+          "uniqueness_box": {
+            "x": [
+              "-10",
+              "10"
+            ]
+          },
+          "existence_certificate": {
+            "kind": "INTERVAL_NEWTON_INCLUSION",
+            "image": {
+              "x": [
+                "0",
+                "0"
+              ]
+            },
+            "inverse_enclosure": [
+              [
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            ],
+            "domain": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            }
+          }
+        }
+      ],
+      "R_man": [],
+      "R_cand": [],
+      "U": [],
+      "certified_boxes": [
+        {
+          "box": {
+            "x": [
+              "0",
+              "0"
+            ]
+          },
+          "status": "VERIFIED_ROOT",
+          "root_verified": true,
+          "unique": true,
+          "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root.",
+          "interior_inclusion": true,
+          "uniqueness_scope": "full_box",
+          "uniqueness_box": {
+            "x": [
+              "-10",
+              "10"
+            ]
+          },
+          "existence_certificate": {
+            "kind": "INTERVAL_NEWTON_INCLUSION",
+            "image": {
+              "x": [
+                "0",
+                "0"
+              ]
+            },
+            "inverse_enclosure": [
+              [
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            ],
+            "domain": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            }
+          }
+        }
+      ],
+      "candidate_boxes": [],
+      "unresolved_boxes": [],
+      "excluded_boxes": [],
+      "newton_checks": [
+        {
+          "initial_box": {
+            "x": [
+              "-10",
+              "10"
+            ]
+          },
+          "box": {
+            "x": [
+              "0",
+              "0"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "midpoint": {
+                "x": "0"
+              },
+              "f_midpoint": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "sweeps": 0,
+              "case": "A",
+              "operator": "INTERVAL_NEWTON",
+              "regularity_verified": true,
+              "inverse_enclosure": [
+                [
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "newton_box": {
+                "x": [
+                  "0",
+                  "0"
+                ]
+              },
+              "interior_inclusion": true,
+              "unique_verified": true,
+              "intersection": {
+                "x": [
+                  "0",
+                  "0"
+                ]
+              },
+              "iteration": 1
+            }
+          ],
+          "status": "VERIFIED_ROOT",
+          "disposition": "ACCEPTED",
+          "reason": "Case A: regular interval Jacobian and strict Newton inclusion prove a unique root."
+        }
+      ],
+      "diagnostics": [],
+      "subdivisions": 0,
+      "search_complete": true,
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        "x"
+      ],
+      "initial_box": {
+        "x": [
+          "-10",
+          "10"
+        ]
+      },
+      "jacobian_shape": [
+        1,
+        1
+      ],
+      "system_type": "square",
+      "equation_semantics": "simultaneous",
+      "contraction_factor": "1/2",
+      "max_sweeps": 1000,
+      "reason": "All boxes excluded or accepted as root enclosures.",
+      "elapsed_seconds": 0.5,
+      "time_limit_seconds": 60,
+      "differentiation_method": "Symbolic Differentiation",
+      "scope": "Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.",
+      "root_vectors": [
+        {
+          "box": {
+            "x": [
+              "0",
+              "0"
+            ]
+          },
+          "status": "VERIFIED_ROOT",
+          "root_verified": true,
+          "uniqueness_scope": "full_box",
+          "equation": "simultaneous F = 0",
+          "root_variables": [
+            "x"
+          ]
+        }
+      ],
+      "final_boundary_matrix": {
+        "x": [
+          "0",
+          "0"
+        ]
+      },
+      "incomplete": false
+    },
+    "differentiation_method": "Symbolic Differentiation",
+    "newton_elapsed_seconds": 0.5,
+    "safe_region_results": {
+      "mode": "vector_interval_candidates",
+      "variables": [
+        "x"
+      ],
+      "dimension": 1,
+      "initial_box": {
+        "x": [
+          "-10",
+          "10"
+        ]
+      },
+      "epsilon": "1/20",
+      "excluded_neighborhoods": [
+        {
+          "x": [
+            "-1/20",
+            "1/20"
+          ]
+        }
+      ],
+      "candidate_boxes": [
+        {
+          "box": {
+            "x": [
+              "-10",
+              "-1/20"
+            ]
+          },
+          "status": "CANDIDATE"
+        },
+        {
+          "box": {
+            "x": [
+              "1/20",
+              "10"
+            ]
+          },
+          "status": "CANDIDATE"
+        }
+      ],
+      "complete": true,
+      "selection": "all_boxes",
+      "reason": "",
+      "scope": "Joint boxes after epsilon boundary exclusion. Smoothness is checked by Verify.",
+      "workflow_step": 5,
+      "task": "Form candidate input intervals",
+      "region_kind": "epsilon_candidates",
+      "root_semantics": "simultaneous_common_zeros",
+      "candidate_source": "final_boundary_hull",
+      "final_boundary_matrix": {
+        "x": [
+          "0",
+          "0"
+        ]
+      },
+      "c1_certified": false,
+      "trust_region_status": "NOT_VERIFIED",
+      "newton_coverage_used": true,
+      "newton_coverage_complete": true,
+      "unresolved_boxes": [],
+      "nominal_point_in_candidates": true,
+      "elapsed_seconds": 0.5470000000004802,
+      "time_limit_seconds": 60
+    },
+    "interval_verification": {
+      "mode": "vector_box_verification",
+      "variables": [
+        "x"
+      ],
+      "boxes": [
+        {
+          "interval": "{'x': ['-10', '-1/20']}",
+          "contains_nominal": true,
+          "status": "CERTIFIED",
+          "nominal_path": "YES",
+          "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+          "counterexample": null,
+          "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+          "nominal_path_counterexample": null,
+          "samples_checked": 3,
+          "certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "-10",
+                  "-1/20"
+                ]
+              },
+              "output_bounds": {
+                "n7": [
+                  "1/20",
+                  "10"
+                ]
+              },
+              "same_nominal_path": true
+            }
+          ],
+          "unresolved_pieces": [],
+          "path_certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "-10",
+                  "-1/20"
+                ]
+              }
+            }
+          ],
+          "path_unresolved_pieces": [],
+          "smoothness": "YES",
+          "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+          "smoothness_certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "-10",
+                  "-1/20"
+                ]
+              }
+            }
+          ],
+          "smoothness_unresolved_pieces": [],
+          "verified_region": "CERTIFIED",
+          "box": {
+            "x": [
+              "-10",
+              "-1/20"
+            ]
+          },
+          "exact_bounds": {
+            "x": [
+              "-10",
+              "-1/20"
+            ]
+          },
+          "defined_outputs": "YES"
+        },
+        {
+          "interval": "{'x': ['1/20', '10']}",
+          "contains_nominal": false,
+          "status": "CERTIFIED",
+          "nominal_path": "NO",
+          "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+          "counterexample": null,
+          "nominal_path_reason": "An internal selection in abs differs from nominal execution.",
+          "nominal_path_counterexample": {
+            "x": "201/40"
+          },
+          "samples_checked": 3,
+          "certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "1/20",
+                  "10"
+                ]
+              },
+              "output_bounds": {
+                "n7": [
+                  "1/20",
+                  "10"
+                ]
+              },
+              "same_nominal_path": null
+            }
+          ],
+          "unresolved_pieces": [],
+          "path_certified_pieces": [],
+          "path_unresolved_pieces": [],
+          "smoothness": "YES",
+          "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+          "smoothness_certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "1/20",
+                  "10"
+                ]
+              }
+            }
+          ],
+          "smoothness_unresolved_pieces": [],
+          "verified_region": "UNKNOWN",
+          "box": {
+            "x": [
+              "1/20",
+              "10"
+            ]
+          },
+          "exact_bounds": {
+            "x": [
+              "1/20",
+              "10"
+            ]
+          },
+          "defined_outputs": "YES"
+        }
+      ],
+      "scope": "All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked separately. A verified region requires all three. Certificates concern real arithmetic, not Python floating-point behavior.",
+      "verification_version": 2,
+      "totals": {
+        "CERTIFIED": 2,
+        "UNSAFE": 0,
+        "UNKNOWN": 0
+      },
+      "verified_region_totals": {
+        "CERTIFIED": 1,
+        "UNSAFE": 0,
+        "UNKNOWN": 1
+      },
+      "excluded_neighborhoods": [
+        {
+          "x": [
+            "-1/20",
+            "1/20"
+          ]
+        }
+      ],
+      "epsilon": "1/20"
+    }
+  },
+  "critical_operations": [
+    {
+      "occurrence_id": "event-1",
+      "node_id": "n5",
+      "operation": "abs",
+      "operation_type": "Nonsmooth",
+      "operation_expression": "abs(x)",
+      "b_i": "x",
+      "V_i": "0 not in x(X)",
+      "C_i": [
+        "abs(x)",
+        "Nonsmooth",
+        "x",
+        "0 not in x(X)"
+      ],
+      "line": 2,
+      "operand_node_ids": [
+        "n0"
+      ],
+      "boundaries": [
+        {
+          "expression": "n0",
+          "operand_node_ids": [
+            "n0"
+          ],
+          "relation": "= 0",
+          "note": "",
+          "boundary_function": "x",
+          "boundary_equation": "x = 0",
+          "variables": [
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "x",
+          "arithmetic_boundary_equation": "x = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The argument is away from the zero kink.",
+      "boundary_functions": [
+        "x"
+      ],
+      "boundary_equations": [
+        "x = 0"
+      ],
+      "variables": [
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    }
+  ]
+}

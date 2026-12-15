@@ -1,0 +1,2100 @@
+{
+  "key": "01_sine",
+  "source": "import math\n\ndef conditional_sine(x, p):\n    c = math.sin(x) - p\n    if c >= 0:\n        y = c\n    else:\n        y = c + 1\n    return y\n\nx = 2.0\np = 0.5\nresult = conditional_sine(x, p)\n",
+  "nominal": {
+    "x": 2.0,
+    "p": 0.5
+  },
+  "domains": {
+    "x": [
+      "-10",
+      "10"
+    ],
+    "p": [
+      "-10",
+      "10"
+    ]
+  },
+  "subdivisions": 32,
+  "settings": {
+    "tolerance": 1e-08,
+    "max_iterations": 50,
+    "max_subdivisions": 32,
+    "max_seconds": 60,
+    "precision_limit": 80,
+    "epsilon": 0.05,
+    "differentiation_method": "Symbolic Differentiation"
+  },
+  "completed_buttons": [
+    "prepare",
+    "execute_nominal_path",
+    "identify_critical",
+    "apply_interval_newton",
+    "find_differentiable_intervals",
+    "verify_intervals"
+  ],
+  "disabled_buttons": [],
+  "result": {
+    "boundary_coverage_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x",
+        "p"
+      ],
+      "differentiation_method": "Symbolic Differentiation",
+      "initial_box": {
+        "x": [
+          "-10",
+          "10"
+        ],
+        "p": [
+          "-10",
+          "10"
+        ]
+      },
+      "root_vectors": [
+        {
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-1",
+              "1"
+            ]
+          },
+          "status": "VERIFIED_MANIFOLD",
+          "root_verified": true,
+          "uniqueness_scope": "per_parameter",
+          "equation": "simultaneous F = 0",
+          "root_variables": [
+            "x",
+            "p"
+          ]
+        }
+      ],
+      "incomplete": false,
+      "equations": [
+        "-p + sin(x)"
+      ],
+      "boundary_errors": [],
+      "boundary_semantics": "simultaneous_common_zeros",
+      "newton_checks": [
+        {
+          "initial_box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-10",
+              "10"
+            ]
+          },
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-1",
+              "1"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "midpoint": {
+                "x": "0",
+                "p": "0"
+              },
+              "f_midpoint": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "-1",
+                    "1"
+                  ],
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "sweeps": 1,
+              "case": "B",
+              "operator": "PRECONDITIONED_GENERALIZED_INTERVAL_GAUSS_SEIDEL",
+              "regularity_verified": false,
+              "midpoint_jacobian": [
+                [
+                  "0",
+                  "-1"
+                ]
+              ],
+              "preconditioner": [
+                [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "preconditioned_jacobian": [
+                [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "-1",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "preconditioned_rhs": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "augmented_jacobian": [
+                [
+                  [
+                    "-1",
+                    "1"
+                  ],
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "-1",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "augmented_rhs": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "correction": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "interior_inclusion": false,
+              "unique_verified": false,
+              "intersection": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "iteration": 1,
+              "parametric_checks": [
+                {
+                  "dependent_variables": [
+                    "p"
+                  ],
+                  "parameter_variables": [
+                    "x"
+                  ],
+                  "kind": "PARAMETRIC_KRAWCZYK",
+                  "domain": {
+                    "x": [
+                      "-10",
+                      "10"
+                    ],
+                    "p": [
+                      "-10",
+                      "10"
+                    ]
+                  },
+                  "dependent_box": {
+                    "p": [
+                      "-10",
+                      "10"
+                    ]
+                  },
+                  "parameter_box": {
+                    "x": [
+                      "-10",
+                      "10"
+                    ]
+                  },
+                  "dependent_midpoint": {
+                    "p": "0"
+                  },
+                  "partial_residual": [
+                    [
+                      "-1",
+                      "1"
+                    ]
+                  ],
+                  "dependent_jacobian": [
+                    [
+                      [
+                        "-1",
+                        "-1"
+                      ]
+                    ]
+                  ],
+                  "preconditioner": [
+                    [
+                      [
+                        "-1",
+                        "-1"
+                      ]
+                    ]
+                  ],
+                  "error_matrix": [
+                    [
+                      [
+                        "0",
+                        "0"
+                      ]
+                    ]
+                  ],
+                  "image": {
+                    "p": [
+                      "-1",
+                      "1"
+                    ]
+                  },
+                  "contraction_norm": "0",
+                  "interior_inclusion": true,
+                  "verified": true
+                }
+              ],
+              "manifold_verified": true,
+              "verification_case": "C",
+              "parametric_intersection": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-1",
+                  "1"
+                ]
+              }
+            }
+          ],
+          "status": "VERIFIED_MANIFOLD",
+          "disposition": "ACCEPTED",
+          "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value."
+        }
+      ],
+      "subdivisions": 0,
+      "simultaneous_root_results": {
+        "mode": "coupled_boundary_roots",
+        "algorithm": "4.2",
+        "algorithm_version": 3,
+        "status": "COMPLETE",
+        "R": [
+          {
+            "box": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-1",
+                "1"
+              ]
+            },
+            "status": "VERIFIED_MANIFOLD",
+            "root_verified": true,
+            "unique": false,
+            "uniqueness_scope": "per_parameter",
+            "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value.",
+            "existence_certificate": {
+              "dependent_variables": [
+                "p"
+              ],
+              "parameter_variables": [
+                "x"
+              ],
+              "kind": "PARAMETRIC_KRAWCZYK",
+              "domain": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "dependent_box": {
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "parameter_box": {
+                "x": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "dependent_midpoint": {
+                "p": "0"
+              },
+              "partial_residual": [
+                [
+                  "-1",
+                  "1"
+                ]
+              ],
+              "dependent_jacobian": [
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "preconditioner": [
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "error_matrix": [
+                [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              ],
+              "image": {
+                "p": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "contraction_norm": "0",
+              "interior_inclusion": true,
+              "verified": true
+            },
+            "dependent_variables": [
+              "p"
+            ],
+            "parameter_variables": [
+              "x"
+            ],
+            "certificate_domain": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-10",
+                "10"
+              ]
+            }
+          }
+        ],
+        "R_iso": [],
+        "R_man": [
+          {
+            "box": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-1",
+                "1"
+              ]
+            },
+            "status": "VERIFIED_MANIFOLD",
+            "root_verified": true,
+            "unique": false,
+            "uniqueness_scope": "per_parameter",
+            "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value.",
+            "existence_certificate": {
+              "dependent_variables": [
+                "p"
+              ],
+              "parameter_variables": [
+                "x"
+              ],
+              "kind": "PARAMETRIC_KRAWCZYK",
+              "domain": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "dependent_box": {
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "parameter_box": {
+                "x": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "dependent_midpoint": {
+                "p": "0"
+              },
+              "partial_residual": [
+                [
+                  "-1",
+                  "1"
+                ]
+              ],
+              "dependent_jacobian": [
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "preconditioner": [
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "error_matrix": [
+                [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              ],
+              "image": {
+                "p": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "contraction_norm": "0",
+              "interior_inclusion": true,
+              "verified": true
+            },
+            "dependent_variables": [
+              "p"
+            ],
+            "parameter_variables": [
+              "x"
+            ],
+            "certificate_domain": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-10",
+                "10"
+              ]
+            }
+          }
+        ],
+        "R_cand": [],
+        "U": [],
+        "certified_boxes": [
+          {
+            "box": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-1",
+                "1"
+              ]
+            },
+            "status": "VERIFIED_MANIFOLD",
+            "root_verified": true,
+            "unique": false,
+            "uniqueness_scope": "per_parameter",
+            "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value.",
+            "existence_certificate": {
+              "dependent_variables": [
+                "p"
+              ],
+              "parameter_variables": [
+                "x"
+              ],
+              "kind": "PARAMETRIC_KRAWCZYK",
+              "domain": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "dependent_box": {
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "parameter_box": {
+                "x": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "dependent_midpoint": {
+                "p": "0"
+              },
+              "partial_residual": [
+                [
+                  "-1",
+                  "1"
+                ]
+              ],
+              "dependent_jacobian": [
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "preconditioner": [
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "error_matrix": [
+                [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              ],
+              "image": {
+                "p": [
+                  "-1",
+                  "1"
+                ]
+              },
+              "contraction_norm": "0",
+              "interior_inclusion": true,
+              "verified": true
+            },
+            "dependent_variables": [
+              "p"
+            ],
+            "parameter_variables": [
+              "x"
+            ],
+            "certificate_domain": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-10",
+                "10"
+              ]
+            }
+          }
+        ],
+        "candidate_boxes": [],
+        "unresolved_boxes": [],
+        "excluded_boxes": [],
+        "newton_checks": [
+          {
+            "initial_box": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-10",
+                "10"
+              ]
+            },
+            "box": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-1",
+                "1"
+              ]
+            },
+            "history": [
+              {
+                "box": {
+                  "x": [
+                    "-10",
+                    "10"
+                  ],
+                  "p": [
+                    "-10",
+                    "10"
+                  ]
+                },
+                "midpoint": {
+                  "x": "0",
+                  "p": "0"
+                },
+                "f_midpoint": [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "jacobian": [
+                  [
+                    [
+                      "-1",
+                      "1"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                ],
+                "sweeps": 1,
+                "case": "B",
+                "operator": "PRECONDITIONED_GENERALIZED_INTERVAL_GAUSS_SEIDEL",
+                "regularity_verified": false,
+                "midpoint_jacobian": [
+                  [
+                    "0",
+                    "-1"
+                  ]
+                ],
+                "preconditioner": [
+                  [
+                    [
+                      "0",
+                      "0"
+                    ]
+                  ],
+                  [
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ]
+                ],
+                "preconditioned_jacobian": [
+                  [
+                    [
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "0",
+                      "0"
+                    ]
+                  ],
+                  [
+                    [
+                      "-1",
+                      "1"
+                    ],
+                    [
+                      "1",
+                      "1"
+                    ]
+                  ]
+                ],
+                "preconditioned_rhs": [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "augmented_jacobian": [
+                  [
+                    [
+                      "-1",
+                      "1"
+                    ],
+                    [
+                      "-1",
+                      "-1"
+                    ]
+                  ],
+                  [
+                    [
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "0",
+                      "0"
+                    ]
+                  ],
+                  [
+                    [
+                      "-1",
+                      "1"
+                    ],
+                    [
+                      "1",
+                      "1"
+                    ]
+                  ]
+                ],
+                "augmented_rhs": [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                "correction": {
+                  "x": [
+                    "-10",
+                    "10"
+                  ],
+                  "p": [
+                    "-10",
+                    "10"
+                  ]
+                },
+                "newton_box": {
+                  "x": [
+                    "-10",
+                    "10"
+                  ],
+                  "p": [
+                    "-10",
+                    "10"
+                  ]
+                },
+                "interior_inclusion": false,
+                "unique_verified": false,
+                "intersection": {
+                  "x": [
+                    "-10",
+                    "10"
+                  ],
+                  "p": [
+                    "-10",
+                    "10"
+                  ]
+                },
+                "iteration": 1,
+                "parametric_checks": [
+                  {
+                    "dependent_variables": [
+                      "p"
+                    ],
+                    "parameter_variables": [
+                      "x"
+                    ],
+                    "kind": "PARAMETRIC_KRAWCZYK",
+                    "domain": {
+                      "x": [
+                        "-10",
+                        "10"
+                      ],
+                      "p": [
+                        "-10",
+                        "10"
+                      ]
+                    },
+                    "dependent_box": {
+                      "p": [
+                        "-10",
+                        "10"
+                      ]
+                    },
+                    "parameter_box": {
+                      "x": [
+                        "-10",
+                        "10"
+                      ]
+                    },
+                    "dependent_midpoint": {
+                      "p": "0"
+                    },
+                    "partial_residual": [
+                      [
+                        "-1",
+                        "1"
+                      ]
+                    ],
+                    "dependent_jacobian": [
+                      [
+                        [
+                          "-1",
+                          "-1"
+                        ]
+                      ]
+                    ],
+                    "preconditioner": [
+                      [
+                        [
+                          "-1",
+                          "-1"
+                        ]
+                      ]
+                    ],
+                    "error_matrix": [
+                      [
+                        [
+                          "0",
+                          "0"
+                        ]
+                      ]
+                    ],
+                    "image": {
+                      "p": [
+                        "-1",
+                        "1"
+                      ]
+                    },
+                    "contraction_norm": "0",
+                    "interior_inclusion": true,
+                    "verified": true
+                  }
+                ],
+                "manifold_verified": true,
+                "verification_case": "C",
+                "parametric_intersection": {
+                  "x": [
+                    "-10",
+                    "10"
+                  ],
+                  "p": [
+                    "-1",
+                    "1"
+                  ]
+                }
+              }
+            ],
+            "status": "VERIFIED_MANIFOLD",
+            "disposition": "ACCEPTED",
+            "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value."
+          }
+        ],
+        "diagnostics": [],
+        "subdivisions": 0,
+        "search_complete": true,
+        "variables": [
+          "x",
+          "p"
+        ],
+        "equations": [
+          "-p + sin(x)"
+        ],
+        "initial_box": {
+          "x": [
+            "-10",
+            "10"
+          ],
+          "p": [
+            "-10",
+            "10"
+          ]
+        },
+        "jacobian_shape": [
+          1,
+          2
+        ],
+        "system_type": "underdetermined",
+        "equation_semantics": "simultaneous",
+        "contraction_factor": "1/2",
+        "max_sweeps": 1000,
+        "reason": "All boxes excluded or accepted as root enclosures.",
+        "elapsed_seconds": 0.5619999999998981,
+        "time_limit_seconds": 60,
+        "differentiation_method": "Symbolic Differentiation",
+        "scope": "Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.",
+        "root_vectors": [
+          {
+            "box": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-1",
+                "1"
+              ]
+            },
+            "status": "VERIFIED_MANIFOLD",
+            "root_verified": true,
+            "uniqueness_scope": "per_parameter",
+            "equation": "simultaneous F = 0",
+            "root_variables": [
+              "x",
+              "p"
+            ]
+          }
+        ],
+        "final_boundary_matrix": {
+          "x": [
+            "-10",
+            "10"
+          ],
+          "p": [
+            "-1",
+            "1"
+          ]
+        },
+        "incomplete": false
+      },
+      "final_boundary_matrix": {
+        "x": [
+          "-10",
+          "10"
+        ],
+        "p": [
+          "-1",
+          "1"
+        ]
+      }
+    },
+    "newton_results": {
+      "mode": "coupled_boundary_roots",
+      "algorithm": "4.2",
+      "algorithm_version": 3,
+      "status": "COMPLETE",
+      "R": [
+        {
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-1",
+              "1"
+            ]
+          },
+          "status": "VERIFIED_MANIFOLD",
+          "root_verified": true,
+          "unique": false,
+          "uniqueness_scope": "per_parameter",
+          "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value.",
+          "existence_certificate": {
+            "dependent_variables": [
+              "p"
+            ],
+            "parameter_variables": [
+              "x"
+            ],
+            "kind": "PARAMETRIC_KRAWCZYK",
+            "domain": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-10",
+                "10"
+              ]
+            },
+            "dependent_box": {
+              "p": [
+                "-10",
+                "10"
+              ]
+            },
+            "parameter_box": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            },
+            "dependent_midpoint": {
+              "p": "0"
+            },
+            "partial_residual": [
+              [
+                "-1",
+                "1"
+              ]
+            ],
+            "dependent_jacobian": [
+              [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            ],
+            "preconditioner": [
+              [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            ],
+            "error_matrix": [
+              [
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            ],
+            "image": {
+              "p": [
+                "-1",
+                "1"
+              ]
+            },
+            "contraction_norm": "0",
+            "interior_inclusion": true,
+            "verified": true
+          },
+          "dependent_variables": [
+            "p"
+          ],
+          "parameter_variables": [
+            "x"
+          ],
+          "certificate_domain": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-10",
+              "10"
+            ]
+          }
+        }
+      ],
+      "R_iso": [],
+      "R_man": [
+        {
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-1",
+              "1"
+            ]
+          },
+          "status": "VERIFIED_MANIFOLD",
+          "root_verified": true,
+          "unique": false,
+          "uniqueness_scope": "per_parameter",
+          "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value.",
+          "existence_certificate": {
+            "dependent_variables": [
+              "p"
+            ],
+            "parameter_variables": [
+              "x"
+            ],
+            "kind": "PARAMETRIC_KRAWCZYK",
+            "domain": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-10",
+                "10"
+              ]
+            },
+            "dependent_box": {
+              "p": [
+                "-10",
+                "10"
+              ]
+            },
+            "parameter_box": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            },
+            "dependent_midpoint": {
+              "p": "0"
+            },
+            "partial_residual": [
+              [
+                "-1",
+                "1"
+              ]
+            ],
+            "dependent_jacobian": [
+              [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            ],
+            "preconditioner": [
+              [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            ],
+            "error_matrix": [
+              [
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            ],
+            "image": {
+              "p": [
+                "-1",
+                "1"
+              ]
+            },
+            "contraction_norm": "0",
+            "interior_inclusion": true,
+            "verified": true
+          },
+          "dependent_variables": [
+            "p"
+          ],
+          "parameter_variables": [
+            "x"
+          ],
+          "certificate_domain": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-10",
+              "10"
+            ]
+          }
+        }
+      ],
+      "R_cand": [],
+      "U": [],
+      "certified_boxes": [
+        {
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-1",
+              "1"
+            ]
+          },
+          "status": "VERIFIED_MANIFOLD",
+          "root_verified": true,
+          "unique": false,
+          "uniqueness_scope": "per_parameter",
+          "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value.",
+          "existence_certificate": {
+            "dependent_variables": [
+              "p"
+            ],
+            "parameter_variables": [
+              "x"
+            ],
+            "kind": "PARAMETRIC_KRAWCZYK",
+            "domain": {
+              "x": [
+                "-10",
+                "10"
+              ],
+              "p": [
+                "-10",
+                "10"
+              ]
+            },
+            "dependent_box": {
+              "p": [
+                "-10",
+                "10"
+              ]
+            },
+            "parameter_box": {
+              "x": [
+                "-10",
+                "10"
+              ]
+            },
+            "dependent_midpoint": {
+              "p": "0"
+            },
+            "partial_residual": [
+              [
+                "-1",
+                "1"
+              ]
+            ],
+            "dependent_jacobian": [
+              [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            ],
+            "preconditioner": [
+              [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ]
+            ],
+            "error_matrix": [
+              [
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            ],
+            "image": {
+              "p": [
+                "-1",
+                "1"
+              ]
+            },
+            "contraction_norm": "0",
+            "interior_inclusion": true,
+            "verified": true
+          },
+          "dependent_variables": [
+            "p"
+          ],
+          "parameter_variables": [
+            "x"
+          ],
+          "certificate_domain": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-10",
+              "10"
+            ]
+          }
+        }
+      ],
+      "candidate_boxes": [],
+      "unresolved_boxes": [],
+      "excluded_boxes": [],
+      "newton_checks": [
+        {
+          "initial_box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-10",
+              "10"
+            ]
+          },
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-1",
+              "1"
+            ]
+          },
+          "history": [
+            {
+              "box": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "midpoint": {
+                "x": "0",
+                "p": "0"
+              },
+              "f_midpoint": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "jacobian": [
+                [
+                  [
+                    "-1",
+                    "1"
+                  ],
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "sweeps": 1,
+              "case": "B",
+              "operator": "PRECONDITIONED_GENERALIZED_INTERVAL_GAUSS_SEIDEL",
+              "regularity_verified": false,
+              "midpoint_jacobian": [
+                [
+                  "0",
+                  "-1"
+                ]
+              ],
+              "preconditioner": [
+                [
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ]
+              ],
+              "preconditioned_jacobian": [
+                [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "-1",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "preconditioned_rhs": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "augmented_jacobian": [
+                [
+                  [
+                    "-1",
+                    "1"
+                  ],
+                  [
+                    "-1",
+                    "-1"
+                  ]
+                ],
+                [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ],
+                [
+                  [
+                    "-1",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "1"
+                  ]
+                ]
+              ],
+              "augmented_rhs": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "correction": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "newton_box": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "interior_inclusion": false,
+              "unique_verified": false,
+              "intersection": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "10"
+                ]
+              },
+              "iteration": 1,
+              "parametric_checks": [
+                {
+                  "dependent_variables": [
+                    "p"
+                  ],
+                  "parameter_variables": [
+                    "x"
+                  ],
+                  "kind": "PARAMETRIC_KRAWCZYK",
+                  "domain": {
+                    "x": [
+                      "-10",
+                      "10"
+                    ],
+                    "p": [
+                      "-10",
+                      "10"
+                    ]
+                  },
+                  "dependent_box": {
+                    "p": [
+                      "-10",
+                      "10"
+                    ]
+                  },
+                  "parameter_box": {
+                    "x": [
+                      "-10",
+                      "10"
+                    ]
+                  },
+                  "dependent_midpoint": {
+                    "p": "0"
+                  },
+                  "partial_residual": [
+                    [
+                      "-1",
+                      "1"
+                    ]
+                  ],
+                  "dependent_jacobian": [
+                    [
+                      [
+                        "-1",
+                        "-1"
+                      ]
+                    ]
+                  ],
+                  "preconditioner": [
+                    [
+                      [
+                        "-1",
+                        "-1"
+                      ]
+                    ]
+                  ],
+                  "error_matrix": [
+                    [
+                      [
+                        "0",
+                        "0"
+                      ]
+                    ]
+                  ],
+                  "image": {
+                    "p": [
+                      "-1",
+                      "1"
+                    ]
+                  },
+                  "contraction_norm": "0",
+                  "interior_inclusion": true,
+                  "verified": true
+                }
+              ],
+              "manifold_verified": true,
+              "verification_case": "C",
+              "parametric_intersection": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-1",
+                  "1"
+                ]
+              }
+            }
+          ],
+          "status": "VERIFIED_MANIFOLD",
+          "disposition": "ACCEPTED",
+          "reason": "Case C: strict parametric inclusion and contraction prove one dependent solution for every parameter value."
+        }
+      ],
+      "diagnostics": [],
+      "subdivisions": 0,
+      "search_complete": true,
+      "variables": [
+        "x",
+        "p"
+      ],
+      "equations": [
+        "-p + sin(x)"
+      ],
+      "initial_box": {
+        "x": [
+          "-10",
+          "10"
+        ],
+        "p": [
+          "-10",
+          "10"
+        ]
+      },
+      "jacobian_shape": [
+        1,
+        2
+      ],
+      "system_type": "underdetermined",
+      "equation_semantics": "simultaneous",
+      "contraction_factor": "1/2",
+      "max_sweeps": 1000,
+      "reason": "All boxes excluded or accepted as root enclosures.",
+      "elapsed_seconds": 0.5619999999998981,
+      "time_limit_seconds": 60,
+      "differentiation_method": "Symbolic Differentiation",
+      "scope": "Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.",
+      "root_vectors": [
+        {
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-1",
+              "1"
+            ]
+          },
+          "status": "VERIFIED_MANIFOLD",
+          "root_verified": true,
+          "uniqueness_scope": "per_parameter",
+          "equation": "simultaneous F = 0",
+          "root_variables": [
+            "x",
+            "p"
+          ]
+        }
+      ],
+      "final_boundary_matrix": {
+        "x": [
+          "-10",
+          "10"
+        ],
+        "p": [
+          "-1",
+          "1"
+        ]
+      },
+      "incomplete": false
+    },
+    "differentiation_method": "Symbolic Differentiation",
+    "newton_elapsed_seconds": 0.5619999999998981,
+    "safe_region_results": {
+      "mode": "vector_interval_candidates",
+      "variables": [
+        "x",
+        "p"
+      ],
+      "dimension": 2,
+      "initial_box": {
+        "x": [
+          "-10",
+          "10"
+        ],
+        "p": [
+          "-10",
+          "10"
+        ]
+      },
+      "epsilon": "1/20",
+      "excluded_neighborhoods": [
+        {
+          "x": [
+            "-201/20",
+            "201/20"
+          ],
+          "p": [
+            "-21/20",
+            "21/20"
+          ]
+        }
+      ],
+      "candidate_boxes": [
+        {
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-10",
+              "-21/20"
+            ]
+          },
+          "status": "CANDIDATE"
+        },
+        {
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "21/20",
+              "10"
+            ]
+          },
+          "status": "CANDIDATE"
+        }
+      ],
+      "complete": true,
+      "selection": "all_boxes",
+      "reason": "",
+      "scope": "Joint boxes after epsilon boundary exclusion. Smoothness is checked by Verify.",
+      "workflow_step": 5,
+      "task": "Form candidate input intervals",
+      "region_kind": "epsilon_candidates",
+      "root_semantics": "simultaneous_common_zeros",
+      "candidate_source": "final_boundary_hull",
+      "final_boundary_matrix": {
+        "x": [
+          "-10",
+          "10"
+        ],
+        "p": [
+          "-1",
+          "1"
+        ]
+      },
+      "c1_certified": false,
+      "trust_region_status": "NOT_VERIFIED",
+      "newton_coverage_used": true,
+      "newton_coverage_complete": true,
+      "unresolved_boxes": [],
+      "nominal_point_in_candidates": false,
+      "elapsed_seconds": 0.5470000000004802,
+      "time_limit_seconds": 60
+    },
+    "interval_verification": {
+      "mode": "vector_box_verification",
+      "variables": [
+        "x",
+        "p"
+      ],
+      "boxes": [
+        {
+          "interval": "{'x': ['-10', '10'], 'p': ['-10', '-21/20']}",
+          "contains_nominal": false,
+          "status": "CERTIFIED",
+          "nominal_path": "YES",
+          "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+          "counterexample": null,
+          "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+          "nominal_path_counterexample": null,
+          "samples_checked": 5,
+          "certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "-21/20"
+                ]
+              },
+              "output_bounds": {
+                "n8": [
+                  "1/20",
+                  "11"
+                ]
+              },
+              "same_nominal_path": true
+            }
+          ],
+          "unresolved_pieces": [],
+          "path_certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "-21/20"
+                ]
+              }
+            }
+          ],
+          "path_unresolved_pieces": [],
+          "smoothness": "YES",
+          "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+          "smoothness_certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "-10",
+                  "-21/20"
+                ]
+              }
+            }
+          ],
+          "smoothness_unresolved_pieces": [],
+          "verified_region": "CERTIFIED",
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-10",
+              "-21/20"
+            ]
+          },
+          "exact_bounds": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "-10",
+              "-21/20"
+            ]
+          },
+          "defined_outputs": "YES"
+        },
+        {
+          "interval": "{'x': ['-10', '10'], 'p': ['21/20', '10']}",
+          "contains_nominal": false,
+          "status": "CERTIFIED",
+          "nominal_path": "NO",
+          "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+          "counterexample": null,
+          "nominal_path_reason": "An explicit branch or loop execution differs from nominal execution.",
+          "nominal_path_counterexample": {
+            "x": "0",
+            "p": "221/40"
+          },
+          "samples_checked": 5,
+          "certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "21/20",
+                  "10"
+                ]
+              },
+              "output_bounds": {
+                "n10": [
+                  "-10",
+                  "19/20"
+                ]
+              },
+              "same_nominal_path": null
+            }
+          ],
+          "unresolved_pieces": [],
+          "path_certified_pieces": [],
+          "path_unresolved_pieces": [],
+          "smoothness": "YES",
+          "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+          "smoothness_certified_pieces": [
+            {
+              "exact_bounds": {
+                "x": [
+                  "-10",
+                  "10"
+                ],
+                "p": [
+                  "21/20",
+                  "10"
+                ]
+              }
+            }
+          ],
+          "smoothness_unresolved_pieces": [],
+          "verified_region": "UNKNOWN",
+          "box": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "21/20",
+              "10"
+            ]
+          },
+          "exact_bounds": {
+            "x": [
+              "-10",
+              "10"
+            ],
+            "p": [
+              "21/20",
+              "10"
+            ]
+          },
+          "defined_outputs": "YES"
+        }
+      ],
+      "scope": "All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked separately. A verified region requires all three. Certificates concern real arithmetic, not Python floating-point behavior.",
+      "verification_version": 2,
+      "totals": {
+        "CERTIFIED": 2,
+        "UNSAFE": 0,
+        "UNKNOWN": 0
+      },
+      "verified_region_totals": {
+        "CERTIFIED": 1,
+        "UNSAFE": 0,
+        "UNKNOWN": 1
+      },
+      "excluded_neighborhoods": [
+        {
+          "x": [
+            "-201/20",
+            "201/20"
+          ],
+          "p": [
+            "-21/20",
+            "21/20"
+          ]
+        }
+      ],
+      "epsilon": "1/20"
+    }
+  },
+  "critical_operations": [
+    {
+      "occurrence_id": "event-6",
+      "node_id": "n6",
+      "operation": ">=",
+      "operation_type": "Branch",
+      "operation_expression": "c >= 0",
+      "b_i": "c - 0",
+      "V_i": "sgn(c(X) - (0)(X)) = sgn(c(m) - (0)(m))",
+      "C_i": [
+        "c >= 0",
+        "Branch",
+        "c - 0",
+        "sgn(c(X) - (0)(X)) = sgn(c(m) - (0)(m))"
+      ],
+      "line": 5,
+      "operand_node_ids": [
+        "n4",
+        "n5"
+      ],
+      "boundaries": [
+        {
+          "expression": "n4 - n5",
+          "operand_node_ids": [
+            "n4",
+            "n5"
+          ],
+          "relation": "= 0",
+          "note": "Candidate selector/comparison surface.",
+          "boundary_function": "-p + sin(x)",
+          "boundary_equation": "-p + sin(x) = 0",
+          "variables": [
+            "p",
+            "x"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "-p + sin(x)",
+          "arithmetic_boundary_equation": "-p + sin(x) = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The truth/comparison test is away from its switching surface.",
+      "boundary_functions": [
+        "-p + sin(x)"
+      ],
+      "boundary_equations": [
+        "-p + sin(x) = 0"
+      ],
+      "variables": [
+        "p",
+        "x"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    }
+  ]
+}

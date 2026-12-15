@@ -1,0 +1,158 @@
+[
+  {
+    "folder": "uploaded_programs",
+    "record": "04_division.json",
+    "unchanged_except_timing": true,
+    "root_status": "INCOMPLETE",
+    "records": 33,
+    "unresolved": 17,
+    "local_attempts": 33,
+    "subdivisions": 16,
+    "candidates": 0,
+    "disabled_actions": [
+      "verify_intervals"
+    ]
+  },
+  {
+    "folder": "uploaded_programs",
+    "record": "05_reciprocal.json",
+    "unchanged_except_timing": true,
+    "root_status": "COMPLETE",
+    "records": 1,
+    "unresolved": 0,
+    "local_attempts": 1,
+    "subdivisions": 0,
+    "candidates": 2,
+    "disabled_actions": []
+  },
+  {
+    "folder": "uploaded_programs",
+    "record": "06_reciprocal_product.json",
+    "unchanged_except_timing": true,
+    "root_status": "INCOMPLETE",
+    "records": 33,
+    "unresolved": 17,
+    "local_attempts": 33,
+    "subdivisions": 16,
+    "candidates": 0,
+    "disabled_actions": [
+      "verify_intervals"
+    ]
+  },
+  {
+    "folder": "uploaded_programs",
+    "record": "08_branch_boundary.json",
+    "unchanged_except_timing": true,
+    "root_status": "INCOMPLETE",
+    "records": 33,
+    "unresolved": 17,
+    "local_attempts": 33,
+    "subdivisions": 16,
+    "candidates": 0,
+    "disabled_actions": [
+      "verify_intervals"
+    ]
+  },
+  {
+    "folder": "uploaded_programs",
+    "record": "09_logarithm.json",
+    "unchanged_except_timing": true,
+    "root_status": "COMPLETE",
+    "records": 1,
+    "unresolved": 0,
+    "local_attempts": 1,
+    "subdivisions": 0,
+    "candidates": 2,
+    "disabled_actions": []
+  },
+  {
+    "folder": "uploaded_programs",
+    "record": "10_absolute_value.json",
+    "unchanged_except_timing": true,
+    "root_status": "COMPLETE",
+    "records": 1,
+    "unresolved": 0,
+    "local_attempts": 1,
+    "subdivisions": 0,
+    "candidates": 2,
+    "disabled_actions": []
+  },
+  {
+    "folder": "uploaded_programs",
+    "record": "14_minimum.json",
+    "unchanged_except_timing": true,
+    "root_status": "INCOMPLETE",
+    "records": 33,
+    "unresolved": 17,
+    "local_attempts": 33,
+    "subdivisions": 16,
+    "candidates": 0,
+    "disabled_actions": [
+      "verify_intervals"
+    ]
+  },
+  {
+    "folder": "uploaded_programs",
+    "record": "15_maximum.json",
+    "unchanged_except_timing": true,
+    "root_status": "INCOMPLETE",
+    "records": 33,
+    "unresolved": 17,
+    "local_attempts": 33,
+    "subdivisions": 16,
+    "candidates": 0,
+    "disabled_actions": [
+      "verify_intervals"
+    ]
+  },
+  {
+    "folder": "uploaded_programs",
+    "record": "17_sqrt.json",
+    "unchanged_except_timing": true,
+    "root_status": "COMPLETE",
+    "records": 1,
+    "unresolved": 0,
+    "local_attempts": 1,
+    "subdivisions": 0,
+    "candidates": 2,
+    "disabled_actions": []
+  },
+  {
+    "folder": "simultaneous_three",
+    "record": "01_sine.json",
+    "unchanged_except_timing": true,
+    "root_status": "INCOMPLETE",
+    "records": 65,
+    "unresolved": 33,
+    "local_attempts": 65,
+    "subdivisions": 32,
+    "candidates": 0,
+    "disabled_actions": [
+      "verify_intervals"
+    ]
+  },
+  {
+    "folder": "simultaneous_three",
+    "record": "02_square.json",
+    "unchanged_except_timing": true,
+    "root_status": "COMPLETE",
+    "records": 1,
+    "unresolved": 0,
+    "local_attempts": 1,
+    "subdivisions": 0,
+    "candidates": 4,
+    "disabled_actions": []
+  },
+  {
+    "folder": "simultaneous_three",
+    "record": "03_overdetermined.json",
+    "unchanged_except_timing": true,
+    "root_status": "COMPLETE",
+    "records": 1,
+    "unresolved": 0,
+    "local_attempts": 1,
+    "subdivisions": 0,
+    "candidates": 2,
+    "disabled_actions": []
+  }
+]

@@ -1,0 +1,948 @@
+{
+  "representation": "static_program",
+  "source": "def minimum(x0=2.0, x1=3.0):\n    result = min(x0, x1)\n    return result\n",
+  "entry_point": "minimum",
+  "input_names": [
+    "x0",
+    "x1"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x0",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x0"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x0"
+      ],
+      "input_dependencies": [
+        "x0"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "input",
+      "label": "x1",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x1"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x1"
+      ],
+      "input_dependencies": [
+        "x1"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "comparison",
+      "label": "!=",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "comparison",
+        "!="
+      ],
+      "expression": null,
+      "display_expression": "x0 != x1",
+      "piecewise_owner": "s6",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "comparison",
+      "label": "<",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "comparison",
+        "<"
+      ],
+      "expression": null,
+      "display_expression": "x0 < x1",
+      "piecewise_owner": "s6",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "operation",
+      "label": "piecewise selection",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "operation",
+        "piecewise selection"
+      ],
+      "expression": null,
+      "operation": "select",
+      "operand_roles": [
+        "condition",
+        "true_value",
+        "false_value"
+      ],
+      "operands": [
+        "s3",
+        "s0",
+        "s1"
+      ],
+      "piecewise_owner": "s6",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "operation",
+      "label": "piecewise selection",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "operation",
+        "piecewise selection"
+      ],
+      "expression": null,
+      "operation": "select",
+      "operand_roles": [
+        "condition",
+        "true_value",
+        "false_value"
+      ],
+      "operands": [
+        "s2",
+        "s4",
+        "s0"
+      ],
+      "piecewise_owner": "s6",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "operation",
+      "label": "min",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        13,
+        2,
+        24,
+        "operation",
+        "min"
+      ],
+      "expression": "min(x0, x1)",
+      "operation": "min",
+      "operand_roles": [
+        "argument 1",
+        "argument 2"
+      ],
+      "piecewise_result": "s5",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "assignment",
+      "label": "result",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        4,
+        2,
+        24,
+        "assignment",
+        "result"
+      ],
+      "expression": "result = min(x0, x1)",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        3,
+        17,
+        "output",
+        "return"
+      ],
+      "expression": "return result",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s0",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s3",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s3",
+      "target": "s4",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s0",
+      "target": "s4",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s1",
+      "target": "s4",
+      "kind": "data",
+      "operand": 3
+    },
+    {
+      "source": "s2",
+      "target": "s5",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s5",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s0",
+      "target": "s5",
+      "kind": "data",
+      "operand": 3
+    },
+    {
+      "source": "s0",
+      "target": "s6",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s6",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s5",
+      "target": "s6",
+      "kind": "data",
+      "operand": 3
+    },
+    {
+      "source": "s6",
+      "target": "s7",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s7",
+      "target": "s8",
+      "kind": "data",
+      "operand": 1
+    }
+  ],
+  "outputs": [
+    "s8"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x0",
+        "x1"
+      ],
+      "outputs": [
+        "s8"
+      ],
+      "shape": [
+        1,
+        2
+      ],
+      "is_square": false,
+      "components": [
+        {
+          "index": 0,
+          "output": "s8",
+          "input_dependencies": [
+            "x0",
+            "x1"
+          ],
+          "data_input_dependencies": [
+            "x0",
+            "x1"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {
+    "s6": {
+      "operation": "min",
+      "mode": "expanded",
+      "arguments": [
+        "s0",
+        "s1",
+        "s5"
+      ],
+      "result": "s5",
+      "nodes": [
+        {
+          "id": "s2",
+          "kind": "comparison",
+          "label": "!=",
+          "value": null,
+          "line": null,
+          "source_key": [
+            null,
+            null,
+            null,
+            null,
+            "comparison",
+            "!="
+          ],
+          "expression": null,
+          "display_expression": "x0 != x1",
+          "piecewise_owner": "s6",
+          "data_input_dependencies": [
+            "x0",
+            "x1"
+          ],
+          "input_dependencies": [
+            "x0",
+            "x1"
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "comparison",
+          "label": "<",
+          "value": null,
+          "line": null,
+          "source_key": [
+            null,
+            null,
+            null,
+            null,
+            "comparison",
+            "<"
+          ],
+          "expression": null,
+          "display_expression": "x0 < x1",
+          "piecewise_owner": "s6",
+          "data_input_dependencies": [
+            "x0",
+            "x1"
+          ],
+          "input_dependencies": [
+            "x0",
+            "x1"
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "operation",
+          "label": "piecewise selection",
+          "value": null,
+          "line": null,
+          "source_key": [
+            null,
+            null,
+            null,
+            null,
+            "operation",
+            "piecewise selection"
+          ],
+          "expression": null,
+          "operation": "select",
+          "operand_roles": [
+            "condition",
+            "true_value",
+            "false_value"
+          ],
+          "operands": [
+            "s3",
+            "s0",
+            "s1"
+          ],
+          "piecewise_owner": "s6",
+          "data_input_dependencies": [
+            "x0",
+            "x1"
+          ],
+          "input_dependencies": [
+            "x0",
+            "x1"
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "operation",
+          "label": "piecewise selection",
+          "value": null,
+          "line": null,
+          "source_key": [
+            null,
+            null,
+            null,
+            null,
+            "operation",
+            "piecewise selection"
+          ],
+          "expression": null,
+          "operation": "select",
+          "operand_roles": [
+            "condition",
+            "true_value",
+            "false_value"
+          ],
+          "operands": [
+            "s2",
+            "s4",
+            "s0"
+          ],
+          "piecewise_owner": "s6",
+          "data_input_dependencies": [
+            "x0",
+            "x1"
+          ],
+          "input_dependencies": [
+            "x0",
+            "x1"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "s0",
+          "target": "s2",
+          "kind": "data",
+          "operand": 1
+        },
+        {
+          "source": "s1",
+          "target": "s2",
+          "kind": "data",
+          "operand": 2
+        },
+        {
+          "source": "s0",
+          "target": "s3",
+          "kind": "data",
+          "operand": 1
+        },
+        {
+          "source": "s1",
+          "target": "s3",
+          "kind": "data",
+          "operand": 2
+        },
+        {
+          "source": "s3",
+          "target": "s4",
+          "kind": "data",
+          "operand": 1
+        },
+        {
+          "source": "s0",
+          "target": "s4",
+          "kind": "data",
+          "operand": 2
+        },
+        {
+          "source": "s1",
+          "target": "s4",
+          "kind": "data",
+          "operand": 3
+        },
+        {
+          "source": "s2",
+          "target": "s5",
+          "kind": "data",
+          "operand": 1
+        },
+        {
+          "source": "s4",
+          "target": "s5",
+          "kind": "data",
+          "operand": 2
+        },
+        {
+          "source": "s0",
+          "target": "s5",
+          "kind": "data",
+          "operand": 3
+        }
+      ]
+    }
+  }
+}
+Graph construction completed. Graph has 9 nodes and 15 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def minimum(x0=2.0, x1=3.0):\n'
+           '    result = min(x0, x1)\n'
+           '    return result\n',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x0',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x0'],
+            'data_input_dependencies': ['x0'],
+            'input_dependencies': ['x0']},
+           {'id': 'n1',
+            'kind': 'input',
+            'label': 'x1',
+            'value': 3,
+            'nominal_bounds': ['3', '3'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x1'],
+            'data_input_dependencies': ['x1'],
+            'input_dependencies': ['x1']},
+           {'id': 'n2',
+            'kind': 'comparison',
+            'label': '!=',
+            'value': True,
+            'nominal_bounds': ['1', '1'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'comparison', '!='],
+            'piecewise_owner': 'n6',
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']},
+           {'id': 'n3',
+            'kind': 'comparison',
+            'label': '<',
+            'value': True,
+            'nominal_bounds': ['1', '1'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'comparison', '<'],
+            'piecewise_owner': 'n6',
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']},
+           {'id': 'n4',
+            'kind': 'operation',
+            'label': 'piecewise selection',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None,
+                           None,
+                           None,
+                           None,
+                           'operation',
+                           'piecewise selection'],
+            'operation': 'select',
+            'operands': ['n3', 'n0', 'n1'],
+            'operand_roles': ['condition', 'true_value', 'false_value'],
+            'selected_branch': 'true',
+            'piecewise_owner': 'n6',
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']},
+           {'id': 'n5',
+            'kind': 'operation',
+            'label': 'piecewise selection',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None,
+                           None,
+                           None,
+                           None,
+                           'operation',
+                           'piecewise selection'],
+            'operation': 'select',
+            'operands': ['n2', 'n4', 'n0'],
+            'operand_roles': ['condition', 'true_value', 'false_value'],
+            'selected_branch': 'true',
+            'piecewise_owner': 'n6',
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']},
+           {'id': 'n6',
+            'kind': 'operation',
+            'label': 'min',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 2,
+            'expression': 'min(x0, x1)',
+            'source_key': [2, 13, 2, 24, 'operation', 'min'],
+            'operation': 'min',
+            'operands': ['n0', 'n1'],
+            'operand_roles': ['argument 1', 'argument 2'],
+            'piecewise_result': 'n5',
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']},
+           {'id': 'n7',
+            'kind': 'assignment',
+            'label': 'result',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 2,
+            'expression': 'result = min(x0, x1)',
+            'source_key': [2, 4, 2, 24, 'assignment', 'result'],
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']},
+           {'id': 'n8',
+            'kind': 'output',
+            'label': 'return',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 3,
+            'expression': 'return result',
+            'source_key': [3, 4, 3, 17, 'output', 'return'],
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']}],
+ 'edges': [{'source': 'n0', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n2', 'kind': 'data', 'operand': 2},
+           {'source': 'n0', 'target': 'n3', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n3', 'kind': 'data', 'operand': 2},
+           {'source': 'n3', 'target': 'n4', 'kind': 'data', 'operand': 1},
+           {'source': 'n0', 'target': 'n4', 'kind': 'data', 'operand': 2},
+           {'source': 'n1', 'target': 'n4', 'kind': 'data', 'operand': 3},
+           {'source': 'n2', 'target': 'n5', 'kind': 'data', 'operand': 1},
+           {'source': 'n4', 'target': 'n5', 'kind': 'data', 'operand': 2},
+           {'source': 'n0', 'target': 'n5', 'kind': 'data', 'operand': 3},
+           {'source': 'n0', 'target': 'n6', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n6', 'kind': 'data', 'operand': 2},
+           {'source': 'n5', 'target': 'n6', 'kind': 'data', 'operand': 3},
+           {'source': 'n6', 'target': 'n7', 'kind': 'data', 'operand': 1},
+           {'source': 'n7', 'target': 'n8', 'kind': 'data', 'operand': 1}],
+ 'outputs': ['n8'],
+ 'execution_path': [],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x0',
+                      'value': 2,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'input',
+                      'node_id': 'n1',
+                      'label': 'x1',
+                      'value': 3,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['3', '3'],
+                      'operands': []},
+                     {'sequence': 2,
+                      'event': 'operation',
+                      'node_id': 'n6',
+                      'label': 'min',
+                      'value': 2,
+                      'line': 2,
+                      'expression': 'min(x0, x1)',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': ['n0', 'n1']},
+                     {'sequence': 3,
+                      'event': 'assignment',
+                      'node_id': 'n7',
+                      'label': 'result',
+                      'value': 2,
+                      'line': 2,
+                      'expression': 'result = min(x0, x1)',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': ['n6']},
+                     {'sequence': 4,
+                      'event': 'output',
+                      'node_id': 'n8',
+                      'label': 'return',
+                      'value': 2,
+                      'line': 3,
+                      'expression': 'return result',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': ['n7']}],
+ 'execution_steps': 6,
+ 'nominal_inputs': {'x0': 2.0, 'x1': 3.0},
+ 'entry_point': 'minimum',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x0', 'x1'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x0', 'x1'],
+                       'outputs': ['n8'],
+                       'shape': [1, 2],
+                       'is_square': False,
+                       'components': [{'index': 0,
+                                       'output': 'n8',
+                                       'input_dependencies': ['x0', 'x1'],
+                                       'data_input_dependencies': ['x0',
+                                                                   'x1']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {'n6': {'operation': 'min',
+                                'mode': 'expanded',
+                                'arguments': ['n0', 'n1'],
+                                'result': 'n5',
+                                'nodes': [{'id': 'n2',
+                                           'kind': 'comparison',
+                                           'label': '!=',
+                                           'value': True,
+                                           'nominal_bounds': ['1', '1'],
+                                           'line': None,
+                                           'expression': None,
+                                           'source_key': [None,
+                                                          None,
+                                                          None,
+                                                          None,
+                                                          'comparison',
+                                                          '!='],
+                                           'piecewise_owner': 'n6',
+                                           'data_input_dependencies': ['x0',
+                                                                       'x1'],
+                                           'input_dependencies': ['x0', 'x1']},
+                                          {'id': 'n3',
+                                           'kind': 'comparison',
+                                           'label': '<',
+                                           'value': True,
+                                           'nominal_bounds': ['1', '1'],
+                                           'line': None,
+                                           'expression': None,
+                                           'source_key': [None,
+                                                          None,
+                                                          None,
+                                                          None,
+                                                          'comparison',
+                                                          '<'],
+                                           'piecewise_owner': 'n6',
+                                           'data_input_dependencies': ['x0',
+                                                                       'x1'],
+                                           'input_dependencies': ['x0', 'x1']},
+                                          {'id': 'n4',
+                                           'kind': 'operation',
+                                           'label': 'piecewise selection',
+                                           'value': 2,
+                                           'nominal_bounds': ['2', '2'],
+                                           'line': None,
+                                           'expression': None,
+                                           'source_key': [None,
+                                                          None,
+                                                          None,
+                                                          None,
+                                                          'operation',
+                                                          'piecewise '
+                                                          'selection'],
+                                           'operation': 'select',
+                                           'operands': ['n3', 'n0', 'n1'],
+                                           'operand_roles': ['condition',
+                                                             'true_value',
+                                                             'false_value'],
+                                           'selected_branch': 'true',
+                                           'piecewise_owner': 'n6',
+                                           'data_input_dependencies': ['x0',
+                                                                       'x1'],
+                                           'input_dependencies': ['x0', 'x1']},
+                                          {'id': 'n5',
+                                           'kind': 'operation',
+                                           'label': 'piecewise selection',
+                                           'value': 2,
+                                           'nominal_bounds': ['2', '2'],
+                                           'line': None,
+                                           'expression': None,
+                                           'source_key': [None,
+                                                          None,
+                                                          None,
+                                                          None,
+                                                          'operation',
+                                                          'piecewise '
+                                                          'selection'],
+                                           'operation': 'select',
+                                           'operands': ['n2', 'n4', 'n0'],
+                                           'operand_roles': ['condition',
+                                                             'true_value',
+                                                             'false_value'],
+                                           'selected_branch': 'true',
+                                           'piecewise_owner': 'n6',
+                                           'data_input_dependencies': ['x0',
+                                                                       'x1'],
+                                           'input_dependencies': ['x0', 'x1']}],
+                                'edges': [{'source': 'n0',
+                                           'target': 'n2',
+                                           'kind': 'data',
+                                           'operand': 1},
+                                          {'source': 'n1',
+                                           'target': 'n2',
+                                           'kind': 'data',
+                                           'operand': 2},
+                                          {'source': 'n0',
+                                           'target': 'n3',
+                                           'kind': 'data',
+                                           'operand': 1},
+                                          {'source': 'n1',
+                                           'target': 'n3',
+                                           'kind': 'data',
+                                           'operand': 2},
+                                          {'source': 'n3',
+                                           'target': 'n4',
+                                           'kind': 'data',
+                                           'operand': 1},
+                                          {'source': 'n0',
+                                           'target': 'n4',
+                                           'kind': 'data',
+                                           'operand': 2},
+                                          {'source': 'n1',
+                                           'target': 'n4',
+                                           'kind': 'data',
+                                           'operand': 3},
+                                          {'source': 'n2',
+                                           'target': 'n5',
+                                           'kind': 'data',
+                                           'operand': 1},
+                                          {'source': 'n4',
+                                           'target': 'n5',
+                                           'kind': 'data',
+                                           'operand': 2},
+                                          {'source': 'n0',
+                                           'target': 'n5',
+                                           'kind': 'data',
+                                           'operand': 3}]}}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-2',
+  'node_id': 'n6',
+  'operation': 'min',
+  'operation_type': 'Nonsmooth',
+  'operation_expression': 'min(x0, x1)',
+  'b_i': 'x0 - x1',
+  'V_i': '0 not in (x0(X) - x1(X))',
+  'C_i': ('min(x0, x1)', 'Nonsmooth', 'x0 - x1', '0 not in (x0(X) - x1(X))'),
+  'line': 2,
+  'operand_node_ids': ['n0', 'n1'],
+  'boundaries': [{'expression': 'n0 - n1',
+                  'operand_node_ids': ['n0', 'n1'],
+                  'relation': '= 0',
+                  'note': 'Candidate selector/comparison surface.',
+                  'boundary_function': 'x0 - x1',
+                  'boundary_equation': 'x0 - x1 = 0',
+                  'variables': ['x0', 'x1'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x0 - x1',
+                  'arithmetic_boundary_equation': 'x0 - x1 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The extremum is unique, or tied selected operands '
+                          'are identical expressions. Ties between unselected '
+                          'operands do not affect the result.',
+  'boundary_functions': ['x0 - x1'],
+  'boundary_equations': ['x0 - x1 = 0'],
+  'variables': ['x0', 'x1'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x0 - x1 ]

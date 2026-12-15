@@ -1,0 +1,116 @@
+2026-12-14 23:41:13.687 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:13.688 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:14.246 The widget with key "newton_iterations" was created with a default value but also had its value set via the Session State API.
+Stack (most recent call last):
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\sanji\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\testing\v1\local_script_runner.py", line 144, in _run_script_thread
+    super()._run_script_thread()
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 436, in _run_script_thread
+    self._run_script(request.rerun_data)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 949, in _run_script
+    ) = exec_func_with_error_handling(code_to_exec, ctx)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\streamlit_app.py", line 17, in <module>
+    runpy.run_path(str(Path(__file__).with_name('UI_body.py')), run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\UI_body.py", line 201, in <module>
+    request, build_requested, execute_requested, identify_requested, find_requested, newton_requested = render_left_side_panel(source, filename)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\UI\LeftSidePanel.py", line 131, in render_left_side_panel
+    newton_iterations = st.number_input('Maximum Newton iterations per box',
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 725, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\widgets\number_input.py", line 635, in number_input
+    return self._number_input(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\widgets\number_input.py", line 689, in _number_input
+    check_widget_policies(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\lib\policies.py", line 146, in check_widget_policies
+    check_session_state_rules(
+  File "D:\Thesis\Verified_Trust_Region_Using_Interval_Newton_Method\.venv\Lib\site-packages\streamlit\elements\lib\policies.py", line 90, in check_session_state_rules
+    _LOGGER.warning(
+2026-12-14 23:41:15.841 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:15.841 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:16.797 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:16.797 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:17.052 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:17.052 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:18.180 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:18.180 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:19.100 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:19.100 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:19.971 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:19.971 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:20.928 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:20.928 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.924 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.924 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.924 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.924 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.924 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.924 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.924 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.996 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:21.996 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:23.424 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:23.424 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:24.456 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:24.456 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:25.086 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:25.086 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:26.258 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-14 23:41:26.258 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+
+=== Boundary-surface Interval Newton ===
+Boundary function: g(x) = x
+Variable order: x
+1. Input box for this local Newton call (possibly contracted/subdivided from D):
+[ [-2, 3] ]
+
+--- Iteration 1 ---
+Current interval vector X:
+[ [-2, 3] ]
+2. Midpoint vector m = mid(X):
+[ 1/2 ]
+3. Function result matrix g(m):
+[ [1/2, 1/2] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 1/2 - ([1/2, 1/2]) / ([1, 1])
+N_x(X) = [0, 0]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+
+--- Iteration 2 ---
+Current interval vector X:
+[ [0, 0] ]
+2. Midpoint vector m = mid(X):
+[ 0 ]
+3. Function result matrix g(m):
+[ [0, 0] ]
+4. Interval Jacobian J_g(X) (one boundary row; columns: variable order):
+[ [1, 1] ]
+5. Coordinate Newton calculation: N_j(X) = m_j - R_j / J_j(X).
+R_j = g(m) + sum(k != j) J_k(X)*(X_k - m_k), tightened by partial-midpoint evaluation.
+Substituted N_x(X) = 0 - ([0, 0]) / ([1, 1])
+N_x(X) = [0, 0]
+5. Final Newton interval vector N(X) (sequential coordinate contractions):
+[ [0, 0] ]
+6. Updated interval vector X_new = X intersect N(X):
+[ [0, 0] ]
+----------------------------------------------------------------------
+Ran 41 tests in 14.025s
+
+OK

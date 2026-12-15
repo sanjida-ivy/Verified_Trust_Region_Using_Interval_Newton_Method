@@ -10,10 +10,18 @@ import streamlit as st
 from UI import workflow as workflow_manager
 from UI import execution_errors
 from ExecutionTracing.analysis_limits import ANALYSIS_SECONDS, MAX_SUBDIVISIONS, MAX_SAMPLES
-if st.session_state.get('analysis_limits_profile') != 'high-v1':
-    st.session_state['newton_seconds'] = ANALYSIS_SECONDS
-    st.session_state['newton_subdivisions'] = MAX_SUBDIVISIONS
-    st.session_state['analysis_limits_profile'] = 'high-v1'
+search_limits = importlib.import_module('ExecutionTracing.analysis_limits')
+if not hasattr(search_limits, 'NEWTON_LIMITS_PROFILE'):
+    importlib.reload(search_limits)
+if st.session_state.get('analysis_limits_profile') != search_limits.NEWTON_LIMITS_PROFILE:
+    for setting, old_default, extended_default in (
+            ('newton_seconds', 3600, search_limits.NEWTON_SEARCH_SECONDS),
+            ('newton_subdivisions', 10000, search_limits.NEWTON_SEARCH_SUBDIVISIONS),
+            ('newton_iterations', 1000, search_limits.NEWTON_SEARCH_ITERATIONS),
+            ('newton_sweeps', 20, search_limits.NEWTON_SEARCH_SWEEPS)):
+        if st.session_state.get(setting) in (None, old_default):
+            st.session_state[setting] = extended_default
+    st.session_state['analysis_limits_profile'] = search_limits.NEWTON_LIMITS_PROFILE
     importlib.reload(importlib.import_module('UI.LeftSidePanel'))
 
 # This script runs through runpy on Streamlit reruns, while imported modules
@@ -61,10 +69,20 @@ from UI import LeftSidePanel as sidebar_module
 if not getattr(sidebar_module, 'VERIFY_COORDINATE_INTERVALS', False):
     importlib.reload(sidebar_module)
 from UI.LeftSidePanel import render_file_upload, render_left_side_panel
-if getattr(sidebar_module, 'JOINT_BOX_WORKFLOW_VERSION', 0) < 9:
+if getattr(sidebar_module, 'JOINT_BOX_WORKFLOW_VERSION', 0) < 11:
     sidebar_module = importlib.reload(sidebar_module)
     render_file_upload = sidebar_module.render_file_upload
     render_left_side_panel = sidebar_module.render_left_side_panel
+algorithm_backend = importlib.import_module('Apply_Interval_Newton_Method.algorithm42')
+if getattr(algorithm_backend, 'ALGORITHM42_VERSION', 0) < 3:
+    importlib.reload(algorithm_backend)
+framework_backend = importlib.import_module('Apply_Interval_Newton_Method.generalized_framework')
+if getattr(framework_backend, 'SIMULTANEOUS_SYSTEM_VERSION', 0) < 5:
+    importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.certified_system'))
+    importlib.reload(framework_backend)
+result_backend = importlib.import_module('UI.simultaneous_results')
+if getattr(result_backend, 'ALGORITHM42_RESULT_VERSION', 0) < 3:
+    importlib.reload(result_backend)
 vector_scalar_backend = importlib.import_module('Apply_Interval_Newton_Method.interval_newton')
 derivative_backend = importlib.import_module('Apply_Interval_Newton_Method.derivatives')
 if getattr(derivative_backend, 'JACOBIAN_BACKEND_VERSION', 0) < 1:
@@ -199,7 +217,7 @@ if st.session_state.graph_build_digest == digest:
     st.session_state.prepared_request = request
 # Verification settings invalidate results without rebuilding either graph.
 verification_request = {key: value for key, value in request.items() if key not in ('intervals_requested', 'verify_requested', 'interval_epsilon')}
-verification_digest = hashlib.sha256(json.dumps({'request': verification_request, 'search_geometry': 'simultaneous_certified_system_v12'}, sort_keys=True).encode()).hexdigest()
+verification_digest = hashlib.sha256(json.dumps({'request': verification_request, 'search_geometry': 'algorithm1_parametric_verification_v3'}, sort_keys=True).encode()).hexdigest()
 if st.session_state.get('verification_digest') != verification_digest:
     st.session_state.trust_region_result = None
     st.session_state.operation_regions = None
@@ -310,7 +328,7 @@ if newton_requested or request.get('intervals_requested', False):
                 st.session_state.trust_region_result.pop('interval_verification', None)
                 st.session_state.trust_region_result.pop('boundary_coverage_results', None)
                 st.session_state.trust_region_result.pop('common_root_results', None)
-                with st.spinner('Certifying simultaneous critical/branch roots using Interval Newton…'):
+                with st.spinner('Applying generalized Interval Newton with matrix preconditioning and bisection…'):
                     from Apply_Interval_Newton_Method.generalized_framework import apply_generalized_interval_newton
                     framework_result = apply_generalized_interval_newton(
                         st.session_state.critical_operations, st.session_state.nominal_graph,
@@ -319,7 +337,9 @@ if newton_requested or request.get('intervals_requested', False):
                         max_subdivisions=request.get('newton_subdivisions', 256),
                         max_seconds=request.get('newton_seconds', 60),
                         differentiation_method=request['differentiation_method'],
-                        precision_limit=request.get('newton_precision', 80))
+                        precision_limit=request.get('newton_precision', 80),
+                        contraction_factor=request.get('newton_rho', 0.5),
+                        max_sweeps=request.get('newton_sweeps', 20))
                     st.session_state.trust_region_result.update(framework_result)
             st.session_state.operation_regions = {
                 'operation_regions': st.session_state.trust_region_result.get('operation_regions', [])}

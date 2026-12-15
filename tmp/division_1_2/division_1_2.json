@@ -1,0 +1,501 @@
+{
+  "key": "division_1_2",
+  "source": "def division(x0, x1):\n    result = x0 / x1\n    return result\n",
+  "nominal": {
+    "x0": 2.0,
+    "x1": 2.0
+  },
+  "domains": {
+    "x0": [
+      "1",
+      "2"
+    ],
+    "x1": [
+      "1",
+      "2"
+    ]
+  },
+  "subdivisions": 16,
+  "settings": {
+    "tolerance": 1e-08,
+    "max_iterations": 50,
+    "max_subdivisions": 16,
+    "max_seconds": 60,
+    "precision_limit": 80,
+    "epsilon": 0.05,
+    "differentiation_method": "Symbolic Differentiation"
+  },
+  "completed_buttons": [
+    "prepare",
+    "execute_nominal_path",
+    "identify_critical",
+    "apply_interval_newton",
+    "find_differentiable_intervals",
+    "verify_intervals"
+  ],
+  "disabled_buttons": [],
+  "result": {
+    "boundary_coverage_results": {
+      "mode": "vector_boundary_roots",
+      "variables": [
+        "x0",
+        "x1"
+      ],
+      "differentiation_method": "Symbolic Differentiation",
+      "initial_box": {
+        "x0": [
+          "1",
+          "2"
+        ],
+        "x1": [
+          "1",
+          "2"
+        ]
+      },
+      "root_vectors": [],
+      "incomplete": false,
+      "equations": [
+        "x1"
+      ],
+      "boundary_errors": [],
+      "boundary_semantics": "simultaneous_common_zeros",
+      "newton_checks": [
+        {
+          "initial_box": {
+            "x0": [
+              "1",
+              "2"
+            ],
+            "x1": [
+              "1",
+              "2"
+            ]
+          },
+          "box": {
+            "x0": [
+              "1",
+              "2"
+            ],
+            "x1": [
+              "1",
+              "2"
+            ]
+          },
+          "history": [],
+          "status": "NO_ROOT",
+          "disposition": "NO_ROOT",
+          "reason": "An equation interval excludes zero."
+        }
+      ],
+      "subdivisions": 0,
+      "simultaneous_root_results": {
+        "mode": "coupled_boundary_roots",
+        "algorithm": "4.2",
+        "algorithm_version": 3,
+        "status": "COMPLETE",
+        "R": [],
+        "R_iso": [],
+        "R_man": [],
+        "R_cand": [],
+        "U": [],
+        "certified_boxes": [],
+        "candidate_boxes": [],
+        "unresolved_boxes": [],
+        "excluded_boxes": [
+          {
+            "box": {
+              "x0": [
+                "1",
+                "2"
+              ],
+              "x1": [
+                "1",
+                "2"
+              ]
+            },
+            "reason": "An equation interval excludes zero."
+          }
+        ],
+        "newton_checks": [
+          {
+            "initial_box": {
+              "x0": [
+                "1",
+                "2"
+              ],
+              "x1": [
+                "1",
+                "2"
+              ]
+            },
+            "box": {
+              "x0": [
+                "1",
+                "2"
+              ],
+              "x1": [
+                "1",
+                "2"
+              ]
+            },
+            "history": [],
+            "status": "NO_ROOT",
+            "disposition": "NO_ROOT",
+            "reason": "An equation interval excludes zero."
+          }
+        ],
+        "diagnostics": [],
+        "subdivisions": 0,
+        "search_complete": true,
+        "variables": [
+          "x0",
+          "x1"
+        ],
+        "equations": [
+          "x1"
+        ],
+        "initial_box": {
+          "x0": [
+            "1",
+            "2"
+          ],
+          "x1": [
+            "1",
+            "2"
+          ]
+        },
+        "jacobian_shape": [
+          1,
+          2
+        ],
+        "system_type": "underdetermined",
+        "equation_semantics": "simultaneous",
+        "contraction_factor": "1/2",
+        "max_sweeps": 1000,
+        "reason": "All boxes excluded or accepted as root enclosures.",
+        "elapsed_seconds": 0.8279999999995198,
+        "time_limit_seconds": 60,
+        "differentiation_method": "Symbolic Differentiation",
+        "scope": "Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.",
+        "root_vectors": [],
+        "final_boundary_matrix": null,
+        "incomplete": false
+      },
+      "final_boundary_matrix": null
+    },
+    "newton_results": {
+      "mode": "coupled_boundary_roots",
+      "algorithm": "4.2",
+      "algorithm_version": 3,
+      "status": "COMPLETE",
+      "R": [],
+      "R_iso": [],
+      "R_man": [],
+      "R_cand": [],
+      "U": [],
+      "certified_boxes": [],
+      "candidate_boxes": [],
+      "unresolved_boxes": [],
+      "excluded_boxes": [
+        {
+          "box": {
+            "x0": [
+              "1",
+              "2"
+            ],
+            "x1": [
+              "1",
+              "2"
+            ]
+          },
+          "reason": "An equation interval excludes zero."
+        }
+      ],
+      "newton_checks": [
+        {
+          "initial_box": {
+            "x0": [
+              "1",
+              "2"
+            ],
+            "x1": [
+              "1",
+              "2"
+            ]
+          },
+          "box": {
+            "x0": [
+              "1",
+              "2"
+            ],
+            "x1": [
+              "1",
+              "2"
+            ]
+          },
+          "history": [],
+          "status": "NO_ROOT",
+          "disposition": "NO_ROOT",
+          "reason": "An equation interval excludes zero."
+        }
+      ],
+      "diagnostics": [],
+      "subdivisions": 0,
+      "search_complete": true,
+      "variables": [
+        "x0",
+        "x1"
+      ],
+      "equations": [
+        "x1"
+      ],
+      "initial_box": {
+        "x0": [
+          "1",
+          "2"
+        ],
+        "x1": [
+          "1",
+          "2"
+        ]
+      },
+      "jacobian_shape": [
+        1,
+        2
+      ],
+      "system_type": "underdetermined",
+      "equation_semantics": "simultaneous",
+      "contraction_factor": "1/2",
+      "max_sweeps": 1000,
+      "reason": "All boxes excluded or accepted as root enclosures.",
+      "elapsed_seconds": 0.8279999999995198,
+      "time_limit_seconds": 60,
+      "differentiation_method": "Symbolic Differentiation",
+      "scope": "Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.",
+      "root_vectors": [],
+      "final_boundary_matrix": null,
+      "incomplete": false
+    },
+    "differentiation_method": "Symbolic Differentiation",
+    "newton_elapsed_seconds": 0.8279999999995198,
+    "safe_region_results": {
+      "mode": "vector_interval_candidates",
+      "variables": [
+        "x0",
+        "x1"
+      ],
+      "dimension": 2,
+      "initial_box": {
+        "x0": [
+          "1",
+          "2"
+        ],
+        "x1": [
+          "1",
+          "2"
+        ]
+      },
+      "epsilon": "1/20",
+      "excluded_neighborhoods": [],
+      "candidate_boxes": [
+        {
+          "box": {
+            "x0": [
+              "1",
+              "2"
+            ],
+            "x1": [
+              "1",
+              "2"
+            ]
+          },
+          "status": "CANDIDATE"
+        }
+      ],
+      "complete": true,
+      "selection": "all_boxes",
+      "reason": "",
+      "scope": "Joint boxes after epsilon boundary exclusion. Smoothness is checked by Verify.",
+      "workflow_step": 5,
+      "task": "Form candidate input intervals",
+      "region_kind": "epsilon_candidates",
+      "root_semantics": "simultaneous_common_zeros",
+      "candidate_source": "final_boundary_hull",
+      "final_boundary_matrix": null,
+      "c1_certified": false,
+      "trust_region_status": "NOT_VERIFIED",
+      "newton_coverage_used": true,
+      "newton_coverage_complete": true,
+      "unresolved_boxes": [],
+      "nominal_point_in_candidates": true,
+      "elapsed_seconds": 0.5160000000014406,
+      "time_limit_seconds": 60
+    },
+    "interval_verification": {
+      "mode": "vector_box_verification",
+      "variables": [
+        "x0",
+        "x1"
+      ],
+      "boxes": [
+        {
+          "interval": "{'x0': ['1', '2'], 'x1': ['1', '2']}",
+          "contains_nominal": true,
+          "status": "CERTIFIED",
+          "nominal_path": "YES",
+          "reason": "Every piece has enclosing output bounds and proved branch decisions.",
+          "counterexample": null,
+          "nominal_path_reason": "Every value is proved to follow the nominal explicit branches, loop execution, and active internal selections.",
+          "nominal_path_counterexample": null,
+          "samples_checked": 5,
+          "certified_pieces": [
+            {
+              "exact_bounds": {
+                "x0": [
+                  "1",
+                  "2"
+                ],
+                "x1": [
+                  "1",
+                  "2"
+                ]
+              },
+              "output_bounds": {
+                "n4": [
+                  "1/2",
+                  "2"
+                ]
+              },
+              "same_nominal_path": true
+            }
+          ],
+          "unresolved_pieces": [],
+          "path_certified_pieces": [
+            {
+              "exact_bounds": {
+                "x0": [
+                  "1",
+                  "2"
+                ],
+                "x1": [
+                  "1",
+                  "2"
+                ]
+              }
+            }
+          ],
+          "path_unresolved_pieces": [],
+          "smoothness": "YES",
+          "smoothness_reason": "Every piece has defined C1 operations and strictly excluded switching boundaries.",
+          "smoothness_certified_pieces": [
+            {
+              "exact_bounds": {
+                "x0": [
+                  "1",
+                  "2"
+                ],
+                "x1": [
+                  "1",
+                  "2"
+                ]
+              }
+            }
+          ],
+          "smoothness_unresolved_pieces": [],
+          "verified_region": "CERTIFIED",
+          "box": {
+            "x0": [
+              "1",
+              "2"
+            ],
+            "x1": [
+              "1",
+              "2"
+            ]
+          },
+          "exact_bounds": {
+            "x0": [
+              "1",
+              "2"
+            ],
+            "x1": [
+              "1",
+              "2"
+            ]
+          },
+          "defined_outputs": "YES"
+        }
+      ],
+      "scope": "All inputs vary together. Defined outputs, C1 smoothness and nominal-path agreement are checked separately. A verified region requires all three. Certificates concern real arithmetic, not Python floating-point behavior.",
+      "verification_version": 2,
+      "totals": {
+        "CERTIFIED": 1,
+        "UNSAFE": 0,
+        "UNKNOWN": 0
+      },
+      "verified_region_totals": {
+        "CERTIFIED": 1,
+        "UNSAFE": 0,
+        "UNKNOWN": 0
+      },
+      "excluded_neighborhoods": [],
+      "epsilon": "1/20"
+    }
+  },
+  "critical_operations": [
+    {
+      "occurrence_id": "event-2",
+      "node_id": "n2",
+      "operation": "/",
+      "operation_type": "Domain",
+      "operation_expression": "x0 / x1",
+      "b_i": "x1",
+      "V_i": "0 not in x1(X)",
+      "C_i": [
+        "x0 / x1",
+        "Domain",
+        "x1",
+        "0 not in x1(X)"
+      ],
+      "line": 2,
+      "operand_node_ids": [
+        "n0",
+        "n1"
+      ],
+      "boundaries": [
+        {
+          "expression": "n1",
+          "operand_node_ids": [
+            "n1"
+          ],
+          "relation": "= 0",
+          "note": "",
+          "boundary_function": "x1",
+          "boundary_equation": "x1 = 0",
+          "variables": [
+            "x1"
+          ],
+          "parameters": [],
+          "resolution_status": "RESOLVED",
+          "resolution_reason": "",
+          "arithmetic_boundary_function": "x1",
+          "arithmetic_boundary_equation": "x1 = 0"
+        }
+      ],
+      "critical_at_nominal": false,
+      "nominal_differentiable": true,
+      "nominal_status": "Differentiable locally",
+      "boundary_explanation": "The denominator is nonzero.",
+      "boundary_functions": [
+        "x1"
+      ],
+      "boundary_equations": [
+        "x1 = 0"
+      ],
+      "variables": [
+        "x1"
+      ],
+      "boundary_resolution_status": "RESOLVED"
+    }
+  ]
+}

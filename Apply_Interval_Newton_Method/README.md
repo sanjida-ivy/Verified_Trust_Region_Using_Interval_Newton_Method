@@ -2,10 +2,12 @@
 
 ## Application workflow
 
-The button now uses the simultaneous certified search described in
+The button uses report Algorithm 1 (verified square inverse, augmented
+pseudoinverse-preconditioned GIGS, parametric manifold verification and bisection), described in
 [SIMULTANEOUS_SEARCH.md](SIMULTANEOUS_SEARCH.md). All extracted critical and
-branch equations form F=0 and must hold at the same input. It returns certified
-records R, unresolved boxes U and COMPLETE/INCOMPLETE (or INVALID_INPUT).
+branch equations form F=0 and must hold at the same input. It returns verified
+Case A isolated roots, Case C manifold enclosures and width-based candidates in R, unresolved boxes U, and
+COMPLETE/INCOMPLETE (or INVALID_INPUT).
 It no longer runs separate boundary-union searches or program-output searches.
 
 The final matrix is the interval hull of R and U. Step 5 reuses this stored
@@ -14,7 +16,7 @@ boundaries. Verify independently checks every candidate against the program.
 
 The remaining sections describe the lower-level numerical APIs. Their square,
 rectangular patch and boundary-union routines remain available explicitly;
-they do not define the new button's slice certification or completion rules.
+they do not define the button's parametric certification or completion rules.
 
 ## Algorithm in brief
 

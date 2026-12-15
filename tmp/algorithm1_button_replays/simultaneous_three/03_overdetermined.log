@@ -1,0 +1,858 @@
+{
+  "representation": "static_program",
+  "source": "def f(x):\n    g = x*x - 2\n    a = 1 / g\n    b = 1 / (2*g)\n    return a, b\n",
+  "entry_point": "f",
+  "input_names": [
+    "x"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "operation",
+      "label": "*",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        8,
+        2,
+        11,
+        "operation",
+        "*"
+      ],
+      "expression": "x*x",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "constant",
+      "label": "2",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        14,
+        2,
+        15,
+        "constant",
+        "2"
+      ],
+      "expression": "2",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s3",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        8,
+        2,
+        15,
+        "operation",
+        "-"
+      ],
+      "expression": "x*x - 2",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "assignment",
+      "label": "g",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        4,
+        2,
+        15,
+        "assignment",
+        "g"
+      ],
+      "expression": "g = x*x - 2",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        8,
+        3,
+        9,
+        "constant",
+        "1"
+      ],
+      "expression": "1",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s6",
+      "kind": "operation",
+      "label": "/",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        8,
+        3,
+        13,
+        "operation",
+        "/"
+      ],
+      "expression": "1 / g",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "assignment",
+      "label": "a",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        3,
+        13,
+        "assignment",
+        "a"
+      ],
+      "expression": "a = 1 / g",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "constant",
+      "label": "1",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        8,
+        4,
+        9,
+        "constant",
+        "1"
+      ],
+      "expression": "1",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s9",
+      "kind": "constant",
+      "label": "2",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        13,
+        4,
+        14,
+        "constant",
+        "2"
+      ],
+      "expression": "2",
+      "data_input_dependencies": [],
+      "input_dependencies": []
+    },
+    {
+      "id": "s10",
+      "kind": "operation",
+      "label": "*",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        13,
+        4,
+        16,
+        "operation",
+        "*"
+      ],
+      "expression": "2*g",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s11",
+      "kind": "operation",
+      "label": "/",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        8,
+        4,
+        17,
+        "operation",
+        "/"
+      ],
+      "expression": "1 / (2*g)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s12",
+      "kind": "assignment",
+      "label": "b",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        4,
+        4,
+        17,
+        "assignment",
+        "b"
+      ],
+      "expression": "b = 1 / (2*g)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s13",
+      "kind": "output",
+      "label": "return[0]",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        4,
+        5,
+        15,
+        "output",
+        "return[0]"
+      ],
+      "expression": "return a, b",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s14",
+      "kind": "output",
+      "label": "return[1]",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        4,
+        5,
+        15,
+        "output",
+        "return[1]"
+      ],
+      "expression": "return a, b",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s1",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s0",
+      "target": "s1",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s1",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s3",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s3",
+      "target": "s4",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s5",
+      "target": "s6",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s6",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s6",
+      "target": "s7",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s9",
+      "target": "s10",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s10",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s8",
+      "target": "s11",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s10",
+      "target": "s11",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s11",
+      "target": "s12",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s7",
+      "target": "s13",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s12",
+      "target": "s14",
+      "kind": "data",
+      "operand": 1
+    }
+  ],
+  "outputs": [
+    "s13",
+    "s14"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s13",
+        "s14"
+      ],
+      "shape": [
+        2,
+        1
+      ],
+      "is_square": false,
+      "components": [
+        {
+          "index": 0,
+          "output": "s13",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        },
+        {
+          "index": 1,
+          "output": "s14",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {}
+}
+Graph construction completed. Graph has 15 nodes and 15 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def f(x):\n'
+           '    g = x*x - 2\n'
+           '    a = 1 / g\n'
+           '    b = 1 / (2*g)\n'
+           '    return a, b\n',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 1.5,
+            'nominal_bounds': ['3/2', '3/2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'operation',
+            'label': '*',
+            'value': 2.25,
+            'nominal_bounds': ['9/4', '9/4'],
+            'line': 2,
+            'expression': 'x*x',
+            'source_key': [2, 8, 2, 11, 'operation', '*'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n2',
+            'kind': 'constant',
+            'label': '2',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 2,
+            'expression': '2',
+            'source_key': [2, 14, 2, 15, 'constant', '2'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n3',
+            'kind': 'operation',
+            'label': '-',
+            'value': 0.25,
+            'nominal_bounds': ['1/4', '1/4'],
+            'line': 2,
+            'expression': 'x*x - 2',
+            'source_key': [2, 8, 2, 15, 'operation', '-'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n4',
+            'kind': 'assignment',
+            'label': 'g',
+            'value': 0.25,
+            'nominal_bounds': ['1/4', '1/4'],
+            'line': 2,
+            'expression': 'g = x*x - 2',
+            'source_key': [2, 4, 2, 15, 'assignment', 'g'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n5',
+            'kind': 'constant',
+            'label': '1',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 3,
+            'expression': '1',
+            'source_key': [3, 8, 3, 9, 'constant', '1'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n6',
+            'kind': 'operation',
+            'label': '/',
+            'value': 4,
+            'nominal_bounds': ['4', '4'],
+            'line': 3,
+            'expression': '1 / g',
+            'source_key': [3, 8, 3, 13, 'operation', '/'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n7',
+            'kind': 'assignment',
+            'label': 'a',
+            'value': 4,
+            'nominal_bounds': ['4', '4'],
+            'line': 3,
+            'expression': 'a = 1 / g',
+            'source_key': [3, 4, 3, 13, 'assignment', 'a'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n8',
+            'kind': 'constant',
+            'label': '1',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 4,
+            'expression': '1',
+            'source_key': [4, 8, 4, 9, 'constant', '1'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n9',
+            'kind': 'constant',
+            'label': '2',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 4,
+            'expression': '2',
+            'source_key': [4, 13, 4, 14, 'constant', '2'],
+            'data_input_dependencies': [],
+            'input_dependencies': []},
+           {'id': 'n10',
+            'kind': 'operation',
+            'label': '*',
+            'value': 0.5,
+            'nominal_bounds': ['1/2', '1/2'],
+            'line': 4,
+            'expression': '2*g',
+            'source_key': [4, 13, 4, 16, 'operation', '*'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n11',
+            'kind': 'operation',
+            'label': '/',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 4,
+            'expression': '1 / (2*g)',
+            'source_key': [4, 8, 4, 17, 'operation', '/'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n12',
+            'kind': 'assignment',
+            'label': 'b',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 4,
+            'expression': 'b = 1 / (2*g)',
+            'source_key': [4, 4, 4, 17, 'assignment', 'b'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n13',
+            'kind': 'output',
+            'label': 'return[0]',
+            'value': 4,
+            'nominal_bounds': ['4', '4'],
+            'line': 5,
+            'expression': 'return a, b',
+            'source_key': [5, 4, 5, 15, 'output', 'return[0]'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n14',
+            'kind': 'output',
+            'label': 'return[1]',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': 5,
+            'expression': 'return a, b',
+            'source_key': [5, 4, 5, 15, 'output', 'return[1]'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']}],
+ 'edges': [{'source': 'n0', 'target': 'n1', 'kind': 'data', 'operand': 1},
+           {'source': 'n0', 'target': 'n1', 'kind': 'data', 'operand': 2},
+           {'source': 'n1', 'target': 'n3', 'kind': 'data', 'operand': 1},
+           {'source': 'n2', 'target': 'n3', 'kind': 'data', 'operand': 2},
+           {'source': 'n3', 'target': 'n4', 'kind': 'data', 'operand': 1},
+           {'source': 'n5', 'target': 'n6', 'kind': 'data', 'operand': 1},
+           {'source': 'n4', 'target': 'n6', 'kind': 'data', 'operand': 2},
+           {'source': 'n6', 'target': 'n7', 'kind': 'data', 'operand': 1},
+           {'source': 'n9', 'target': 'n10', 'kind': 'data', 'operand': 1},
+           {'source': 'n4', 'target': 'n10', 'kind': 'data', 'operand': 2},
+           {'source': 'n8', 'target': 'n11', 'kind': 'data', 'operand': 1},
+           {'source': 'n10', 'target': 'n11', 'kind': 'data', 'operand': 2},
+           {'source': 'n11', 'target': 'n12', 'kind': 'data', 'operand': 1},
+           {'source': 'n7', 'target': 'n13', 'kind': 'data', 'operand': 1},
+           {'source': 'n12', 'target': 'n14', 'kind': 'data', 'operand': 1}],
+ 'outputs': ['n13', 'n14'],
+ 'execution_path': [],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 1.5,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['3/2', '3/2'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'operation',
+                      'node_id': 'n1',
+                      'label': '*',
+                      'value': 2.25,
+                      'line': 2,
+                      'expression': 'x*x',
+                      'nominal_bounds': ['9/4', '9/4'],
+                      'operands': ['n0', 'n0']},
+                     {'sequence': 2,
+                      'event': 'constant',
+                      'node_id': 'n2',
+                      'label': '2',
+                      'value': 2,
+                      'line': 2,
+                      'expression': '2',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 3,
+                      'event': 'operation',
+                      'node_id': 'n3',
+                      'label': '-',
+                      'value': 0.25,
+                      'line': 2,
+                      'expression': 'x*x - 2',
+                      'nominal_bounds': ['1/4', '1/4'],
+                      'operands': ['n1', 'n2']},
+                     {'sequence': 4,
+                      'event': 'assignment',
+                      'node_id': 'n4',
+                      'label': 'g',
+                      'value': 0.25,
+                      'line': 2,
+                      'expression': 'g = x*x - 2',
+                      'nominal_bounds': ['1/4', '1/4'],
+                      'operands': ['n3']},
+                     {'sequence': 5,
+                      'event': 'constant',
+                      'node_id': 'n5',
+                      'label': '1',
+                      'value': 1,
+                      'line': 3,
+                      'expression': '1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': []},
+                     {'sequence': 6,
+                      'event': 'operation',
+                      'node_id': 'n6',
+                      'label': '/',
+                      'value': 4,
+                      'line': 3,
+                      'expression': '1 / g',
+                      'nominal_bounds': ['4', '4'],
+                      'operands': ['n5', 'n4']},
+                     {'sequence': 7,
+                      'event': 'assignment',
+                      'node_id': 'n7',
+                      'label': 'a',
+                      'value': 4,
+                      'line': 3,
+                      'expression': 'a = 1 / g',
+                      'nominal_bounds': ['4', '4'],
+                      'operands': ['n6']},
+                     {'sequence': 8,
+                      'event': 'constant',
+                      'node_id': 'n8',
+                      'label': '1',
+                      'value': 1,
+                      'line': 4,
+                      'expression': '1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': []},
+                     {'sequence': 9,
+                      'event': 'constant',
+                      'node_id': 'n9',
+                      'label': '2',
+                      'value': 2,
+                      'line': 4,
+                      'expression': '2',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 10,
+                      'event': 'operation',
+                      'node_id': 'n10',
+                      'label': '*',
+                      'value': 0.5,
+                      'line': 4,
+                      'expression': '2*g',
+                      'nominal_bounds': ['1/2', '1/2'],
+                      'operands': ['n9', 'n4']},
+                     {'sequence': 11,
+                      'event': 'operation',
+                      'node_id': 'n11',
+                      'label': '/',
+                      'value': 2,
+                      'line': 4,
+                      'expression': '1 / (2*g)',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': ['n8', 'n10']},
+                     {'sequence': 12,
+                      'event': 'assignment',
+                      'node_id': 'n12',
+                      'label': 'b',
+                      'value': 2,
+                      'line': 4,
+                      'expression': 'b = 1 / (2*g)',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': ['n11']},
+                     {'sequence': 13,
+                      'event': 'output',
+                      'node_id': 'n13',
+                      'label': 'return[0]',
+                      'value': 4,
+                      'line': 5,
+                      'expression': 'return a, b',
+                      'nominal_bounds': ['4', '4'],
+                      'operands': ['n7']},
+                     {'sequence': 14,
+                      'event': 'output',
+                      'node_id': 'n14',
+                      'label': 'return[1]',
+                      'value': 2,
+                      'line': 5,
+                      'expression': 'return a, b',
+                      'nominal_bounds': ['2', '2'],
+                      'operands': ['n12']}],
+ 'execution_steps': 19,
+ 'nominal_inputs': {'x': 1.5},
+ 'entry_point': 'f',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x'],
+                       'outputs': ['n13', 'n14'],
+                       'shape': [2, 1],
+                       'is_square': False,
+                       'components': [{'index': 0,
+                                       'output': 'n13',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']},
+                                      {'index': 1,
+                                       'output': 'n14',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {}}
+Identify Critical Operations — 2 records:
+[{'occurrence_id': 'event-6',
+  'node_id': 'n6',
+  'operation': '/',
+  'operation_type': 'Domain',
+  'operation_expression': '1 / g',
+  'b_i': 'g',
+  'V_i': '0 not in g(X)',
+  'C_i': ('1 / g', 'Domain', 'g', '0 not in g(X)'),
+  'line': 3,
+  'operand_node_ids': ['n5', 'n4'],
+  'boundaries': [{'expression': 'n4',
+                  'operand_node_ids': ['n4'],
+                  'relation': '= 0',
+                  'note': '',
+                  'boundary_function': 'x**2 - 2',
+                  'boundary_equation': 'x**2 - 2 = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x**2 - 2',
+                  'arithmetic_boundary_equation': 'x**2 - 2 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The denominator is nonzero.',
+  'boundary_functions': ['x**2 - 2'],
+  'boundary_equations': ['x**2 - 2 = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'},
+ {'occurrence_id': 'event-11',
+  'node_id': 'n11',
+  'operation': '/',
+  'operation_type': 'Domain',
+  'operation_expression': '1 / (2 * g)',
+  'b_i': '2 * g',
+  'V_i': '0 not in (2 * g)(X)',
+  'C_i': ('1 / (2 * g)', 'Domain', '2 * g', '0 not in (2 * g)(X)'),
+  'line': 4,
+  'operand_node_ids': ['n8', 'n10'],
+  'boundaries': [{'expression': 'n10',
+                  'operand_node_ids': ['n10'],
+                  'relation': '= 0',
+                  'note': '',
+                  'boundary_function': '2*x**2 - 4',
+                  'boundary_equation': '2*x**2 - 4 = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': '2*x**2 - 4',
+                  'arithmetic_boundary_equation': '2*x**2 - 4 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The denominator is nonzero.',
+  'boundary_functions': ['2*x**2 - 4'],
+  'boundary_equations': ['2*x**2 - 4 = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (2 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x**2 - 2   ]
+[ 2*x**2 - 4 ]

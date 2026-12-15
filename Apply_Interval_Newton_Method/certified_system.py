@@ -135,9 +135,35 @@ def _square_krawczyk(equations, variables, box, method, precision, jacobian_exte
     return intersection, certificate, history
 
 
+def _relational_intersection(domain, numerator, denominator):
+    """Hull of domain intersect {d: a*d=b, a in denominator, b in numerator}.
+
+    Intersect the two unbounded quotient branches before taking their hull.
+    This avoids infinities and preserves both branches when zero is a pivot.
+    """
+    if not denominator.contains_zero():
+        return domain.intersect(numerator / denominator)
+    if numerator.contains_zero():
+        return domain
+    if denominator.lo == denominator.hi == 0:
+        return None
+    if numerator.hi < 0:
+        numerator, denominator = -numerator, -denominator
+    pieces = []
+    if denominator.lo < 0:
+        upper = min(domain.hi, numerator.lo / denominator.lo)
+        if domain.lo <= upper:
+            pieces.append(Interval(domain.lo, upper))
+    if denominator.hi > 0:
+        lower = max(domain.lo, numerator.lo / denominator.hi)
+        if lower <= domain.hi:
+            pieces.append(Interval(lower, domain.hi))
+    return Interval(min(p.lo for p in pieces), max(p.hi for p in pieces)) if pieces else None
+
+
 def _gauss_seidel(equations, variables, box, method, precision, jacobian_extension=None,
-                   function_extension=None):
-    """Preconditioned interval Gauss-Seidel on the mean-value linearization."""
+                   function_extension=None, history=None):
+    """One generalized row-wise sweep with a fixed mean-value linearization."""
     mapping = {v: box[str(v)] for v in variables}
     smooth = [_smooth(eq, mapping) for eq in equations]
     midpoint = {v: Interval.point(mapping[v].mid) for v in variables}
@@ -145,30 +171,43 @@ def _gauss_seidel(equations, variables, box, method, precision, jacobian_extensi
            interval_jacobian(smooth, variables, mapping, method))
     residual = (function_extension(exact_box({str(v): midpoint[v] for v in variables}))
                 if function_extension else [evaluate_box(eq, midpoint) for eq in smooth])
-    n = len(variables)
-    if len(jac) != n or any(len(row) != n for row in jac) or len(residual) != n:
+    m, n = len(equations), len(variables)
+    if len(jac) != m or any(len(row) != n for row in jac) or len(residual) != m:
         raise ValueError('Validated interval extension has the wrong shape.')
-    center = sp.Matrix([[sp.Rational(v.mid.numerator, v.mid.denominator) for v in row] for row in jac])
-    try:
-        inverse = center.inv()
-    except (ValueError, ZeroDivisionError, sp.matrices.exceptions.NonInvertibleMatrixError):
-        return box
-    c = [[Interval.point(Fraction(v)) for v in row] for row in inverse.tolist()]
-    matrix = [[sum((c[i][k] * jac[k][j] for k in range(n)), Interval.point(0))
-               for j in range(n)] for i in range(n)]
-    rhs = [-sum((c[i][k] * residual[k] for k in range(n)), Interval.point(0)) for i in range(n)]
+    if any(not isinstance(value, Interval) for row in jac for value in row) or any(
+            not isinstance(value, Interval) for value in residual):
+        raise ValueError('Validated extensions must return Interval values.')
+    matrix, rhs = jac, [-value for value in residual]
+    if m == n:
+        center = sp.Matrix([[sp.Rational(v.mid.numerator, v.mid.denominator) for v in row] for row in jac])
+        try:
+            inverse = center.inv()
+        except (ValueError, ZeroDivisionError, sp.matrices.exceptions.NonInvertibleMatrixError):
+            inverse = None
+        if inverse is not None:
+            c = [[Interval.point(Fraction(v)) for v in row] for row in inverse.tolist()]
+            matrix = [[sum((c[i][k] * jac[k][j] for k in range(n)), Interval.point(0))
+                       for j in range(n)] for i in range(n)]
+            rhs = [-sum((c[i][k] * residual[k] for k in range(n)), Interval.point(0)) for i in range(n)]
     current = dict(box)
-    for i, v in enumerate(variables):
-        checkpoint('certified_system.gauss_seidel')
-        if matrix[i][i].contains_zero():
-            continue
-        r = rhs[i] - sum((matrix[i][j] * (current[str(other)] - midpoint[other])
-                         for j, other in enumerate(variables) if j != i), Interval.point(0))
-        image = _outward_grid(midpoint[v] + r / matrix[i][i], digits=precision)
-        span = current[str(v)].intersect(image)
-        if span is None:
-            return None
-        current[str(v)] = span
+    trace = dict(operator='GENERALIZED_INTERVAL_GAUSS_SEIDEL', box=exact_box(box),
+        midpoint={str(v): str(midpoint[v].lo) for v in variables},
+        jacobian=[[[str(value.lo), str(value.hi)] for value in row] for row in jac],
+        f_midpoint=[[str(value.lo), str(value.hi)] for value in residual])
+    if history is not None:
+        history.append(trace)
+    for i in range(m):
+        for j, v in enumerate(variables):
+            checkpoint('certified_system.gauss_seidel')
+            r = rhs[i] - sum((matrix[i][k] * (current[str(other)] - midpoint[other])
+                             for k, other in enumerate(variables) if k != j), Interval.point(0))
+            correction = _relational_intersection(current[str(v)] - midpoint[v], r, matrix[i][j])
+            if correction is None:
+                trace['status'] = 'NO_ROOT'
+                return None
+            image = _outward_grid(midpoint[v] + correction, digits=precision)
+            current[str(v)] = current[str(v)].intersect(image)
+    trace.update(intersection=exact_box(current), status='CONTRACTED' if current != box else 'UNCHANGED')
     return current
 
 
@@ -292,9 +331,8 @@ def solve_certified_system(equations, variables, bounds, *, tolerance=1e-8,
                         active = box_intervals(local['box'])
                 if active is None:
                     break
-                if m == n:
-                    active = _gauss_seidel(equations, variables, active, differentiation_method,
-                        precision_limit, jacobian_extension, function_extension)
+                active = _gauss_seidel(equations, variables, active, differentiation_method,
+                    precision_limit, jacobian_extension, function_extension, check['history'])
                 if active is None or exact_box(active) == before:
                     break
                 certificate_domains.append(dict(active))
@@ -386,7 +424,7 @@ def solve_certified_system(equations, variables, bounds, *, tolerance=1e-8,
                     active = None
                     continue
             check.update(box=exact_box(active), reason=reason)
-            widths = {k: v.width / (initial[k].width or 1) for k, v in active.items() if v.width > 0}
+            widths = {k: v.width for k, v in active.items() if v.width > 0}
             if max(v.width for v in active.values()) <= tau or not widths or subdivisions >= max_subdivisions:
                 check['disposition'] = 'UNRESOLVED'
                 retain(active, 'Width/subdivision/precision stopping limit; ' + reason)
@@ -428,7 +466,8 @@ def solve_certified_system(equations, variables, bounds, *, tolerance=1e-8,
 @bounded_analysis('simultaneous_roots')
 def apply_recorded_system(records, graph, input_domains, *, tolerance=1e-8,
         max_iterations=50, max_subdivisions=256, max_seconds=60, precision_limit=80,
-        differentiation_method='Symbolic Differentiation'):
+        differentiation_method='Symbolic Differentiation', algorithm_only=False,
+        contraction_factor=0.5, max_sweeps=20):
     """Extract F under the same supervised budget as the numerical search."""
     from .boundary_equations import boundary_equations
     symbols = {name: sp.Symbol(name, real=True) for name in graph['nominal_inputs']}
@@ -460,7 +499,13 @@ def apply_recorded_system(records, graph, input_domains, *, tolerance=1e-8,
             R=[], U=[], certified_boxes=[], unresolved_boxes=[], excluded_boxes=[], newton_checks=[],
             search_complete=True, variables=list(symbols), equations=[], initial_box=exact_box(initial),
             subdivisions=0, diagnostics=[], no_equation_task=True, jacobian_shape=[0, len(symbols)])
-    return solve_certified_system(equations, list(symbols.values()), input_domains,
+    if algorithm_only:
+        from .algorithm42 import solve_algorithm42
+        solver = solve_algorithm42
+    else:
+        solver = solve_certified_system
+    algorithm_options = dict(contraction_factor=contraction_factor, max_sweeps=max_sweeps) if algorithm_only else {}
+    return solver(equations, list(symbols.values()), input_domains,
         tolerance=tolerance, max_iterations=max_iterations, max_subdivisions=max_subdivisions,
         max_seconds=max_seconds, precision_limit=precision_limit,
-        differentiation_method=differentiation_method)
+        differentiation_method=differentiation_method, **algorithm_options)

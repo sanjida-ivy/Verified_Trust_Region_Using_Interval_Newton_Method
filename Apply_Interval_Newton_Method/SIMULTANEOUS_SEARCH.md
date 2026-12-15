@@ -1,20 +1,78 @@
-# Simultaneous certified search used by the button
+# Algorithm 1 search used by the button
 
-`apply_generalized_interval_newton` calls `apply_recorded_system`, which
+The button selects `algorithm_only=True` in `apply_recorded_system`, which
+calls `algorithm42.solve_algorithm42` (version 3). The internal algorithm identifier
+`4.2` is retained for compatibility. It implements report Algorithm 1, including
+parametric verification of underdetermined solution manifolds.
+
+| Guide step | Implementation |
+| --- | --- |
+| 1 | Validate the finite initial box and positive tolerance. |
+| 2–3 | Compute midpoint values and exclude a box if any equation interval misses zero. |
+| 4 | Enclose the full m-by-n Jacobian using the selected derivative backend. |
+| 5A | For square systems, attempt a verified inverse enclosure of every matrix in J(X). Use N=c−V F(c) only when this succeeds. |
+| 5B | Otherwise compute the exact rational midpoint pseudoinverse C=M†, B=C J(X), and b=−C F(c). Run GIGS on the stacked original and preconditioned rows, starting at D=X−c. Use N=c+D. |
+| 5C | For m<n, keep free variables as interval parameters. Require strict parametric Krawczyk inclusion and an enclosing infinity-norm bound below one. |
+| 6 | Compute the componentwise intersection X_new=X∩N. |
+| 7 | Discard an empty intersection; certify isolated uniqueness only for strict Case A inclusion; accept verified Case C manifolds; accept narrow boxes as candidates; continue when w(X_new)≤ρ w(X). |
+| 8 | Otherwise bisect X_new along its widest coordinate. |
+| 9 | Process both child boxes until each is excluded, accepted, or retained as unfinished coverage at a resource limit. |
+
+R contains verified Case A roots, verified Case C manifolds and width-accepted candidate enclosures; U
+contains unfinished boxes. COMPLETE means every box was excluded or accepted;
+individual record labels state which enclosures have existence and uniqueness
+proofs. Case B never infers uniqueness from its constrained correction image.
+Regularity failure selects Case B, rather than silently inverting a singular
+interval matrix. Case C uses a parametric Krawczyk certificate over every
+parameter value, never a fixed-parameter slice. `R_iso`, `R_man` and `R_cand`
+expose distinct accepted records; `R` remains their combined list. A manifold
+certificate proves a unique dependent solution per parameter, not a unique
+isolated root. Certificate domains and full parameter boxes are retained.
+The stored enclosure also intersects the dependent coordinates with the
+verified parametric image, which retains every root from the original box.
+For sin(x)-p this gives the useful hull [-10,10] x [-1,1], rather than
+retaining the full starting box.
+Up to 32 dependent-coordinate partitions are attempted per box. Singular
+crossings and graphs touching dependent-box faces can remain unresolved.
+Compatibility proofs, exact-witness searches and certified-region subtraction
+are not used.
+
+Equation extraction and the final hull are the app's input/output adapters.
+Time, subdivision, precision, Newton iteration and GIGS sweep limits remain
+operational safeguards. The default contraction factor is ρ=0.5. Both ρ and
+the sweep limit can be set under Search settings; changing them invalidates
+stored results. The trace records inverse enclosures or C, B, b, stacked rows,
+corrections, intersections, contraction decisions and bisection axes.
+
+Step 4's extended defaults are seven days (604800 seconds), 10 billion
+subdivisions, 10000 Newton iterations per box and 1000 GIGS sweeps. The four
+budget fields have no application-specific upper cap: Streamlit permits
+integers up to 2^53−1. Larger settings can be entered without changing the
+1e-8 tolerance. Existing old default values are upgraded once; custom
+values are preserved. These budgets do not guarantee completion or increase
+available memory. A new search is required after increasing a budget.
+
+## Legacy certified API (not executed by the button)
+
+Without `algorithm_only=True`, `apply_recorded_system`
 extracts every recorded critical/branch equation into one simultaneous F=0
 system. Extraction and numerical work share a supervised time budget.
 `solve_certified_system` is also available for explicitly supplied equations.
 Program outputs are not used as equations.
 
-The search implements the requested queue/contract/certify/branch sequence:
+The separate legacy certified API implements this sequence:
 
 1. Validate variables, finite bounds, settings, and extension interfaces.
 2. Queue D. Subtract already certified full-box uniqueness regions from each
    popped box using a safe closed-box difference (shared faces may remain).
 3. Exclude a box if any equation's interval value excludes zero. Apply
-   root-preserving row contractors to every equation. For square systems,
-   apply preconditioned interval Gauss-Seidel. Never divide by an ordinary
-   interval containing zero.
+   root-preserving row contractors to every equation. Apply generalized
+   row-wise interval Gauss-Seidel for every matrix shape, using the latest
+   coordinate bounds. Square systems additionally use midpoint-inverse
+   preconditioning when available; singular midpoints retain the original
+   rows. Zero-containing coefficients use relational division, intersecting
+   both quotient branches with the current correction interval before taking
+   their hull. Ordinary interval division is used only for nonzero pivots.
 4. Attempt Krawczyk certification. It requires the enclosed image to be
    included in its certificate domain and an infinity-norm contraction bound
    strictly below one. Earlier enclosing boxes from contraction may provide
@@ -30,7 +88,7 @@ The search implements the requested queue/contract/certify/branch sequence:
    uniqueness proof it has no W, cannot delete surrounding coverage, and does
    not turn a non-point box into a completed search.
 8. Retain small uncertified boxes in U. Otherwise bisect the widest coordinate
-   normalized by its initial width, subject to S and T. Preserve every active
+   by absolute interval width, subject to S and T. Preserve every active
    and queued box on timeout or unsupported operations. Remove from U only
    coverage justified by full-box uniqueness records.
 
@@ -75,3 +133,19 @@ For x*y=0, exact witnesses and slices can be certified, but the crossing zero
 set generally leaves U nonempty. For sin(x)-p=0, a single parameter slice does
 not classify the entire solution curve. Width, time and subdivision limits
 never upgrade these unresolved sets into certified root records.
+
+## Notes about the earlier Gauss–Seidel-only image (superseded by Guide 2)
+
+An empty correction or Newton intersection excludes the box: it must be
+discarded rather than bisected. The row-wise correction vector starts in
+X-mid(X), so its translated image is already constrained to X. Strict
+interiority of that constrained image alone is not used as an existence
+proof. The independent Krawczyk calculation above supplies the certificate.
+A width below tolerance supplies only possible-root coverage, retained in U.
+For rectangular systems, contraction preserves all common roots but does not
+by itself establish existence, uniqueness, or coverage of a solution manifold.
+
+The current button takes the equations extracted from critical operations
+and branches. To solve explicit symbolic equations directly, call
+`solve_certified_system(equations, variables, bounds, ...)`; bounds must give
+one finite interval per variable. Enclosures concern only that initial box.

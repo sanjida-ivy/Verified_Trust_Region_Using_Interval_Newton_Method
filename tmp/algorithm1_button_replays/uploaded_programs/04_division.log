@@ -1,0 +1,347 @@
+{
+  "representation": "static_program",
+  "source": "def division(x0, x1):\n    result = x0 / x1\n    return result\n",
+  "entry_point": "division",
+  "input_names": [
+    "x0",
+    "x1"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x0",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x0"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x0"
+      ],
+      "input_dependencies": [
+        "x0"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "input",
+      "label": "x1",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x1"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x1"
+      ],
+      "input_dependencies": [
+        "x1"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "operation",
+      "label": "/",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        13,
+        2,
+        20,
+        "operation",
+        "/"
+      ],
+      "expression": "x0 / x1",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "assignment",
+      "label": "result",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        4,
+        2,
+        20,
+        "assignment",
+        "result"
+      ],
+      "expression": "result = x0 / x1",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 3,
+      "source_key": [
+        3,
+        4,
+        3,
+        17,
+        "output",
+        "return"
+      ],
+      "expression": "return result",
+      "data_input_dependencies": [
+        "x0",
+        "x1"
+      ],
+      "input_dependencies": [
+        "x0",
+        "x1"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s3",
+      "target": "s4",
+      "kind": "data",
+      "operand": 1
+    }
+  ],
+  "outputs": [
+    "s4"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x0",
+        "x1"
+      ],
+      "outputs": [
+        "s4"
+      ],
+      "shape": [
+        1,
+        2
+      ],
+      "is_square": false,
+      "components": [
+        {
+          "index": 0,
+          "output": "s4",
+          "input_dependencies": [
+            "x0",
+            "x1"
+          ],
+          "data_input_dependencies": [
+            "x0",
+            "x1"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {}
+}
+Graph construction completed. Graph has 5 nodes and 4 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def division(x0, x1):\n    result = x0 / x1\n    return result\n',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x0',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x0'],
+            'data_input_dependencies': ['x0'],
+            'input_dependencies': ['x0']},
+           {'id': 'n1',
+            'kind': 'input',
+            'label': 'x1',
+            'value': 2,
+            'nominal_bounds': ['2', '2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x1'],
+            'data_input_dependencies': ['x1'],
+            'input_dependencies': ['x1']},
+           {'id': 'n2',
+            'kind': 'operation',
+            'label': '/',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 2,
+            'expression': 'x0 / x1',
+            'source_key': [2, 13, 2, 20, 'operation', '/'],
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']},
+           {'id': 'n3',
+            'kind': 'assignment',
+            'label': 'result',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 2,
+            'expression': 'result = x0 / x1',
+            'source_key': [2, 4, 2, 20, 'assignment', 'result'],
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']},
+           {'id': 'n4',
+            'kind': 'output',
+            'label': 'return',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 3,
+            'expression': 'return result',
+            'source_key': [3, 4, 3, 17, 'output', 'return'],
+            'data_input_dependencies': ['x0', 'x1'],
+            'input_dependencies': ['x0', 'x1']}],
+ 'edges': [{'source': 'n0', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n2', 'kind': 'data', 'operand': 2},
+           {'source': 'n2', 'target': 'n3', 'kind': 'data', 'operand': 1},
+           {'source': 'n3', 'target': 'n4', 'kind': 'data', 'operand': 1}],
+ 'outputs': ['n4'],
+ 'execution_path': [],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x0',
+                      'value': 2,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'input',
+                      'node_id': 'n1',
+                      'label': 'x1',
+                      'value': 2,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['2', '2'],
+                      'operands': []},
+                     {'sequence': 2,
+                      'event': 'operation',
+                      'node_id': 'n2',
+                      'label': '/',
+                      'value': 1,
+                      'line': 2,
+                      'expression': 'x0 / x1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n0', 'n1']},
+                     {'sequence': 3,
+                      'event': 'assignment',
+                      'node_id': 'n3',
+                      'label': 'result',
+                      'value': 1,
+                      'line': 2,
+                      'expression': 'result = x0 / x1',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n2']},
+                     {'sequence': 4,
+                      'event': 'output',
+                      'node_id': 'n4',
+                      'label': 'return',
+                      'value': 1,
+                      'line': 3,
+                      'expression': 'return result',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n3']}],
+ 'execution_steps': 6,
+ 'nominal_inputs': {'x0': 2.0, 'x1': 2.0},
+ 'entry_point': 'division',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x0', 'x1'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x0', 'x1'],
+                       'outputs': ['n4'],
+                       'shape': [1, 2],
+                       'is_square': False,
+                       'components': [{'index': 0,
+                                       'output': 'n4',
+                                       'input_dependencies': ['x0', 'x1'],
+                                       'data_input_dependencies': ['x0',
+                                                                   'x1']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-2',
+  'node_id': 'n2',
+  'operation': '/',
+  'operation_type': 'Domain',
+  'operation_expression': 'x0 / x1',
+  'b_i': 'x1',
+  'V_i': '0 not in x1(X)',
+  'C_i': ('x0 / x1', 'Domain', 'x1', '0 not in x1(X)'),
+  'line': 2,
+  'operand_node_ids': ['n0', 'n1'],
+  'boundaries': [{'expression': 'n1',
+                  'operand_node_ids': ['n1'],
+                  'relation': '= 0',
+                  'note': '',
+                  'boundary_function': 'x1',
+                  'boundary_equation': 'x1 = 0',
+                  'variables': ['x1'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x1',
+                  'arithmetic_boundary_equation': 'x1 = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The denominator is nonzero.',
+  'boundary_functions': ['x1'],
+  'boundary_equations': ['x1 = 0'],
+  'variables': ['x1'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x1 ]

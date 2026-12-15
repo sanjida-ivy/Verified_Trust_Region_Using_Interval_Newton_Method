@@ -1,0 +1,582 @@
+{
+  "representation": "static_program",
+  "source": "def branch_boundary(x, T):\n    h = x - T\n\n    if x > T:\n        result = x\n    else:\n        result = T\n\n    return result\n\nx= 1\nT= 0.5\nbranch_boundary(x, T)\n\n",
+  "entry_point": "branch_boundary",
+  "input_names": [
+    "x",
+    "T"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "input",
+      "label": "T",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "T"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "T"
+      ],
+      "input_dependencies": [
+        "T"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "operation",
+      "label": "-",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        8,
+        2,
+        13,
+        "operation",
+        "-"
+      ],
+      "expression": "x - T",
+      "data_input_dependencies": [
+        "x",
+        "T"
+      ],
+      "input_dependencies": [
+        "x",
+        "T"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "assignment",
+      "label": "h",
+      "value": null,
+      "line": 2,
+      "source_key": [
+        2,
+        4,
+        2,
+        13,
+        "assignment",
+        "h"
+      ],
+      "expression": "h = x - T",
+      "data_input_dependencies": [
+        "x",
+        "T"
+      ],
+      "input_dependencies": [
+        "x",
+        "T"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "comparison",
+      "label": ">",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        7,
+        4,
+        12,
+        "comparison",
+        ">"
+      ],
+      "expression": "x > T",
+      "comparison_index": 0,
+      "data_input_dependencies": [
+        "x",
+        "T"
+      ],
+      "input_dependencies": [
+        "x",
+        "T"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "assignment",
+      "label": "result",
+      "value": null,
+      "line": 5,
+      "source_key": [
+        5,
+        8,
+        5,
+        18,
+        "assignment",
+        "result"
+      ],
+      "expression": "result = x",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x",
+        "T"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "assignment",
+      "label": "result",
+      "value": null,
+      "line": 7,
+      "source_key": [
+        7,
+        8,
+        7,
+        18,
+        "assignment",
+        "result"
+      ],
+      "expression": "result = T",
+      "data_input_dependencies": [
+        "T"
+      ],
+      "input_dependencies": [
+        "x",
+        "T"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "merge",
+      "label": "result",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        4,
+        7,
+        18,
+        "merge",
+        "result"
+      ],
+      "expression": "if x > T:\n        result = x\n    else:\n        result = T",
+      "data_input_dependencies": [
+        "x",
+        "T"
+      ],
+      "input_dependencies": [
+        "x",
+        "T"
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "output",
+      "label": "return",
+      "value": null,
+      "line": 9,
+      "source_key": [
+        9,
+        4,
+        9,
+        17,
+        "output",
+        "return"
+      ],
+      "expression": "return result",
+      "data_input_dependencies": [
+        "x",
+        "T"
+      ],
+      "input_dependencies": [
+        "x",
+        "T"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s2",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s0",
+      "target": "s4",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s4",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s0",
+      "target": "s5",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s5",
+      "kind": "control",
+      "operand": null,
+      "branch": "true",
+      "relation": "dependency"
+    },
+    {
+      "source": "s1",
+      "target": "s6",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s4",
+      "target": "s6",
+      "kind": "control",
+      "operand": null,
+      "branch": "false",
+      "relation": "dependency"
+    },
+    {
+      "source": "s5",
+      "target": "s7",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s6",
+      "target": "s7",
+      "kind": "data",
+      "operand": 2
+    },
+    {
+      "source": "s7",
+      "target": "s8",
+      "kind": "data",
+      "operand": 1
+    }
+  ],
+  "outputs": [
+    "s8"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x",
+        "T"
+      ],
+      "outputs": [
+        "s8"
+      ],
+      "shape": [
+        1,
+        2
+      ],
+      "is_square": false,
+      "components": [
+        {
+          "index": 0,
+          "output": "s8",
+          "input_dependencies": [
+            "x",
+            "T"
+          ],
+          "data_input_dependencies": [
+            "x",
+            "T"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {}
+}
+Graph construction completed. Graph has 7 nodes and 8 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'def branch_boundary(x, T):\n'
+           '    h = x - T\n'
+           '\n'
+           '    if x > T:\n'
+           '        result = x\n'
+           '    else:\n'
+           '        result = T\n'
+           '\n'
+           '    return result\n'
+           '\n'
+           'x= 1\n'
+           'T= 0.5\n'
+           'branch_boundary(x, T)\n'
+           '\n',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'input',
+            'label': 'T',
+            'value': 0.5,
+            'nominal_bounds': ['1/2', '1/2'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'T'],
+            'data_input_dependencies': ['T'],
+            'input_dependencies': ['T']},
+           {'id': 'n2',
+            'kind': 'operation',
+            'label': '-',
+            'value': 0.5,
+            'nominal_bounds': ['1/2', '1/2'],
+            'line': 2,
+            'expression': 'x - T',
+            'source_key': [2, 8, 2, 13, 'operation', '-'],
+            'data_input_dependencies': ['x', 'T'],
+            'input_dependencies': ['x', 'T']},
+           {'id': 'n3',
+            'kind': 'assignment',
+            'label': 'h',
+            'value': 0.5,
+            'nominal_bounds': ['1/2', '1/2'],
+            'line': 2,
+            'expression': 'h = x - T',
+            'source_key': [2, 4, 2, 13, 'assignment', 'h'],
+            'data_input_dependencies': ['x', 'T'],
+            'input_dependencies': ['x', 'T']},
+           {'id': 'n4',
+            'kind': 'comparison',
+            'label': '>',
+            'value': True,
+            'nominal_bounds': ['1', '1'],
+            'line': 4,
+            'expression': 'x > T',
+            'source_key': [4, 7, 4, 12, 'comparison', '>'],
+            'comparison_index': 0,
+            'data_input_dependencies': ['x', 'T'],
+            'input_dependencies': ['x', 'T']},
+           {'id': 'n5',
+            'kind': 'assignment',
+            'label': 'result',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 5,
+            'expression': 'result = x',
+            'source_key': [5, 8, 5, 18, 'assignment', 'result'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x', 'T']},
+           {'id': 'n6',
+            'kind': 'output',
+            'label': 'return',
+            'value': 1,
+            'nominal_bounds': ['1', '1'],
+            'line': 9,
+            'expression': 'return result',
+            'source_key': [9, 4, 9, 17, 'output', 'return'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x', 'T']}],
+ 'edges': [{'source': 'n0', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n2', 'kind': 'data', 'operand': 2},
+           {'source': 'n2', 'target': 'n3', 'kind': 'data', 'operand': 1},
+           {'source': 'n0', 'target': 'n4', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n4', 'kind': 'data', 'operand': 2},
+           {'source': 'n0', 'target': 'n5', 'kind': 'data', 'operand': 1},
+           {'source': 'n4', 'target': 'n5', 'kind': 'control', 'operand': None},
+           {'source': 'n5', 'target': 'n6', 'kind': 'data', 'operand': 1}],
+ 'outputs': ['n6'],
+ 'execution_path': [{'line': 4,
+                     'kind': 'if',
+                     'taken': True,
+                     'condition': 'n4',
+                     'branches': {'true': ['result = x'],
+                                  'false': ['result = T']},
+                     'branch_syntax': {'true': ["Assign(targets=[Name(id='result', "
+                                                'ctx=Store(), lineno=5, '
+                                                'col_offset=8, end_lineno=5, '
+                                                'end_col_offset=14)], '
+                                                "value=Name(id='x', "
+                                                'ctx=Load(), lineno=5, '
+                                                'col_offset=17, end_lineno=5, '
+                                                'end_col_offset=18), lineno=5, '
+                                                'col_offset=8, end_lineno=5, '
+                                                'end_col_offset=18)'],
+                                       'false': ["Assign(targets=[Name(id='result', "
+                                                 'ctx=Store(), lineno=7, '
+                                                 'col_offset=8, end_lineno=7, '
+                                                 'end_col_offset=14)], '
+                                                 "value=Name(id='T', "
+                                                 'ctx=Load(), lineno=7, '
+                                                 'col_offset=17, end_lineno=7, '
+                                                 'end_col_offset=18), '
+                                                 'lineno=7, col_offset=8, '
+                                                 'end_lineno=7, '
+                                                 'end_col_offset=18)']}}],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 1,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['1', '1'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'input',
+                      'node_id': 'n1',
+                      'label': 'T',
+                      'value': 0.5,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['1/2', '1/2'],
+                      'operands': []},
+                     {'sequence': 2,
+                      'event': 'operation',
+                      'node_id': 'n2',
+                      'label': '-',
+                      'value': 0.5,
+                      'line': 2,
+                      'expression': 'x - T',
+                      'nominal_bounds': ['1/2', '1/2'],
+                      'operands': ['n0', 'n1']},
+                     {'sequence': 3,
+                      'event': 'assignment',
+                      'node_id': 'n3',
+                      'label': 'h',
+                      'value': 0.5,
+                      'line': 2,
+                      'expression': 'h = x - T',
+                      'nominal_bounds': ['1/2', '1/2'],
+                      'operands': ['n2']},
+                     {'sequence': 4,
+                      'event': 'comparison',
+                      'node_id': 'n4',
+                      'label': '>',
+                      'value': True,
+                      'line': 4,
+                      'expression': 'x > T',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n0', 'n1']},
+                     {'sequence': 5,
+                      'event': 'branch',
+                      'condition_id': 'n4',
+                      'taken': True,
+                      'line': 4,
+                      'branch_type': 'if'},
+                     {'sequence': 6,
+                      'event': 'assignment',
+                      'node_id': 'n5',
+                      'label': 'result',
+                      'value': 1,
+                      'line': 5,
+                      'expression': 'result = x',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n0']},
+                     {'sequence': 7,
+                      'event': 'output',
+                      'node_id': 'n6',
+                      'label': 'return',
+                      'value': 1,
+                      'line': 9,
+                      'expression': 'return result',
+                      'nominal_bounds': ['1', '1'],
+                      'operands': ['n5']}],
+ 'execution_steps': 12,
+ 'nominal_inputs': {'x': 1.0, 'T': 0.5},
+ 'entry_point': 'branch_boundary',
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x', 'T'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x', 'T'],
+                       'outputs': ['n6'],
+                       'shape': [1, 2],
+                       'is_square': False,
+                       'components': [{'index': 0,
+                                       'output': 'n6',
+                                       'input_dependencies': ['x', 'T'],
+                                       'data_input_dependencies': ['x']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-4',
+  'node_id': 'n4',
+  'operation': '>',
+  'operation_type': 'Branch',
+  'operation_expression': 'x > T',
+  'b_i': 'x - T',
+  'V_i': 'sgn(x(X) - T(X)) = sgn(x(m) - T(m))',
+  'C_i': ('x > T', 'Branch', 'x - T', 'sgn(x(X) - T(X)) = sgn(x(m) - T(m))'),
+  'line': 4,
+  'operand_node_ids': ['n0', 'n1'],
+  'boundaries': [{'expression': 'n0 - n1',
+                  'operand_node_ids': ['n0', 'n1'],
+                  'relation': '= 0',
+                  'note': 'Candidate selector/comparison surface.',
+                  'boundary_function': '-T + x',
+                  'boundary_equation': '-T + x = 0',
+                  'variables': ['T', 'x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': '-T + x',
+                  'arithmetic_boundary_equation': '-T + x = 0'}],
+  'critical_at_nominal': False,
+  'nominal_differentiable': True,
+  'nominal_status': 'Differentiable locally',
+  'boundary_explanation': 'The truth/comparison test is away from its '
+                          'switching surface.',
+  'boundary_functions': ['-T + x'],
+  'boundary_equations': ['-T + x = 0'],
+  'variables': ['T', 'x'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ -T + x ]

@@ -82,7 +82,7 @@ class DetermineTrustRegionTests(unittest.TestCase):
                          [['-2', '-1/10'], ['11/10', '4']])
         self.assertEqual(len(result['excluded_neighborhoods']), 1)
 
-    def test_conditional_sine_slices_do_not_complete_full_domain(self):
+    def test_conditional_sine_manifold_certificate_enables_candidates(self):
         from Apply_Interval_Newton_Method.generalized_framework import apply_generalized_interval_newton
         bounds = {'x': (-10, 10), 'p': (-10, 10)}
         source = 'import math\ndef f(x,p):\n c=math.sin(x)-p\n if c>=0:\n  return c\n return c+1'
@@ -90,11 +90,15 @@ class DetermineTrustRegionTests(unittest.TestCase):
         search = apply_generalized_interval_newton(identify_critical_operations(graph), graph,
             bounds, max_seconds=10, max_subdivisions=4, hard_timeout=False)
         result = self.form(graph, bounds, search['boundary_coverage_results'], epsilon='0.05')
-        self.assertEqual(search['newton_results']['status'], 'INCOMPLETE')
-        self.assertTrue(search['newton_results']['R'])
-        self.assertTrue(search['newton_results']['U'])
-        self.assertFalse(result['candidate_boxes'])
-        self.assertFalse(result['newton_coverage_complete'])
+        self.assertEqual(search['newton_results']['status'], 'COMPLETE')
+        self.assertEqual(len(search['newton_results']['R_man']), 1)
+        self.assertFalse(search['newton_results']['U'])
+        self.assertEqual(search['newton_results']['R_man'][0]['parameter_variables'], ['x'])
+        self.assertEqual(search['newton_results']['final_boundary_matrix'],
+                         {'x': ['-10', '10'], 'p': ['-1', '1']})
+        self.assertTrue(result['candidate_boxes'])
+        self.assertTrue(result['newton_coverage_complete'])
+        self.assertFalse(result['c1_certified'])
 
     def test_step5_reuses_stored_final_matrix_without_recomputing_hull(self):
         bounds = {'x': (-2, 4)}

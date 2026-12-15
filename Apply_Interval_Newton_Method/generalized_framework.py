@@ -1,32 +1,45 @@
-"""Button entry point: simultaneous critical/branch root certification."""
+"""Button entry point: Algorithm 4.2 on extracted critical/branch equations."""
 import time
 
 from .certified_system import apply_recorded_system
+from ExecutionTracing.analysis_limits import (
+    NEWTON_SEARCH_SECONDS, NEWTON_SEARCH_SUBDIVISIONS,
+    NEWTON_SEARCH_ITERATIONS, NEWTON_SEARCH_SWEEPS,
+)
 
-SIMULTANEOUS_SYSTEM_VERSION = 1
+SIMULTANEOUS_SYSTEM_VERSION = 5
 
 
 def apply_generalized_interval_newton(records, graph, input_domains, *, tolerance=1e-8,
-        max_iterations=50, max_subdivisions=256, max_seconds=60, precision_limit=80,
-        differentiation_method='Symbolic Differentiation', hard_timeout=True):
+        max_iterations=NEWTON_SEARCH_ITERATIONS, max_subdivisions=NEWTON_SEARCH_SUBDIVISIONS,
+        max_seconds=NEWTON_SEARCH_SECONDS, precision_limit=80,
+        differentiation_method='Symbolic Differentiation', hard_timeout=True,
+        contraction_factor=0.5, max_sweeps=NEWTON_SEARCH_SWEEPS):
     """Solve all extracted equations simultaneously, preserving unresolved coverage."""
     started = time.monotonic()
     search = apply_recorded_system(records, graph, input_domains, tolerance=tolerance,
         max_iterations=max_iterations, max_subdivisions=max_subdivisions,
         max_seconds=max_seconds, precision_limit=precision_limit,
-        differentiation_method=differentiation_method, hard_timeout=hard_timeout)
+        differentiation_method=differentiation_method, hard_timeout=hard_timeout, algorithm_only=True,
+        contraction_factor=contraction_factor, max_sweeps=max_sweeps)
     search.setdefault('R', search.get('certified_boxes', []))
     search.setdefault('U', search.get('unresolved_boxes', []))
+    search.setdefault('R_iso', [r for r in search['R'] if r.get('unique')])
+    search.setdefault('R_man', [r for r in search['R'] if r.get('status') == 'VERIFIED_MANIFOLD'])
+    search.setdefault('R_cand', [r for r in search['R'] if not r.get('root_verified')])
     search.setdefault('status', 'INCOMPLETE')
     search.setdefault('diagnostics', [])
-    search.update(mode='coupled_boundary_roots', equation_semantics='simultaneous',
+    search.update(mode='coupled_boundary_roots', algorithm='4.2', equation_semantics='simultaneous',
         scope='Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.')
     names = list(graph['nominal_inputs'])
-    vectors = [dict(box=r['box'], status='BOUNDARY_ENCLOSURE', root_verified=False,
+    vectors = [dict(box=r['box'], status=r.get('status', 'BOUNDARY_ENCLOSURE'), root_verified=r.get('root_verified', False),
+                    uniqueness_scope=r.get('uniqueness_scope'),
                     equation='simultaneous F = 0', root_variables=names) for r in search['R']]
     vectors += [dict(box=u['box'], status='UNRESOLVED', root_verified=False,
                      equation='simultaneous F = 0', root_variables=names) for u in search['U']]
+    search['root_vectors'] = vectors
     coverage = dict(mode='vector_boundary_roots', variables=names,
+        differentiation_method=differentiation_method,
         initial_box=search.get('initial_box', input_domains), root_vectors=vectors,
         incomplete=search['status'] != 'COMPLETE', equations=search.get('equations', []),
         boundary_errors=search['diagnostics'], boundary_semantics='simultaneous_common_zeros',

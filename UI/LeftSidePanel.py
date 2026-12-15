@@ -8,6 +8,10 @@ import streamlit as st
 from PythonToComputationGraph import extract_input_parameters
 from PythonToComputationGraph.input_parser import select_analysis_function, infer_function_call_inputs
 from UI.workflow import VERIFICATION_AVAILABLE
+from ExecutionTracing.analysis_limits import (
+    NEWTON_SEARCH_SECONDS, NEWTON_SEARCH_SUBDIVISIONS,
+    NEWTON_SEARCH_ITERATIONS, NEWTON_SEARCH_SWEEPS,
+)
 
 NEWTON_BEFORE_INTERVALS = True
 NEWTON_BOUNDARIES_ONLY = True
@@ -15,7 +19,7 @@ MINIMAL_UI_TEXT = True
 VERIFY_COORDINATE_INTERVALS = True
 VECTOR_NEWTON_UI = True
 JOINT_BOX_WORKFLOW = True
-JOINT_BOX_WORKFLOW_VERSION = 9
+JOINT_BOX_WORKFLOW_VERSION = 11
 
 
 def render_file_upload(on_change=None) -> str:
@@ -115,7 +119,7 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
         st.caption('Solve all extracted critical and branch equations simultaneously as F = 0. All input intervals vary together.')
 
         newton_tolerance = 1e-8
-        newton_iterations = 1000
+        newton_iterations = NEWTON_SEARCH_ITERATIONS
         newton_precision = 80
         with st.expander('Search settings'):
             newton_precision = st.number_input('Precision limit (decimal grid places)',
@@ -125,12 +129,17 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
                 format='%.12g', key='newton_tolerance',
                 help='Minimum subdivision width. Small width alone does not certify a root.')
             newton_iterations = st.number_input('Maximum Newton iterations per box',
-                min_value=1, max_value=10000, value=1000, step=1, key='newton_iterations')
+                min_value=1, value=NEWTON_SEARCH_ITERATIONS, step=1, key='newton_iterations')
+            newton_sweeps = st.number_input('Maximum Gauss–Seidel sweeps',
+                min_value=1, value=NEWTON_SEARCH_SWEEPS, step=1, key='newton_sweeps')
+            newton_rho = st.number_input('Contraction factor ρ', min_value=0.01, max_value=0.99,
+                value=0.5, step=0.05, key='newton_rho',
+                help='Continue contraction when the new widest width is at most ρ times the previous width; otherwise bisect.')
             newton_subdivisions = st.number_input('Maximum box subdivisions',
-                min_value=0, max_value=10000, value=10000, step=64, key='newton_subdivisions',
+                min_value=0, value=NEWTON_SEARCH_SUBDIVISIONS, step=64, key='newton_subdivisions',
                 help='The boundary search uses this subdivision cap. Region certification also uses this cap.')
             newton_seconds = st.number_input('Total search time (seconds)',
-                min_value=1, max_value=3600, value=3600, step=10, key='newton_seconds',
+                min_value=1, value=NEWTON_SEARCH_SECONDS, step=10, key='newton_seconds',
                 help='The full allowance is used for critical/branch boundary coverage. '
                      'The region button uses this allowance to prove defined outputs, C1 smoothness and the nominal path.')
         newton_requested = st.button(
@@ -170,6 +179,8 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
                    'newton_tolerance':newton_tolerance, 'newton_iterations':newton_iterations,
                    'newton_subdivisions':newton_subdivisions, 'newton_seconds':newton_seconds}
         request['newton_precision'] = newton_precision
+        request['newton_sweeps'] = newton_sweeps
+        request['newton_rho'] = newton_rho
 
     return request, build_requested, execute_requested, identify_requested, False, newton_requested
 

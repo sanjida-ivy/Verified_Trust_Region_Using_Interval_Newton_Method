@@ -1,0 +1,585 @@
+{
+  "representation": "static_program",
+  "source": "import math\n\nx = 16\nresult = math.sqrt(x)  # Returns 4.0 (float)\n",
+  "entry_point": null,
+  "input_names": [
+    "x"
+  ],
+  "nodes": [
+    {
+      "id": "s0",
+      "kind": "input",
+      "label": "x",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "input",
+        "x"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "operation",
+      "label": "sqrt",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        9,
+        4,
+        21,
+        "operation",
+        "sqrt"
+      ],
+      "expression": "math.sqrt(x)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "assignment",
+      "label": "result",
+      "value": null,
+      "line": 4,
+      "source_key": [
+        4,
+        0,
+        4,
+        21,
+        "assignment",
+        "result"
+      ],
+      "expression": "result = math.sqrt(x)",
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "output",
+      "label": "result",
+      "value": null,
+      "line": null,
+      "source_key": [
+        null,
+        null,
+        null,
+        null,
+        "output",
+        "result"
+      ],
+      "expression": null,
+      "data_input_dependencies": [
+        "x"
+      ],
+      "input_dependencies": [
+        "x"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "s0",
+      "target": "s1",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "data",
+      "operand": 1
+    },
+    {
+      "source": "s2",
+      "target": "s3",
+      "kind": "data",
+      "operand": 1
+    }
+  ],
+  "outputs": [
+    "s3"
+  ],
+  "scope": "Static scalar program graph; branches retained and loops represented cyclically.",
+  "equation_system_schema": 1,
+  "equation_systems": [
+    {
+      "input_names": [
+        "x"
+      ],
+      "outputs": [
+        "s3"
+      ],
+      "shape": [
+        1,
+        1
+      ],
+      "is_square": true,
+      "components": [
+        {
+          "index": 0,
+          "output": "s3",
+          "input_dependencies": [
+            "x"
+          ],
+          "data_input_dependencies": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "internal_graph_schema": 1,
+  "operation_internals": {
+    "s1": {
+      "operation": "sqrt",
+      "mode": "guarded",
+      "arguments": [
+        "s0"
+      ],
+      "placeholders": [
+        "_arg0"
+      ],
+      "aliases": [],
+      "result": "result",
+      "nodes": [
+        {
+          "id": "domain",
+          "label": "(_arg0) <= 0",
+          "kind": "comparison",
+          "operation": "comparison",
+          "operands": [
+            "argument_0"
+          ],
+          "cases": [
+            "negative",
+            "positive",
+            "zero"
+          ]
+        },
+        {
+          "id": "at_zero",
+          "label": "(_arg0) == 0",
+          "kind": "comparison",
+          "operation": "comparison",
+          "operands": [
+            "argument_0"
+          ],
+          "cases": [
+            "negative",
+            "zero"
+          ]
+        },
+        {
+          "id": "positive",
+          "label": "f(x) = (_arg0) ** (1/2)",
+          "kind": "operation",
+          "operation": "**",
+          "operands": [
+            "argument_0"
+          ],
+          "cases": [
+            "positive"
+          ]
+        },
+        {
+          "id": "zero",
+          "label": "f(x) = 0",
+          "kind": "operation",
+          "operation": "constant",
+          "operands": [],
+          "cases": [
+            "zero"
+          ]
+        },
+        {
+          "id": "derivative",
+          "label": "No finite derivative",
+          "kind": "assertion",
+          "operation": "annotation",
+          "operands": [],
+          "cases": [
+            "zero"
+          ]
+        },
+        {
+          "id": "error",
+          "label": "Domain error",
+          "kind": "assertion",
+          "operation": "annotation",
+          "operands": [],
+          "cases": [
+            "negative"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "domain",
+          "target": "positive",
+          "label": "False",
+          "case": "positive",
+          "kind": "control"
+        },
+        {
+          "source": "domain",
+          "target": "at_zero",
+          "label": "True",
+          "case": "zero",
+          "kind": "control"
+        },
+        {
+          "source": "at_zero",
+          "target": "zero",
+          "label": "True",
+          "case": "zero",
+          "kind": "control"
+        },
+        {
+          "source": "at_zero",
+          "target": "error",
+          "label": "False",
+          "case": "negative",
+          "kind": "control"
+        },
+        {
+          "source": "positive",
+          "target": "result",
+          "label": "",
+          "case": "positive",
+          "kind": "data"
+        },
+        {
+          "source": "zero",
+          "target": "result",
+          "label": "",
+          "case": "zero",
+          "kind": "data"
+        },
+        {
+          "source": "at_zero",
+          "target": "derivative",
+          "label": "True",
+          "case": "zero",
+          "kind": "control"
+        },
+        {
+          "source": "argument_0",
+          "target": "domain",
+          "label": "",
+          "case": "negative",
+          "kind": "data"
+        },
+        {
+          "source": "argument_0",
+          "target": "domain",
+          "label": "",
+          "case": "positive",
+          "kind": "data"
+        },
+        {
+          "source": "argument_0",
+          "target": "domain",
+          "label": "",
+          "case": "zero",
+          "kind": "data"
+        },
+        {
+          "source": "argument_0",
+          "target": "at_zero",
+          "label": "",
+          "case": "negative",
+          "kind": "data"
+        },
+        {
+          "source": "argument_0",
+          "target": "at_zero",
+          "label": "",
+          "case": "zero",
+          "kind": "data"
+        },
+        {
+          "source": "argument_0",
+          "target": "positive",
+          "label": "",
+          "case": "positive",
+          "kind": "data"
+        }
+      ]
+    }
+  }
+}
+Graph construction completed. Graph has 4 nodes and 3 edges.
+{'representation': 'internal_nominal_trace',
+ 'source': 'import math\n'
+           '\n'
+           'x = 16\n'
+           'result = math.sqrt(x)  # Returns 4.0 (float)\n',
+ 'nodes': [{'id': 'n0',
+            'kind': 'input',
+            'label': 'x',
+            'value': 4,
+            'nominal_bounds': ['4', '4'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'input', 'x'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n1',
+            'kind': 'operation',
+            'label': 'sqrt',
+            'value': 2.0,
+            'nominal_bounds': ['1999999999999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000',
+                               '2000000000000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000000000000'],
+            'line': 4,
+            'expression': 'math.sqrt(x)',
+            'source_key': [4, 9, 4, 21, 'operation', 'sqrt'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n2',
+            'kind': 'assignment',
+            'label': 'result',
+            'value': 2.0,
+            'nominal_bounds': ['1999999999999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000',
+                               '2000000000000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000000000000'],
+            'line': 4,
+            'expression': 'result = math.sqrt(x)',
+            'source_key': [4, 0, 4, 21, 'assignment', 'result'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']},
+           {'id': 'n3',
+            'kind': 'output',
+            'label': 'result',
+            'value': 2.0,
+            'nominal_bounds': ['1999999999999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000',
+                               '2000000000000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000000000000'],
+            'line': None,
+            'expression': None,
+            'source_key': [None, None, None, None, 'output', 'result'],
+            'data_input_dependencies': ['x'],
+            'input_dependencies': ['x']}],
+ 'edges': [{'source': 'n0', 'target': 'n1', 'kind': 'data', 'operand': 1},
+           {'source': 'n1', 'target': 'n2', 'kind': 'data', 'operand': 1},
+           {'source': 'n2', 'target': 'n3', 'kind': 'data', 'operand': 1}],
+ 'outputs': ['n3'],
+ 'execution_path': [],
+ 'execution_trace': [{'sequence': 0,
+                      'event': 'input',
+                      'node_id': 'n0',
+                      'label': 'x',
+                      'value': 4,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['4', '4'],
+                      'operands': []},
+                     {'sequence': 1,
+                      'event': 'operation',
+                      'node_id': 'n1',
+                      'label': 'sqrt',
+                      'value': 2.0,
+                      'line': 4,
+                      'expression': 'math.sqrt(x)',
+                      'nominal_bounds': ['1999999999999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000',
+                                         '2000000000000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000000000000'],
+                      'operands': ['n0']},
+                     {'sequence': 2,
+                      'event': 'assignment',
+                      'node_id': 'n2',
+                      'label': 'result',
+                      'value': 2.0,
+                      'line': 4,
+                      'expression': 'result = math.sqrt(x)',
+                      'nominal_bounds': ['1999999999999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000',
+                                         '2000000000000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000000000000'],
+                      'operands': ['n1']},
+                     {'sequence': 3,
+                      'event': 'output',
+                      'node_id': 'n3',
+                      'label': 'result',
+                      'value': 2.0,
+                      'line': None,
+                      'expression': None,
+                      'nominal_bounds': ['1999999999999999999999999999999999999999999999999999999999999999999999/1000000000000000000000000000000000000000000000000000000000000000000000',
+                                         '2000000000000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000000000000'],
+                      'operands': ['n2']}],
+ 'execution_steps': 5,
+ 'nominal_inputs': {'x': 4.0},
+ 'entry_point': None,
+ 'scope': 'Nominal real-arithmetic scalar path; not a safety certificate.',
+ 'arithmetic': 'Exact binary-rational inputs/literals and rigorous interval '
+               'elementary functions',
+ 'input_names': ['x'],
+ 'equation_system_schema': 1,
+ 'equation_systems': [{'input_names': ['x'],
+                       'outputs': ['n3'],
+                       'shape': [1, 1],
+                       'is_square': True,
+                       'components': [{'index': 0,
+                                       'output': 'n3',
+                                       'input_dependencies': ['x'],
+                                       'data_input_dependencies': ['x']}]}],
+ 'internal_graph_schema': 1,
+ 'operation_internals': {'n1': {'operation': 'sqrt',
+                                'mode': 'guarded',
+                                'arguments': ['n0'],
+                                'placeholders': ['_arg0'],
+                                'aliases': [],
+                                'result': 'result',
+                                'nodes': [{'id': 'domain',
+                                           'label': '(_arg0) <= 0',
+                                           'kind': 'comparison',
+                                           'operation': 'comparison',
+                                           'operands': ['argument_0'],
+                                           'cases': ['negative',
+                                                     'positive',
+                                                     'zero']},
+                                          {'id': 'at_zero',
+                                           'label': '(_arg0) == 0',
+                                           'kind': 'comparison',
+                                           'operation': 'comparison',
+                                           'operands': ['argument_0'],
+                                           'cases': ['negative', 'zero']},
+                                          {'id': 'positive',
+                                           'label': 'f(x) = (_arg0) ** (1/2)',
+                                           'kind': 'operation',
+                                           'operation': '**',
+                                           'operands': ['argument_0'],
+                                           'cases': ['positive']},
+                                          {'id': 'zero',
+                                           'label': 'f(x) = 0',
+                                           'kind': 'operation',
+                                           'operation': 'constant',
+                                           'operands': [],
+                                           'cases': ['zero']},
+                                          {'id': 'derivative',
+                                           'label': 'No finite derivative',
+                                           'kind': 'assertion',
+                                           'operation': 'annotation',
+                                           'operands': [],
+                                           'cases': ['zero']},
+                                          {'id': 'error',
+                                           'label': 'Domain error',
+                                           'kind': 'assertion',
+                                           'operation': 'annotation',
+                                           'operands': [],
+                                           'cases': ['negative']}],
+                                'edges': [{'source': 'domain',
+                                           'target': 'positive',
+                                           'label': 'False',
+                                           'case': 'positive',
+                                           'kind': 'control'},
+                                          {'source': 'domain',
+                                           'target': 'at_zero',
+                                           'label': 'True',
+                                           'case': 'zero',
+                                           'kind': 'control'},
+                                          {'source': 'at_zero',
+                                           'target': 'zero',
+                                           'label': 'True',
+                                           'case': 'zero',
+                                           'kind': 'control'},
+                                          {'source': 'at_zero',
+                                           'target': 'error',
+                                           'label': 'False',
+                                           'case': 'negative',
+                                           'kind': 'control'},
+                                          {'source': 'positive',
+                                           'target': 'result',
+                                           'label': '',
+                                           'case': 'positive',
+                                           'kind': 'data'},
+                                          {'source': 'zero',
+                                           'target': 'result',
+                                           'label': '',
+                                           'case': 'zero',
+                                           'kind': 'data'},
+                                          {'source': 'at_zero',
+                                           'target': 'derivative',
+                                           'label': 'True',
+                                           'case': 'zero',
+                                           'kind': 'control'},
+                                          {'source': 'argument_0',
+                                           'target': 'domain',
+                                           'label': '',
+                                           'case': 'negative',
+                                           'kind': 'data'},
+                                          {'source': 'argument_0',
+                                           'target': 'domain',
+                                           'label': '',
+                                           'case': 'positive',
+                                           'kind': 'data'},
+                                          {'source': 'argument_0',
+                                           'target': 'domain',
+                                           'label': '',
+                                           'case': 'zero',
+                                           'kind': 'data'},
+                                          {'source': 'argument_0',
+                                           'target': 'at_zero',
+                                           'label': '',
+                                           'case': 'negative',
+                                           'kind': 'data'},
+                                          {'source': 'argument_0',
+                                           'target': 'at_zero',
+                                           'label': '',
+                                           'case': 'zero',
+                                           'kind': 'data'},
+                                          {'source': 'argument_0',
+                                           'target': 'positive',
+                                           'label': '',
+                                           'case': 'positive',
+                                           'kind': 'data'}]}}}
+Identify Critical Operations — 1 records:
+[{'occurrence_id': 'event-1',
+  'node_id': 'n1',
+  'operation': 'sqrt',
+  'operation_type': 'Domain',
+  'operation_expression': 'math.sqrt(x)',
+  'b_i': 'x',
+  'V_i': 'inf(x(X)) >= 0',
+  'C_i': ('math.sqrt(x)', 'Domain', 'x', 'inf(x(X)) >= 0'),
+  'line': 4,
+  'operand_node_ids': ['n0'],
+  'boundaries': [{'expression': 'n0',
+                  'operand_node_ids': ['n0'],
+                  'relation': '= 0',
+                  'note': '',
+                  'boundary_function': 'x',
+                  'boundary_equation': 'x = 0',
+                  'variables': ['x'],
+                  'parameters': [],
+                  'resolution_status': 'RESOLVED',
+                  'resolution_reason': '',
+                  'arithmetic_boundary_function': 'x',
+                  'arithmetic_boundary_equation': 'x = 0'}],
+  'nominal_differentiable': True,
+  'critical_at_nominal': False,
+  'nominal_status': 'Differentiable: positive argument',
+  'boundary_explanation': 'Square root is differentiable for positive '
+                          'arguments. Zero is the domain boundary with no '
+                          'finite derivative; negative arguments are outside '
+                          'the real domain.',
+  'boundary_functions': ['x'],
+  'boundary_equations': ['x = 0'],
+  'variables': ['x'],
+  'boundary_resolution_status': 'RESOLVED'}]
+Boundary function column vector g(x) (1 x 1):
+Each row g_i(x) = 0 defines a separate boundary; exclude their union.
+[ x ]

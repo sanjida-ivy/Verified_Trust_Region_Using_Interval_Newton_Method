@@ -7,12 +7,35 @@ from unittest.mock import patch
 
 import sympy as sp
 
-from Apply_Interval_Newton_Method.certified_system import solve_certified_system, safe_box_difference
+from Apply_Interval_Newton_Method.certified_system import (
+    solve_certified_system, safe_box_difference, _relational_intersection, _gauss_seidel)
 from Apply_Interval_Newton_Method.vector_newton import box_intervals
 from ExecutionTracing.runtime import Interval, BudgetExceeded
 
 
 class CertifiedSystemTests(unittest.TestCase):
+    def test_relational_division_retains_feasible_branches(self):
+        contract = _relational_intersection
+        self.assertEqual(contract(Interval(-4, 4), Interval(2, 3), Interval(-1, 1)), Interval(-4, 4))
+        self.assertEqual(contract(Interval(0, 4), Interval(2, 3), Interval(-1, 1)), Interval(2, 4))
+        self.assertEqual(contract(Interval(-4, 0), Interval(-3, -2), Interval(0, 1)), Interval(-4, -2))
+        self.assertIsNone(contract(Interval(-1, 1), Interval(2, 3), Interval(-1, 1)))
+        self.assertIsNone(contract(Interval(-4, 4), Interval(2, 3), Interval(0, 0)))
+        self.assertEqual(contract(Interval(-4, 4), Interval(0, 0), Interval(0, 0)), Interval(-4, 4))
+
+    def test_rectangular_validated_extensions_contract_all_rows(self):
+        x, y = sp.symbols('x y', real=True)
+        box = box_intervals({'x': (-2, 2), 'y': (-2, 2)})
+        f = lambda db: [box_intervals(db)['x'] - Interval.point(1)]
+        j = lambda db: [[Interval.point(1), Interval.point(0)]]
+        result = _gauss_seidel([x-1], [x, y], box, 'Symbolic Differentiation', 80, j, f)
+        self.assertEqual(result['x'], Interval.point(1))
+        self.assertEqual(result['y'], box['y'])
+        f = lambda db: [Interval.point(0), Interval.point(1)]
+        j = lambda db: [[Interval.point(1)], [Interval.point(0)]]
+        self.assertIsNone(_gauss_seidel([x, sp.Integer(1)], [x], {'x': box['x']},
+                                      'Symbolic Differentiation', 80, j, f))
+
     def setUp(self):
         self.x, self.y = sp.symbols('x y', real=True)
         capture = contextlib.redirect_stdout(io.StringIO())
