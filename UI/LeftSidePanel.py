@@ -121,13 +121,16 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
         newton_tolerance = 1e-8
         newton_iterations = NEWTON_SEARCH_ITERATIONS
         newton_precision = 80
+        newton_tolerance = st.number_input('Stopping tolerance \u03c4', min_value=1e-15, value=1e-8,
+            format='%.12g', key='newton_tolerance',
+            help='Stop at max coordinate interval width <= tau. Default: 1e-8. Small width alone does not certify a root.')
+        st.number_input('Root enclosure decimal places', min_value=1, max_value=80,
+            value=6, step=1, key='root_display_decimals',
+            help='Display precision only. Bounds are rounded outward; exact enclosures and the stopping tolerance are unchanged.')
         with st.expander('Search settings'):
             newton_precision = st.number_input('Precision limit (decimal grid places)',
                 min_value=80, max_value=4096, value=80, step=16, key='newton_precision',
                 help='The validated elementary backend uses up to 80 grid places. Exact rational operations stay exact; higher P permits finer outward grids, not adaptive transcendental precision.')
-            newton_tolerance = st.number_input('Root-search tolerance', min_value=1e-15, value=1e-8,
-                format='%.12g', key='newton_tolerance',
-                help='Minimum subdivision width. Small width alone does not certify a root.')
             newton_iterations = st.number_input('Maximum Newton iterations per box',
                 min_value=1, value=NEWTON_SEARCH_ITERATIONS, step=1, key='newton_iterations')
             newton_sweeps = st.number_input('Maximum Gauss–Seidel sweeps',
@@ -150,10 +153,10 @@ def render_left_side_panel(source: str, filename: str) -> tuple[dict, bool, bool
 
         st.divider()
         st.subheader('5. Form candidate input intervals')
-        st.caption('Use the single final boundary matrix from Step 4. Leave an epsilon margin around it and retain the remaining input boxes for Verify.')
+        st.caption('Use each root enclosure from the Step 4 table. Leave an epsilon margin around each enclosure and retain the remaining input boxes for Verify.')
         interval_epsilon = st.number_input('Boundary exclusion ε (input units)',
             min_value=1e-12, value=0.1, format='%.12g', key='interval_epsilon',
-            help='Expand the single final boundary matrix by ε on both sides in each input coordinate.')
+            help='Expand each root enclosure by ε on both sides in each input coordinate.')
 
         intervals_requested = st.button(
             'Form Candidate Input Intervals', key='find_differentiable_intervals',

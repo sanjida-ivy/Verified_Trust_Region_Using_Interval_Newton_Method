@@ -7,21 +7,29 @@ from ExecutionTracing.analysis_limits import (
     NEWTON_SEARCH_ITERATIONS, NEWTON_SEARCH_SWEEPS,
 )
 
-SIMULTANEOUS_SYSTEM_VERSION = 5
+SIMULTANEOUS_SYSTEM_VERSION = 7
 
 
 def apply_generalized_interval_newton(records, graph, input_domains, *, tolerance=1e-8,
         max_iterations=NEWTON_SEARCH_ITERATIONS, max_subdivisions=NEWTON_SEARCH_SUBDIVISIONS,
         max_seconds=NEWTON_SEARCH_SECONDS, precision_limit=80,
         differentiation_method='Symbolic Differentiation', hard_timeout=True,
-        contraction_factor=0.5, max_sweeps=NEWTON_SEARCH_SWEEPS):
+        contraction_factor=0.5, max_sweeps=NEWTON_SEARCH_SWEEPS, nominal_only=False):
     """Solve all extracted equations simultaneously, preserving unresolved coverage."""
     started = time.monotonic()
     search = apply_recorded_system(records, graph, input_domains, tolerance=tolerance,
         max_iterations=max_iterations, max_subdivisions=max_subdivisions,
         max_seconds=max_seconds, precision_limit=precision_limit,
         differentiation_method=differentiation_method, hard_timeout=hard_timeout, algorithm_only=True,
-        contraction_factor=contraction_factor, max_sweeps=max_sweeps)
+        contraction_factor=contraction_factor, max_sweeps=max_sweeps, nominal_only=nominal_only)
+    selected_boundaries = [dict(operation=record['operation_expression'],
+        equation=branch.get('nominal_equation', branch['equation']),
+        conditions=branch['conditions'], nominal_parameters=branch.get('nominal_parameters', {}))
+        for record in records for boundary in record.get('boundaries', [])
+        for branch in boundary.get('all_branch_combinations', []) if branch.get('on_nominal_path') is True]
+    search['equation_selection'] = 'nominal_path' if nominal_only else 'all_branches'
+    if nominal_only:
+        search['selected_boundary_equations'] = selected_boundaries
     search.setdefault('R', search.get('certified_boxes', []))
     search.setdefault('U', search.get('unresolved_boxes', []))
     search.setdefault('R_iso', [r for r in search['R'] if r.get('unique')])
@@ -30,7 +38,9 @@ def apply_generalized_interval_newton(records, graph, input_domains, *, toleranc
     search.setdefault('status', 'INCOMPLETE')
     search.setdefault('diagnostics', [])
     search.update(mode='coupled_boundary_roots', algorithm='4.2', equation_semantics='simultaneous',
-        scope='Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.')
+        scope=('Common zeros of the selected nominal-branch algebraic equations. Branch conditions are stored separately; roots of these formulas are not automatically admissible for the original program.'
+               if nominal_only else
+               'Common zeros of all extracted critical/branch equations. This is not a union of unsafe boundaries.'))
     names = list(graph['nominal_inputs'])
     vectors = [dict(box=r['box'], status=r.get('status', 'BOUNDARY_ENCLOSURE'), root_verified=r.get('root_verified', False),
                     uniqueness_scope=r.get('uniqueness_scope'),

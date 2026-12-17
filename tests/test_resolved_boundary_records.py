@@ -73,16 +73,16 @@ class ResolvedBoundaryRecordTests(unittest.TestCase):
         self.assertEqual(inverse['boundary_resolution_status'], 'RESOLVED')
         _, nested = self.detect('def f(x):\n return 1/abs(x)', {'x': 2})
         x = sp.Symbol('x', real=True)
-        self.assertEqual(boundary_equations(json.loads(json.dumps(nested)), None, {'x': x}), [x, sp.Abs(x)])
+        self.assertEqual(boundary_equations(json.loads(json.dumps(nested)), None, {'x': x}), [x, x])
         self.assertEqual(nested[-1]['boundaries'][0]['original_boundary_function'], 'Abs(x)')
 
     def test_abs_zero_boundary_comes_from_both_internal_arithmetic_paths(self):
         source = 'from math import sqrt\ndef f(x):\n a=x+2\n abs_value=abs(a)\n r=1/abs_value\n return r+sqrt(x)'
         graph, records = self.detect(source, {'x': 4})
         denominator = next(record for record in records if record['operation'] == '/')
-        self.assertEqual(denominator['boundary_equations'], ['Abs(x + 2) = 0'])
+        self.assertEqual(denominator['boundary_equations'], ['x + 2 = 0'])
         boundary = denominator['boundaries'][0]
-        self.assertEqual(boundary['boundary_function'], 'Abs(x + 2)')
+        self.assertEqual(boundary['boundary_function'], 'x + 2')
         self.assertEqual(boundary['arithmetic_boundary_function'], 'x + 2')
         self.assertEqual(boundary['original_boundary_equation'], 'Abs(x + 2) = 0')
         self.assertEqual(boundary['arithmetic_branches'], [
@@ -91,7 +91,7 @@ class ResolvedBoundaryRecordTests(unittest.TestCase):
         ])
         result = apply_interval_newton(records, graph, {'x': (-4, 4)}, roots_only=True)
         self.assertEqual(result['newton_checks'][1]['function'], 'x + 2')
-        self.assertEqual(result['newton_checks'][1]['source_boundary_equations'], ['Abs(x + 2) = 0'])
+        self.assertEqual(result['newton_checks'][1]['source_boundary_equations'], ['x + 2 = 0'])
         self.assertEqual(result['newton_checks'][1]['status'], 'VERIFIED_ROOT')
         self.assertEqual(result['newton_checks'][1]['exact_bounds'], ['-2', '-2'])
 
@@ -99,7 +99,7 @@ class ResolvedBoundaryRecordTests(unittest.TestCase):
         from Apply_Interval_Newton_Method import interval_newton
         graph, records = self.detect('def f(x):\n return 1/(abs(x+2)-1)', {'x': 2})
         boundary = records[-1]['boundaries'][0]
-        self.assertIn('Abs(', boundary['boundary_function'])
+        self.assertNotIn('Abs(', boundary['boundary_function'])
         self.assertIn('Piecewise(', boundary['arithmetic_boundary_function'])
         x = sp.Symbol('x', real=True)
         equation = boundary_equations(json.loads(json.dumps(records)), None, {'x': x}, internal_arithmetic=True)[-1]
@@ -115,14 +115,49 @@ class ResolvedBoundaryRecordTests(unittest.TestCase):
         for expression in ('abs(abs(x+2))', 'math.fabs(x+2)'):
             for nominal in (-4, 2):
                 _, records = self.detect(f'import math\ndef f(x):\n return 1/{expression}', {'x': nominal})
-                self.assertEqual(records[-1]['boundary_equations'], ['Abs(x + 2) = 0'])
+                self.assertEqual(records[-1]['boundary_equations'], ['x + 2 = 0'])
                 self.assertEqual(records[-1]['boundaries'][0]['arithmetic_boundary_function'], 'x + 2')
+
+    def test_positive_abs_denominator_has_no_boundary(self):
+        graph, records = self.detect('def f(w, x):\n return 1/(2+abs(w+x))',
+                                     {'w': 1, 'x': 2})
+        boundary = records[-1]['boundaries'][0]
+        self.assertEqual(records[0]['boundary_equations'], ['w + x = 0'])
+        self.assertEqual(boundary['boundary_function'], '1')
+        self.assertEqual(boundary['original_boundary_equation'], 'Abs(w + x) + 2 = 0')
+        self.assertEqual(len(boundary['all_branch_combinations']), 2)
+        self.assertTrue(all(branch['status'] == 'Infeasible' for branch in boundary['all_branch_combinations']))
+        self.assertNotIn('No solution', boundary['boundary_display'])
+        result = apply_interval_newton(records, graph, {'w': (-4, 4), 'x': (-4, 4)},
+                                       roots_only=True, root_variable='x')
+        search = result['boundary_searches'][-1]
+        self.assertEqual(search['roots'], [])
+        self.assertTrue(search['search_complete'])
+
+    def test_shifted_abs_display_has_smooth_equations_and_guards(self):
+        _, records = self.detect('def f(w, x):\n return 1/(abs(w+x)-2)',
+                                 {'w': 1, 'x': 2})
+        boundary = records[-1]['boundaries'][0]
+        self.assertNotIn('Abs(', boundary['boundary_display'])
+        self.assertIn('when', boundary['boundary_display'])
+        self.assertIn('Piecewise(', boundary['boundary_function'])
+        portable = json.loads(json.dumps(records))
+        w, x = sp.symbols('w x', real=True)
+        equation = boundary_equations(portable, None, {'w': w, 'x': x})[-1]
+        for value in (-3, -2, -1, 0, 1, 2, 3):
+            self.assertEqual(equation.subs({w: 0, x: value}) == 0, abs(value)-2 == 0)
+
+    def test_square_root_of_abs_zero_reduces_recursively(self):
+        _, records = self.detect('import math\ndef f(x):\n return 1/math.sqrt(abs(x+2))',
+                                 {'x': 2})
+        self.assertEqual(records[-1]['boundary_equations'], ['x + 2 = 0'])
 
     def test_integer_family_is_explicit_but_not_sent_as_scalar(self):
         graph, records = self.detect('import math\ndef f(x):\n return math.floor(x)', {'x': 1.5})
         boundary = records[0]['boundaries'][0]
         self.assertEqual(boundary['resolution_status'], 'PARAMETERIZED')
-        self.assertEqual(boundary['parameters'], [{'name': 'k', 'domain': 'integers', 'exclude': []}])
+        self.assertEqual(boundary['parameters'], [{'name': 'k', 'domain': 'integers', 'exclude': [],
+                                                  'argument': 'x', 'rounding': 'integer_values'}])
         self.assertIn('k', boundary['boundary_equation'])
         with self.assertRaisesRegex(ValueError, 'Enumerate'):
             boundary_equations(records, graph, {'x': sp.Symbol('x', real=True)})

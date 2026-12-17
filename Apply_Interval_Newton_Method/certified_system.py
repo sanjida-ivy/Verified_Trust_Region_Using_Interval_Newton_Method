@@ -467,7 +467,7 @@ def solve_certified_system(equations, variables, bounds, *, tolerance=1e-8,
 def apply_recorded_system(records, graph, input_domains, *, tolerance=1e-8,
         max_iterations=50, max_subdivisions=256, max_seconds=60, precision_limit=80,
         differentiation_method='Symbolic Differentiation', algorithm_only=False,
-        contraction_factor=0.5, max_sweeps=20):
+        contraction_factor=0.5, max_sweeps=20, nominal_only=False):
     """Extract F under the same supervised budget as the numerical search."""
     from .boundary_equations import boundary_equations
     symbols = {name: sp.Symbol(name, real=True) for name in graph['nominal_inputs']}
@@ -485,7 +485,9 @@ def apply_recorded_system(records, graph, input_domains, *, tolerance=1e-8,
             excluded_boxes=[], newton_checks=[], search_complete=False, variables=list(symbols),
             equations=[], initial_box=input_domains, subdivisions=0, diagnostics=[str(error)])
     try:
-        equations = list(dict.fromkeys(boundary_equations(records, graph, symbols, internal_arithmetic=True)))
+        equations = list(dict.fromkeys(boundary_equations(records, graph, symbols,
+                                        internal_arithmetic=True, input_domains=input_domains,
+                                        nominal_only=nominal_only)))
     except BudgetExceeded:
         raise
     except (ValueError, ArithmeticError, TypeError, NotImplementedError, RecursionError) as error:

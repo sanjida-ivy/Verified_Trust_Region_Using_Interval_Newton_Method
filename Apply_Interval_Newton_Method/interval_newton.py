@@ -98,6 +98,21 @@ def evaluate(expression, variable, interval, *, allow_branch_hull=False):
         return pi_interval()
     if expression == sp.E:
         return monotone_function('exp', Interval.point(1))
+    if expression.func in (sp.floor, sp.ceiling):
+        value = evaluate(expression.args[0], variable, interval, allow_branch_hull=allow_branch_hull)
+        rounding = math.floor if expression.func == sp.floor else math.ceil
+        lower, upper = rounding(value.lo), rounding(value.hi)
+        if lower != upper and not allow_branch_hull:
+            raise ValueError('A rounding cell can switch on X; subdivide before Interval Newton.')
+        return Interval(lower, upper)
+    if expression.func == sp.Mod:
+        a, b = [evaluate(arg, variable, interval, allow_branch_hull=allow_branch_hull)
+                for arg in expression.args]
+        ratio = a/b
+        lower, upper = math.floor(ratio.lo), math.floor(ratio.hi)
+        if lower != upper and not allow_branch_hull:
+            raise ValueError('A remainder cell can switch on X; subdivide before Interval Newton.')
+        return a-Interval(lower, upper)*b
     arguments = [evaluate(arg, variable, interval, allow_branch_hull=allow_branch_hull) for arg in expression.args]
     if expression.func == sp.Add:
         result = Interval.point(0)
@@ -113,6 +128,8 @@ def evaluate(expression, variable, interval, *, allow_branch_hull=False):
         base, exponent = arguments
         if exponent.lo == exponent.hi and exponent.lo.denominator == 1:
             return base.power(int(exponent.lo))
+        if allow_branch_hull and exponent.lo == exponent.hi == Fraction(1, 2):
+            return monotone_function('sqrt', base)
         if base.lo <= 0:
             raise ValueError('A noninteger power requires a strictly positive base on the entire interval.')
         return monotone_function('exp', exponent * monotone_function('log', base))

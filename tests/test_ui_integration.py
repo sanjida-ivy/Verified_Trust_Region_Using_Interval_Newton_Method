@@ -13,13 +13,13 @@ class VerificationUITests(unittest.TestCase):
         self.capture.__enter__()
         self.addCleanup(self.capture.__exit__,None,None,None)
 
-    def app(self, source='def f(x=1):\n return 1/x'):
+    def app(self, source='def f(x=1):\n return 1/x', upper='4'):
         app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'UI'/'streamlit_app.py'),default_timeout=30)
         app.session_state['input_source']=source
         app.run()
         for field in app.text_input:
             if field.label=='D lower': field.set_value('-2')
-            if field.label=='D upper': field.set_value('4')
+            if field.label=='D upper': field.set_value(upper)
         app.number_input(key='newton_seconds').set_value(10)
         app.number_input(key='newton_subdivisions').set_value(16)
         for key in ('prepare','execute_nominal_path','identify_critical'):
@@ -41,6 +41,81 @@ class VerificationUITests(unittest.TestCase):
         self.assertTrue(result['newton_results']['R'])
         self.assertTrue(result['safe_region_results']['candidate_boxes'])
         self.assertEqual(result['interval_verification']['boxes'][0]['status'],'CERTIFIED')
+
+    def test_identify_button_displays_simplified_nested_boundaries(self):
+        for expression, expected in (
+                ('1/abs(x)', 'x = 0'),
+                ('1/(2+abs(x))', 'x + 2 = 0'),
+                ('1/(abs(x)-2)', 'x - 2 = 0'),
+                ('1/(math.sqrt(x)-2)', 'x - 4'),
+                ('1/(math.log(x)+2)', 'exp(2)'),
+                ('1/(math.tan(x)+2)', 'sin(x)'),
+                ('1/(math.floor(x)+2)', 'j0 + 2 = 0')):
+            with self.subTest(expression=expression):
+                app = self.app(f'import math\ndef f(x=1):\n return {expression}')
+                table = next(frame.value for frame in app.dataframe
+                             if 'Boundary equation' in frame.value.columns)
+                self.assertTrue(any(expected in equation for equation in table['Boundary equation']))
+                self.assertTrue(all('Abs(' not in equation for equation in table['Boundary equation']))
+                self.assertIn('Conditions', table.columns)
+                self.assertIn('Status', table.columns)
+
+    def test_identify_button_keeps_every_infeasible_abs_combination(self):
+        app = self.app('def f(w=2, x=3):\n return 1/(1+abs(w)+abs(x))')
+        table = next(frame.value for frame in app.dataframe if 'Boundary equation' in frame.value.columns)
+        division = table[table['Operation'].str.startswith('1 /')]
+        self.assertEqual(len(division), 4)
+        self.assertEqual(set(division['Status']), {'Infeasible'})
+        self.assertEqual(len(set(division['Conditions'])), 4)
+        self.assertFalse(any('No solution' in equation for equation in table['Boundary equation']))
+
+    def test_newton_button_uses_the_equations_marked_as_nominal(self):
+        import sympy as sp
+        from Apply_Interval_Newton_Method.boundary_equations import boundary_equations
+        for nominal, selected, root, excluded in ((3, 'x - 2 = 0', 2, -2), (-1, '-x - 2 = 0', -2, 2)):
+            with self.subTest(nominal=nominal):
+                app = self.app(f'def f(x={nominal}):\n return 1/(abs(x)-2)')
+                table = next(frame.value for frame in app.dataframe if 'Boundary equation' in frame.value.columns)
+                division = table[table['Operation'].str.startswith('1 /')]
+                self.assertEqual(len(division), 2)
+                active = division[division['Nominal path'] == 'Yes']
+                self.assertEqual(active['Newton equation'].tolist(), [selected])
+                self.assertEqual(division[division['Nominal path'] == 'No']['Newton equation'].tolist(), [''])
+                captured = []
+
+                def solve(records, graph, domains, **options):
+                    self.assertTrue(options['nominal_only'])
+                    x = sp.Symbol('x', real=True)
+                    captured.extend(boundary_equations(records, graph, {'x': x},
+                        nominal_only=options['nominal_only'], input_domains=domains))
+                    return dict(status='COMPLETE', R=[], U=[], equations=list(map(str, captured)),
+                                initial_box=domains)
+
+                with patch('Apply_Interval_Newton_Method.generalized_framework.apply_recorded_system', side_effect=solve):
+                    app.button(key='apply_interval_newton').click().run()
+                self.assertFalse(app.exception)
+                self.assertFalse(app.error)
+                x = sp.Symbol('x', real=True)
+                self.assertEqual(captured[-1].subs(x, root), 0)
+                self.assertNotEqual(captured[-1].subs(x, excluded), 0)
+                result = app.session_state['trust_region_result']['newton_results']
+                self.assertEqual(result['equation_selection'], 'nominal_path')
+                self.assertEqual([row['equation'] for row in result['selected_boundary_equations']],
+                                 table[table['Nominal path'] == 'Yes']['Newton equation'].tolist())
+
+    def test_mae_newton_button_displays_the_four_selected_plain_equations(self):
+        app = self.app('import math\ndef Mean_Absolute_Error(w=0.5, x=2.0, y=5.0):\n'
+                       ' a=math.sqrt(w)\n b=1/(1+abs(w+x))\n err=abs(w*x-y)\n return err', upper='6')
+        table = next(frame.value for frame in app.dataframe if 'Boundary equation' in frame.value.columns)
+        selected = table[table['Nominal path'] == 'Yes']['Newton equation'].tolist()
+        self.assertEqual(selected, ['w = 0', 'w + x = 0', 'w + x + 1 = 0', 'w*x - y = 0'])
+        app.button(key='apply_interval_newton').click().run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        result = app.session_state['trust_region_result']['newton_results']
+        self.assertEqual(result['equations'], ['w', 'w + x', 'w + x + 1', 'w*x - y'])
+        self.assertFalse(any('Piecewise' in equation for equation in result['equations']))
+        self.assertFalse(any(r'\begin{cases}' in item.value for item in app.latex))
 
     def test_extended_search_limits_accept_large_values_and_reach_solver(self):
         app = self.app()

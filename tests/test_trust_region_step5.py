@@ -73,14 +73,14 @@ class DetermineTrustRegionTests(unittest.TestCase):
         self.assertFalse(result['complete'])
         self.assertEqual(result['unresolved_boxes'][0]['box'], roots['initial_box'])
 
-    def test_multiple_boundaries_use_one_final_matrix(self):
+    def test_multiple_boundaries_keep_gaps_between_root_enclosures(self):
         bounds = {'x': (-2, 4)}
         graph, roots = self.prepare('def f(x):\n return 1/x+1/(x-1)', {'x': 2}, bounds)
         result = self.form(graph, bounds, roots, epsilon='0.1')
-        self.assertEqual(result['final_boundary_matrix'], {'x': ['0', '1']})
+        self.assertEqual(result['candidate_source'], 'individual_root_enclosures')
         self.assertEqual([row['box']['x'] for row in result['candidate_boxes']],
-                         [['-2', '-1/10'], ['11/10', '4']])
-        self.assertEqual(len(result['excluded_neighborhoods']), 1)
+                         [['-2', '-1/10'], ['1/10', '9/10'], ['11/10', '4']])
+        self.assertEqual(len(result['excluded_neighborhoods']), 2)
 
     def test_conditional_sine_manifold_certificate_enables_candidates(self):
         from Apply_Interval_Newton_Method.generalized_framework import apply_generalized_interval_newton
@@ -100,16 +100,16 @@ class DetermineTrustRegionTests(unittest.TestCase):
         self.assertTrue(result['newton_coverage_complete'])
         self.assertFalse(result['c1_certified'])
 
-    def test_step5_reuses_stored_final_matrix_without_recomputing_hull(self):
+    def test_step5_ignores_stored_final_matrix(self):
         bounds = {'x': (-2, 4)}
         graph, roots = self.prepare('def f(x):\n return 1/x', {'x': 2}, bounds)
         roots['final_boundary_matrix'] = {'x': ['0', '1']}
         with patch('Find_Cont_Diff_Interval.box_exclusion.final_boundary_hull',
                    side_effect=AssertionError('Use the stored Step 4 matrix')):
             result = self.form(graph, bounds, roots, epsilon='0.1')
-        self.assertEqual(result['final_boundary_matrix'], roots['final_boundary_matrix'])
+        self.assertNotIn('final_boundary_matrix', result)
         self.assertEqual([row['box']['x'] for row in result['candidate_boxes']],
-                         [['-2', '-1/10'], ['11/10', '4']])
+                         [['-2', '-1/10'], ['1/10', '4']])
 
     def test_invalid_inputs_and_output_root_coverage_are_rejected(self):
         bounds = {'x': (-2, 4)}

@@ -8,15 +8,19 @@ import sympy as sp
 def _expression(source, symbols):
     binary = {ast.Add: operator.add, ast.Sub: operator.sub,
               ast.Mult: operator.mul, ast.Div: operator.truediv,
-              ast.Pow: operator.pow}
+              ast.Pow: operator.pow, ast.FloorDiv: lambda a, b: sp.floor(a/b),
+              ast.Mod: sp.Mod}
     functions = {name: getattr(sp, name) for name in
                  ('sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sqrt',
                   'exp', 'log', 'sinh', 'cosh', 'tanh', 'floor', 'ceiling')}
     functions.update(abs=sp.Abs, fabs=sp.Abs, min=sp.Min, max=sp.Max,
-                     Abs=sp.Abs, Min=sp.Min, Max=sp.Max, sign=sp.sign,
+                     Abs=sp.Abs, Min=sp.Min, Max=sp.Max, Mod=sp.Mod, sign=sp.sign,
                      Piecewise=sp.Piecewise, And=sp.And, Or=sp.Or, Not=sp.Not,
+                     Eq=sp.Eq, Ne=sp.Ne, Lt=sp.Lt, Le=sp.Le, Gt=sp.Gt, Ge=sp.Ge,
                      relu=lambda x: sp.Max(0, x),
-                     ceil=sp.ceiling, log10=lambda x: sp.log(x, 10))
+                     ceil=sp.ceiling, ceiling=sp.ceiling,
+                     trunc=lambda x: sp.Piecewise((sp.floor(x), x >= 0), (sp.ceiling(x), True)),
+                     log10=lambda x: sp.log(x, 10))
 
     def convert(node):
         if isinstance(node, ast.Constant) and type(node.value) is bool:
@@ -113,15 +117,17 @@ def _graph_resolver(graph, symbols, *, internal_arithmetic=False):
             elif internal_arithmetic and node.get('operation') == 'select':
                 condition, yes, no = map(resolve, references)
                 result = sp.Piecewise((yes, condition), (no, True))
-            elif internal_arithmetic and node['kind'] == 'comparison':
+            elif node['kind'] == 'comparison':
                 relations = {'<': sp.Lt, '<=': sp.Le, '>': sp.Gt, '>=': sp.Ge,
                              '==': sp.Eq, '!=': sp.Ne}
                 result = relations[node.get('operation', node['label'])](*map(resolve, references))
+                if not internal_arithmetic:
+                    result = sp.Piecewise((1, result), (0, True))
             else:
                 operation = node.get('operation', node['label'])
                 arguments = {f'arg{i}': resolve(ref) for i, ref in enumerate(references)}
                 names = list(arguments)
-                if operation in ('+', '-', '*', '/', '**') and len(names) == 2:
+                if operation in ('+', '-', '*', '/', '**', '//', '%') and len(names) == 2:
                     source = f'{names[0]} {operation} {names[1]}'
                 elif operation in ('+', '-') and len(names) == 1:
                     source = f'{operation}{names[0]}'

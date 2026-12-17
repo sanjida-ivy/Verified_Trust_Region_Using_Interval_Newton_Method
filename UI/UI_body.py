@@ -56,11 +56,17 @@ if not getattr(solver_module, 'SELECTED_ROOT_VARIABLE', False):
                         'Find_Cont_Diff_Interval.differentiable_interval'):
         importlib.reload(importlib.import_module(module_name))
 detector_module = importlib.import_module('CriticalOperationDetection.critical_detector')
-if getattr(detector_module, 'BOUNDARY_EQUATION_SCHEMA', 0) < 5:
+if getattr(detector_module, 'BOUNDARY_EQUATION_SCHEMA', 0) < 12:
     importlib.reload(importlib.import_module('CriticalOperationDetection.symbolic_expression'))
+    importlib.reload(importlib.import_module('CriticalOperationDetection.boundary_simplification'))
+    importlib.reload(importlib.import_module('CriticalOperationDetection.nominal_branches'))
+    importlib.reload(importlib.import_module('CriticalOperationDetection.branch_expansion'))
     importlib.reload(importlib.import_module('CriticalOperationDetection.resolved_boundaries'))
     importlib.reload(detector_module)
     importlib.reload(importlib.import_module('CriticalOperationDetection'))
+    importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.boundary_equations'))
+    importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.certified_system'))
+    importlib.reload(importlib.import_module('UI.critical_boundary_rows'))
     importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.verification'))
     importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.interval_newton'))
     importlib.reload(importlib.import_module('Apply_Interval_Newton_Method'))
@@ -77,11 +83,11 @@ algorithm_backend = importlib.import_module('Apply_Interval_Newton_Method.algori
 if getattr(algorithm_backend, 'ALGORITHM42_VERSION', 0) < 3:
     importlib.reload(algorithm_backend)
 framework_backend = importlib.import_module('Apply_Interval_Newton_Method.generalized_framework')
-if getattr(framework_backend, 'SIMULTANEOUS_SYSTEM_VERSION', 0) < 5:
+if getattr(framework_backend, 'SIMULTANEOUS_SYSTEM_VERSION', 0) < 7:
     importlib.reload(importlib.import_module('Apply_Interval_Newton_Method.certified_system'))
     importlib.reload(framework_backend)
 result_backend = importlib.import_module('UI.simultaneous_results')
-if getattr(result_backend, 'ALGORITHM42_RESULT_VERSION', 0) < 3:
+if getattr(result_backend, 'ALGORITHM42_RESULT_VERSION', 0) < 7:
     importlib.reload(result_backend)
 vector_scalar_backend = importlib.import_module('Apply_Interval_Newton_Method.interval_newton')
 derivative_backend = importlib.import_module('Apply_Interval_Newton_Method.derivatives')
@@ -136,7 +142,7 @@ deadline_backend = importlib.import_module('Apply_Interval_Newton_Method.bounded
 if getattr(deadline_backend, 'EPSILON_CANDIDATE_SCHEMA', 0) < 1:
     importlib.reload(deadline_backend)
 box_exclusion_backend = importlib.import_module('Find_Cont_Diff_Interval.box_exclusion')
-if getattr(box_exclusion_backend, 'EPSILON_BOX_EXCLUSION_VERSION', 0) < 8:
+if getattr(box_exclusion_backend, 'EPSILON_BOX_EXCLUSION_VERSION', 0) < 9:
     importlib.reload(box_exclusion_backend)
 interval_boxes_from_roots = box_exclusion_backend.interval_boxes_from_roots
 box_result_view = importlib.import_module('UI.vector_results')
@@ -314,6 +320,9 @@ if newton_requested or request.get('intervals_requested', False):
                 if not verification or 'boundary_coverage_results' not in verification:
                     raise ValueError('Click Apply Interval Newton Method for the current inputs and D first.')
                 coverage = verification.get('boundary_coverage_results')
+                search = verification.get('newton_results', {})
+                if 'R' in search and coverage is not None:
+                    coverage = dict(coverage, root_vectors=search['R'])
                 if coverage is None:
                     raise ValueError('Apply Interval Newton Method again to store individual boundary coverage.')
                 from Find_Cont_Diff_Interval.box_exclusion import form_candidate_input_intervals
@@ -339,7 +348,7 @@ if newton_requested or request.get('intervals_requested', False):
                         differentiation_method=request['differentiation_method'],
                         precision_limit=request.get('newton_precision', 80),
                         contraction_factor=request.get('newton_rho', 0.5),
-                        max_sweeps=request.get('newton_sweeps', 20))
+                        max_sweeps=request.get('newton_sweeps', 20), nominal_only=True)
                     st.session_state.trust_region_result.update(framework_result)
             st.session_state.operation_regions = {
                 'operation_regions': st.session_state.trust_region_result.get('operation_regions', [])}
@@ -424,10 +433,10 @@ if (prepared is not None and st.session_state.graph_build_digest == digest
                                   alt='Readable program graph with nominal execution highlights')
             if critical is not None:
                 st.subheader('Critical operation records')
-                rows = [{'Operation':record['operation_expression'],
-                         'Boundary equation': '; '.join(record.get('boundary_equations', [])) or 'Unresolved'}
-                        for record in critical]
+                from UI.critical_boundary_rows import critical_boundary_rows
+                rows = critical_boundary_rows(critical)
                 if rows:
+                    st.caption('Nominal path marks the branch taken at the recorded inputs, not a zero of its boundary equation. Apply Interval Newton Method receives the Newton equation from each Yes row directly; conditions are listed separately.')
                     st.dataframe(rows, hide_index=True, width='stretch',
                                  alt='Critical operations and boundary equations')
                 elif st.session_state.failed_critical_ids:

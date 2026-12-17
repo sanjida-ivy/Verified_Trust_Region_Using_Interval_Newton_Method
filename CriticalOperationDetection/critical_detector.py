@@ -6,7 +6,7 @@ from .detection_result import DetectedCriticalOperations
 from .nominal_classification import NominalClassifier
 from .resolved_boundaries import resolve_record_boundaries
 
-BOUNDARY_EQUATION_SCHEMA = 5
+BOUNDARY_EQUATION_SCHEMA = 12
 
 
 def identify_critical_operations(graph, execution_trace=None):
